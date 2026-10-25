@@ -27,8 +27,10 @@ const TUNING = {
   respawnS: 2,
   roundS: 120,
   glyphY: 2.15,             // lock glyph height above the target's feet
-  A: { margin: 0.22, holdS: 0.15, distWeight: 0.35 }, // run-toward
-  B: { switchMarginM: 1.0 },                          // nearest-only hysteresis
+  // A · run-toward : on ne bascule que vers un bot DANS le cône de course (degrés),
+  // stick franchement poussé, nettement meilleur que la cible, tenu holdS secondes.
+  A: { coneDeg: 30, minStick: 0.7, marginDeg: 20, holdS: 0.25 },
+  B: { switchMarginM: 1.0, holdS: 0.25 },              // nearest-only : hystérésis distance + maintien
   cam: { distance: 6.5, hauteur: 3.6, lateral: 2, visee: 0.62, viseeHauteur: -0.4, lissage: 0.12, fov: 55 },
 };
 
@@ -116,14 +118,14 @@ const bots = [
 
 // Lock glyph: ground ring + floating chevron, pops on switch.
 const glyph = new THREE.Group();
-const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.07, 8, 32),
-  new THREE.MeshBasicMaterial({ color: palette.danger, toneMapped: false }));
-ring.rotation.x = Math.PI / 2;
-ring.position.y = 0.06;
 const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.11, 8, 32),
   new THREE.MeshBasicMaterial({ color: ui.encre, toneMapped: false }));
 ring2.rotation.x = Math.PI / 2;
-ring2.position.y = 0.04;
+ring2.position.y = 0.045;      // dessous : le noir déborde sur les côtés, pas au-dessus
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.09, 8, 32),
+  new THREE.MeshBasicMaterial({ color: palette.danger, toneMapped: false }));
+ring.rotation.x = Math.PI / 2;
+ring.position.y = 0.115;       // dessus : le jaune domine vu de la caméra haute
 const chev = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.5, 4),
   new THREE.MeshBasicMaterial({ color: palette.danger, toneMapped: false }));
 chev.rotation.x = Math.PI;
@@ -166,40 +168,49 @@ const projMatB = new THREE.MeshBasicMaterial({ color: ui.encre, toneMapped: fals
 // Targeting — the two variants
 // ---------------------------------------------------------------------------
 const _d = new THREE.Vector3();
+const _stickWorld = new THREE.Vector3();
 
-function scoreA(b: Fighter): number {
-  // Angle between the stick direction and the direction to the bot, weighted by distance.
-  if (stickMag < 0.25) return -player.pos.distanceTo(b.pos); // idle stick → nearest
-  const ang = stickDir.angleTo(_d.subVectors(b.pos, player.pos).setY(0).normalize());
-  const cos = Math.cos(ang);                     // 1 = running straight at it
-  const dist = player.pos.distanceTo(b.pos);
-  return cos - TUNING.A.distWeight * (dist / (R * 2));
+/** Angle (deg) entre la direction monde du stick et la direction joueur → bot. */
+function stickAngleTo(b: Fighter): number {
+  const fwd = _stickWorld.set(Math.sin(camYaw), 0, Math.cos(camYaw));
+  const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+  const world = new THREE.Vector3().addScaledVector(fwd, stickY).addScaledVector(right, stickX);
+  if (world.lengthSq() < 1e-6) return 180;
+  return THREE.MathUtils.radToDeg(world.normalize().angleTo(_d.subVectors(b.pos, player.pos).setY(0).normalize()));
 }
-function scoreB(b: Fighter): number {
-  return -player.pos.distanceTo(b.pos);
+function nearest(live: Fighter[]): Fighter {
+  return live.reduce((a, b) => (a.pos.distanceTo(player.pos) <= b.pos.distanceTo(player.pos) ? a : b));
 }
 
 function pickTarget(dt: number): void {
   if (state.charging) return;                    // target FROZEN while charging
-  const score = state.variant === 'A' ? scoreA : scoreB;
   const live = bots.filter((b) => b.alive);
   if (!live.length) { state.target = null; return; }
   if (!state.target || !state.target.alive) {
-    setTarget(live.reduce((a, b) => (score(b) > score(a) ? b : a)));
+    setTarget(nearest(live));                    // cible morte → la plus proche
     candidate = state.target; candidateT = 0;
     return;
   }
-  const best = live.reduce((a, b) => (score(b) > score(a) ? b : a));
-  if (best === state.target) { candidate = state.target; candidateT = 0; return; }
+
+  let best: Fighter | null = null;
   if (state.variant === 'A') {
-    const ok = score(best) > score(state.target) + TUNING.A.margin;
-    if (!ok) { candidateT = 0; candidate = state.target; return; }
+    const A = TUNING.A;
+    if (stickMag >= A.minStick) {
+      const angled = live.map((b) => ({ b, a: stickAngleTo(b) })).sort((x, y) => x.a - y.a);
+      const c = angled[0];
+      const cur = angled.find((e) => e.b === state.target)!;
+      if (c.b !== state.target && c.a <= A.coneDeg && (cur.a > A.coneDeg || c.a <= cur.a - A.marginDeg)) best = c.b;
+    }
+    // stick relâché ou cible toujours dans le cône → on garde (jamais de saut vers "le plus proche")
   } else {
-    const closer = player.pos.distanceTo(best.pos) < player.pos.distanceTo(state.target.pos) - TUNING.B.switchMarginM;
-    if (!closer) { candidateT = 0; candidate = state.target; return; }
+    const n = nearest(live);
+    if (n !== state.target && n.pos.distanceTo(player.pos) < state.target.pos.distanceTo(player.pos) - TUNING.B.switchMarginM) best = n;
   }
+
+  if (!best || best === state.target) { candidate = state.target; candidateT = 0; return; }
   if (candidate === best) candidateT += dt; else { candidate = best; candidateT = 0; }
-  if (candidateT >= TUNING.A.holdS) setTarget(best);
+  const holdS = state.variant === 'A' ? TUNING.A.holdS : TUNING.B.holdS;
+  if (candidateT >= holdS) setTarget(best);
 }
 
 function setTarget(f: Fighter | null): void {
@@ -437,12 +448,10 @@ function hit(f: Fighter, p: Proj): void {
   }
 }
 
-const _seg = new THREE.Vector3();
 function updateProjs(dt: number): void {
   for (let i = projs.length - 1; i >= 0; i--) {
     const p = projs[i];
     p.ttl -= dt;
-    const prev = _seg.copy(p.mesh.position);
     p.mesh.position.addScaledVector(p.vel, dt);
     // First fighter in the path, either side.
     const targets = [player, ...bots].filter((f) => f.alive && f !== p.from);

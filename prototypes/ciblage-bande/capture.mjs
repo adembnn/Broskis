@@ -50,6 +50,53 @@ async function stickToward(which) {
     window.proto.stick((dx / l) * right[0] + (dz / l) * right[1], (dx / l) * fwd[0] + (dz / l) * fwd[1]);
   }, which);
 }
+// Dirige le stick vers une direction monde (dx,dz), exprimée en repère caméra.
+const stickWorld = (dx, dz) => page.evaluate(([x, z]) => {
+  const s = window.proto.state;
+  const l = Math.hypot(x, z) || 1;
+  const fwd = [Math.sin(s.camYaw), Math.cos(s.camYaw)];
+  const right = [-fwd[1], fwd[0]];
+  window.proto.stick((x / l) * right[0] + (z / l) * right[1], (x / l) * fwd[0] + (z / l) * fwd[1]);
+}, [dx, dz]);
+async function getState() {
+  return page.evaluate(() => {
+    const s = window.proto.state;
+    return { switches: s.switches, target: s.target?.name ?? null, player: s.playerPos, camYaw: s.camYaw, bots: s.bots, charging: s.charging };
+  });
+}
+// (a) STRAFE : 10 s de stick plein côté par rapport à la cible verrouillée → cercle autour d'elle.
+async function strafeScenario(v) {
+  const s0 = await getState();
+  for (let i = 0; i < 25; i++) {
+    const s = await getState();
+    const t = s.bots.find((b) => b.name === s.target) ?? s.bots[0];
+    const dx = t.x - s.player[0], dz = t.z - s.player[2], l = Math.hypot(dx, dz) || 1;
+    await stickWorld(-dz / l, dx / l);          // perpendiculaire : on tourne autour
+    await page.waitForTimeout(400);
+  }
+  await page.evaluate(() => window.proto.stick(0, 0));
+  const s1 = await getState();
+  console.log(`  ${v} STRAFE: switches=${s1.switches - s0.switches} (cible ${s0.target} -> ${s1.target})`);
+  return s1.switches - s0.switches;
+}
+// (b) RUN-TOWARD : 1,5 s de stick vers un bot PRÉCIS (pas la cible) → la cible doit devenir lui.
+async function runTowardScenario(v) {
+  const s0 = await getState();
+  const candidates = s0.bots.filter((b) => b.alive && b.name !== s0.target);
+  const goal = candidates[0];
+  for (let i = 0; i < 8; i++) {
+    const s = await getState();
+    const g = s.bots.find((b) => b.name === goal.name);
+    if (!g?.alive) break;
+    await stickWorld(g.x - s.player[0], g.z - s.player[2]);
+    await page.waitForTimeout(200);
+  }
+  await page.evaluate(() => window.proto.stick(0, 0));
+  await page.waitForTimeout(300);
+  const s1 = await getState();
+  console.log(`  ${v} RUN-TOWARD: visé ${goal.name}, verrouillé ${s1.target} (switches=${s1.switches - s0.switches})`);
+  return { goal: goal.name, locked: s1.target, switches: s1.switches - s0.switches };
+}
 
 try {
   await page.goto(`${URL}?v=A`, { waitUntil: 'load' });
@@ -77,11 +124,14 @@ try {
   if (charge <= 0) erreurs.push('le vrai appui FIRE n\'a pas chargé');
   if (shots < 1) erreurs.push('le vrai lâcher FIRE n\'a pas tiré');
 
-  // ---- Variante A : ~20 s de jeu scripté -----------------------------------
+  // ---- Variantes : scénarios dirigés (strafe / run-toward) puis jeu scripté --
   for (const v of ['A', 'B']) {
     await proto(`window.proto.setVariant('${v}')`);
-    await page.waitForTimeout(500);
-    // Cible acquise → capture du glyphe.
+    await page.waitForTimeout(800);
+    const strafe = await strafeScenario(v);
+    const rt = await runTowardScenario(v);
+    if (v === 'A' && strafe > 0) erreurs.push(`A strafe : ${strafe} bascule(s), attendu 0`);
+    if (v === 'A' && rt.locked !== rt.goal) erreurs.push(`A run-toward : visé ${rt.goal}, verrouillé ${rt.locked}`);
     await shot(`${v}-1-lock`);
     // Courir vers le bot le plus proche pendant 4 s.
     for (let i = 0; i < 8; i++) { await stickToward('near'); await page.waitForTimeout(500); }
