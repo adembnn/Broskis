@@ -1,0 +1,9 @@
+{
+  "modele": "gpt-image-2",
+  "taille": "1536x1024",
+  "qualite": "high",
+  "style_commun": "Mobile game UI sticker sheet for a cartoon arena brawler, seen perfectly front-on, flat orthographic. Exactly 8 separate items arranged in a clean grid of 4 columns and 2 rows with wide empty gaps between them, every item fully inside its cell, nothing touching, nothing cropped. Plain flat uniform light background #F0E9DC with no texture, no frame, no grid lines. Each item is a thick die-cut vinyl sticker: a wide off-white vinyl margin following the silhouette, a thick dark-brown ink outline #2B1D14, a hard offset drop shadow in ink color down-right, flat bold fills with one highlight band, chunky toy-like cartoon drawing with 3-tone toon shading, bold silhouette that still reads at 50 pixels wide on a phone. Palette: red #E0452B, blue #2F7DE1, alert yellow #F7C325, ink #2B1D14, cream #F0E9DC, kraft #C49A6C. Absolutely no letters, no words, no numbers, no logos, no real brands.",
+  "images": [
+    { "id": "e-armes", "style": "e · 8 armes en stickers", "prompt": "The 8 stickers are everyday objects used as weapons, each drawn alone (no badge, no circle behind it), slightly tilted, full object visible. Row 1: (1) a yellow rubber duck with an angry brow; (2) a black cast-iron frying pan; (3) a curved yellow banana; (4) a red electric hand mixer with two whisks. Row 2: (5) a brass garden hose nozzle spraying a small blue splash; (6) a snow globe with a tiny storm inside; (7) a fat roll of silver duct tape with a torn end; (8) a folded ironing board seen from the side." }
+  ]
+}
