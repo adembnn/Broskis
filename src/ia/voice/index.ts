@@ -1,11 +1,13 @@
 import { el, clear } from '../../ui/dom';
 import type { PlayerId } from '../../core/types';
+import { IA_ACTIVE } from '../../core/flags';
 import type { BarkEvent } from '../../audio/barks';
 import { setVoiceOverride } from '../../audio/barks';
 
 const SCRIPT_TEXT = "I am the greatest Broski of all time! Nobody touches my snacks! Bring it on, you little toaster! Victory is MINE! Ha ha ha!";
 
 export async function promptVoiceClone(player: PlayerId, container: HTMLElement, onReady: () => void): Promise<void> {
+  if (!IA_ACTIVE) throw new Error('Voice cloning is disabled'); // ni micro ni réseau
   let stream: MediaStream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });

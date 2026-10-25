@@ -6,6 +6,7 @@
 // sur les mêmes événements — deux voix d'animateur qui se chevauchaient à chaque coup. Ces cinq say() sont
 // retirés (déjà couverts par les barks) ; seule reste la révélation d'une arme scannée en plein match
 // (Caisse Snap), le seul moment propre à une arme qui n'est pas un bark générique.
+import { IA_ACTIVE } from '../core/flags';
 import type { Ctx, Install, PlayerId } from '../core/types';
 import { primeWeapon, sayScanReveal } from './commentary';
 import { scanFighter } from './fighter';
@@ -72,6 +73,15 @@ export const install: Install = (ctx) => {
 
   // window.gameHooks.scan(objectKey) : personne d'autre ne le branche (LG énumère les siens sans lui,
   // voir plan/lots/LG-gameplay.md) — c'est le pont de test headless vers le pipeline IA.
+  // IA désactivée (src/core/flags.ts) : les hooks restent, mais échouent proprement, sans réseau ni caméra.
+  if (!IA_ACTIVE) {
+    const off = (name: string) => `${name}: AI features are disabled (IA_ACTIVE = false)`;
+    ctx.hooks.scan = () => console.warn(off('scan'));
+    ctx.hooks.scanObjectFromUrl = async () => { throw new Error(off('scanObjectFromUrl')); };
+    ctx.hooks.scanFighterFromUrl = () => console.warn(off('scanFighterFromUrl'));
+    return;
+  }
+
   ctx.hooks.scan = (objectKey: string) => {
     ctx.bus.emit('scan:start', { player: ctx.state.active, source: 'cache' });
     scanObject(objectKey, { player: ctx.state.active }).catch((e) => console.error('[ia] scan', e));

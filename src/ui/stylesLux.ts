@@ -256,7 +256,9 @@ export const LUX_CSS = `
 .fighter-panel-empty { flex:1; font:400 24px/1 var(--b-display); color:var(--b-muted); text-align:center; }
 .voice-btn { flex:none; }
 .voice-badge { flex:none; padding:4px 10px; font:800 13px var(--b-body); background:var(--b-alerte); border:2px solid var(--b-encre); border-radius:999px; }
-.ready-bar.go { animation:readyPulse 900ms var(--b-sortie) infinite; }
+/* Le bouton prêt luit sans bouger : une cible qui grossit et rétrécit se rate au doigt. */
+.ready-bar.go { animation:readyGlow 900ms var(--b-sortie) infinite; }
+@keyframes readyGlow { 50% { box-shadow:0 0 0 6px var(--b-vinyle), 0 0 0 9px var(--b-encre), var(--b-sticker-shadow); } }
 @keyframes readyPulse { 50% { transform:scale(1.06); } }
 .fighter-confirm { display:grid; justify-items:center; gap:8px; }
 .fighter-confirm .portrait { width:150px; }
@@ -350,6 +352,74 @@ export const LUX_CSS = `
 .center-banner.ko.p1 { background:var(--b-p1); }
 .center-banner.ko.p2 { background:var(--b-p2); }
 .floater.streak { color:var(--b-alerte); font-size:calc(var(--b-taille-degats) * .9); }
+
+/* ---------- Menus au doigt (lot sans IA) : tuile choisie visible, bouton de validation toujours à l'écran ---------- */
+.fighter-grid:not(:has(.snap-tile)) { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.fighter-tile.picked { background:var(--b-p1-clair); outline:4px solid var(--b-p1); outline-offset:3px; }
+.fighter-tile, .rack-tile, .map-tile, .arsenal-slot { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.b-btn { touch-action:manipulation; }
+/* La carte défile, le pied (bouton de validation) reste collé en bas, sur le papier de la carte. */
+.b-card > .screen-foot, .b-card > .reveal-footer { position:sticky; bottom:0; z-index:3; background:var(--b-papier); }
+/* Au doigt, pas de touche clavier dessinée sur Rematch. */
+@media (pointer: coarse) { .end-actions .key { display:none; } }
+@media (max-height: 520px) {
+  .b-menu { padding:10px 14px; }
+  .b-card { max-height:calc(100vh - 20px); padding:10px 18px 0; }
+  .b-card > .screen-foot, .b-card > .reveal-footer { margin-top:6px; padding:8px 0 10px; }
+  .screen-head { margin:0 0 10px; }
+  h2.b-title, .reveal-card h2.b-title { font-size:30px; margin-bottom:6px; }
+  .ptoken { min-width:46px; height:32px; font-size:20px; }
+  .b-btn.cta { padding:8px 28px; }
+  .fighter-grid { gap:12px; margin:6px 0 12px; }
+  .fighter-tile { padding:6px 6px 4px; gap:2px; }
+  .fighter-tile .portrait { width:min(80px, 100%); }
+  .fighter-tile-name { font-size:16px; }
+  .fighter-tokens { top:-10px; }
+  .fighter-tokens .ptoken.small { min-width:38px; height:26px; font-size:16px; }
+  .fighter-panels { gap:14px; margin-top:6px; }
+  .fighter-panel { min-height:0; padding:6px 12px; gap:10px; }
+  .fighter-panel .ptoken { top:-14px; }
+  .fighter-panel .portrait { width:52px; }
+  .fighter-panel-name { font-size:22px; }
+  .fighter-panel .fighter-quote { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .arsenal-slots { gap:12px; margin:8px 0 10px; }
+  .arsenal-slot { min-height:0; padding:8px 8px 6px; gap:2px; }
+  .slot-key { font-size:16px; top:-10px; }
+  .slot-sticker { height:40px; }
+  .weapon-rack { grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:8px; }
+  .rack-tile { padding:6px 4px 8px; gap:3px; }
+  .rack-sticker { height:46px; }
+  .rack-name { font-size:13px; }
+  .rack-tile .cat-tag { font-size:9px; gap:3px; letter-spacing:0; }
+  .rack-tile .cat-tag .cat-badge { width:18px; height:18px; min-width:18px; padding:2px; }
+  /* Présentation : carte à gauche (taille réelle réduite par zoom, contenu intact), titre, réplique et boutons à droite. */
+  .reveal-card { display:grid; grid-template-columns:auto minmax(0, 1fr); grid-template-areas:"stage title" "stage sub" "stage foot";
+    column-gap:24px; align-items:center; padding-bottom:10px; }
+  .reveal-card h2.b-title { grid-area:title; align-self:end; }
+  .reveal-stage { grid-area:stage; margin:0; }
+  .reveal-kicker { margin:0 0 4px; }
+  .reveal-card .weapon-card.reveal-size { width:var(--b-card-w); zoom:.6; }
+  .reveal-subtitle { grid-area:sub; margin:4px auto; font-size:16px; }
+  .b-card.reveal-card > .reveal-footer { grid-area:foot; align-self:start; position:static; flex-wrap:wrap; margin:0; padding:0; }
+  .map-grid { gap:14px; margin:8px 0 12px; }
+  .map-tile { gap:4px; padding:8px 8px 10px; }
+  .map-tile-name { font-size:20px; }
+  .map-tile-blurb { font-size:12px; }
+  .end-hero { gap:2px; margin:0 0 8px; }
+  .end-hero-row { gap:14px !important; }
+  .end-hero-row .portrait { width:72px; }
+  .end-hero-sticker { width:60px !important; height:60px !important; }
+  .end-hero-wname { display:none; }
+  .end-name { font-size:34px; }
+  .end-wins { font-size:44px; }
+  .end-col { padding:6px 10px; gap:4px; }
+  .end-col-head .portrait { width:36px; }
+  .end-col-name { font-size:18px; }
+  .end-stat-value { font-size:24px; }
+  .end-mvp { margin:8px 0 0; }
+  .end-mvp-sticker { width:52px; height:42px; }
+  .end-mvp-name { font-size:20px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .big-banner, .plate-pct.hit, .half-edge, .half-banner, .pring-ring, .wsticker-img { animation-duration:.01s !important; }
