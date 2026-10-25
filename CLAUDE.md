@@ -32,6 +32,7 @@
   HUD de combat : la maquette A (Brawl Stars) lui plaît, mais le groupe de boutons du pouce droit n'est pas compris : à clarifier par une maquette annotée. Toute proposition de design se fait en **maquettes visuelles**, jamais en texte.
 - 2026-10-25 · Accueil : **la route** (maquette `reports/maquettes-accueil/A`). HUD : **A3** (Adem, même jour, après la planche `reports/maquettes-hud/planche-A2-A3.png`) : liste d'armes nommée en haut à droite, BRO en anneau qui se remplit. Limites à régler au code : 3 lignes au plus (une 4ᵉ toucherait BLOCK), donc une règle de sortie quand on ramasse une arme ; la barre d'un boss ne doit pas être poussée par la liste. Boutons et armes : **style e, les stickers vinyle épais** (`reports/boutons-hud/`), à itérer ; leçons des HUD de référence dans `reports/references-hud/lecons.md` (pas de nom sous les boutons, repos translucide, seul ce qui est prêt s'allume, l'arme montre l'objet). Monde : **A · Tuesday Night Territory** (tournée de catch de province, `reports/bible/02-lore-A.md`) **et B · Behind** (jouets perdus, `02-lore-B.md`) explorés en parallèle, Adem aimant les deux ; Adem veut **explorer plein de types de ring** et refuse une expérience statique ; il veut qu'on **envisage tout et qu'on cadre comme il faut** avant de figer (cadrage : `reports/cadrage/`). Pas de brief Voodoo ni de date : aller le plus vite possible sans sacrifier la qualité. Équipe : Adem seul avec les agents. Les références de jeux, c'est à nous de les chercher. **Dans ce dépôt, plus de probabilité « qu'un autre LLM propose l'idée »** sur les idées et les options (Adem : « t'es pas obligé de raisonner avec les % de LLM ») : la règle globale ne s'applique pas ici. Monnaie : **attend le lore** (Adem : « il faut d'abord qu'on fasse le lore du jeu »). Monnaie : à proposer en maquettes. **Tout est à réinventer** (arènes, persos, bots, boss, armes, univers) : les 3 arènes et les 4 persos actuels ne sont pas acquis, donc on n'optimise plus le contenu existant (par exemple le chargement des maps actuelles). « Il faut penser à tout » : chaque partie du jeu passe par la bible (`reports/bible/`) et ses maquettes avant d'être codée.
 - 2026-10-25 · Univers : **on garde l'univers cartoon actuel de Broskis**, on l'affine, on le précise et on le polit (pas de table rase visuelle). Ton : celui de Broskis, à préciser par un brainstorm. Les planches d'univers passeront par un **générateur d'images payant** (accord d'Adem ; le fournisseur reste à choisir avec lui).
+- 2026-10-25 · Méthode : on adopte les skills de Matt Pocock, fusionnés avec la méthode d'Adem (parcours dans « Agent skills », en bas). Fiches dans les **GitHub Issues publiques** (Adem : dépôt public, « pas grave ») ; **Vitest** pour tester la logique du jeu (le visuel reste jugé sur captures) ; glossaire, ADR et fiches **en anglais** ; la liste R7 migre en fiches GitHub triées par `/triage`.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
@@ -88,4 +89,13 @@ Les 5 étiquettes par défaut : needs-triage, needs-info, ready-for-agent, ready
 
 ### Domain docs
 
-Single-context : un `GLOSSARY.md` et `docs/adr/` à la racine. See `docs/agents/domain.md`.
+Single-context : un `GLOSSARY.md` et `docs/adr/` à la racine. See `docs/agents/domain.md`. Glossaire, ADR et fiches GitHub s'écrivent **en anglais** ; les échanges avec Adem restent en français.
+
+### Parcours (méthode d'Adem + skills de Matt Pocock)
+
+- **Question de design ou de produit encore floue** → `/wayfinder` (une carte et des fiches de décision) ; maquettes via `/prototype` + skills de design. Une décision difficile à défaire devient un ADR, avec une ligne courte dans « Décisions post-hackathon ».
+- **Décision figée** → `/to-spec` puis `/to-tickets`. Chaque fiche porte le plan de 4 lignes d'Adem : livrable, commande qui prouve, hors périmètre, questions pour Adem.
+- **Construire** → `/implement` (une fiche) ou `/implement-spec` (plusieurs fiches en parallèle, un worktree par fiche). `/tdd` avec Vitest pour la logique ; `npm run verifier` bloque toute fusion.
+- **Relire** → `/code-review`, puis les agents critiques de la « Boucle de travail », puis vérification à l'écran dans un vrai navigateur.
+- **Défaut trouvé** → fiche GitHub `needs-triage`, puis `/triage`. Bug tenace → `/diagnosing-bugs`. Lot qui a dérapé → `/retro`.
+- Une petite tâche hors parcours garde le plan de 4 lignes. La todo list reste le suivi en direct.
