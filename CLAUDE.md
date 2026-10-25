@@ -75,3 +75,17 @@ Agents : la source est `.claude/agents/` ; après toute modification, `node tool
 - Action jouable (impact, retour, caméra) → skills `game-feel` + `son`.
 - Animateur et voix : répliques enregistrées (`src/audio/barks.ts`, `public/assets/voices/manifest.json`). Le skill `ia-en-jeu` ne s'applique plus.
 - Git (commits, branches, conflits) → skill `discipline-code`.
+
+## Agent skills
+
+### Issue tracker
+
+Les tâches vivent dans les GitHub Issues de adembnn/Broskis (CLI `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Les 5 étiquettes par défaut : needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context : un `GLOSSARY.md` et `docs/adr/` à la racine. See `docs/agents/domain.md`.
