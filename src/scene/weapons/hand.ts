@@ -10,7 +10,7 @@ import { registry } from '../registry';
 import { excludeFromOcclusion } from '../registry';
 import { WEAPON_FX } from './tokens';
 import { lookOf } from './physics';
-import { WeaponModel } from './visual';
+import { releaseWeaponModel, takeWeaponModel, type WeaponModel } from './visual';
 
 interface Held {
   model: WeaponModel | null;
@@ -108,12 +108,12 @@ export function installHands(ctx: Ctx) {
 
   function rebuild(p: PlayerId): void {
     const h = held[p];
-    h.model?.dispose();
+    if (h.model) releaseWeaponModel(h.model); // rangé, resservi à la prochaine prise du même objet
     h.model = null;
     const w = selected(p);
     h.weaponId = w?.id ?? '';
     if (!w) return;
-    h.model = new WeaponModel(w);
+    h.model = takeWeaponModel(w);
     h.size = lookOf(w).size;
     root.add(h.model.root);
     h.pop = 0;

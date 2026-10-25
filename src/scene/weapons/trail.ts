@@ -7,6 +7,22 @@ const _side = new THREE.Vector3();
 const _toCam = new THREE.Vector3();
 const _col = new THREE.Color();
 
+// Deux matériaux partagés par toutes les traînées (la couleur et l'opacité sont dans les sommets) : plus de
+// matériau neuf à chaque objet lancé, et le programme GPU n'est jamais libéré puis recompilé en combat.
+// forceSinglePass : ruban plat face caméra, même image en une passe, sans `needsUpdate` à chaque image.
+const MATS = new Map<boolean, THREE.MeshBasicMaterial>();
+function trailMaterial(additive: boolean): THREE.MeshBasicMaterial {
+  let m = MATS.get(additive);
+  if (!m) {
+    m = new THREE.MeshBasicMaterial({
+      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
+      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !additive,
+    });
+    MATS.set(additive, m);
+  }
+  return m;
+}
+
 export class Trail {
   readonly mesh: THREE.Mesh;
   private readonly pts: THREE.Vector3[] = [];
@@ -30,10 +46,7 @@ export class Trail {
     this.geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
     this.geo.setAttribute('color', new THREE.BufferAttribute(this.col, 4).setUsage(THREE.DynamicDrawUsage));
     this.geo.setIndex(idx);
-    this.mesh = new THREE.Mesh(this.geo, new THREE.MeshBasicMaterial({
-      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !additive,
-    }));
+    this.mesh = new THREE.Mesh(this.geo, trailMaterial(additive));
     this.mesh.frustumCulled = false;
     this.mesh.raycast = () => {};
     this.mesh.renderOrder = 7;
@@ -80,7 +93,6 @@ export class Trail {
 
   dispose(): void {
     this.mesh.removeFromParent();
-    this.geo.dispose();
-    (this.mesh.material as THREE.Material).dispose();
+    this.geo.dispose(); // matériau partagé : jamais libéré
   }
 }

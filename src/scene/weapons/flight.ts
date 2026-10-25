@@ -15,10 +15,11 @@ import { GRENADE_RADIUS_MAX, GRENADE_RADIUS_MIN, SHOT_ORIGIN_HEIGHT, TRAIT_TUNIN
 import { cameraShake } from '../api';
 import { excludeFromOcclusion } from '../registry';
 import type { BlastFx, ObjectHit } from './blast';
+import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf, type ObjectLook } from './physics';
 import { WEAPON_FX } from './tokens';
 import { Trail } from './trail';
-import { WeaponModel } from './visual';
+import { releaseWeaponModel, takeWeaponModel, type WeaponModel } from './visual';
 
 type Kind = 'grenade' | 'throwable' | 'bolt';
 type State = 'flying' | 'deflect' | 'debris' | 'done';
@@ -93,6 +94,15 @@ function ringTexture(): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
+/** Image de sticker générée (disque sur fond magenta, détouré comme une vraie photo) : sert seulement à la préchauffe. */
+function warmStickerUrl(): string {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#ff00ff'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = palette.lumiere; g.beginPath(); g.arc(32, 32, 24, 0, Math.PI * 2); g.fill();
+  return c.toDataURL('image/png');
+}
+
 export function installFlights(ctx: Ctx, deps: FlightDeps) {
   const { scene, camera } = ctx.three;
   const { blast } = deps;
@@ -161,31 +171,72 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
   }
 
   // Anneau de parade : sprite (face à chaque caméra), dessiné seulement dans la vue du joueur visé.
+  // Réserve d'anneaux : un sprite garde son matériau (opacité propre à chaque vue) et resert au tir suivant,
+  // au lieu d'un matériau neuf par objet entrant (déchets mémoire, programme GPU libéré puis recompilé).
   const ringTex = ringTexture();
+  const ringPool: THREE.Sprite[] = [];
   function makeRing(f: Flight): THREE.Sprite {
-    const mat = new THREE.SpriteMaterial({ map: ringTex, color: palette.lumiere, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
-    const s = new THREE.Sprite(mat);
-    s.renderOrder = 40;
-    s.raycast = () => {};
-    s.onBeforeRender = (_r, _s, cam) => {
-      const cams = ctx.three.cameras;
-      const mine = !cams || cams[f.target] === cam || (cams[0] !== cam && cams[1] !== cam);
-      mat.opacity = mine ? ((s.userData.alpha as number | undefined) ?? 1) : 0;
-    };
+    let s = ringPool.pop();
+    if (!s) {
+      const mat = new THREE.SpriteMaterial({ map: ringTex, color: palette.lumiere, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.renderOrder = 40;
+      sprite.raycast = () => {};
+      sprite.onBeforeRender = (_r, _s, cam) => {
+        const cams = ctx.three.cameras;
+        const target = sprite.userData.target as PlayerId;
+        const mine = !cams || cams[target] === cam || (cams[0] !== cam && cams[1] !== cam);
+        mat.opacity = mine ? ((sprite.userData.alpha as number | undefined) ?? 1) : 0;
+      };
+      s = sprite;
+    }
+    s.userData.target = f.target;
+    s.userData.alpha = undefined;
+    s.material.color.set(palette.lumiere);
+    root.add(s);
+    return s;
+  }
+
+  // Réserve de taches d'ombre : chacune garde son matériau (opacité selon la hauteur de son objet).
+  const shadowPool: THREE.Mesh[] = [];
+  function makeShadow(): THREE.Mesh {
+    let s = shadowPool.pop();
+    if (!s) {
+      s = new THREE.Mesh(shadowGeo, shadowMat.clone());
+      s.rotation.x = -Math.PI / 2;
+      s.raycast = () => {};
+    }
+    s.visible = true;
+    s.scale.setScalar(1);
+    (s.material as THREE.MeshBasicMaterial).opacity = shadowMat.opacity;
     root.add(s);
     return s;
   }
 
   // Préchauffe : un exemplaire de chaque matériau créé plus tard, pour que la compilation des shaders du
   // début de match (src/core/shaders.ts, qui compile même ce qui est caché) les couvre : pas de gel au 1er tir.
+  // Les groupes restent visibles et seules les pièces sont cachées : la compilation de three ne descend que dans
+  // les groupes visibles (traverseVisible), et compileScene ne rallume que les pièces (Mesh, Sprite, Points).
+  // Ces exemplaires restent en scène pour toujours : leurs programmes GPU ne sont jamais libérés, donc jamais
+  // recompilés quand le dernier objet lancé d'un type disparaît.
   {
     const warm = new THREE.Group();
-    warm.visible = false;
+    warm.name = 'prechauffe-vol';
+    const hide = (o: THREE.Object3D) => o.traverse((x) => {
+      x.raycast = () => {};
+      x.visible = !((x as THREE.Mesh).isMesh || (x as THREE.Sprite).isSprite || (x as THREE.Points).isPoints);
+    });
     warm.add(makeBolt(palette.lumiere));
     const t1 = new Trail(4, 0.1, palette.lumiere, 0.8, true);
     const t2 = new Trail(4, 0.1, palette.lumiere, 0.8, false);
     warm.add(t1.mesh, t2.mesh, new THREE.Mesh(shadowGeo, shadowMat), new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, depthTest: false, depthWrite: false, toneMapped: false })));
-    warm.traverse((o) => { o.raycast = () => {}; });
+    // Objet lancé : silhouette de secours et vrai sticker (faces, tranche, trait d'encre). Le 1er objet tombé d'une
+    // caisse compilait ces programmes en plein combat (gel de 900 ms vers 47 s, mesuré au lot effets).
+    warm.add(makeFallbackSticker('throwable', [palette.lumiere, palette.danger]));
+    void makeSticker(warmStickerUrl(), { height: 1, forme: 'round', matiere: 'plastic' })
+      .then((g) => { hide(g); warm.add(g); })
+      .catch((e) => console.warn('[weapons] préchauffe sticker', e));
+    hide(warm);
     root.add(warm);
   }
 
@@ -272,16 +323,13 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
       root.add(f.trail.mesh);
       deps.shot(owner, weapon);
     } else {
-      f.model = new WeaponModel(weapon);
+      f.model = takeWeaponModel(weapon);
       root.add(f.model.root);
       if (weapon.trait === 'split') {
         // Trait split : l'objet se divise en 3 (deux copies plus petites l'escortent et se referment à l'impact).
-        for (let k = 0; k < 2; k++) { const m = new WeaponModel(weapon); m.root.visible = false; root.add(m.root); f.twins.push(m); }
+        for (let k = 0; k < 2; k++) { const m = takeWeaponModel(weapon); m.root.visible = false; root.add(m.root); f.twins.push(m); }
       }
-      f.shadow = new THREE.Mesh(shadowGeo, shadowMat.clone());
-      f.shadow.rotation.x = -Math.PI / 2;
-      f.shadow.raycast = () => {};
-      root.add(f.shadow);
+      f.shadow = makeShadow();
       // Traînée : épaisse et longue pour un objet lourd, fine pour un léger.
       f.trail = new Trail(10 + Math.round(8 * look.weight), f.size * (0.12 + 0.4 * look.weight), weapon.palette[0], 0.55 + 0.3 * look.weight);
       root.add(f.trail.mesh);
@@ -375,24 +423,24 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
   }
 
   function hideTwins(f: Flight): void {
-    for (const m of f.twins) m.dispose();
+    for (const m of f.twins) releaseWeaponModel(m);
     f.twins.length = 0;
   }
 
   function clearRing(f: Flight): void {
     if (!f.ring) return;
     f.ring.removeFromParent();
-    f.ring.material.dispose();
+    ringPool.push(f.ring);
     f.ring = null;
   }
 
   function finish(f: Flight): void {
     f.state = 'done';
-    f.model?.dispose();
+    if (f.model) releaseWeaponModel(f.model);
     f.model = null;
     hideTwins(f);
     if (f.bolt) { f.bolt.removeFromParent(); boltPool.push(f.bolt); f.bolt = null; }
-    if (f.shadow) { f.shadow.removeFromParent(); (f.shadow.material as THREE.Material).dispose(); f.shadow = null; }
+    if (f.shadow) { f.shadow.removeFromParent(); shadowPool.push(f.shadow); f.shadow = null; }
     clearRing(f);
     if (!f.trail) remove(f);
   }

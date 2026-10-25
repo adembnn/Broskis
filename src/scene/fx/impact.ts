@@ -68,7 +68,7 @@ export function installImpactFx(scene: THREE.Scene): ImpactFx {
   const ringGeo = new THREE.RingGeometry(0.85, 1, 40, 1);
   for (let i = 0; i < LOCAL_TOKENS.shockwave.pool; i++) {
     const mesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
-      color: '#ffffff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      color: '#ffffff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true,
     }));
     mesh.rotation.x = -Math.PI / 2;
     mesh.visible = false;

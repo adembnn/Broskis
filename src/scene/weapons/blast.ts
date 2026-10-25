@@ -199,12 +199,14 @@ export function installBlast(ctx: Ctx): BlastFx {
   }
 
   // Anneau au sol : liseré qui s'étend jusqu'au rayon réel + disque translucide qui montre la zone.
+  // forceSinglePass (ici, ondes, traînées, onde de choc) : pièce plate, une seule passe donne la même image ; sans
+  // ça, three dessine dos puis face et remet `needsUpdate` 2 fois par pièce et par image (déchets mémoire, lot effets).
   const ringGeo = new THREE.RingGeometry(0.9, 1, 64, 1);
   const discGeo = new THREE.CircleGeometry(1, 48);
   const rings: Ring[] = [];
   for (let i = 0; i < 4; i++) {
-    const mesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: palette.lumiere, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-    const fill = new THREE.Mesh(discGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: palette.lumiere, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }));
+    const fill = new THREE.Mesh(discGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }));
     for (const m of [mesh, fill]) { m.rotation.x = -Math.PI / 2; m.visible = false; m.renderOrder = 5; noRay(m); root.add(m); }
     rings.push({ mesh, fill, t: 0, dur: 0.8, active: false, radius: 1, hold: 0.25 });
   }
@@ -243,7 +245,7 @@ export function installBlast(ctx: Ctx): BlastFx {
   const waves: Wave[] = [];
   const waveGeo = new THREE.RingGeometry(0.86, 1, 40);
   for (let i = 0; i < 6; i++) {
-    const mesh = new THREE.Mesh(waveGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(waveGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }));
     mesh.visible = false; noRay(mesh); root.add(mesh);
     waves.push({ mesh, t: 0, dur: 0.6, active: false, radius: 2 });
   }

@@ -25,6 +25,47 @@ function template(url: string, weapon: Weapon): Promise<THREE.Group> {
   return p;
 }
 
+/**
+ * Prépare à l'avance le sticker 3D d'une arme (détourage, contour, volume : plusieurs centaines de millisecondes de
+ * calcul sur mobile). Sans ça, le 1er objet tombé d'une caisse faisait ce calcul en plein combat (gel de 770 ms
+ * mesuré au lot effets, processeur ralenti 4 fois). Le résultat reste en cache pour toute la session.
+ */
+export function prepareWeaponModel(weapon: Weapon): Promise<void> {
+  if (!weapon.stickerUrl) return Promise.resolve();
+  return template(weapon.stickerUrl, weapon).then(() => undefined, () => undefined);
+}
+
+// Réserve d'exemplaires, par aspect (image, forme, matière, palette) : main et vol rangent l'objet qui sort et le
+// ressortent au prochain usage du même aspect, au lieu de recloner silhouette, sticker et matériaux à chaque
+// prise en main et à chaque lancer (déchets mémoire, lot effets). Clé fixée à la création : un sticker arrivé plus
+// tard sur l'arme ne doit pas ranger une silhouette de secours parmi les vrais stickers.
+const pool = new Map<string, WeaponModel[]>();
+const keyOf = new WeakMap<WeaponModel, string>();
+const POOL_MAX = 4;
+function modelKey(w: Weapon): string {
+  const l = lookOf(w);
+  return `${w.category}|${w.palette.join('/')}|${l.shape}|${l.material}|${w.stickerUrl ?? ''}`;
+}
+
+/** Un exemplaire prêt à poser (rangé et remis à neuf, sinon créé). À rendre avec `releaseWeaponModel`. */
+export function takeWeaponModel(w: Weapon): WeaponModel {
+  const k = modelKey(w);
+  const m = pool.get(k)?.pop();
+  if (m) { m.rearm(w); return m; }
+  const neuf = new WeaponModel(w);
+  keyOf.set(neuf, k);
+  return neuf;
+}
+
+/** Retire l'exemplaire de la scène et le range (ou le libère si la réserve de son aspect est pleine). */
+export function releaseWeaponModel(m: WeaponModel): void {
+  m.root.removeFromParent();
+  const k = keyOf.get(m) ?? modelKey(m.weapon);
+  let list = pool.get(k);
+  if (!list) { list = []; pool.set(k, list); }
+  if (list.length < POOL_MAX && !m.disposed) list.push(m); else m.dispose();
+}
+
 /** Ramène un objet à une plus grande dimension de 1, centré. */
 function normalize(obj: THREE.Object3D): THREE.Object3D {
   obj.updateMatrixWorld(true);
@@ -62,7 +103,7 @@ export class WeaponModel {
   private glowColor = new THREE.Color();
   private glowK = 0;
   disposed = false;
-  readonly weapon: Weapon;
+  weapon: Weapon;
 
   constructor(weapon: Weapon) {
     this.weapon = weapon;
@@ -101,6 +142,21 @@ export class WeaponModel {
       const e = (m as THREE.MeshStandardMaterial).emissive;
       if (e) e.copy(this.glowColor).multiplyScalar(this.glowK);
     }
+  }
+
+  /**
+   * Remet en service un exemplaire rangé (réserve des objets lancés) pour une arme au même aspect (même image, forme,
+   * matière, palette) : comme neuf, sans recréer géométrie ni matériaux.
+   */
+  rearm(weapon: Weapon): void {
+    this.weapon = weapon;
+    this.root.name = `arme-${weapon.id}`;
+    this.root.visible = true;
+    this.root.position.set(0, 0, 0);
+    this.root.quaternion.identity();
+    this.root.scale.setScalar(1);
+    delete this.root.userData.le2eFace;
+    this.glow(0x000000, 0);
   }
 
   dispose(): void {
