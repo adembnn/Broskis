@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD A2 · le ramassage</title>
+<link rel="stylesheet" href="commun.css">
+<link rel="stylesheet" href="variante-A2.css">
+<link rel="stylesheet" href="situations.css">
+</head>
+<body class="">
+<div class="scene ko"></div>
+<div class="hud">
+  <div class="tete" data-bloc="haut"><div class="qui"><div class="portrait"><img src="assets/p1.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div><div class="chrono titre">0:58</div><div class="bots"><div class="qui bot"><div class="portrait bot"><img src="assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div><div class="qui bot ko"><div class="portrait bot"><img src="assets/p2.png" alt=""></div><div class="vies"><span class="vie perdue"></span><span class="vie perdue"></span></div></div></div></div>
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord><span class="pct contour" style="--c:#F6BA26">58<small>%</small></span></div>
+  <div class="bulle titre " data-bloc="bulle bot 1" data-hors-bord style="left:451px;top:124px"><span class="pct contour">47<small>%</small></span></div>
+  <div class="sticker au-sol" style="--cat:var(--cat-grenade);left:452px;top:334px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="4.2"/><path d="M12.6 7.2 17 6.4l-3.6 3.2z"/><path d="M3 14.5c0-2 1.6-3.2 3.6-3.2h4.6c2 0 3.3-1.6 5.6-1.6 2.6 0 4.2 2 4.2 4.6 0 3.8-3.4 6.2-9 6.2S3 18.3 3 14.5z"/><circle cx="9.8" cy="7.4" r="1" fill="#F0E9DC"/></svg></div>
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+  <svg class="trace" viewBox="0 0 915 412"><path d="M452 330 Q600 180 837 318"/></svg>
+  <div class="sticker transitoire" data-bloc="arme ramassée" style="--cat:var(--cat-grenade);left:622px;top:252px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="4.2"/><path d="M12.6 7.2 17 6.4l-3.6 3.2z"/><path d="M3 14.5c0-2 1.6-3.2 3.6-3.2h4.6c2 0 3.3-1.6 5.6-1.6 2.6 0 4.2 2 4.2 4.6 0 3.8-3.4 6.2-9 6.2S3 18.3 3 14.5z"/><circle cx="9.8" cy="7.4" r="1" fill="#F0E9DC"/></svg></div>
+  <div class="etiquette transitoire" data-bloc="étiquette" style="left:622px;top:222px">+ RUBBER DUCK</div>
+  <div class="ejectee transitoire" data-bloc="arme lâchée" style="--cat:var(--cat-blaster);left:684px;top:290px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg></div>
+  <div class="grappe">
+    <div class="btn tir trans tap" data-bloc="TIR"><span class="charge" style="--k:.62"></span>
+      <span class="arme-tir" style="--cat:var(--cat-grenade)"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="4.2"/><path d="M12.6 7.2 17 6.4l-3.6 3.2z"/><path d="M3 14.5c0-2 1.6-3.2 3.6-3.2h4.6c2 0 3.3-1.6 5.6-1.6 2.6 0 4.2 2 4.2 4.6 0 3.8-3.4 6.2-9 6.2S3 18.3 3 14.5z"/><circle cx="9.8" cy="7.4" r="1" fill="#F0E9DC"/></svg></span><span class="ruban">RUBBER DUCK</span><span class="neuf" style="left:-6px;top:-4px">NEW!</span></div>
+    <div class="btn saut trans" data-bloc="SAUT"><svg viewBox="0 0 24 24"><path d="M5 16l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lib">JUMP</span></div>
+    <div class="btn parade trans" data-bloc="PARADE"><svg viewBox="0 0 24 24"><path d="M9 3.5a10 10 0 0 0 0 17M14.5 7a6 6 0 0 0 0 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="lib">BLOCK</span></div>
+    <div class="btn change trans" data-bloc="CHANGER"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 9.5A8 8 0 0 0 5 7.5M4.5 14.5A8 8 0 0 0 19 16.5"/><path d="M5 3v4.5h4.5M19 21v-4.5h-4.5"/></svg><span class="suivante" style="--cat:var(--cat-shield)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 19.5 5.5v6c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10v-6z"/></svg></span><span class="lib">SWAP</span></div>
+    <div class="btn bro" data-bloc="BRO"><span class="pile"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#2B1D14" stroke-width="1.6" stroke-linejoin="round"><path d="M13.5 2 4.5 13.5h6.5L9.5 22l10-12.5H13z"/></svg><span class="lib dedans contour">BRO</span></span></div>
+  </div>
+</div>
+</body>
+</html>

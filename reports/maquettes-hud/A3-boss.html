@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD A3 · le boss</title>
+<link rel="stylesheet" href="commun.css">
+<link rel="stylesheet" href="variante-A3.css">
+<link rel="stylesheet" href="situations.css">
+</head>
+<body class="parade-imminente">
+<div class="scene boss"></div>
+<div class="hud">
+  <div class="boss-barre" data-bloc="barre du boss" style="left:180px">
+    <div class="qui bot"><div class="portrait bot boss-tete"><img src="assets/p2.png" alt=""></div></div>
+    <div class="jauge"><div class="nom">BIG ROGUE <small>PHASE 2</small></div>
+      <div class="phases"><span class="phase"></span><span class="phase"></span><span class="phase finie"></span></div>
+      <div class="tube" style="--l:300px;--v:.52"><span class="vie-boss"></span><span class="perte"></span><span class="cran" style="left:33.3%"></span><span class="cran" style="left:66.6%"></span></div></div>
+  </div>
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord><span class="pct contour" style="--c:#F6BA26">58<small>%</small></span></div>
+  <div class="zone-danger" style="left:505px;top:250px;width:150px;height:40px"></div>
+  <div class="alerte-boss transitoire" data-bloc="!" style="left:548px;top:122px">!</div>
+  <div class="joy trans" data-bloc="joystick"><i></i></div><div class="armes"><div class="ligne tap choisie" data-bloc="arme 1"><span class="nom">BACKUP BLASTER</span><span class="rond" style="--cat:var(--cat-blaster)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg></span></div><div class="ligne tap trans" data-bloc="arme 2"><span class="nom">PARTY POPPER</span><span class="rond" style="--cat:var(--cat-grenade)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14" r="7"/><path d="M12 7V4m-2.5 0h5M9 6l-1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="recharge" style="--cd:0.4"></span></span></div><div class="ligne tap trans" data-bloc="arme 3"><span class="nom">TRUSTY LID</span><span class="rond" style="--cat:var(--cat-shield)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 19.5 5.5v6c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10v-6z"/></svg></span></div></div><div class="grappe">
+    <div class="btn tir trans tap" data-bloc="TIR"><span class="charge" style="--k:.62"></span><span class="pile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg><span class="lib dedans">FIRE</span></span></div>
+    <div class="btn saut trans" data-bloc="SAUT"><svg viewBox="0 0 24 24"><path d="M5 16l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lib">JUMP</span></div>
+    <div class="btn parade trans" data-bloc="PARADE"><svg viewBox="0 0 24 24"><path d="M9 3.5a10 10 0 0 0 0 17M14.5 7a6 6 0 0 0 0 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="lib">BLOCK</span></div>
+    <div class="btn bro trans" data-bloc="BRO" style="--b:0.8"><span class="anneau"></span><span class="pile"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#2B1D14" stroke-width="1.6" stroke-linejoin="round"><path d="M13.5 2 4.5 13.5h6.5L9.5 22l10-12.5H13z"/></svg><span class="lib dedans">BRO</span></span></div>
+  </div>
+</div>
+</body>
+</html>

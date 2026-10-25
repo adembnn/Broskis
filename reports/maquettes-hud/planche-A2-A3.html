@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BROSKIS · HUD combat · A2 ou A3, dans quatre vraies situations</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  html, body { height: auto; overflow: visible; background: var(--carton); }
+  body { padding: 28px 32px 36px; width: 1920px; }
+  h1 { font: 400 34px var(--titre); color: var(--encre); margin-bottom: 6px; }
+  .tetes { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 24px; margin: 14px 0 8px; }
+  .tetes b { font: 400 30px var(--titre); color: var(--p1-fonce); }
+  .tetes span { font: 700 17px/1.3 var(--texte); margin-left: 10px; }
+  section { margin-top: 20px; }
+  .rang { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 24px; align-items: center; }
+  .rang h2 { font: 400 30px/1 var(--titre); color: var(--encre); }
+  .rang h2 small { display: block; margin-top: 6px; font: 700 15px/1.3 var(--texte); }
+  img { width: 100%; display: block; border: 3px solid var(--encre); border-radius: 8px; box-shadow: 0 5px 0 var(--encre); }
+  p.verdict { margin: 14px 0 0 194px; padding: 10px 16px; background: var(--papier); border: 3px solid var(--encre); border-radius: 12px;
+    font: 700 18px/1.4 var(--texte); }
+  p.verdict b { font: 400 22px var(--titre); color: var(--p1-fonce); margin-right: 8px; }
+</style>
+</head>
+<body>
+<h1>A2 ou A3, dans les combats du futur jeu · 915 × 412</h1>
+<div class="tetes"><div></div>
+  <div><b>A2</b><span>l'arme en main peinte sur FIRE, SWAP fait tourner, BRO surgit seulement prêt</span></div>
+  <div><b>A3</b><span>la liste d'armes nommée en haut à droite, BRO en anneau qui se remplit</span></div>
+</div>
+<section><div class="rang"><h2>Bande<small>3 bots, le gauche est visé, deux se frappent entre eux</small></h2><img src="captures/A2-bande.png" alt=""><img src="captures/A3-bande.png" alt=""></div>
+  <p class="verdict"><b>A2 tient mieux.</b>Avec trois bulles, un glyphe de visée et un bandeau de quatre portraits, le regard a déjà assez à lire au centre : A2 garde le haut droit vide et l'arme sous le pouce, alors que la liste d'A3 ajoute un quatrième bloc de texte à surveiller.</p></section>
+<section><div class="rang"><h2>Boss<small>barre à 3 crans, coup annoncé</small></h2><img src="captures/A2-boss.png" alt=""><img src="captures/A3-boss.png" alt=""></div>
+  <p class="verdict"><b>A2 tient mieux.</b>La barre du boss se centre au-dessus de lui et prend 340 px ; dans A3, la liste d'armes la pousse à gauche et la réduit à 300 px, et le haut de l'écran devient deux gros blocs qui se disputent le regard pendant qu'il faut parer.</p></section>
+<section><div class="rang"><h2>Ramassage<small>un bot K.O. lâche RUBBER DUCK</small></h2><img src="captures/A2-ramassage.png" alt=""><img src="captures/A3-ramassage.png" alt=""></div>
+  <p class="verdict"><b>A3 tient mieux.</b>L'arme ramassée prend une ligne nommée à côté des autres et on voit laquelle sort ; dans A2 elle écrase l'arme en main sans prévenir. Limite d'A3 : une quatrième ligne toucherait BLOCK, la liste plafonne à trois et il faut une règle de sortie.</p></section>
+<section><div class="rang"><h2>Super prêt<small>BRO plein et victoire</small></h2><img src="captures/A2-super.png" alt=""><img src="captures/A3-super.png" alt=""></div>
+  <p class="verdict"><b>A2 tient mieux.</b>BRO qui surgit de rien est un événement que le pouce trouve dans une zone libre ; dans A3, l'anneau était déjà là, le passage au plein se remarque moins, et ses rayons débordent sur JUMP et BLOCK.</p></section>
+</body>
+</html>

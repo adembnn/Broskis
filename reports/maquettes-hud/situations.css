@@ -1,0 +1,101 @@
+/* Pièces communes aux maquettes de situation (bande, boss, ramassage, super prêt), identiques en A2 et A3 :
+   seule la grappe du pouce droit et la place des armes changent d'une variante à l'autre. */
+.scene.bande { background-image: url(fond-bande.png); }
+.scene.boss { background-image: url(fond-boss.png); }
+.scene.ko { background-image: url(fond-ko.png); }
+.scene.victoire { background-image: url(fond-victoire.png); }
+
+/* Bandeau du haut : le joueur, le chrono, puis un portrait par bot */
+.tete { position: absolute; top: var(--bord); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.tete .qui { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--u)); }
+.tete .portrait { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+.tete .bots { display: flex; gap: calc(8 * var(--u)); }
+.tete .bots .portrait { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.tete .vies { display: flex; gap: calc(3 * var(--u)); }
+.tete .vie { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+.tete .qui.ko .portrait { filter: grayscale(1) brightness(.75); }
+.tete .qui.ko::after { content: ""; position: absolute; left: 50%; top: calc(15 * var(--u)); width: calc(34 * var(--u)); height: calc(5 * var(--u)); background: var(--p1);
+  border: calc(1.5 * var(--u)) solid var(--encre); border-radius: 99px; transform: translate(-50%, -50%) rotate(-35deg); }
+.tete .qui.cible .portrait { box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--alerte), 0 0 0 calc(4.5 * var(--u)) var(--encre); }
+.chrono { font-size: calc(22 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--encre); color: var(--vinyle);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre); }
+
+/* Bulles de % au-dessus des têtes */
+.bulle { position: absolute; transform: translate(-50%, -100%); display: flex; align-items: flex-end; gap: calc(4 * var(--u));
+  padding: calc(2 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u)); border-radius: calc(10 * var(--u));
+  border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); background: var(--p2); }
+.bulle::after { content: ""; position: absolute; left: 50%; bottom: calc(-8 * var(--u)); width: calc(10 * var(--u)); height: calc(10 * var(--u));
+  background: inherit; border-right: var(--trait) solid var(--encre); border-bottom: var(--trait) solid var(--encre); transform: translateX(-50%) rotate(45deg); }
+.bulle.j1 { background: var(--p1); left: 378px; top: 204px; }
+.bulle .pct { font-size: calc(20 * var(--u)); color: var(--c, var(--vinyle)); }
+.bulle.j1 .pct { font-size: calc(24 * var(--u)); }
+.bulle .pct small { font-size: .6em; }
+/* bot visé : bulle cerclée d'alerte, et le glyphe de visée au-dessus */
+.bulle.visee { box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--alerte), 0 0 0 calc(4.5 * var(--u)) var(--encre), 0 calc(4 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+.vise { position: absolute; transform: translate(-50%, -100%); width: calc(30 * var(--u)); height: calc(26 * var(--u)); color: var(--alerte);
+  filter: drop-shadow(0 calc(2 * var(--u)) 0 var(--encre)); }
+.vise svg { width: 100%; height: 100%; overflow: visible; }
+/* un bot qui en frappe un autre : étoile d'impact et % qui saute */
+.paf { position: absolute; transform: translate(-50%, -50%) rotate(-12deg); width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.paf svg { width: 100%; height: 100%; overflow: visible; }
+.saut-pct { position: absolute; font: 400 calc(15 * var(--u))/1 var(--titre); color: #EA792A; -webkit-text-stroke: calc(3.5 * var(--u)) var(--encre); paint-order: stroke fill; transform: rotate(8deg); }
+.bulle.secouee { transform: translate(-50%, -100%) rotate(-7deg); }
+
+/* Boss : barre large en haut, nom, trois crans de phase */
+.boss-barre { position: absolute; top: var(--bord); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.boss-barre .qui { display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--u)); }
+.boss-barre .portrait { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+.boss-barre .portrait.boss-tete { width: calc(44 * var(--u)); height: calc(44 * var(--u)); background: var(--p2); }
+.boss-barre .vies { display: flex; gap: calc(3 * var(--u)); }
+.boss-barre .vie { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+.boss-barre .jauge { position: relative; display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+.boss-barre .nom { display: flex; align-items: baseline; gap: calc(8 * var(--u)); font: 400 calc(18 * var(--u))/1 var(--titre); color: var(--vinyle); -webkit-text-stroke: calc(4 * var(--u)) var(--encre); paint-order: stroke fill; white-space: nowrap; }
+.boss-barre .nom small { font-size: calc(12 * var(--u)); color: var(--alerte); }
+.boss-barre .tube { position: relative; width: var(--l); height: calc(18 * var(--u)); border-radius: 99px; background: rgba(43,29,20,.7); border: var(--trait) solid var(--encre);
+  box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), 0 calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); overflow: hidden; }
+.boss-barre .tube .vie-boss { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: linear-gradient(var(--p2-clair) 0 30%, var(--p2) 30%); }
+.boss-barre .tube .perte { position: absolute; top: 0; bottom: 0; left: calc(var(--v) * 100%); width: calc(.06 * 100%); background: var(--vinyle); }
+.boss-barre .tube .cran { position: absolute; top: calc(-2 * var(--u)); bottom: calc(-2 * var(--u)); width: calc(4 * var(--u)); background: var(--encre); transform: translateX(-50%); }
+.boss-barre .phases { position: absolute; right: 0; top: 0; display: flex; gap: calc(4 * var(--u)); }
+.boss-barre .phase { width: calc(12 * var(--u)); height: calc(12 * var(--u)); transform: rotate(45deg); border: calc(2 * var(--u)) solid var(--encre); background: var(--alerte); }
+.boss-barre .phase.finie { background: transparent; border-style: dashed; opacity: .8; }
+/* signe avant-coureur : zone rayée au sol et « ! » au-dessus du boss */
+.zone-danger { position: absolute; transform: translate(-50%, -50%); border-radius: 50%;
+  background: repeating-linear-gradient(45deg, rgba(247,195,37,.85) 0 calc(8 * var(--u)), rgba(43,29,20,.75) calc(8 * var(--u)) calc(16 * var(--u)));
+  border: calc(3 * var(--u)) solid var(--alerte); box-shadow: 0 0 0 var(--trait) var(--encre); }
+.zone-danger::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: calc(3 * var(--u)) dashed var(--encre); }
+.alerte-boss { position: absolute; transform: translate(-50%, -100%) rotate(8deg); width: calc(40 * var(--u)); height: calc(40 * var(--u)); display: grid; place-items: center;
+  font: 400 calc(30 * var(--u))/1 var(--titre); color: var(--encre); border-radius: calc(8 * var(--u));
+  background: repeating-linear-gradient(45deg, var(--alerte) 0 calc(6 * var(--u)), #f9d65f calc(6 * var(--u)) calc(12 * var(--u)));
+  border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), 0 calc(4 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+
+/* Ramassage : arme au sol, sa trajectoire vers le HUD */
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.trace path { fill: none; stroke: var(--vinyle); stroke-width: calc(3 * var(--u)); stroke-dasharray: calc(2 * var(--u)) calc(8 * var(--u)); stroke-linecap: round; filter: drop-shadow(0 0 calc(1.5 * var(--u)) var(--encre)); }
+.sticker { position: absolute; transform: translate(-50%, -50%); width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 50%; display: grid; place-items: center;
+  color: var(--encre); background: var(--cat); border: var(--trait) solid var(--encre);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre), 0 calc(4 * var(--u)) 0 calc(5 * var(--u)) var(--encre); }
+.sticker svg { width: 66%; height: 66%; }
+.sticker.au-sol { transform: translate(-50%, -50%) rotate(-18deg) scaleY(.62); opacity: .55; }
+.etiquette { position: absolute; transform: translate(-50%, -100%) rotate(-4deg); padding: calc(4 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u)); border-radius: 999px;
+  font: 400 calc(13 * var(--u))/1 var(--titre); color: var(--encre); background: var(--alerte); border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); white-space: nowrap; }
+.neuf { position: absolute; padding: calc(3 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)); border-radius: calc(6 * var(--u)); transform: rotate(-10deg);
+  font: 400 calc(11 * var(--u))/1 var(--titre); color: var(--encre); background: var(--alerte); border: calc(2 * var(--u)) solid var(--encre); white-space: nowrap; }
+.ejectee { position: absolute; transform: translate(-50%, -50%) rotate(-24deg); width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%; display: grid; place-items: center;
+  color: var(--encre); background: var(--cat); border: calc(2 * var(--u)) dashed var(--encre); opacity: .7; }
+.ejectee svg { width: 64%; height: 64%; }
+
+/* Bandeau de victoire, et rayons derrière BRO prêt */
+.victoire-txt { position: absolute; font: 400 calc(68 * var(--u))/1 var(--titre); color: var(--alerte); -webkit-text-stroke: calc(7 * var(--u)) var(--encre); paint-order: stroke fill;
+  text-shadow: 0 calc(6 * var(--u)) 0 var(--encre); transform: rotate(-5deg); white-space: nowrap; }
+.victoire-sous { position: absolute; padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); border-radius: 999px; transform: rotate(-5deg);
+  font: 400 calc(15 * var(--u))/1 var(--titre); color: var(--vinyle); background: var(--encre); box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre); white-space: nowrap; }
+.rayons { position: absolute; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(247,195,37,.9) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 54%, #000 78%, transparent 100%);
+          mask: radial-gradient(closest-side, transparent 52%, #000 54%, #000 78%, transparent 100%); }
+.pret { position: absolute; transform: translate(-50%, -100%) rotate(-6deg); padding: calc(4 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u)); border-radius: 999px;
+  font: 400 calc(13 * var(--u))/1 var(--titre); color: var(--encre); background: var(--alerte); border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); white-space: nowrap; }
+
+.joy { left: calc(var(--bord) + 34 * var(--u)); bottom: calc(var(--bord) + 6 * var(--u)); }
+body:not(.parade-imminente) .etat-parade { display: none !important; }

@@ -1,0 +1,25 @@
+/* A2 recopiée de A2.html pour les maquettes de situation : l'arme en main peinte sur le tir, SWAP, BRO seulement plein.
+   Les états sont découplés : body.parade-imminente (BLOCK), body.bro-plein (BRO). */
+.grappe { position: absolute; right: var(--bord); bottom: var(--bord); width: 0; height: 0; }
+.grappe > * { position: absolute; }
+.btn.tir { --s: calc(96 * var(--u)); right: calc(6 * var(--u)); bottom: calc(20 * var(--u)); }
+.btn.tir .arme-tir { position: relative; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%; display: grid; place-items: center;
+  background: var(--cat, var(--cat-blaster)); color: var(--encre); border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--vinyle); margin-top: calc(-8 * var(--u)); }
+.btn.tir .arme-tir svg { width: 64%; height: 64%; }
+.btn.tir .ruban { position: absolute; left: 50%; bottom: calc(-11 * var(--u)); transform: translateX(-50%); padding: calc(4 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u));
+  border-radius: 999px; font: 400 calc(11 * var(--u))/1 var(--titre); color: var(--encre); white-space: nowrap;
+  background: var(--papier); border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); }
+.btn.saut { --s: calc(66 * var(--u)); right: calc(118 * var(--u)); bottom: calc(16 * var(--u)); }
+.btn.parade { --s: calc(60 * var(--u)); right: calc(18 * var(--u)); bottom: calc(140 * var(--u)); }
+body.parade-imminente .btn.parade { transform: scale(1.35); }
+.btn.change { --s: calc(52 * var(--u)); right: calc(104 * var(--u)); bottom: calc(104 * var(--u)); }
+.btn.change > svg { width: 52%; height: 52%; }
+.btn.change .suivante { position: absolute; right: calc(-8 * var(--u)); top: calc(-8 * var(--u)); width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%;
+  display: grid; place-items: center; color: var(--encre); background: var(--cat, var(--cat-grenade)); border: calc(2 * var(--u)) solid var(--encre); box-shadow: 0 0 0 calc(2 * var(--u)) var(--vinyle); }
+.btn.change .suivante svg { width: 70%; height: 70%; }
+.btn.bro { --s: calc(64 * var(--u)); right: calc(190 * var(--u)); bottom: calc(84 * var(--u)); background: var(--alerte); border-color: var(--alerte); color: var(--encre);
+  box-shadow: 0 0 0 var(--trait) var(--encre), 0 0 0 calc(7 * var(--u)) var(--vinyle), 0 0 0 calc(9.5 * var(--u)) var(--encre), 0 calc(5 * var(--u)) 0 calc(9.5 * var(--u)) var(--encre); }
+body:not(.bro-plein) .btn.bro { display: none; }
+.btn.bro .pile { position: relative; display: flex; flex-direction: column; align-items: center; }
+.btn.bro svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+.btn.bro .lib.dedans { font-size: calc(17 * var(--u)); color: var(--vinyle); }
