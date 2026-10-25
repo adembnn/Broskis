@@ -12,7 +12,6 @@
 - Tout le texte du jeu est en **anglais**. Sous-agents : Sonnet (effort medium) par défaut, Opus seulement pour le design et le game design.
 
 Stack : jeu web 3D (Three.js + Vite, JavaScript ou TypeScript), IA Gemini au cœur du gameplay.
-Jury : Voodoo (jeu compris en 3 s) + Google DeepMind (IA indispensable). **Démo live 2 min à 20h. Opt-in avant 19h.**
 
 ## La seule question qui compte
 « Est-ce que ça rend les 2 minutes de démo plus belles ou plus surprenantes ? » Si non → on ne le fait pas.
@@ -29,9 +28,8 @@ Jury : Voodoo (jeu compris en 3 s) + Google DeepMind (IA indispensable). **Démo
 9. **Écran scindé : chaque vue reste toujours sur son joueur** (gauche = P1, droite = P2) ; aucune bascule de point de vue ni mouvement de caméra partagé (règle d'Adem).
 
 ## Boucle de travail
-construire → `npm run verifier` (toujours) → `playtesteur` si le gameplay a changé · `auditeur-juice` si c'est une nouvelle action · `directeur-artistique` si c'est visuel · `critique-perf` si le rendu, les maps, les effets ou le HUD ont changé · `juge-maps` si une map a changé.
-`critique-aaa` : au plus une fois par heure, sur le parcours de démo. Seuil : **refus sous 7 avant 15h, sous 8 ensuite**. Après 2 refus d'affilée sur le même point, l'humain tranche.
-Toutes les 2 h : `jury-simule` + `coupeur`. Au démarrage et quand c'est « bien mais pas mémorable » : `chasseur-de-wow`. Avant 18h : `red-team-ia`, `equilibreur` et `critique-perf` (refus sous 8).
+construire → `npm run verifier` (toujours) → `playtesteur` si le gameplay a changé · `auditeur-juice` si c'est une nouvelle action · `directeur-artistique` si c'est visuel, une animation ou une map · `critique-perf` si le rendu, les maps, les effets ou le HUD ont changé · `equilibreur` si le réglage des armes ou des dégâts a changé · `relecteur` pour relire un lot face à sa consigne.
+Agents : la source est `.claude/agents/` ; après toute modification, `node tools/harnais/sync-agents.mjs` régénère la copie `.devin/agents/` lue par Devin (`npm run harnais` échoue si elle est en retard).
 
 ## Code
 - `window.gameState` (état du jeu en JSON) et `window.gameHooks` (fonctions pour piloter le jeu par script) sont OBLIGATOIRES : les agents testent par là, pas en devinant des clics. Hooks temps réel (`src/core/types.ts`) : `startMatch({ split: true })`, `input(player, action, down)` (actions `up` `down` `left` `right` `jump` `weapon1-3` `fire` `parry`), `setSeed(n)`, `forcerVictoire(p)`, `scanObjectFromUrl(url)`, `scanFighterFromUrl(url, player)`. `move`, `jump`, `fire`, `parry`… sont des raccourcis hérités du tour par tour (P1 seulement).
@@ -47,6 +45,3 @@ Toutes les 2 h : `jury-simule` + `coupeur`. Au démarrage et quand c'est « bien
 - Action jouable (impact, retour, caméra) → skills `game-feel` + `son`.
 - IA (Gemini, animateur, délais) → skill `ia-en-jeu`.
 - Git (commits, branches, conflits) → skill `discipline-code`.
-
-## Horaire
-10h30 concept figé + direction artistique choisie · 12h00 script de démo · 15h00 boucle jouable belle · **gel de 18h levé par Adem (17h35) : on continue de livrer jusqu'à la démo** · 19h opt-in + vidéo de secours · 19h30 répétition chronométrée.

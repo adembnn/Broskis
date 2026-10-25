@@ -16,4 +16,12 @@ const regles = [
 for (const [re, msg] of regles) {
   if (re.test(cmd)) { process.stderr.write(`Bloqué par le garde-fou : ${msg}\n`); process.exit(2); }
 }
+
+// Outils de lecture/recherche (read, grep, glob...) : bloque l'accès à un fichier .env
+// ou .env.<suffixe> (sauf .env.example), quel que soit le séparateur de chemin. Champs absents : on laisse passer.
+const cible = String(input.tool_input?.file_path || input.tool_input?.path || '');
+if (cible && /(^|[\/\\])\.env(\.[^\/\\]+)?$/i.test(cible) && !/\.env\.example$/i.test(cible)) {
+  process.stderr.write('Bloqué par le garde-fou : le fichier .env contient la clé API : il ne doit jamais être lu.\n');
+  process.exit(2);
+}
 process.exit(0);

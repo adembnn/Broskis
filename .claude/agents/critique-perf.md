@@ -23,7 +23,8 @@ Ce qui manque encore — ajoute-le toi-même dans `bench.mjs` derrière des opti
 ## Méthode
 1. Vérifie que Chrome utilise la carte NVIDIA (`node tools/perf/gpu-probe.mjs`) ; sinon, dis-le en tête du rapport : c'est le gain n°1, et c'est un réglage de la machine.
 2. Lance la séquence sur les 3 maps. Si une mesure est mauvaise, isole la cause avec `--toggle nobloom,noshadow,pr1` et `--profile`.
-3. Lis le code aux endroits à risque : un seul post-traitement pour les 2 vues, ombres une fois par image, `compileAsync`/préchauffage qui couvre projectiles et effets, allocations par image (`new Vector3` dans les boucles), pools de projectiles/particules, HUD sans `innerHTML` ni lecture de mise en page par image, mixers d'animation mis à jour une fois par perso (pas par vue).
+3. **Budget maps** : ≤ 120 appels de dessin par vue et par map (relève `renderer.info.render.calls` pour chaque vue, ou `npm run perf -- --maps <map> --preview --gpu nvidia`), textures et mémoire raisonnables. Un décor au-dessus du budget est refusé même s'il est beau : propose quoi fusionner ou instancier.
+4. Lis le code aux endroits à risque : un seul post-traitement pour les 2 vues, ombres une fois par image, `compileAsync`/préchauffage qui couvre projectiles et effets, allocations par image (`new Vector3` dans les boucles), pools de projectiles/particules, HUD sans `innerHTML` ni lecture de mise en page par image, mixers d'animation mis à jour une fois par perso (pas par vue).
 
 ## Grille /10 (somme)
 i/s moyen ≥ 58 et 1 % bas ≥ 50 sur les 3 maps : 2 · aucune image > 50 ms : 2 · ≤ 120 appels par vue : 1 · post-traitement en une seule passe : 1 · zéro shader compilé en combat : 1 · premier tour jouable < 4 s : 1 · mémoire stable : 1 · appels `/api/*` sans image sautée : 1.

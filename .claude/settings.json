@@ -37,8 +37,6 @@
       "PowerShell(npx *)",
       "Bash(node *)",
       "PowerShell(node *)",
-      "Bash(gemini *)",
-      "PowerShell(gemini *)",
       "Bash(git merge *)",
       "Bash(git worktree *)",
       "Bash(git fetch *)",
@@ -69,35 +67,14 @@
         ]
       }
     ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/heure.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "^(Bash|PowerShell|exec|Read|read|Grep|grep|Glob|glob)$",
         "hooks": [
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/garde-fou.mjs\"",
             "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Agent",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/dashboard/hook-claude.mjs\" start",
-            "timeout": 5
           }
         ]
       }
@@ -109,17 +86,6 @@
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/fin-de-tour.mjs\"",
             "timeout": 180
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/dashboard/hook-claude.mjs\" stop",
-            "timeout": 5
           }
         ]
       }
