@@ -5,7 +5,8 @@
 //   bas   : rendu direct, SANS ombres portées (une ombre-disque sous chaque perso), ratio 1, particules ÷ 2,
 //           sans le décor lointain instancié (userData.lointain, posé par src/scene/maps/engine.ts).
 // Choix automatique : nom de la puce (WEBGL_debug_renderer_info), puis micro-banc de remplissage à l'écran-titre
-// (~0,3 s de GPU, résultat gardé par puce dans le navigateur). En match, résolution dynamique (moyen et bas) :
+// (~0,3 s de GPU, résultat gardé par puce dans le navigateur). Téléphone ou tablette (estMobile) : départ en bas,
+// le banc peut remonter jusqu'à moyen. En match, résolution dynamique (moyen et bas) :
 // image médiane > 18 ms pendant 1 s → échelle 1 → 0,85 → 0,7 → 0,6 ; remonte d'un cran après 5 s stables
 // (10, 20, 40 s après un essai raté). Le palier, lui, ne change jamais en plein match (recompilation).
 // Mesuré (plan/rendus/LPERF.md) : sur la puce Intel UHD, le post-traitement seul coûte ~20 ms par image.
@@ -32,6 +33,8 @@ export interface QualiteCtl {
   /** Nom de la puce graphique et coût mesuré par le micro-banc (ms par plein écran 1080p). */
   gpu: string;
   banc: number | null;
+  /** Téléphone ou tablette (voir estMobile) : palier automatique de départ « bas ». */
+  mobile: boolean;
   /** Compatibilité (banc, débogage) : 'haute' = haut, 'basse' = moyen. */
   set(n: Qualite): void;
   /** Mêmes fonctions que les exports (tests par script : window.__qualite.setQuality('low')). */
@@ -73,7 +76,8 @@ export function palierDuNom(nom: string): Palier {
   const s = nom.toLowerCase();
   if (/swiftshader|llvmpipe|software|basic render/.test(s)) return 'bas';
   if (/nvidia|geforce|quadro|radeon rx|radeon pro|arc\(tm\) a\d|arc a\d|apple m\d (pro|max|ultra)/.test(s)) return 'haut';
-  if (/apple|iris|arc|radeon|vega|adreno|mali/.test(s)) return 'moyen';
+  if (/adreno|mali|powervr|xclipse|immortalis/.test(s)) return 'bas'; // puces de téléphone : le banc peut remonter
+  if (/apple|iris|arc|radeon|vega/.test(s)) return 'moyen';
   if (/intel/.test(s)) return 'bas'; // Intel UHD / HD Graphics : les plus faibles
   return 'moyen';
 }
@@ -127,9 +131,26 @@ export function onQualityChange(fn: () => void): () => void {
 
 function prevenir(): void { for (const fn of ecouteurs) { try { fn(); } catch { /* interface */ } } }
 
+/** Téléphone ou tablette (appli Capacitor, navigateur mobile, écran tactile sans souris). Un PC portable tactile
+ * garde une souris ou un pavé comme pointeur principal (pointer: fine) : il n'est pas compté comme mobile. */
+export function estMobile(): boolean {
+  try {
+    const nav = navigator as Navigator & { userAgentData?: { mobile?: boolean } };
+    const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+    if (cap?.isNativePlatform?.()) return true;
+    if (nav.userAgentData?.mobile) return true;
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)) return true;
+    return nav.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches && !matchMedia('(hover: hover)').matches;
+  } catch {
+    return false;
+  }
+}
+
 let palierBanc: Palier | null = null;
-/** Carte dédiée reconnue : haut sauf banc catastrophique ; sinon le banc décide (le nom seul en attendant). */
+/** Carte dédiée reconnue : haut sauf banc catastrophique ; sinon le banc décide (le nom seul en attendant).
+ * Mobile : départ en bas (ombres-disques) ; le banc peut remonter jusqu'à moyen, jamais au post-traitement. */
 function palierAuto(): Palier {
+  if (q?.mobile) return palierBanc === 'haut' || palierBanc === 'moyen' ? 'moyen' : 'bas';
   const nom = palierDuNom(q?.gpu ?? '');
   if (nom === 'haut') return palierBanc === 'bas' ? 'moyen' : 'haut';
   return palierBanc ?? nom;
@@ -156,6 +177,7 @@ export function createQualite(b: Bus, preparer: (n: Qualite) => Promise<unknown>
     medianeMs: null,
     gpu: '',
     banc: null,
+    mobile: estMobile(),
     set(n) { setQuality(n === 'haute' ? 'high' : 'medium'); },
     setQuality: (l) => setQuality(l),
     getQuality: () => getQuality(),
@@ -269,7 +291,7 @@ function appliquerPalier(p: Palier, compiler = false): void {
     appliquerLointain(ctx.three.scene, def.lointain);
     disques.visible = !def.ombres;
     appliquerRatio(true);
-    console.info(`[qualité] palier ${p} · échelle ${q.echelle} · ${q.gpu || 'puce inconnue'}${q.banc != null ? ` · banc ${q.banc.toFixed(2)} ms` : ''}`);
+    console.info(`[qualité] palier ${p} · échelle ${q.echelle} · ${q.gpu || 'puce inconnue'}${q.mobile ? ' · mobile' : ''}${q.banc != null ? ` · banc ${q.banc.toFixed(2)} ms` : ''}`);
     prevenir();
   };
   if (!compiler) { finir(); return; }
@@ -430,7 +452,8 @@ export function installQualite(ctx: Ctx): void {
       q.banc = ms;
       palierBanc = palierDuBanc(ms);
       try { localStorage.setItem(CLE_BANC, JSON.stringify({ gpu: q.gpu, ms })); } catch { /* sans stockage */ }
-      if (reglage === 'auto' && ctx.state.phase === 'title' && palierBanc !== q.palier) appliquerPalier(palierBanc);
+      const p = q.mobile ? palierAuto() : palierBanc; // PC : inchangé, le banc tranche
+      if (reglage === 'auto' && ctx.state.phase === 'title' && p !== q.palier) appliquerPalier(p);
       else prevenir();
     })();
   }

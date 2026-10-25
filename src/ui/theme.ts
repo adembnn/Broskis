@@ -46,23 +46,30 @@ export const LOCAL_TOKENS = {
   floaterMs: 1300,
 };
 
+// Polices embarquées dans public/fonts/ (licence OFL, voir public/fonts/LICENCES.txt) : aucun appel réseau, le jeu
+// s'affiche pareil hors ligne (appli Android). Sous-ensembles latin et latin-ext de Google Fonts, non modifiés.
+const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+const LATIN_EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF';
+
+function fontFace(famille: string, graisse: string, fichier: string, plage: string): string {
+  const url = `${import.meta.env.BASE_URL}fonts/${fichier}`;
+  return `@font-face{font-family:'${famille}';font-style:normal;font-weight:${graisse};font-display:swap;src:url(${url}) format('woff2');unicode-range:${plage};}`;
+}
+
 let fontsInjected = false;
-/** `<link>` Google Fonts injecté par JS (en attendant `polices.imports` en @fontsource, à la fusion). Idempotent. */
+/** Déclare les polices locales (@font-face sur public/fonts/). Nom historique gardé (appelé par ui/index.ts). Idempotent. */
 export function injectGoogleFonts(): void {
   if (fontsInjected || document.getElementById('broskis-fonts')) return;
   fontsInjected = true;
-  const pre1 = document.createElement('link');
-  pre1.rel = 'preconnect';
-  pre1.href = 'https://fonts.googleapis.com';
-  const pre2 = document.createElement('link');
-  pre2.rel = 'preconnect';
-  pre2.href = 'https://fonts.gstatic.com';
-  pre2.crossOrigin = '';
-  const sheet = document.createElement('link');
-  sheet.id = 'broskis-fonts';
-  sheet.rel = 'stylesheet';
-  sheet.href = 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap';
-  document.head.append(pre1, pre2, sheet);
+  const style = document.createElement('style');
+  style.id = 'broskis-fonts';
+  style.textContent = [
+    fontFace('Lilita One', '400', 'lilita-one-latin-ext.woff2', LATIN_EXT),
+    fontFace('Lilita One', '400', 'lilita-one-latin.woff2', LATIN),
+    fontFace('Nunito', '700 800', 'nunito-latin-ext.woff2', LATIN_EXT), // fichier variable : 700 et 800
+    fontFace('Nunito', '700 800', 'nunito-latin.woff2', LATIN),
+  ].join('\n');
+  document.head.append(style);
 }
 
 let cssInjected = false;

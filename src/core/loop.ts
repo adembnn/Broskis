@@ -24,6 +24,29 @@ export interface Loop {
   clearSlow(key: string): void;
   addSystem(name: string, fn: (dt: number, real: number) => void, order?: number): void;
   start(): void;
+  /** Vrai tant que la page est cachée (appli en arrière-plan) : rien n'avance, l'audio est suspendu. */
+  paused: boolean;
+}
+
+// Contextes audio créés par le jeu (moteur audio, micro) : suivis pour être suspendus en arrière-plan sans toucher
+// à src/audio/. Le constructeur natif est enveloppé avant que l'audio ne s'installe (createCtx passe en premier).
+const contextesAudio = new Set<AudioContext>();
+function suivreAudio(): void {
+  const w = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext; __audioSuivi?: boolean };
+  if (w.__audioSuivi) return;
+  w.__audioSuivi = true;
+  for (const cle of ['AudioContext', 'webkitAudioContext'] as const) {
+    const Natif = w[cle];
+    if (!Natif) continue;
+    class Suivi extends Natif {
+      constructor(options?: AudioContextOptions) {
+        super(options);
+        contextesAudio.add(this);
+        this.addEventListener('statechange', () => { if (this.state === 'closed') contextesAudio.delete(this); });
+      }
+    }
+    w[cle] = Suivi;
+  }
 }
 
 declare global { interface Window { __fast?: number; __perfSys?: Record<string, number>; __perfTick?: (t: number) => void } }
@@ -68,7 +91,30 @@ export function createLoop(bus: Bus): Loop {
       systems.sort((a, b) => a.order - b.order);
     },
     start() { requestAnimationFrame(frame); },
+    paused: false,
   };
+
+  // Arrière-plan (défaut 7) : page cachée → boucle gelée et audio suspendu ; au retour, l'horloge repart de zéro
+  // (pas un pas physique de plusieurs secondes d'un coup) et seul l'audio qu'on a suspendu reprend.
+  suivreAudio();
+  const suspendus = new Set<AudioContext>();
+  const surVisibilite = () => {
+    if (document.hidden) {
+      loop.paused = true;
+      for (const a of contextesAudio) {
+        if (a.state === 'running') { suspendus.add(a); void a.suspend().catch(() => {}); }
+      }
+    } else if (loop.paused) {
+      loop.paused = false;
+      clock.getDelta(); // jette le temps passé caché
+      dernierRaf = 0;
+      dernierTraite = 0;
+      intervalles.length = 0;
+      for (const a of suspendus) { if (a.state !== 'closed') void a.resume().catch(() => {}); }
+      suspendus.clear();
+    }
+  };
+  document.addEventListener('visibilitychange', surVisibilite);
 
   // Demande de ralenti par événement : { factor, ms } en temps réel.
   bus.on('slowmo', ({ factor, ms }) => {
@@ -89,6 +135,7 @@ export function createLoop(bus: Bus): Loop {
 
   const clock = new THREE.Clock();
   function frame(t: number) {
+    if (loop.paused) { requestAnimationFrame(frame); return; } // page cachée : rien n'avance
     if (plafond) {
       if (dernierRaf) {
         intervalles.push(t - dernierRaf);
