@@ -12,6 +12,15 @@
 - 2026-10-25 · Adem : chaque défaut trouvé part aussitôt en correction par des agents (un lot par groupe de fichiers disjoints, dans sa copie du dépôt), sans attendre qu'on le redemande. Seuls les défauts qui demandent un choix de design ou de produit attendent sa réponse. Liste des défauts : `reports/R7-defauts-avant-store.md`.
 - 2026-10-25 · Commandes tactiles façon Brawl Stars, téléphone en paysage : joystick flottant sous le pouce gauche, gros bouton de tir à droite (maintenir = charger), bouton de saut, bouton de parade qui grossit quand un tir arrive. HUD du combat sur téléphone : 3 maquettes A/B/C, Adem choisit, rien ne se code avant. IA : d'abord désactivée, puis **supprimée** (Adem, même jour : « vzy supprime ») ; les armes et persos prêts à l'emploi de `src/ia/presets.ts` sont déplacés avant. La version du jeu (ligues, vagues, armes qui tombent : `reports/brainstorm-arene/`) n'est pas tranchée : à rediscuter avec Adem.
 - 2026-10-25 · Dans l'arène : **toi contre une petite bande de bots en même temps**, et **des duels avec des boss marquants**. Il faut donc que le moteur gère plus de 2 combattants (aujourd'hui `PlayerId = 0 | 1`). Écran d'accueil : façon Clash Royale mais en paysage, un gros bouton JOUER, le parcours déjà fait visible, et la suite en partie cachée. Recherches sur le game design de ces jeux : `reports/R8` à `R10`.
+- 2026-10-25 · Base de discussion de la version du jeu acceptée par Adem (pas encore figée) :
+  - premier lancement directement en combat ;
+  - accueil en paysage avec un gros JOUER et un parcours visible (forme encore à choisir) ;
+  - chapitres de 4 niveaux contre une bande de 3 bots, puis 1 boss annoncé par une affiche ;
+  - armes qui tombent au K.O. ;
+  - l'arme du boss gagnée ;
+  - arme suivante grisée et coffre à ouverture différée.
+
+  Les bots **peuvent se blesser entre eux** (un tir renvoyé touche un autre bot). Un boss est **un type à part** (ses attaques, ses phases). La refonte N combattants (`reports/R11`) attend que la version soit figée.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
