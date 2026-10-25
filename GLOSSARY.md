@@ -22,6 +22,14 @@ _Avoid_: league, world, level pack
 One match on the road, from the first bell to a win or a loss.
 _Avoid_: level, round, match
 
+**Arena**:
+The venue where a fight takes place, as rigged by Nigel's crew; a ring is optional.
+_Avoid_: map, level, stage
+
+**Jobber**:
+The player's role: a wrestler hired to lose every night, who wins instead.
+_Avoid_: champion, hero, rookie
+
 **Road**:
 The home screen path showing finished fights, the next one, and the rest partly hidden.
 _Avoid_: map, journey, level select
@@ -39,3 +47,25 @@ _Avoid_: elite bot, big bot
 **Weapon**:
 A real-world object a fighter shoots or charges; one bot drops its weapon on K.O.
 _Avoid_: item, power-up, object card
+
+## Moves
+
+**Block**:
+Holding the guard button: incoming hits deal less damage and push less, but the fighter moves slowly.
+_Avoid_: shield (a shield is a weapon category), guard
+
+**Perfect parry**:
+A block started just before a hit lands; the projectile flies back to whoever fired it.
+_Avoid_: counter, deflect, reflect
+
+**Shove**:
+A weak, close-range push with no reload, done with the fire button when no weapon is ready.
+_Avoid_: melee, punch, grab
+
+**BRO SMASH**:
+A fully charged shot fired while the BRO gauge is full; it hits and launches far harder.
+_Avoid_: super, ultimate, special
+
+**Drop-through**:
+Down + jump on a thin platform to fall through it.
+_Avoid_: drop, fall-through
