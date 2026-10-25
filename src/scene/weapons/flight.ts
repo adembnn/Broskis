@@ -5,6 +5,7 @@
 //  - fin = `projectile:end { pos, reason }` : impact (hit / world), renvoi (parried), disparition (expired) ;
 //  - parade parfaite : `parry:result` puis `projectile:spawn` du renvoi → c'est le MÊME objet qui repart.
 // Anneau de parade : se referme autour de l'objet entrant pendant `etaMs`, dans la vue du joueur visé seulement.
+import type * as RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
 import { palette, rendu } from '../../art/tokens.js';
 import type { Ctx, PlayerId, Vec3, Weapon } from '../../core/types';
@@ -192,10 +193,15 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
     return (c.parent()?.userData as { kind?: string } | undefined)?.kind === 'player';
   }
 
+  // Rayon et filtre réutilisés : l'ombre de chaque objet en vol relit le sol à chaque image.
+  const isShadowGround = (c: { isSensor(): boolean; parent(): { userData?: unknown } | null }) => !c.isSensor() && !isPlayerCollider(c);
+  let downRay: RAPIER.Ray | null = null;
   function groundBelow(p: THREE.Vector3): number {
     const { RAPIER: R, world } = ctx.physics;
-    const hit = world.castRay(new R.Ray({ x: p.x, y: p.y + 0.2, z: p.z }, { x: 0, y: -1, z: 0 }), 40, true, undefined, undefined, undefined, undefined,
-      (c) => !c.isSensor() && !isPlayerCollider(c));
+    const ray = downRay ??= new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+    ray.origin.x = p.x; ray.origin.y = p.y + 0.2; ray.origin.z = p.z;
+    ray.dir.x = 0; ray.dir.y = -1; ray.dir.z = 0;
+    const hit = world.castRay(ray, 40, true, undefined, undefined, undefined, undefined, isShadowGround);
     return hit ? p.y + 0.2 - hit.timeOfImpact : -50;
   }
 
@@ -204,10 +210,11 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
     return Math.hypot(a[0] - p[0], a[2] - p[2]) <= Math.hypot(b[0] - p[0], b[2] - p[2]) ? 0 : 1;
   }
 
-  function chest(player: PlayerId): THREE.Vector3 {
+  function chest(player: PlayerId, out = new THREE.Vector3()): THREE.Vector3 {
     const p = ctx.state.players[player].pos;
-    return new THREE.Vector3(p[0], p[1] + SHOT_ORIGIN_HEIGHT, p[2]);
+    return out.set(p[0], p[1] + SHOT_ORIGIN_HEIGHT, p[2]);
   }
+  const _chest = new THREE.Vector3(); // lecture immédiate seulement (boucle d'image)
 
   /** Rayon réel de l'explosion : même formule que le gameplay (projectiles.ts, stat b + trait explosive). */
   function splashRadius(w: Weapon): number {
@@ -551,7 +558,7 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
     // bouncy : s'écrase comme du caoutchouc.
     let k = f.size;
     if (f.state === 'flying') {
-      const d = f.pos.distanceTo(chest(f.target));
+      const d = f.pos.distanceTo(chest(f.target, _chest));
       k = Math.min(Math.max(k, WEAPON_FX.physique.tailleMaxApproche), k * (1 + (WEAPON_FX.vol.approche - 1) * (1 - smooth(1.5, 7, d))));
       if (f.weapon.trait === 'bouncy') f.squash = Math.max(f.squash, 0.5 + 0.5 * Math.sin(f.t * 16));
     }
@@ -561,8 +568,8 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
     m.root.position.copy(f.pos);
     // Split : deux copies plus petites s'écartent puis se referment sur l'objet avant l'impact.
     if (f.twins.length) {
-      const total = Math.max(0.5, f.start.distanceTo(chest(f.target)));
-      const left = f.pos.distanceTo(chest(f.target));
+      const total = Math.max(0.5, f.start.distanceTo(chest(f.target, _chest)));
+      const left = f.pos.distanceTo(_chest);
       const spread = 0.55 * smooth(0.04, 0.16, f.age) * smooth(0.6, 2.5, left) * Math.min(1, total / 3);
       _w.crossVectors(f.axis, UP).normalize();
       f.twins.forEach((tw, j) => {

@@ -89,14 +89,19 @@ export function stepLaunches(ctx: Ctx, dt: number): void {
 /** Un pas de vol, PARTAGÉ par le vol réel et la prédiction (ce qu'on prévoit est ce qui arrive) : gravité et
  * ralentissement, mur devant (rayon à mi-corps : « bonk »), sol dessous (rayon au centre : atterrissage,
  * glissade, chute quand le sol s'arrête). Les joueurs et les capteurs sont ignorés. */
+// Rayon et filtre « mur » réutilisés (la prédiction enchaîne des dizaines de pas).
+const wall = (c: RAPIER.Collider) => isGroundCollider(c) && !(c.parent()?.userData as { oneWay?: boolean } | undefined)?.oneWay;
+let wallRay: RAPIER.Ray | null = null;
+
 function advance(ctx: Ctx, b: FlightBody, h: number): void {
   stepFlightVelocity(b, h);
   let dx = b.vel[0] * h, dz = b.vel[2] * h;
   const dh = Math.hypot(dx, dz);
   if (dh > 1e-5) {
     const { RAPIER: R, world } = ctx.physics;
-    const ray = new R.Ray({ x: b.pos[0], y: b.pos[1] + 0.9, z: b.pos[2] }, { x: dx / dh, y: 0, z: dz / dh });
-    const wall = (c: RAPIER.Collider) => isGroundCollider(c) && !(c.parent()?.userData as { oneWay?: boolean } | undefined)?.oneWay;
+    const ray = wallRay ??= new R.Ray({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 });
+    ray.origin.x = b.pos[0]; ray.origin.y = b.pos[1] + 0.9; ray.origin.z = b.pos[2];
+    ray.dir.x = dx / dh; ray.dir.y = 0; ray.dir.z = dz / dh;
     if (world.castRay(ray, dh + CHARACTER_RADIUS, true, undefined, undefined, undefined, undefined, wall)) {
       b.vel = [b.vel[0] * -0.15, b.vel[1], b.vel[2] * -0.15];
       dx = 0; dz = 0;

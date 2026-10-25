@@ -270,9 +270,12 @@ export function installBlast(ctx: Ctx): BlastFx {
   for (let i = 0; i < shardN; i++) shardMesh.setColorAt(i, _c.set('#ffffff'));
 
   function take<T extends { active: boolean }>(pool: T[], older?: (a: T, b: T) => number): T {
-    const free = pool.find((e) => !e.active);
-    if (free) return free;
-    return older ? [...pool].sort(older)[0] : pool[0];
+    for (const e of pool) if (!e.active) return e;
+    if (!older) return pool[0];
+    // Le plus ancien, sans copier ni trier le pool (à égalité, le premier : comme le tri stable d'avant).
+    let best = pool[0];
+    for (const e of pool) if (older(e, best) < 0) best = e;
+    return best;
   }
 
   function flash(pos: THREE.Vector3, radius: number): void {

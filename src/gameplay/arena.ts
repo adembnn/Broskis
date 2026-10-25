@@ -34,10 +34,42 @@ export function isFallingDebris(c: RAPIER.Collider): boolean {
   return !!body && body.isDynamic() && body.linvel().y < -1;
 }
 
+// Débris qui tombent, relevés AVANT le contrôleur de personnage : pendant `computeColliderMovement`, Rapier tient
+// les corps et toute lecture d'un corps dans le filtre lève « recursive use of an object » (une exception par
+// collider testé, des dizaines de Mo/s de déchets). Le filtre du contrôleur ne lit donc que cette liste.
+const fallingColliders = new Set<number>();
+let fallingAt = -1;
+
+/** Relit la liste (une fois par image : les vitesses ne changent qu'au pas physique). Hors contrôleur seulement. */
+export function refreshFallingDebris(ctx: Ctx): void {
+  if (fallingAt === ctx.loop.realTime) return;
+  fallingAt = ctx.loop.realTime;
+  fallingColliders.clear();
+  // Un corps endormi a une vitesse nulle : les corps actifs suffisent.
+  ctx.physics.world.forEachActiveRigidBody((b) => {
+    if (!b.isDynamic() || b.linvel().y >= -1) return;
+    for (let i = 0, n = b.numColliders(); i < n; i++) fallingColliders.add(b.collider(i).handle);
+  });
+}
+
+/** Comme `isFallingDebris`, sans toucher au corps : sûr dans le filtre du contrôleur (après `refreshFallingDebris`). */
+export function isListedFallingDebris(c: RAPIER.Collider): boolean {
+  return fallingColliders.has(c.handle);
+}
+
+let groundRay: RAPIER.Ray | null = null;
+/** Rayon vertical réutilisé (rayons « sol » : plusieurs dizaines par image). */
+export function downRay(ctx: Ctx, x: number, y: number, z: number): RAPIER.Ray {
+  const ray = groundRay ??= new ctx.physics.RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+  ray.origin.x = x; ray.origin.y = y; ray.origin.z = z;
+  ray.dir.x = 0; ray.dir.y = -1; ray.dir.z = 0;
+  return ray;
+}
+
 /** Hauteur du sol sous `point` (rayon vers le bas sur `maxDist` m), ou null s'il n'y a que du vide. */
 export function groundYBelow(ctx: Ctx, point: Vec3, maxDist: number): number | null {
-  const { RAPIER: R, world } = ctx.physics;
-  const ray = new R.Ray({ x: point[0], y: point[1], z: point[2] }, { x: 0, y: -1, z: 0 });
+  const { world } = ctx.physics;
+  const ray = downRay(ctx, point[0], point[1], point[2]);
   const hit = world.castRay(ray, maxDist, true, undefined, undefined, undefined, undefined, isGroundCollider);
   return hit ? point[1] - hit.timeOfImpact : null;
 }

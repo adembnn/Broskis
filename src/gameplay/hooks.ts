@@ -135,7 +135,7 @@ export function install(ctx: Ctx): void {
         charging: rt.charging, vel: rt.vel, fightTime: getRuntime().fightTime,
       };
     },
-    projectiles: () => liveProjectiles().map((p) => ({ id: p.id, owner: p.owner, pos: p.pos })),
+    projectiles: () => liveProjectiles().map((p) => ({ id: p.id, owner: p.owner, pos: [p.pos[0], p.pos[1], p.pos[2]] as Vec3 })), // copie : le vol réutilise p.pos
     place: (player, x, y, z) => {
       teleport(ctx, player, [x, y, z]);
       const rt = getRuntime().players[player];
