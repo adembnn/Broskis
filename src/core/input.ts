@@ -69,6 +69,24 @@ export function actionsOf(code: string, player: PlayerId): Action[] {
   return ACTIONS.map((a) => a.id).filter((a) => current[player][a].includes(code));
 }
 
+// ---------- Commandes tactiles de P1 (src/ui/touch/) ----------
+// L'interface ne dépend pas du gameplay : elle écrit ici, src/gameplay/controls.ts branche sa réception.
+export interface TouchSink {
+  /** Bouton appuyé ou relâché ; `atMs` = heure de l'événement (horloge performance.now). */
+  action(action: Action, down: boolean, atMs?: number): void;
+  /** Joystick : x = droite, y = avant (repère de la vue), longueur ≤ 1. */
+  move(x: number, y: number): void;
+  /** Relâche tout. */
+  clear(): void;
+}
+let touchSink: TouchSink | null = null;
+export function connectTouch(sink: TouchSink): void { touchSink = sink; }
+export const touchInput: TouchSink = {
+  action: (a, down, atMs) => touchSink?.action(a, down, atMs),
+  move: (x, y) => touchSink?.move(x, y),
+  clear: () => touchSink?.clear(),
+};
+
 // Libellés : la vraie lettre du clavier du joueur (AZERTY : KeyW s'affiche « Z ») quand le navigateur la donne.
 let layout: Map<string, string> | null = null;
 const nav = navigator as Navigator & { keyboard?: { getLayoutMap?: () => Promise<Map<string, string>> } };

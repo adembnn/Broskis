@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { Ctx, PlayerId } from '../core/types';
 import { el } from './dom';
 import { fireKey, jumpKey, kbd, keyOf, moveKeys, onBindingsChange, parryKey, weaponKeys } from './keys';
+import { isTouchDevice } from './touch/detect';
 
 const COMPACT_KEY = 'broskis:controls-compact';
 /** Carte grande pendant le compte à rebours + ces secondes de combat, au tout premier match. */
@@ -84,6 +85,11 @@ export interface ControlsCard {
 /** Carte de commandes d'UN joueur, avec ses touches réelles. */
 export function createControlsCard(player: PlayerId, mode: ControlsMode): ControlsCard {
   const root = el('div', `ctrl p${player + 1}`);
+  // Appareil tactile : pas d'aide clavier, les commandes sont à l'écran (src/ui/touch/).
+  if (isTouchDevice()) {
+    root.hidden = true;
+    return { root, dispose() {} };
+  }
   const item = (keys: string[], label: string, cls = '') => {
     const it = el('span', `ctrl-item${cls ? ` ${cls}` : ''}`);
     const k = el('span', 'ctrl-keys');
