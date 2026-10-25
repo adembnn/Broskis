@@ -1,7 +1,10 @@
 // Choix des 2 combattants façon Smash (lot LUX) : grille de portraits (4 persos + « Snap yourself »), jetons P1/P2
 // posés sur la case choisie, un grand encart par joueur en bas (portrait, nom, réplique, bouton « Use my voice »
 // du lot LW2). Contre l'IA, la machine prend un perso au hasard. Un seul appel à l'action : READY TO FIGHT!
+// IA désactivée (src/core/flags.ts) : ni « Snap yourself » ni « Use my voice », et le premier perso est présélectionné
+// pour que « Ready to fight! » soit actif tout de suite.
 import { durees } from '../art/tokens.js';
+import { IA_ACTIVE } from '../core/flags';
 import type { FighterDef, PlayerId } from '../core/types';
 import { promptVoiceClone } from '../ia/voice';
 import { prechaufferScanFighter, scanFighterReport, type FighterScanIssue } from '../ia/fighter';
@@ -73,6 +76,7 @@ function injecterStyles(): void {
 function tile(f: FighterDef, onPick: () => void): HTMLDivElement {
   const t = el('div', 'fighter-tile');
   t.tabIndex = 0;
+  t.setAttribute('role', 'button');
   t.append(fighterPortrait(f), el('span', 'fighter-tile-name', f.name), el('span', 'fighter-tokens'));
   t.addEventListener('click', onPick);
   t.addEventListener('keydown', (e) => {
@@ -119,7 +123,7 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
   // Écran d'attente de la tête, par joueur (il survit aux render() : on le déplace d'un encart à l'autre).
   const forges: [HeadForge | null, HeadForge | null] = [null, null];
   const decision: [boolean, boolean] = [false, false]; // échec affiché : le joueur doit choisir
-  prechaufferScanFighter();
+  if (IA_ACTIVE) prechaufferScanFighter();
   let vitrine: Vitrine | null = null;
   let vitrineIds = '';
   let regrid = false; // un joueur a cliqué son encart pour rechoisir : la grille revient
@@ -146,7 +150,7 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
   function panel(p: PlayerId): HTMLDivElement {
     const f = picks[p];
     const box = el('div', `fighter-panel p${p + 1}${picking === p && !f ? ' picking' : ''}`);
-    box.append(el('span', `ptoken p${p + 1}`, human(p) ? `P${p + 1}` : 'AI'));
+    box.append(el('span', `ptoken p${p + 1}`, human(p) ? `P${p + 1}` : 'BOT'));
     const forge = forges[p];
     if (forge) {
       // Lot LWAIT : étapes réelles, perso 3D, tampon Ready! ; l'encart ne redevient normal qu'après.
@@ -164,7 +168,8 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
       const actions = el('div', 'fighter-panel-actions');
       if (scanned.has(f.id) && human(p)) actions.append(button('New photo', 'b-btn small alt', () => void snapFor(p)));
       if (human(p)) {
-        if (voiceReady[p]) actions.append(el('span', 'voice-badge', 'Voice ready'));
+        if (!IA_ACTIVE) { /* pas de voix clonée : micro et réseau coupés */ }
+        else if (voiceReady[p]) actions.append(el('span', 'voice-badge', 'Voice ready'));
         else
           actions.append(
             button('Use my voice', 'b-btn small voice-btn', async () => {
@@ -194,7 +199,7 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
       }
       if (actions.childElementCount) box.append(actions);
     } else {
-      box.append(el('div', 'fighter-panel-empty', human(p) ? 'Pick a fighter' : 'AI picks…'));
+      box.append(el('div', 'fighter-panel-empty', human(p) ? 'Pick a fighter' : 'Bot picks…'));
     }
     return box;
   }
@@ -215,8 +220,11 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
     }
     for (const [t, joueurs] of parCase) {
       t.querySelector('.fighter-tokens')!.replaceChildren(
-        ...joueurs.sort().map((p) => el('span', `ptoken small p${p + 1}`, human(p) ? `P${p + 1}` : 'AI')),
+        ...joueurs.sort().map((p) => el('span', `ptoken small p${p + 1}`, human(p) ? `P${p + 1}` : 'BOT')),
       );
+      // État visible de la tuile choisie (P1, ou le seul joueur humain) : cadre et fond de sa couleur.
+      t.classList.toggle('picked', joueurs.some((p) => human(p)));
+      t.setAttribute('aria-pressed', String(joueurs.some((p) => human(p))));
     }
     panels.replaceChildren(panel(0), panel(1));
     ready.disabled = !(picks[0] && picks[1]) || picks.some(enCuisson);
@@ -252,7 +260,7 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
   function choose(f: FighterDef) {
     picks[picking] = f;
     regrid = false;
-    if (vsAI && picking === 0 && !picks[1]) {
+    if (vsAI && picking === 0 && (!picks[1] || picks[1].id === f.id)) {
       const others = FIGHTER_PRESETS.filter((x) => x.id !== f.id);
       picks[1] = others[Math.floor(Math.random() * others.length)];
     }
@@ -394,7 +402,9 @@ export function runFighterSelect(screenLayer: HTMLElement, vsAI = false): Promis
   }
 
   snap.addEventListener('click', () => void snapFor(picking));
-  grid.append(snap);
+  if (IA_ACTIVE) grid.append(snap);
+  // Choix par défaut : le premier perso, pour que la validation soit possible d'un seul toucher.
+  if (vsAI && FIGHTER_PRESETS.length) choose(FIGHTER_PRESETS[0]);
   render();
 
   // Lot LE2E : portrait arrivé après le délai sur un perso choisi → encart et vitrine le montrent.

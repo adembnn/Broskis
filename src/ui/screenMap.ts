@@ -10,6 +10,7 @@ import { MAP_PRESETS } from './presets';
 function mapTile(preset: (typeof MAP_PRESETS)[number], index: number, onPick: () => void): HTMLDivElement {
   const tile = el('div', 'map-tile');
   tile.tabIndex = 0;
+  tile.setAttribute('role', 'button');
   const art = el('div', 'map-thumb');
   art.innerHTML = mapThumbSvg(preset.id);
   const name = el('div', 'map-tile-head');

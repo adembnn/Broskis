@@ -1,6 +1,7 @@
 // Écran de fin (lot LUX) : le gagnant en grand (portrait, nom, couleur de son coin), puis pour chacun le % final,
 // les éjections infligées et les dégâts, l'arme MVP avec son sticker, les nouveautés du Scandex (lot LW).
 // Deux choix seulement : REMATCH (touche R) et MENU. L'enchaînement (relance, retour au titre) vit dans index.ts.
+import { IA_ACTIVE } from '../core/flags';
 import type { Ctx, PlayerId } from '../core/types';
 import { button, el, menuScreen } from './dom';
 import { kbd } from './keys';
@@ -43,7 +44,7 @@ export function showEndScreen(ctx: Ctx, screenLayer: HTMLElement, log: MatchLog,
     const winnerName = wps.fighter?.name ?? `Player ${winner + 1}`;
     const hero = el('div', 'end-hero');
     const title = el('div', 'end-title');
-    title.append(el('span', `ptoken p${winner + 1}`, ctx.state.vsAI && winner === 1 ? 'AI' : `P${winner + 1}`), el('span', 'end-name', winnerName));
+    title.append(el('span', `ptoken p${winner + 1}`, ctx.state.vsAI && winner === 1 ? 'BOT' : `P${winner + 1}`), el('span', 'end-name', winnerName));
     const heroRow = el('div', 'end-hero-row');
     heroRow.style.display = 'flex';
     heroRow.style.alignItems = 'center';
@@ -89,7 +90,7 @@ export function showEndScreen(ctx: Ctx, screenLayer: HTMLElement, log: MatchLog,
     }
 
     // Lot LW (Scandex) : les armes fraîchement scannées pendant ce match.
-    const newWeapons = getNewSinceMatchStart();
+    const newWeapons = IA_ACTIVE ? getNewSinceMatchStart() : [];
     const actions = el('div', 'screen-foot end-actions');
     const rematchBtn = button('', 'b-btn cta');
     rematchBtn.append(kbd('R'), document.createTextNode(' Rematch'));

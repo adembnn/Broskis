@@ -2,6 +2,9 @@
 // « Snap a real object » (webcam/import/glisser-déposer), forge, puis carte d'arme (relance en catégorie imposée).
 // La photo réellement capturée est gardée à part (photos, par id d'arme) : le contrat Weapon ne la porte pas,
 // mais la présentation (règle 5 du DA) veut la vraie preuve webcam sur la carte.
+// IA désactivée (src/core/flags.ts) : pas de tuile photo, et les 3 emplacements partent déjà remplis (une arme par
+// catégorie) : « Ready! » est actif tout de suite, toucher un emplacement puis une arme la remplace.
+import { IA_ACTIVE } from '../core/flags';
 import type { PlayerId, Weapon } from '../core/types';
 import { primeWeapon } from '../ia';
 import { mountCapture } from './capture';
@@ -24,6 +27,7 @@ function slotTile(index: number, weapon: Weapon | null, active: boolean, onClick
   } else {
     tile.append(el('div', 'slot-hole'), el('p', 'slot-empty-hint', active ? 'Pick below' : 'Empty'));
   }
+  tile.setAttribute('role', 'button');
   tile.addEventListener('click', onClick);
   return tile;
 }
@@ -31,6 +35,7 @@ function slotTile(index: number, weapon: Weapon | null, active: boolean, onClick
 function rackTile(weapon: Weapon, onClick: () => void): HTMLDivElement {
   const tile = el('div', 'rack-tile');
   tile.tabIndex = 0;
+  tile.setAttribute('role', 'button');
   tile.append(weaponSticker(weapon, 'rack-sticker'), el('strong', 'rack-name', weapon.name), categoryTag(weapon));
   const pick = () => onClick();
   tile.addEventListener('click', pick);
@@ -123,12 +128,20 @@ function pickArsenal(screenLayer: HTMLElement, player: PlayerId, photos: Map<str
     if (photoUrl) photos.set(cloned.id, photoUrl);
     const next = slots.findIndex((w) => !w);
     if (next !== -1) current = next;
+    else if (!IA_ACTIVE) current = (slotIndex + 1) % slots.length; // tout est rempli : l'arme suivante remplace le suivant
     renderSlots();
     rack.hidden = false;
     clear(snapArea);
   }
+  if (!IA_ACTIVE) {
+    defaultArsenal().forEach((w, i) => {
+      slots[i] = { ...w, id: `${w.id}-p${player}-${i}` };
+      void primeWeapon(slots[i]!); // réplique de pesée préenregistrée, comme après un choix
+    });
+    current = 0;
+  }
   renderSlots();
-  rack.append(
+  if (IA_ACTIVE) rack.append(
     snapTile(() => {
       if (scanning) return;
       rack.hidden = true;
@@ -148,6 +161,15 @@ function pickArsenal(screenLayer: HTMLElement, player: PlayerId, photos: Map<str
       if (!scanning && slots.every((w): w is Weapon => !!w)) resolve(slots as Weapon[]);
     });
   });
+}
+
+/** Arsenal par défaut, fixe : la première arme de chaque catégorie, complétée dans l'ordre du râtelier. */
+function defaultArsenal(): Weapon[] {
+  const all = weaponPresets();
+  const picked: Weapon[] = [];
+  for (const w of all) if (picked.length < 3 && !picked.some((p) => p.category === w.category)) picked.push(w);
+  for (const w of all) if (picked.length < 3 && !picked.includes(w)) picked.push(w);
+  return picked;
 }
 
 /** Contre l'IA : 3 vraies armes différentes tirées au hasard, une par catégorie autant que possible. */

@@ -15,6 +15,7 @@
 //    lui-même un son ;
 //  - `src/gameplay/ai/taunt-bubble.ts` appelle `playBark` (voix de perso), plus `commentary:line`.
 import type { Bus } from '../core/bus';
+import { IA_ACTIVE } from '../core/flags';
 import type { Category, Ctx, ModelId, PlayerId, Weapon } from '../core/types';
 import type { AudioEngine } from './engine';
 import type { MusicDirector } from './music';
@@ -520,7 +521,8 @@ function installBusHandlers(bus: Bus, ctx: Ctx): () => void {
 
     bus.on('stock:lost', ({ player: p }) => {
       const w = lastHitWeapon.get(p);
-      if (w && w.object) {
+      // IA désactivée : pas de réplique synthétisée, seulement les voix préenregistrées.
+      if (IA_ACTIVE && w && w.object) {
         barkPlayer.play(roleFor(ctx, p), 'ko', { player: p });
         import('../ia/tts-client').then(({ synthesizeLine }) => {
           const text = `Knocked out by… a ${w.object}!`;

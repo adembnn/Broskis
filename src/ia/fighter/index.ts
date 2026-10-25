@@ -1,6 +1,7 @@
 // Photo d'une personne → combattant (lots LP puis LFACE) : attributs Gemini + portrait Nano Banana Pro (grosse tête).
 // Cache en mémoire par photo, délai maximum 25 s, puis secours. Rien n'est écrit sur disque.
 import type { Accessory, FighterDef, ModelId, Trait } from '../../core/types';
+import { IA_ACTIVE } from '../../core/flags';
 import { postJson } from '../fetch-json';
 import { isDataUrl, toResizedJpegBase64 } from '../image';
 import { getRuntimeCtx } from '../runtime';
@@ -327,7 +328,7 @@ let prechauffe = false;
 if (typeof window !== 'undefined') window.setTimeout(() => prechaufferScanFighter(), 1500);
 /** Charge le module serveur du scan avant la 1re photo (en dev, le 1er appel coûte jusqu'à 30 s de compilation). */
 export function prechaufferScanFighter(): void {
-  if (prechauffe) return;
+  if (prechauffe || !IA_ACTIVE) return;
   prechauffe = true;
   void fetch('/api/scan-fighter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => undefined);
 }

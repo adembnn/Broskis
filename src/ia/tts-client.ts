@@ -6,6 +6,7 @@
 // nombre d'appelants (prepareCommentary lance plusieurs dizaines de lignes en même temps).
 // Lot LLOAD : la file est triée par priorité (la réplique qu'on va entendre passe devant la banque de fond) et
 // un même texte demandé deux fois ne part qu'une fois.
+import { IA_ACTIVE } from '../core/flags';
 import { ENDPOINTS, TIMEOUTS } from './config';
 import { postForBytes } from './fetch-json';
 
@@ -88,6 +89,7 @@ export async function synthesizeLine(text: string, voiceId?: string, priority: n
   const key = cacheKey(text, voiceId);
   const cached = memo.get(key);
   if (cached) return cached;
+  if (!IA_ACTIVE) return undefined; // IA désactivée : seules les voix préenregistrées déjà posées
   const inflight = pending.get(key);
   if (inflight) {
     bump(key, priority);

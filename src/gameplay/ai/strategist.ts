@@ -1,6 +1,9 @@
 // Gemini stratège (lot RTBOT) : toutes les 8 s de combat, un résumé du duel part à /api/ai-move ; Gemini
 // renvoie la posture du bot, l'arme conseillée et une provocation. Le réflexe (bot.ts) applique la posture.
 // Pas de réponse en 2 s (ou repli du serveur) : le bot GARDE sa posture et se tait (ses réflexes jouent toujours).
+// IA désactivée (src/core/flags.ts) : aucun appel réseau, une règle locale fixe (localStance) choisit la posture
+// toutes les 6 s selon le score, les %, la distance au bord et le temps restant.
+import { IA_ACTIVE } from '../../core/flags';
 import type { Ctx, PlayerId } from '../../core/types';
 import { inFight } from '../phases';
 import { getRuntime } from '../runtime';
@@ -12,6 +15,39 @@ const PERIOD_S = 8;
 const FIRST_S = 2.5;
 const TIMEOUT_MS = 2000;
 const TAUNT_GAP_S = 9;
+const LOCAL_PERIOD_S = 6;
+
+/** Ce que la règle locale lit du duel (bot = « me », humain = « foe »). */
+export interface LocalDuel {
+  stance: Stance;
+  myPct: number; foePct: number;
+  myStocks: number; foeStocks: number;
+  myEdge: number; foeEdge: number;
+  foeOff: boolean;
+  timeLeft: number;
+  humanParries: number; humanHits: number; botHits: number;
+}
+
+/** Posture sans IA : règle déterministe, de la plus urgente à la plus banale. La dernière ligne alterne attaque et
+ *  appât, pour que le bot change de tactique même quand le duel est équilibré. */
+export function localStance(d: LocalDuel): Stance {
+  if (d.foeOff || d.foeEdge < 1.5) return 'edgeguard';
+  if (d.myEdge < 1.5 || d.myPct > d.foePct + 50) return 'defensive';
+  const behind = d.myStocks < d.foeStocks || (d.myStocks === d.foeStocks && d.myPct > d.foePct);
+  if (d.timeLeft < 30 && behind) return 'aggressive';
+  if (d.humanParries >= 2) return 'bait';
+  if (d.humanHits > d.botHits + 1) return 'defensive';
+  if (d.myStocks > d.foeStocks) return 'bait';
+  return d.stance === 'aggressive' ? 'bait' : 'aggressive';
+}
+
+/** Répliques fixes, une par posture, affichées quand la posture change. */
+const LOCAL_TAUNTS: Record<Stance, string> = {
+  aggressive: 'Here I come!',
+  defensive: 'Not so fast.',
+  edgeguard: 'Mind the edge!',
+  bait: 'Come and get me.',
+};
 
 export interface StrategistStats {
   requests: number;
@@ -138,7 +174,23 @@ export function installStrategist(ctx: Ctx, bot: RealtimeBot): Strategist {
     if (bot.stance === before) stats.keptOnFailure += 1; // la posture ne bouge pas (mesuré, pas supposé)
   }
 
+  function decideLocally(): void {
+    const st = ctx.state;
+    const b = st.players[me];
+    const h = st.players[foe];
+    const edges = bot.edges();
+    const w = log.window;
+    const stance = localStance({
+      stance: bot.stance, myPct: b.pct, foePct: h.pct, myStocks: b.stocks, foeStocks: h.stocks,
+      myEdge: edges.me, foeEdge: edges.foe, foeOff: h.onLedge || (!getRuntime().players[foe].grounded && edges.foe <= 0),
+      timeLeft: st.timerLeft, humanParries: w.humanParries, humanHits: w.humanHits, botHits: w.botHits,
+    });
+    log.window = { botHits: 0, humanHits: 0, humanParries: 0 };
+    apply(stance, null, stance !== bot.stance ? LOCAL_TAUNTS[stance] : null, 'local');
+  }
+
   async function ask(): Promise<void> {
+    if (!IA_ACTIVE) { decideLocally(); return; }
     const s = summary();
     log.window = { botHits: 0, humanHits: 0, humanParries: 0 }; // fenêtre suivante
     if (api.offline) { failed('error', 'offline'); return; }
@@ -179,7 +231,7 @@ export function installStrategist(ctx: Ctx, bot: RealtimeBot): Strategist {
     if (!ctx.state.vsAI || !inFight(ctx) || pending) return;
     const t = getRuntime().fightTime;
     if (t < nextAt) return;
-    nextAt = t + PERIOD_S;
+    nextAt = t + (IA_ACTIVE ? PERIOD_S : LOCAL_PERIOD_S);
     void ask();
   }, 38);
 
