@@ -1,0 +1,98 @@
+/* Pièces communes aux trois maquettes d'accueil (jetons de src/art/tokens.js). */
+@font-face { font-family: "Lilita One"; src: url(img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root {
+  --encre: #2B1D14; --vinyle: #F0E9DC; --papier: #F3E3C3; --carton: #C49A6C; --alerte: #F7C325;
+  --lumiere: #FFF6DA; --p1: #E0452B; --p1f: #A32A17; --p1c: #F5B4A4; --p2: #2F7DE1; --p2f: #1C4F99;
+  --titre: "Lilita One", "Arial Rounded MT Bold", sans-serif;
+  --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --claque: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--encre); }
+#scene { position: absolute; left: 0; top: 0; width: 915px; height: 412px; transform-origin: 0 0; overflow: hidden;
+  font-family: var(--texte); font-weight: 800; color: var(--encre); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible { outline: 4px solid var(--p2); outline-offset: 4px; }
+img { display: block; user-select: none; -webkit-user-drag: none; }
+.stk { filter: drop-shadow(0 3px 0 rgba(43, 29, 20, 0.45)); }
+.titre { font-family: var(--titre); font-weight: 400; letter-spacing: 0.01em; }
+.contour { -webkit-text-stroke: 5px var(--encre); paint-order: stroke fill; }
+
+/* Monnaie unique : la capsule de bouteille. */
+.bourse { position: absolute; left: 24px; top: 24px; height: 44px; display: flex; align-items: center; gap: 8px;
+  padding: 0 16px 0 6px; background: var(--encre); border-radius: 22px; color: var(--vinyle);
+  box-shadow: 0 4px 0 rgba(43, 29, 20, 0.35); }
+.bourse b { font-family: var(--titre); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: 0.02em; }
+.capsule { width: 34px; height: 34px; flex: none; }
+
+/* Réglages : rondelle d'encre. */
+.reglages { position: absolute; right: 24px; top: 24px; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--papier); border: 3px solid var(--encre); box-shadow: 0 5px 0 var(--encre);
+  display: grid; place-items: center; transition: transform 120ms var(--claque); }
+.reglages:hover { transform: translateY(-2px) rotate(20deg); }
+.reglages svg { width: 30px; height: 30px; }
+
+/* JOUER : le seul bouton plein de l'écran. */
+.jouer { position: absolute; display: grid; place-items: center; align-content: center; gap: 2px;
+  background: var(--alerte); border: 4px solid var(--encre); border-radius: 24px;
+  box-shadow: 0 0 0 6px var(--vinyle), 0 0 0 9px var(--encre), 0 13px 0 3px var(--encre), 0 22px 26px rgba(43, 29, 20, 0.45);
+  transition: transform 120ms var(--claque), box-shadow 120ms; }
+.jouer::before { content: ""; position: absolute; inset: 7px 12px auto 12px; height: 34%; border-radius: 16px 16px 40px 40px;
+  background: rgba(255, 246, 218, 0.55); pointer-events: none; }
+.jouer:hover { transform: translateY(-3px) scale(1.02); }
+.jouer:active { transform: translateY(6px); box-shadow: 0 0 0 6px var(--vinyle), 0 0 0 9px var(--encre), 0 5px 0 3px var(--encre); }
+.jouer .mot { font-family: var(--titre); font-size: 58px; line-height: 0.9; color: var(--encre); position: relative; }
+.jouer .sous { font-size: 15px; line-height: 1.1; position: relative; }
+
+/* Coffres de victoire : cartons scotchés. */
+.coffre { position: relative; width: 84px; height: 76px; display: block; transition: transform 120ms var(--claque); }
+.coffre:hover { transform: translateY(-3px) rotate(-2deg); }
+.carton-boite { position: absolute; left: 8px; right: 8px; bottom: 18px; height: 46px; background: #B8854F;
+  border: 3px solid var(--encre); border-radius: 6px 6px 8px 8px; box-shadow: inset 0 -8px 0 rgba(43, 29, 20, 0.18), 0 4px 0 var(--encre); }
+.carton-boite::before { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; height: 15px; background: #CFA06B;
+  border: 3px solid var(--encre); border-radius: 5px; }
+.carton-boite::after { content: ""; position: absolute; left: 50%; top: -12px; bottom: 0; width: 14px; margin-left: -7px;
+  background: var(--p1); border-left: 3px solid var(--encre); border-right: 3px solid var(--encre); }
+.coffre .minuteur { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; border-radius: 12px; background: var(--encre);
+  color: var(--vinyle); font-size: 14px; line-height: 24px; text-align: center; }
+.coffre.vide .carton-boite { background: transparent; border: 3px dashed rgba(43, 29, 20, 0.55); box-shadow: none; }
+.coffre.vide .carton-boite::before, .coffre.vide .carton-boite::after { display: none; }
+.coffre.vide .minuteur { background: rgba(43, 29, 20, 0.12); color: var(--encre); }
+
+/* Arme suivante : sticker grisé, condition lisible. */
+.prochaine { position: absolute; display: flex; align-items: center; gap: 10px; text-align: left; transition: transform 120ms var(--claque); }
+.prochaine:hover { transform: translateY(-2px); }
+.prochaine .trou { width: 74px; height: 74px; border-radius: 18px; border: 3px dashed rgba(43, 29, 20, 0.6); flex: none;
+  display: grid; place-items: center; background: rgba(43, 29, 20, 0.1); position: relative; }
+.prochaine .trou img { width: 64px; filter: grayscale(1) brightness(0.55) contrast(0.8) drop-shadow(0 2px 0 rgba(43, 29, 20, 0.4)); opacity: 0.85; }
+.prochaine .cadenas { position: absolute; right: -8px; bottom: -8px; width: 28px; height: 28px; }
+.prochaine .txt { display: grid; gap: 3px; }
+.prochaine .txt small { font-size: 13px; line-height: 1; opacity: 0.75; }
+.prochaine .txt strong { font-family: var(--titre); font-weight: 400; font-size: 19px; line-height: 1; }
+.jauge { width: 116px; height: 14px; border-radius: 7px; background: rgba(43, 29, 20, 0.2); border: 2px solid var(--encre); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--p1); border-right: 2px solid var(--encre); }
+
+/* Affiche « wanted ». */
+.affiche { position: absolute; width: 112px; padding: 8px 8px 9px; background: #EAD7AE; border: 3px solid var(--encre);
+  border-radius: 3px; box-shadow: 0 6px 0 rgba(43, 29, 20, 0.5), inset 0 0 22px rgba(120, 80, 30, 0.35);
+  display: grid; justify-items: center; gap: 3px; transition: transform 160ms var(--claque); }
+.affiche:hover { transform: rotate(0deg) translateY(-3px) !important; }
+.affiche::before, .affiche::after { content: ""; position: absolute; top: -9px; width: 34px; height: 16px; background: rgba(240, 233, 220, 0.78);
+  border: 1px solid rgba(43, 29, 20, 0.25); }
+.affiche::before { left: -10px; transform: rotate(-28deg); }
+.affiche::after { right: -10px; transform: rotate(26deg); }
+.affiche .aff-t { font-family: var(--titre); font-size: 25px; line-height: 0.9; color: var(--p1f); letter-spacing: 0.04em; }
+.affiche .aff-p { width: 92px; height: 82px; border: 2px solid var(--encre); background: #D9BF8C; overflow: hidden; display: grid; place-items: end center; }
+.affiche .aff-p img { width: 82px; margin-bottom: -12px; }
+.affiche .aff-p .silh { filter: brightness(0) opacity(0.9); }
+.affiche .aff-n { font-family: var(--titre); font-size: 16px; line-height: 1; }
+.affiche .aff-r { font-size: 13px; line-height: 1; display: flex; align-items: center; gap: 4px; }
+.affiche .aff-r svg { width: 16px; height: 16px; }
+.tampon { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-16deg); padding: 2px 8px;
+  border: 3px solid var(--p1); color: var(--p1); font-family: var(--titre); font-size: 22px; border-radius: 6px;
+  background: rgba(234, 215, 174, 0.6); letter-spacing: 0.05em; }
+
+/* Étoiles. */
+.etoiles { display: flex; gap: 1px; }
+.etoiles svg { width: 18px; height: 18px; }

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BROSKIS · Home B · The block</title>
+<style>
+/* Pièces communes aux trois maquettes d'accueil (jetons de src/art/tokens.js). */
+@font-face { font-family: "Lilita One"; src: url(img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root {
+  --encre: #2B1D14; --vinyle: #F0E9DC; --papier: #F3E3C3; --carton: #C49A6C; --alerte: #F7C325;
+  --lumiere: #FFF6DA; --p1: #E0452B; --p1f: #A32A17; --p1c: #F5B4A4; --p2: #2F7DE1; --p2f: #1C4F99;
+  --titre: "Lilita One", "Arial Rounded MT Bold", sans-serif;
+  --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --claque: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--encre); }
+#scene { position: absolute; left: 0; top: 0; width: 915px; height: 412px; transform-origin: 0 0; overflow: hidden;
+  font-family: var(--texte); font-weight: 800; color: var(--encre); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible { outline: 4px solid var(--p2); outline-offset: 4px; }
+img { display: block; user-select: none; -webkit-user-drag: none; }
+.stk { filter: drop-shadow(0 3px 0 rgba(43, 29, 20, 0.45)); }
+.titre { font-family: var(--titre); font-weight: 400; letter-spacing: 0.01em; }
+.contour { -webkit-text-stroke: 5px var(--encre); paint-order: stroke fill; }
+
+/* Monnaie unique : la capsule de bouteille. */
+.bourse { position: absolute; left: 24px; top: 24px; height: 44px; display: flex; align-items: center; gap: 8px;
+  padding: 0 16px 0 6px; background: var(--encre); border-radius: 22px; color: var(--vinyle);
+  box-shadow: 0 4px 0 rgba(43, 29, 20, 0.35); }
+.bourse b { font-family: var(--titre); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: 0.02em; }
+.capsule { width: 34px; height: 34px; flex: none; }
+
+/* Réglages : rondelle d'encre. */
+.reglages { position: absolute; right: 24px; top: 24px; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--papier); border: 3px solid var(--encre); box-shadow: 0 5px 0 var(--encre);
+  display: grid; place-items: center; transition: transform 120ms var(--claque); }
+.reglages:hover { transform: translateY(-2px) rotate(20deg); }
+.reglages svg { width: 30px; height: 30px; }
+
+/* JOUER : le seul bouton plein de l'écran. */
+.jouer { position: absolute; display: grid; place-items: center; align-content: center; gap: 2px;
+  background: var(--alerte); border: 4px solid var(--encre); border-radius: 24px;
+  box-shadow: 0 0 0 6px var(--vinyle), 0 0 0 9px var(--encre), 0 13px 0 3px var(--encre), 0 22px 26px rgba(43, 29, 20, 0.45);
+  transition: transform 120ms var(--claque), box-shadow 120ms; }
+.jouer::before { content: ""; position: absolute; inset: 7px 12px auto 12px; height: 34%; border-radius: 16px 16px 40px 40px;
+  background: rgba(255, 246, 218, 0.55); pointer-events: none; }
+.jouer:hover { transform: translateY(-3px) scale(1.02); }
+.jouer:active { transform: translateY(6px); box-shadow: 0 0 0 6px var(--vinyle), 0 0 0 9px var(--encre), 0 5px 0 3px var(--encre); }
+.jouer .mot { font-family: var(--titre); font-size: 58px; line-height: 0.9; color: var(--encre); position: relative; }
+.jouer .sous { font-size: 15px; line-height: 1.1; position: relative; }
+
+/* Coffres de victoire : cartons scotchés. */
+.coffre { position: relative; width: 84px; height: 76px; display: block; transition: transform 120ms var(--claque); }
+.coffre:hover { transform: translateY(-3px) rotate(-2deg); }
+.carton-boite { position: absolute; left: 8px; right: 8px; bottom: 18px; height: 46px; background: #B8854F;
+  border: 3px solid var(--encre); border-radius: 6px 6px 8px 8px; box-shadow: inset 0 -8px 0 rgba(43, 29, 20, 0.18), 0 4px 0 var(--encre); }
+.carton-boite::before { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; height: 15px; background: #CFA06B;
+  border: 3px solid var(--encre); border-radius: 5px; }
+.carton-boite::after { content: ""; position: absolute; left: 50%; top: -12px; bottom: 0; width: 14px; margin-left: -7px;
+  background: var(--p1); border-left: 3px solid var(--encre); border-right: 3px solid var(--encre); }
+.coffre .minuteur { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; border-radius: 12px; background: var(--encre);
+  color: var(--vinyle); font-size: 14px; line-height: 24px; text-align: center; }
+.coffre.vide .carton-boite { background: transparent; border: 3px dashed rgba(43, 29, 20, 0.55); box-shadow: none; }
+.coffre.vide .carton-boite::before, .coffre.vide .carton-boite::after { display: none; }
+.coffre.vide .minuteur { background: rgba(43, 29, 20, 0.12); color: var(--encre); }
+
+/* Arme suivante : sticker grisé, condition lisible. */
+.prochaine { position: absolute; display: flex; align-items: center; gap: 10px; text-align: left; transition: transform 120ms var(--claque); }
+.prochaine:hover { transform: translateY(-2px); }
+.prochaine .trou { width: 74px; height: 74px; border-radius: 18px; border: 3px dashed rgba(43, 29, 20, 0.6); flex: none;
+  display: grid; place-items: center; background: rgba(43, 29, 20, 0.1); position: relative; }
+.prochaine .trou img { width: 64px; filter: grayscale(1) brightness(0.55) contrast(0.8) drop-shadow(0 2px 0 rgba(43, 29, 20, 0.4)); opacity: 0.85; }
+.prochaine .cadenas { position: absolute; right: -8px; bottom: -8px; width: 28px; height: 28px; }
+.prochaine .txt { display: grid; gap: 3px; }
+.prochaine .txt small { font-size: 13px; line-height: 1; opacity: 0.75; }
+.prochaine .txt strong { font-family: var(--titre); font-weight: 400; font-size: 19px; line-height: 1; }
+.jauge { width: 116px; height: 14px; border-radius: 7px; background: rgba(43, 29, 20, 0.2); border: 2px solid var(--encre); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--p1); border-right: 2px solid var(--encre); }
+
+/* Affiche « wanted ». */
+.affiche { position: absolute; width: 112px; padding: 8px 8px 9px; background: #EAD7AE; border: 3px solid var(--encre);
+  border-radius: 3px; box-shadow: 0 6px 0 rgba(43, 29, 20, 0.5), inset 0 0 22px rgba(120, 80, 30, 0.35);
+  display: grid; justify-items: center; gap: 3px; transition: transform 160ms var(--claque); }
+.affiche:hover { transform: rotate(0deg) translateY(-3px) !important; }
+.affiche::before, .affiche::after { content: ""; position: absolute; top: -9px; width: 34px; height: 16px; background: rgba(240, 233, 220, 0.78);
+  border: 1px solid rgba(43, 29, 20, 0.25); }
+.affiche::before { left: -10px; transform: rotate(-28deg); }
+.affiche::after { right: -10px; transform: rotate(26deg); }
+.affiche .aff-t { font-family: var(--titre); font-size: 25px; line-height: 0.9; color: var(--p1f); letter-spacing: 0.04em; }
+.affiche .aff-p { width: 92px; height: 82px; border: 2px solid var(--encre); background: #D9BF8C; overflow: hidden; display: grid; place-items: end center; }
+.affiche .aff-p img { width: 82px; margin-bottom: -12px; }
+.affiche .aff-p .silh { filter: brightness(0) opacity(0.9); }
+.affiche .aff-n { font-family: var(--titre); font-size: 16px; line-height: 1; }
+.affiche .aff-r { font-size: 13px; line-height: 1; display: flex; align-items: center; gap: 4px; }
+.affiche .aff-r svg { width: 16px; height: 16px; }
+.tampon { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-16deg); padding: 2px 8px;
+  border: 3px solid var(--p1); color: var(--p1); font-family: var(--titre); font-size: 22px; border-radius: 6px;
+  background: rgba(234, 215, 174, 0.6); letter-spacing: 0.05em; }
+
+/* Étoiles. */
+.etoiles { display: flex; gap: 1px; }
+.etoiles svg { width: 18px; height: 18px; }
+</style>
+<style>
+/* B · Le quartier : une carte vue d'en haut, inclinée, dont les rues relient les combats. */
+#scene { background: #EEE8DE; }
+.ciel { position: absolute; inset: 0 0 auto 0; height: 60%; background: linear-gradient(180deg, #F6F1E8, #E6DFD3); }
+.plan { position: absolute; width: 1400px; height: 1800px; left: calc(50% - 700px); bottom: -40px;
+  transform-origin: 50% 100%; transform: perspective(1100px) rotateX(48deg); transform-style: preserve-3d; }
+.contenu { position: absolute; left: 0; top: 900px; width: 1400px; height: 900px; transform-style: preserve-3d; }
+.contenu > svg { position: absolute; left: 0; top: -900px; width: 1400px; height: 1800px; overflow: visible; }
+.pied { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.debout { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; transform: translateX(-50%) rotateX(-48deg); }
+.horizon { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(240,233,220,0.35) 0, transparent 18%),
+              linear-gradient(0deg, rgba(43,29,20,0.28), transparent 30%); }
+
+.borne { display: grid; justify-items: center; }
+.borne .disque { width: 58px; height: 58px; border-radius: 50%; background: var(--vinyle); border: 4px solid var(--encre);
+  box-shadow: 0 6px 0 var(--encre); display: grid; place-items: center; font-family: var(--titre); font-size: 30px; padding-top: 3px; position: relative; }
+.borne .disque .ok { position: absolute; right: -9px; bottom: -6px; width: 28px; height: 28px; border-radius: 50%; background: var(--p1);
+  border: 3px solid var(--encre); display: grid; place-items: center; }
+.borne .disque .ok svg { width: 17px; height: 17px; }
+.borne .etoiles svg { width: 22px; height: 22px; }
+.borne .etoiles svg:nth-child(2) { transform: translateY(-5px); }
+.borne .tige { width: 8px; height: 22px; background: var(--encre); border-radius: 0 0 4px 4px; }
+.borne.avenir .disque { background: rgba(240,233,220,0.7); border-style: dashed; color: rgba(43,29,20,0.55); box-shadow: none; }
+
+.heros { width: 112px; filter: drop-shadow(0 5px 0 rgba(43,29,20,0.45)); }
+.bulle { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 4px; white-space: nowrap;
+  background: var(--p1); color: var(--vinyle); border: 3px solid var(--encre); border-radius: 12px; padding: 4px 12px 3px;
+  font-family: var(--titre); font-size: 22px; box-shadow: 0 4px 0 var(--encre); }
+.bulle::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--encre); }
+.docks { position: absolute; right: 26px; top: 100px; width: 128px; }
+.ancre2d { position: absolute; width: var(--w); transform: translate(-50%, -100%); }
+.rival { width: 66px; filter: brightness(0); opacity: 0.85; }
+
+.affiche { position: relative; }
+.affiche.grande { width: 132px; }
+.affiche.grande .aff-t { font-size: 30px; }
+.affiche.grande .aff-p { width: 110px; height: 96px; }
+.affiche.grande .aff-p img { width: 98px; }
+.affiche.grande .aff-n { font-size: 19px; }
+.affiche.grande .aff-r { font-size: 16px; }
+.affiche.grande .aff-r svg { width: 19px; height: 19px; }
+.poteau { width: 12px; height: 40px; margin: -3px auto 0; background: #7A5232; border: 3px solid var(--encre); }
+
+.panneau { display: grid; justify-items: center; }
+.panneau .plaque { background: var(--p2); color: var(--vinyle); border: 4px solid var(--encre); border-radius: 8px; padding: 6px 14px 4px;
+  font-family: var(--titre); font-size: 26px; line-height: 1; box-shadow: 0 5px 0 var(--encre); white-space: nowrap; }
+.panneau .plaque small { display: block; font-family: var(--texte); font-weight: 800; font-size: 15px; opacity: 0.85; }
+.panneau.gris .plaque { background: #8A8F93; }
+.panneau .poteau { height: 30px; }
+
+.verrou { display: grid; justify-items: center; gap: 0; }
+.verrou svg { width: 70px; height: 70px; filter: drop-shadow(0 5px 0 rgba(43,29,20,0.45)); position: relative; z-index: 1; }
+.verrou .billet { background: var(--vinyle); border: 4px solid var(--encre); border-radius: 12px; padding: 16px 14px 9px; margin-top: -18px;
+  text-align: center; box-shadow: 0 5px 0 rgba(43,29,20,0.45); }
+.verrou .t { font-family: var(--titre); font-size: 28px; line-height: 1; display: block; }
+.verrou .c { font-size: 19px; line-height: 1.15; display: block; margin-top: 4px; }
+
+.jouer { left: calc(50% - 132px); width: 264px; height: 86px; bottom: 40px; }
+.prochaine { left: 24px; bottom: 26px; background: rgba(240,233,220,0.94); border: 3px solid var(--encre); border-radius: 18px; padding: 8px 14px 8px 8px; box-shadow: 0 5px 0 rgba(43,29,20,0.45); }
+.prochaine .trou { width: 62px; height: 62px; }
+.prochaine .trou img { width: 54px; }
+.coffres { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 10px; padding: 8px 10px 8px; background: rgba(240,233,220,0.94);
+  border: 3px solid var(--encre); border-radius: 18px; box-shadow: 0 5px 0 rgba(43,29,20,0.45); }
+.coffre { width: 76px; height: 70px; }
+.coffre .carton-boite { bottom: 20px; height: 38px; }
+.etiquette-quartier { position: absolute; left: calc(50% - 120px); width: 240px; top: 24px; text-align: center; font-family: var(--titre);
+  font-size: 26px; line-height: 1; color: var(--vinyle); -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+.etiquette-quartier small { display: block; font-family: var(--texte); font-weight: 800; font-size: 15px; -webkit-text-stroke: 0; color: var(--encre); margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="capsule" viewBox="0 0 40 40">
+      <polygon fill="#2B1D14" points="20,1 23.2,4.3 27.6,2.5 29.4,6.8 34,6.6 33.8,11.2 38.1,13 36.3,17.3 39.6,20.5 36.3,23.7 38.1,28 33.8,29.8 34,34.4 29.4,34.2 27.6,38.5 23.2,36.7 20,40 16.8,36.7 12.4,38.5 10.6,34.2 6,34.4 6.2,29.8 1.9,28 3.7,23.7 0.4,20.5 3.7,17.3 1.9,13 6.2,11.2 6,6.6 10.6,6.8 12.4,2.5 16.8,4.3"/>
+      <circle cx="20" cy="20.5" r="14.5" fill="#E0452B"/>
+      <circle cx="20" cy="20.5" r="10" fill="none" stroke="#F0E9DC" stroke-width="2.4"/>
+      <path d="M15 13.5 a8 8 0 0 1 9 -1.5" fill="none" stroke="#F5B4A4" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="etoile" viewBox="0 0 24 24">
+      <path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.8 9.2l7.1-.9z" fill="#F7C325" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M8.6 9.6l2-.3" stroke="#FFF6DA" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="etoile-vide" viewBox="0 0 24 24">
+      <path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.8 9.2l7.1-.9z" fill="rgba(43,29,20,0.25)" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="engrenage" viewBox="0 0 32 32">
+      <path d="M13.4 2h5.2l.8 3.6 2.6 1.1 3.1-2 3.7 3.7-2 3.1 1.1 2.6 3.6.8v5.2l-3.6.8-1.1 2.6 2 3.1-3.7 3.7-3.1-2-2.6 1.1-.8 3.6h-5.2l-.8-3.6-2.6-1.1-3.1 2-3.7-3.7 2-3.1-1.1-2.6L2 18.6v-5.2l3.6-.8 1.1-2.6-2-3.1 3.7-3.7 3.1 2 2.6-1.1z" fill="#2B1D14"/>
+      <circle cx="16" cy="16" r="5" fill="#F3E3C3"/>
+    </symbol>
+    <symbol id="cadenas" viewBox="0 0 32 32">
+      <path d="M9.5 14v-4a6.5 6.5 0 0 1 13 0v4" fill="none" stroke="#2B1D14" stroke-width="4.5"/>
+      <path d="M9.5 14v-4a6.5 6.5 0 0 1 13 0v4" fill="none" stroke="#B7A98F" stroke-width="1.6"/>
+      <rect x="4.5" y="13" width="23" height="17" rx="4" fill="#F7C325" stroke="#2B1D14" stroke-width="2.6"/>
+      <circle cx="16" cy="20" r="2.4" fill="#2B1D14"/><rect x="14.8" y="20" width="2.4" height="5" fill="#2B1D14"/>
+    </symbol>
+    <symbol id="coche" viewBox="0 0 24 24">
+      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F0E9DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="scene">
+  <div class="ciel"></div>
+  <div class="plan" id="plan"><div class="contenu">
+    <svg id="carte" viewBox="0 -900 1400 1800"></svg>
+    <svg id="brume" viewBox="0 -900 1400 1800"></svg>
+
+    <!-- Quartier 1, bouclé -->
+    <div class="pied" style="left:236px; top:640px"><div class="debout">
+      <div class="affiche grande" style="transform:rotate(-4deg) scale(0.78); transform-origin:50% 100%">
+        <span class="aff-t">WANTED</span><span class="aff-p"><img src="img/p-barbarian-corps.png" alt=""></span>
+        <span class="aff-n">CHEF GRIZZ</span><span class="aff-r"><svg><use href="#capsule"/></svg>300</span><span class="tampon" style="font-size:26px">BUSTED</span>
+      </div><div class="poteau"></div></div></div>
+
+    <!-- Quartier 2, en cours -->
+    <div class="pied" style="left:380px; top:560px"><div class="debout"><div class="borne">
+      <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></span>
+      <span class="disque">1<span class="ok"><svg><use href="#coche"/></svg></span></span><span class="tige"></span></div></div></div>
+    <div class="pied" style="left:522px; top:560px"><div class="debout"><div class="borne">
+      <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile-vide"/></svg></span>
+      <span class="disque">2<span class="ok"><svg><use href="#coche"/></svg></span></span><span class="tige"></span></div></div></div>
+
+    <div class="pied" style="left:660px; top:560px"><div class="debout">
+      <div style="position:relative"><span class="bulle">FIGHT 3</span><img class="heros" src="img/p-knight-cheer.png" alt=""></div></div></div>
+
+    <div class="pied" style="left:800px; top:320px"><div class="debout"><div class="borne avenir">
+      <span class="disque">4</span><span class="tige"></span></div></div></div>
+    <div class="pied" style="left:872px; top:306px"><div class="debout"><img class="rival" src="img/p-skmage-corps.png" alt=""></div></div>
+
+    <div class="pied" id="ancre-boss" style="left:990px; top:430px"></div>
+    <!-- Quartier 3, dans le brouillard -->
+    <div class="pied" id="ancre-docks" style="left:1180px; top:150px"></div>
+  </div></div>
+  <div class="horizon"></div>
+  <div class="ancre2d" data-ancre="ancre-boss" style="--w:112px">
+    <button class="affiche" aria-label="Wanted: the Crane Street boss" style="transform:rotate(3deg) scale(0.84); transform-origin:50% 100%">
+      <span class="aff-t">WANTED</span><span class="aff-p"><img class="silh" src="img/p-boss-corps.png" alt=""></span>
+      <span class="aff-n">? ? ?</span><span class="aff-r"><svg><use href="#capsule"/></svg>500</span>
+    </button><div class="poteau" style="height:26px"></div></div>
+  <div class="docks">
+    <div class="verrou"><svg style="width:54px;height:54px"><use href="#cadenas"/></svg>
+      <span class="billet" style="padding:20px 10px 7px; border-width:3px"><span class="t" style="font-size:22px">THE DOCKS</span><span class="c" style="font-size:15px">Beat the boss<br>to cross</span></span></div></div>
+
+  <div class="etiquette-quartier"><small>Block 2</small>CRANE STREET</div>
+  <div class="bourse"><svg class="capsule"><use href="#capsule"/></svg><b>1,240</b></div>
+  <button class="reglages" aria-label="Settings"><svg><use href="#engrenage"/></svg></button>
+
+  <button class="prochaine" aria-label="Next weapon: Crimson Clincher, 2 more wins">
+    <span class="trou"><img src="img/s-agrafeuse.png" alt=""><svg class="cadenas"><use href="#cadenas"/></svg></span>
+    <span class="txt"><small>Next weapon</small><strong>Crimson Clincher</strong>
+      <span class="jauge"><i style="width:50%"></i></span><small>2 more wins</small></span>
+  </button>
+
+  <button class="jouer"><span class="mot contour" style="color:var(--alerte); -webkit-text-stroke:8px var(--encre)">PLAY</span><span class="sous">Fight 3 · Paint Can Crew</span></button>
+
+  <div class="coffres">
+    <button class="coffre" aria-label="Victory box, opens in 1 hour 42"><span class="carton-boite"></span><span class="minuteur">1h 42m</span></button>
+    <button class="coffre vide" aria-label="Empty box slot"><span class="carton-boite"></span><span class="minuteur">Empty</span></button>
+  </div>
+</div>
+<script>
+function ajuste(){const u=Math.min(innerHeight/412,innerWidth/915);const s=document.getElementById('scene');
+s.style.width=innerWidth/u+'px';s.style.height=innerHeight/u+'px';s.style.transform='scale('+u+')';}
+ajuste();addEventListener('resize',ajuste);
+</script>
+<script>
+// Les affiches posées au-dessus du brouillard suivent leur point d'ancrage sur la carte.
+function ancrer(){const sc=document.getElementById('scene');const u=sc.getBoundingClientRect().width/sc.offsetWidth;const o=sc.getBoundingClientRect();
+document.querySelectorAll('.ancre2d').forEach(e=>{const a=document.getElementById(e.dataset.ancre).getBoundingClientRect();
+e.style.left=(a.x-o.x)/u+'px';e.style.top=(a.y-o.y)/u+'px';});}
+ancrer();addEventListener('resize',ancrer);
+</script>
+<script>
+// Carte du quartier dessinée à partir d'une grille de rues ; les combats sont posés sur le trajet.
+let graine = 11; const r = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+const VX = [150, 470, 660, 920, 1180], HY = [-120, 120, 320, 560, 800], LR = 62;
+const toits = ['#C9563C', '#E3A93B', '#5C86B8', '#D7C7A6', '#B9573F', '#7E9C5A', '#E7D9BC'];
+let svg = '';
+// Herbe, avec bandes de tonte
+svg += `<rect y="-900" width="1400" height="1800" fill="#8DBA5C"/>`;
+for (let y = -900; y < 900; y += 36) svg += `<rect y="${y}" width="1400" height="18" fill="#97C364"/>`;
+// Pâtés de maisons
+const xs = [-200, ...VX, 1600], ys = [-420, ...HY, 1100];
+for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
+  const x0 = xs[i] + LR / 2 + 10, x1 = xs[i + 1] - LR / 2 - 10, y0 = ys[j] + LR / 2 + 10, y1 = ys[j + 1] - LR / 2 - 10;
+  if (x1 - x0 < 60 || y1 - y0 < 60) continue;
+  svg += `<rect x="${x0 - 8}" y="${y0 - 8}" width="${x1 - x0 + 16}" height="${y1 - y0 + 16}" rx="14" fill="#E4D8BF" stroke="#2B1D14" stroke-width="3"/>`;
+  svg += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="8" fill="#86B456"/>`;
+  const special = (i === 3 && j === 1) ? 'boss' : (i === 1 && j === 2) ? 'diner' : (i === 2 && j === 2) ? 'parc' : null;
+  if (special === 'boss') { // la casse du boss : grand hangar rayé d'alerte
+    svg += `<rect x="${x0 + 14}" y="${y0 + 20}" width="${x1 - x0 - 28}" height="${y1 - y0 - 40}" fill="rgba(43,29,20,0.35)" transform="translate(10,12)"/>`;
+    svg += `<rect x="${x0 + 14}" y="${y0 + 20}" width="${x1 - x0 - 28}" height="${y1 - y0 - 40}" fill="#7C8287" stroke="#2B1D14" stroke-width="4"/>`;
+    for (let k = x0 + 26; k < x1 - 26; k += 22) svg += `<line x1="${k}" y1="${y0 + 22}" x2="${k}" y2="${y1 - 22}" stroke="#6A7075" stroke-width="8"/>`;
+    svg += `<rect x="${x0 + 14}" y="${y1 - 46}" width="${x1 - x0 - 28}" height="26" fill="url(#rayures)" stroke="#2B1D14" stroke-width="4"/>`;
+    continue;
+  }
+  if (special === 'diner') { svg += maison(x0 + 20, y0 + 16, x1 - x0 - 40, y1 - y0 - 46, '#E0452B', false); svg += `<rect x="${x0+20}" y="${y1-30}" width="${x1-x0-40}" height="14" fill="#F0E9DC" stroke="#2B1D14" stroke-width="3"/>`; continue; }
+  if (special === 'parc') {
+    svg += `<ellipse cx="${(x0 + x1) / 2}" cy="${(y0 + y1) / 2}" rx="${(x1 - x0) / 3}" ry="${(y1 - y0) / 3.2}" fill="#5FA3C9" stroke="#2B1D14" stroke-width="4"/>`;
+    svg += `<ellipse cx="${(x0 + x1) / 2 - 18}" cy="${(y0 + y1) / 2 - 12}" rx="${(x1 - x0) / 7}" ry="8" fill="#A9D3E6"/>`;
+    for (let k = 0; k < 7; k++) svg += arbre(x0 + 16 + r() * (x1 - x0 - 32), k % 2 ? y0 + 22 : y1 - 22, 16 + r() * 8);
+    continue;
+  }
+  const n = Math.max(1, Math.floor((x1 - x0) / 74)), m = Math.max(1, Math.floor((y1 - y0) / 74));
+  const lw = (x1 - x0) / n, lh = (y1 - y0) / m;
+  for (let a = 0; a < n; a++) for (let b = 0; b < m; b++) {
+    if (r() < 0.12) { svg += arbre(x0 + a * lw + lw / 2, y0 + b * lh + lh / 2, 22 + r() * 8); continue; }
+    const w = lw * (0.55 + r() * 0.25), h = lh * (0.5 + r() * 0.25);
+    svg += maison(x0 + a * lw + (lw - w) / 2, y0 + b * lh + (lh - h) / 2, w, h, toits[Math.floor(r() * toits.length)], r() < 0.5);
+    if (r() < 0.6) svg += arbre(x0 + a * lw + 12 + r() * 10, y0 + b * lh + lh - 14, 12 + r() * 6);
+  }
+}
+// Rues
+const rue = (d) => `<path d="${d}" fill="none" stroke="#2B1D14" stroke-width="${LR + 8}" stroke-linecap="square"/><path d="${d}" fill="none" stroke="#6C6560" stroke-width="${LR}"/>`;
+let rues = '';
+VX.forEach((x) => rues += rue(`M${x},-1000 V1000`));
+HY.forEach((y) => rues += rue(`M-100,${y} H1500`));
+VX.forEach((x) => rues += `<path d="M${x},-1000 V1000" stroke="#F0E9DC" stroke-width="5" stroke-dasharray="22 20" opacity="0.7"/>`);
+HY.forEach((y) => rues += `<path d="M-100,${y} H1500" stroke="#F0E9DC" stroke-width="5" stroke-dasharray="22 20" opacity="0.7"/>`);
+svg += rues;
+// Le trajet : gagné en ruban rouge, à venir en pointillés d'encre
+const fait = 'M-100,560 H660', avenir = 'M660,560 V320 H1180 V120';
+svg += `<path d="${fait}" fill="none" stroke="#2B1D14" stroke-width="26" stroke-linecap="round"/><path d="${fait}" fill="none" stroke="#E0452B" stroke-width="18" stroke-linecap="round"/>`;
+svg += `<path d="${avenir}" fill="none" stroke="#F0E9DC" stroke-width="12" stroke-dasharray="4 26" stroke-linecap="round"/>`;
+svg += `<path d="${avenir}" fill="none" stroke="#2B1D14" stroke-width="12" stroke-dasharray="4 26" stroke-linecap="round" stroke-dashoffset="-15"/>`;
+// Anneau de ruban adhésif sous le héros
+svg += `<ellipse cx="660" cy="560" rx="62" ry="62" fill="rgba(43,29,20,0.3)"/><circle cx="660" cy="560" r="56" fill="none" stroke="#2B1D14" stroke-width="22"/><circle cx="660" cy="560" r="56" fill="none" stroke="#E0452B" stroke-width="14"/><circle cx="660" cy="560" r="56" fill="none" stroke="#F0E9DC" stroke-width="3" stroke-dasharray="14 10"/>`;
+// Points des combats posés sur la rue
+[[380, 560], [522, 560], [800, 320]].forEach(([x, y]) => svg += `<ellipse cx="${x}" cy="${y}" rx="20" ry="20" fill="rgba(43,29,20,0.35)"/>`);
+const defs = `<defs><pattern id="rayures" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#F7C325"/><rect width="11" height="22" fill="#2B1D14"/></pattern></defs>`;
+document.getElementById('carte').innerHTML = defs + svg;
+
+function maison(x, y, w, h, c, long) {
+  const fonce = ombrer(c);
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="rgba(43,29,20,0.35)" transform="translate(8,10)"/>`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#2B1D14" stroke-width="3.5"/>`;
+  if (long) s += `<rect x="${x + 1.5}" y="${y + h / 2}" width="${w - 3}" height="${h / 2 - 1.5}" fill="${fonce}"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#2B1D14" stroke-width="3"/>`;
+  else s += `<path d="M${x},${y} L${x + w / 2},${y + h / 2} L${x + w},${y} M${x},${y + h} L${x + w / 2},${y + h / 2} L${x + w},${y + h}" stroke="#2B1D14" stroke-width="2.5" fill="none"/><path d="M${x + 1.5},${y + h - 1.5} L${x + w / 2},${y + h / 2} L${x + w - 1.5},${y + h - 1.5} Z" fill="${fonce}"/>`;
+  if (r() < 0.4) s += `<rect x="${x + w * 0.7}" y="${y + h * 0.12}" width="10" height="12" fill="#8A4B37" stroke="#2B1D14" stroke-width="2.5"/>`;
+  return s;
+}
+function arbre(x, y, R) { return `<circle cx="${x + 6}" cy="${y + 8}" r="${R}" fill="rgba(43,29,20,0.3)"/><circle cx="${x}" cy="${y}" r="${R}" fill="#4F8A3C" stroke="#2B1D14" stroke-width="3"/><circle cx="${x - R * 0.3}" cy="${y - R * 0.3}" r="${R * 0.45}" fill="#74B054"/>`; }
+function ombrer(h) { const n = parseInt(h.slice(1), 16); const f = (v) => Math.round(v * 0.78); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+// Brouillard sur le quartier suivant (et l'horizon), contour d'encre
+const c = [];
+for (let i = 0; i < 150; i++) { const x = 1080 + r() * 420, y = -440 + r() * 700; c.push([x, y, 34 + r() * 40]); }
+for (let i = 0; i < 70; i++) { const x = 880 + r() * 300, y = -440 + r() * 560; c.push([x, y, 34 + r() * 40]); }
+for (let i = 0; i < 110; i++) { const x = 1120 + r() * 380, y = -100 + r() * 640; c.push([x, y, 34 + r() * 40]); }
+for (let i = 0; i < 120; i++) c.push([-150 + r() * 1100, -440 + r() * 420 , 40 + r() * 50]);
+for (let i = 0; i < 200; i++) c.push([-150 + r() * 1700, -960 + r() * 560 , 50 + r() * 50]);
+const ronds = (dx, dy, dr, f) => c.map(([x, y, R]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${Math.max(2, R + dr)}" fill="${f}"/>`).join('');
+document.getElementById('brume').innerHTML = ronds(6, 12, 4, 'rgba(43,29,20,0.25)') + ronds(0, 0, 4, '#2B1D14') + ronds(0, 0, 0, '#D9D3CA') + ronds(-5, -7, -9, '#EEE8DE') + ronds(-9, -13, -22, '#FBF6EC');
+</script>
+</body>
+</html>

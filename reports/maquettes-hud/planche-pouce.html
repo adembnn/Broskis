@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BROSKIS · HUD combat · le pouce droit, A1 / A2 / A3</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  html, body { height: auto; overflow: visible; background: var(--carton); }
+  body { padding: 28px 32px 36px; width: 1920px; }
+  h1 { font: 400 34px var(--titre); color: var(--encre); margin-bottom: 18px; }
+  .rang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  figure { background: var(--papier); border: 3px solid var(--encre); border-radius: 14px; padding: 10px 10px 14px; box-shadow: 0 6px 0 var(--encre); }
+  figure:nth-child(1) { transform: rotate(-.5deg); }
+  figure:nth-child(2) { transform: rotate(.6deg); }
+  img.cap { width: 100%; display: block; border: 3px solid var(--encre); border-radius: 8px; }
+  img.par { width: 100%; display: block; border: 2px solid var(--encre); border-radius: 6px; margin-top: 8px; }
+  figcaption { margin: 12px 4px 0; font: 700 17px/1.35 var(--texte); }
+  figcaption b { font: 400 26px var(--titre); color: var(--p1-fonce); margin-right: 8px; }
+</style>
+</head>
+<body>
+<h1>Le pouce droit, trois façons de le rendre lisible · 915 × 412 · en haut au repos, en bas pendant une parade</h1>
+<div class="rang">
+  <figure>
+    <img class="cap" src="captures/A1-915.png" alt="">
+    <img class="par" src="captures/A1-915-parade.png" alt="">
+    <figcaption><b>A1</b>Les trois armes deviennent des cartes nommées au-dessus du joystick ; à droite, quatre boutons nommés.</figcaption>
+  </figure>
+  <figure>
+    <img class="cap" src="captures/A2-915.png" alt="">
+    <img class="par" src="captures/A2-915-parade.png" alt="">
+    <figcaption><b>A2</b>L'arme en main est peinte sur le tir, SWAP passe à la suivante, BRO ne surgit que prêt.</figcaption>
+  </figure>
+  <figure>
+    <img class="cap" src="captures/A3-915.png" alt="">
+    <img class="par" src="captures/A3-915-parade.png" alt="">
+    <figcaption><b>A3</b>D'après Genshin Impact : les armes en liste nommée au bord droit, BRO en anneau qui se remplit.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

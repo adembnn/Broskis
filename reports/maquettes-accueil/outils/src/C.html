@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BROSKIS · Home C · The fridge</title>
+<!--COMMUN-->
+<style>
+/* C · Le frigo : chaque victoire y colle un aimant ; le combat suivant attend dans un sac de courses. */
+#scene { background: #3A2A20; }
+.cuisine { position: absolute; inset: -12px; background: url(img/ciel-cuisine.webp) 30% 40% / cover; filter: blur(3px) brightness(0.74) saturate(0.9); }
+.cuisine-voile { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, transparent 30%, rgba(43,29,20,0.5)); }
+
+.comptoir { position: absolute; left: 520px; right: -10px; bottom: 0; height: 150px; }
+.comptoir .plateau { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(180deg, #D9A86C, #B98448);
+  border: 3px solid var(--encre); border-right: 0; border-radius: 6px 0 0 6px; box-shadow: 0 6px 0 rgba(43,29,20,0.5); }
+.comptoir .plateau::after { content: ""; position: absolute; inset: 4px 10px auto; height: 3px; border-radius: 2px; background: rgba(255,246,218,0.45); }
+.comptoir .meuble { position: absolute; left: 10px; right: 0; top: 22px; bottom: 0; background: #8E6A47; border-left: 3px solid var(--encre);
+  background-image: linear-gradient(90deg, transparent 49.6%, var(--encre) 49.6%, var(--encre) 50.4%, transparent 50.4%); }
+
+.frigo { position: absolute; left: 196px; width: 380px; top: 104px; bottom: -60px; }
+.caisse { position: absolute; inset: 0; border-radius: 46px 46px 10px 10px; background: #E9DDC2; border: 4px solid var(--encre);
+  box-shadow: 18px 10px 0 rgba(43,29,20,0.35), inset -22px 0 0 rgba(43,29,20,0.1), inset 14px 0 0 rgba(255,246,218,0.5); }
+.porte-haut { position: absolute; left: 12px; right: 12px; top: 12px; height: 80px; border-radius: 36px 36px 8px 8px; overflow: hidden;
+  background: linear-gradient(90deg, #F1E7D0, #E2D4B6); border: 3px solid var(--encre); }
+.porte-bas { position: absolute; left: 12px; right: 12px; top: 100px; bottom: 40px; border-radius: 8px;
+  background: linear-gradient(90deg, #F3E9D3 0, #EADDC1 70%, #DCCBA9 100%); border: 3px solid var(--encre); }
+.poignee { position: absolute; left: 26px; width: 14px; border-radius: 7px; background: linear-gradient(90deg, #8D9397, #E4E8EA 45%, #9BA1A5);
+  border: 3px solid var(--encre); box-shadow: 4px 4px 0 rgba(43,29,20,0.3); }
+.givre { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.95) 0 18%, transparent 42%),
+  radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.9) 0 14%, transparent 40%),
+  radial-gradient(ellipse at 85% 75%, rgba(255,255,255,0.85) 0 16%, transparent 44%),
+  radial-gradient(ellipse at 40% 85%, rgba(230,242,248,0.95) 0 20%, transparent 50%),
+  linear-gradient(180deg, rgba(214,234,244,0.75), rgba(238,246,250,0.85)); }
+.givre::after { content: ""; position: absolute; inset: 0; background:
+  repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,0.5) 22px 24px, transparent 24px 46px),
+  repeating-linear-gradient(35deg, transparent 0 30px, rgba(170,205,222,0.35) 30px 32px, transparent 32px 60px); }
+.stalactites { position: absolute; left: 22px; right: 22px; top: 89px; height: 22px; }
+.chaine { position: absolute; left: 0; right: 0; top: 34px; height: 14px; background:
+  repeating-linear-gradient(90deg, #7E8589 0 10px, var(--encre) 10px 12px, #B9BFC2 12px 22px, var(--encre) 22px 24px);
+  border-top: 3px solid var(--encre); border-bottom: 3px solid var(--encre); transform: rotate(-4deg); }
+.gel { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; }
+.gel svg { width: 54px; height: 54px; filter: drop-shadow(0 4px 0 rgba(43,29,20,0.45)); flex: none; }
+.gel .billet { white-space: nowrap; background: var(--vinyle); border: 3px solid var(--encre); border-radius: 10px; padding: 6px 10px 5px; box-shadow: 0 4px 0 rgba(43,29,20,0.4); transform: rotate(-2deg); }
+.gel .t { display: block; font-family: var(--titre); font-size: 20px; line-height: 1; }
+.gel .c { display: block; font-size: 14px; line-height: 1.1; margin-top: 2px; }
+.marque { position: absolute; left: 50px; bottom: 6px; font-family: var(--titre); font-size: 15px; color: #9AA0A4;
+  -webkit-text-stroke: 1px #5E6468; letter-spacing: 0.08em; transform: skew(-8deg); }
+
+.aimant { position: absolute; transform: translate(-50%, -50%); }
+.aimant img { filter: drop-shadow(0 4px 0 rgba(43,29,20,0.5)); }
+.aimant .etoiles { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 2px 4px 1px; background: var(--encre); border-radius: 10px; }
+.aimant .etoiles svg { width: 15px; height: 15px; }
+.trou-aimant { position: absolute; transform: translate(-50%, -50%); border: 3px dashed rgba(43,29,20,0.45); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--titre); font-size: 26px; color: rgba(43,29,20,0.4); }
+.ruban-chap { position: absolute; padding: 4px 10px 3px; background: rgba(240,233,220,0.85); border: 1px solid rgba(43,29,20,0.2);
+  font-size: 13px; line-height: 1; white-space: nowrap; box-shadow: 0 2px 0 rgba(43,29,20,0.2); }
+.ruban-chap b { font-family: var(--titre); font-weight: 400; font-size: 16px; margin-left: 4px; }
+.affiche .aff-t { font-size: 27px; }
+
+.sac { position: absolute; width: 116px; height: 122px; }
+.sac .corps { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: linear-gradient(90deg, #C99B63, #B98A55 60%, #A57745);
+  border: 3px solid var(--encre); border-radius: 4px 4px 8px 8px; clip-path: polygon(0 6%, 8% 0, 18% 7%, 30% 1%, 42% 7%, 55% 0, 68% 6%, 80% 0, 92% 6%, 100% 1%, 100% 100%, 0 100%); }
+.sac .pli { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 3px; background: rgba(43,29,20,0.25); }
+.sac .manche { position: absolute; left: 24px; top: -22px; width: 92px; transform: rotate(62deg); }
+.sac .etiq { position: absolute; left: 50%; top: 48px; transform: translateX(-50%) rotate(-3deg); background: var(--vinyle); border: 3px solid var(--encre);
+  border-radius: 8px; padding: 4px 8px 3px; text-align: center; white-space: nowrap; }
+.sac .etiq b { display: block; font-family: var(--titre); font-weight: 400; font-size: 21px; line-height: 1; }
+.sac .etiq small { display: block; font-size: 12px; line-height: 1.1; }
+.sac.ferme .corps { background: linear-gradient(90deg, #8E6B45, #7C5C3A); }
+.sac.ferme .etiq { background: rgba(240,233,220,0.6); }
+
+.jouer { right: 34px; width: 250px; height: 86px; bottom: 40px; }
+.coffres { position: absolute; left: 250px; top: 26px; display: flex; gap: 22px; align-items: flex-end; }
+.coffre.vide .carton-boite { border-color: rgba(240,233,220,0.75); }
+.coffre.vide .minuteur { background: rgba(240,233,220,0.9); }
+.prochaine { left: 30px; bottom: 30px; flex-direction: column; align-items: flex-start; gap: 6px; width: 152px; padding: 10px 10px 10px; background: #FBE7A0; border: 3px solid var(--encre); border-radius: 4px; box-shadow: 4px 6px 0 rgba(43,29,20,0.45); transform: rotate(-2deg); }
+.prochaine:hover { transform: rotate(-2deg) translateY(-2px); }
+.prochaine .trou { width: 66px; height: 66px; }
+.prochaine .trou img { width: 58px; }
+.crochet { position: absolute; left: 60px; width: 14px; height: 14px; border-radius: 50%; background: #9BA1A5; border: 3px solid var(--encre); }
+</style>
+</head>
+<body>
+<!--SYMBOLES-->
+<div id="scene">
+  <div class="cuisine"></div><div class="cuisine-voile"></div>
+
+  <div class="comptoir"><div class="plateau"></div><div class="meuble"></div></div>
+
+  <div class="frigo">
+    <div class="caisse"></div>
+    <!-- Freezer : le chapitre suivant, pris dans le givre -->
+    <div class="porte-haut"><div class="givre"></div>
+      <div class="chaine"></div>
+      <div class="gel"><svg><use href="#cadenas"/></svg><span class="billet"><span class="t">THE GALLEON</span><span class="c">Beat the boss to thaw</span></span></div>
+    </div>
+    <svg class="stalactites" viewBox="0 0 336 22" preserveAspectRatio="none"><path d="M0,0 L336,0 L330,4 L322,16 L316,4 L280,4 L272,20 L264,4 L210,4 L204,12 L198,4 L130,4 L122,22 L114,4 L70,4 L64,13 L58,4 L20,4 L14,18 L8,4 Z" fill="#EAF4F8" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div class="poignee" style="top:30px; height:44px"></div>
+
+    <div class="porte-bas">
+      <!-- Chapitre 1 bouclé : la rangée du haut -->
+      <span class="ruban-chap" style="left:46px; top:8px; transform:rotate(-2deg)">Ch. 1<b>SKY ISLANDS</b></span>
+      <div class="aimant" style="left:66px; top:52px; transform:translate(-50%,-50%) rotate(-8deg)"><img src="img/s-banane.png" alt="" style="width:40px"></div>
+      <div class="aimant" style="left:104px; top:56px; transform:translate(-50%,-50%) rotate(6deg)"><img src="img/s-mug.png" alt="" style="width:34px"></div>
+      <div class="aimant" style="left:140px; top:50px; transform:translate(-50%,-50%) rotate(-4deg)"><img src="img/s-casque.png" alt="" style="width:38px"></div>
+      <div class="aimant" style="left:176px; top:55px; transform:translate(-50%,-50%) rotate(9deg)"><img src="img/s-gourde.png" alt="" style="width:22px"></div>
+      <div class="aimant" style="left:210px; top:48px; transform:translate(-50%,-50%) rotate(-6deg)"><img src="img/s-livre.png" alt="" style="width:36px"></div>
+
+      <!-- Chapitre 2 en cours -->
+      <span class="ruban-chap" style="left:46px; top:80px; transform:rotate(1.5deg)">Ch. 2<b>THE KITCHEN</b></span>
+      <div class="aimant" style="left:82px; top:140px; transform:translate(-50%,-50%) rotate(-8deg)"><img src="img/s-canard.png" alt="" style="width:58px">
+        <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></span></div>
+      <div class="aimant" style="left:150px; top:138px; transform:translate(-50%,-50%) rotate(10deg)"><img src="img/s-baguette.png" alt="" style="width:50px">
+        <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile-vide"/></svg></span></div>
+      <div class="trou-aimant" style="left:208px; top:138px; width:52px; height:52px">3</div>
+    </div>
+    <div class="poignee" style="top:120px; height:120px"></div>
+
+    <button class="affiche" aria-label="Wanted: the Kitchen boss" style="left:250px; top:116px; transform:rotate(5deg) scale(0.92); transform-origin:50% 0">
+      <span class="aff-t">WANTED</span>
+      <span class="aff-p"><img class="silh" src="img/p-boss-corps.png" alt=""></span>
+      <span class="aff-n">? ? ?</span>
+      <span class="aff-r"><svg><use href="#capsule"/></svg>500</span>
+    </button>
+  </div>
+
+  <!-- Sur le comptoir : le combat 3 dans un sac, le 4 encore fermé -->
+  <div class="sac ferme" style="right:40px; bottom:150px; transform:scale(0.78); transform-origin:50% 100%">
+    <span class="corps"></span><span class="etiq"><b>4</b><small>? ? ?</small></span></div>
+  <div class="sac" style="right:150px; bottom:150px">
+    <img class="manche" src="img/s-poele-bouclier.png" alt="">
+    <span class="corps"></span><span class="pli"></span>
+    <span class="etiq"><b>FIGHT 3</b><small>Paint Can Crew</small></span></div>
+
+  <div class="coffres">
+    <button class="coffre" aria-label="Victory box, opens in 1 hour 42"><span class="carton-boite"></span><span class="minuteur">1h 42m</span></button>
+    <button class="coffre vide" aria-label="Empty box slot"><span class="carton-boite"></span><span class="minuteur">Empty</span></button>
+  </div>
+
+  <div class="bourse"><svg class="capsule"><use href="#capsule"/></svg><b>1,240</b></div>
+  <button class="reglages" aria-label="Settings"><svg><use href="#engrenage"/></svg></button>
+
+  <button class="prochaine" aria-label="Next weapon: Crimson Clincher, 2 more wins">
+    <span class="trou"><img src="img/s-agrafeuse.png" alt=""><svg class="cadenas"><use href="#cadenas"/></svg></span>
+    <span class="txt"><small>Next weapon</small><strong>Crimson<br>Clincher</strong>
+      <span class="jauge" style="width:120px"><i style="width:50%"></i></span><small>2 more wins</small></span>
+  </button>
+
+  <button class="jouer"><span class="mot contour" style="color:var(--alerte); -webkit-text-stroke:8px var(--encre)">PLAY</span><span class="sous">Open the bag · Fight 3</span></button>
+</div>
+<!--AJUSTE-->
+</body>
+</html>

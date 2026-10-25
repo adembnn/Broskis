@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD A1 · les armes sortent de la grappe</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+/* A1 · A, mais les armes quittent le pouce droit : trois cartes nommées au-dessus du joystick.
+   Sous le pouce droit il ne reste que quatre actions, chacune avec son libellé. */
+
+.tete { position: absolute; top: var(--bord); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.tete .qui { display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--u)); }
+.tete .portrait { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+.tete .vies { display: flex; gap: calc(3 * var(--u)); }
+.tete .vie { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+.chrono { font-size: calc(22 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--encre); color: var(--vinyle);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre); }
+
+.bulle { position: absolute; transform: translate(-50%, -100%); display: flex; align-items: flex-end; gap: calc(4 * var(--u));
+  padding: calc(2 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u)); border-radius: calc(10 * var(--u));
+  border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); }
+.bulle::after { content: ""; position: absolute; left: 50%; bottom: calc(-8 * var(--u)); width: calc(10 * var(--u)); height: calc(10 * var(--u));
+  background: inherit; border-right: var(--trait) solid var(--encre); border-bottom: var(--trait) solid var(--encre); transform: translateX(-50%) rotate(45deg); }
+.bulle.j1 { background: var(--p1); left: var(--x1); top: var(--y1); }
+.bulle.j2 { background: var(--p2); left: var(--x2); top: var(--y2); }
+.bulle .pct { font-size: calc(24 * var(--u)); color: var(--c, var(--vinyle)); }
+.bulle .pct small { font-size: .6em; }
+.bulle.j2 .pct { font-size: calc(20 * var(--u)); }
+:root { --x1: 378px; --y1: 204px; --x2: 484px; --y2: 116px; }
+@media (max-aspect-ratio: 2/1) { :root { --x1: 251px; --y1: 184px; --x2: 340px; --y2: 108px; } }
+
+/* Pouce droit : quatre actions seulement, chacune nommée */
+.grappe { position: absolute; right: var(--bord); bottom: var(--bord); width: 0; height: 0; }
+.grappe > * { position: absolute; }
+.btn.tir { --s: calc(92 * var(--u)); right: calc(6 * var(--u)); bottom: calc(6 * var(--u)); }
+.btn.tir .pile { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--u)); }
+.btn.tir svg { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.btn.tir .lib.dedans { font-size: calc(17 * var(--u)); }
+.btn.saut { --s: calc(66 * var(--u)); right: calc(113 * var(--u)); bottom: calc(19 * var(--u)); }
+.btn.parade { --s: calc(60 * var(--u)); right: calc(22 * var(--u)); bottom: calc(118 * var(--u)); }
+body.parade-imminente .btn.parade { transform: scale(1.35); }
+.btn.bro { --s: calc(62 * var(--u)); right: calc(104 * var(--u)); bottom: calc(96 * var(--u)); overflow: hidden; background: rgba(43,29,20,.55); }
+.btn.bro .plein { position: absolute; inset: 0; top: calc((1 - var(--b)) * 100%); background: var(--alerte); }
+.btn.bro .pile { position: relative; display: flex; flex-direction: column; align-items: center; }
+.btn.bro svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.btn.bro .lib.dedans { font-size: calc(16 * var(--u)); color: var(--vinyle); }
+body.parade-imminente .btn.bro { border-color: var(--alerte); box-shadow: 0 0 0 var(--trait) var(--encre), 0 0 0 calc(7 * var(--u)) var(--alerte), 0 0 0 calc(9.5 * var(--u)) var(--encre); }
+
+/* Les armes : trois cartes au-dessus du joystick, l'arme en main relevée et rouge */
+.armes { position: absolute; left: calc(var(--bord) + 4 * var(--u)); bottom: calc(var(--bord) + 140 * var(--u)); display: flex; gap: calc(9 * var(--u)); align-items: flex-end; }
+.carte { position: relative; width: calc(70 * var(--u)); height: calc(66 * var(--u)); border-radius: calc(12 * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); padding-top: calc(2 * var(--u)); }
+.carte .rond { position: relative; width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  background: var(--cat); border: calc(2 * var(--u)) solid var(--encre); }
+.carte .nom { font: 400 calc(10.5 * var(--u))/1 var(--titre); text-align: center; white-space: normal; letter-spacing: .02em; }
+.carte.choisie { background: var(--p1); transform: translateY(calc(-8 * var(--u))) rotate(-2deg); }
+.carte.choisie .nom { color: var(--vinyle); -webkit-text-stroke: calc(3 * var(--u)) var(--encre); paint-order: stroke fill; }
+.carte .recharge { z-index: 1; }
+
+.joy { left: calc(var(--bord) + 34 * var(--u)); bottom: calc(var(--bord) + 6 * var(--u)); }
+/* GO! remonte : les cartes occupent sa place d'origine */
+.go { left: calc(var(--bord) + 14 * var(--u)); top: calc(36 * var(--u)); transform: rotate(-7deg); }
+.perfect { left: calc(var(--x1) - 150 * var(--u)); top: calc(var(--y1) - 110 * var(--u)); transform: rotate(-6deg); }
+</style>
+</head>
+<body>
+<div class="scene"></div>
+<div class="hud">
+  <div class="tete" data-bloc="haut">
+    <div class="qui"><div class="portrait"><img src="assets/p1.png" alt="Knight"></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>
+    <div class="chrono titre">2:59</div>
+    <div class="qui bot"><div class="portrait bot"><img src="assets/p2.png" alt="Rogue"></div><div class="vies"><span class="vie"></span><span class="vie etat-debut"></span><span class="vie perdue etat-parade"></span></div></div>
+  </div>
+
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord><span class="pct contour etat-debut">0<small>%</small></span><span class="pct contour etat-parade" style="--c:#F6BA26">58<small>%</small></span></div>
+  <div class="bulle j2 titre" data-bloc="bulle bot" data-hors-bord><span class="pct contour etat-debut">0<small>%</small></span><span class="pct contour etat-parade" style="--c:#EA792A">112<small>%</small></span></div>
+
+  <div class="armes">
+    <div class="carte sk choisie tap" data-bloc="arme 1"><span class="rond" style="--cat:var(--cat-blaster)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg></span><span class="nom">BACKUP<br>BLASTER</span></div>
+    <div class="carte sk tap" data-bloc="arme 2"><span class="rond" style="--cat:var(--cat-grenade)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14" r="7"/><path d="M12 7V4m-2.5 0h5M9 6l-1.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="recharge" style="--cd:.4"></span></span><span class="nom">PARTY<br>POPPER</span></div>
+    <div class="carte sk tap" data-bloc="arme 3"><span class="rond" style="--cat:var(--cat-shield)"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 19.5 5.5v6c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10v-6z"/></svg></span><span class="nom">TRUSTY<br>LID</span></div>
+  </div>
+
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+
+  <div class="grappe">
+    <div class="btn tir trans tap" data-bloc="TIR"><span class="charge" style="--k:.62"></span>
+      <span class="pile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg><span class="lib dedans">FIRE</span></span></div>
+    <div class="btn saut trans" data-bloc="SAUT"><svg viewBox="0 0 24 24"><path d="M5 16l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lib">JUMP</span></div>
+    <div class="btn parade trans" data-bloc="PARADE"><svg viewBox="0 0 24 24"><path d="M9 3.5a10 10 0 0 0 0 17M14.5 7a6 6 0 0 0 0 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="lib">BLOCK</span></div>
+    <div class="btn bro trans" data-bloc="BRO" style="--b:.35"><span class="plein etat-debut"></span><span class="plein etat-parade" style="--b:1"></span>
+      <span class="pile"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#2B1D14" stroke-width="1.6" stroke-linejoin="round"><path d="M13.5 2 4.5 13.5h6.5L9.5 22l10-12.5H13z"/></svg><span class="lib dedans">BRO</span></span></div>
+  </div>
+
+  <div class="go transitoire etat-debut" data-bloc="GO">GO!</div>
+  <div class="perfect transitoire etat-parade" data-bloc="PERFECT">PERFECT!</div>
+</div>
+<script>if (location.hash === '#parade') document.body.classList.add('parade-imminente');</script>
+</body>
+</html>

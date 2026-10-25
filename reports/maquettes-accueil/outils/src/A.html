@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BROSKIS · Home A · The road</title>
+<!--COMMUN-->
+<style>
+/* A · La route : le chemin des niveaux couché en paysage, façon Trophy Road. */
+.decor { position: absolute; left: 0; right: 0; top: 0; bottom: 112px; overflow: hidden; background: #6E8F95; }
+.pan { position: absolute; top: 0; bottom: 0; background-size: cover; background-position: center 58%; }
+.pan.c1 { left: 0; width: 330px; background-image: url(img/ciel-cuisine.webp); background-position: 8% 60%;
+  filter: sepia(0.55) saturate(0.8) brightness(0.92); -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.pan.c2 { left: 250px; width: 560px; background-image: url(img/archipel.webp); background-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.pan.c3 { left: 720px; right: 0; background-image: url(img/galion.webp); background-position: 45% 50%;
+  filter: saturate(0.5) brightness(0.8); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%); }
+.decor::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(43,29,20,0.28), transparent 26%, transparent 62%, rgba(43,29,20,0.35)); }
+.sol { position: absolute; left: 0; right: 0; bottom: 0; height: 124px; background-color: var(--carton);
+  background-image: radial-gradient(circle, rgba(43,29,20,0.14) 1.6px, transparent 2px); background-size: 16px 16px; }
+.dechirure { position: absolute; left: 0; bottom: 104px; width: 915px; height: 26px; }
+
+.piste { position: absolute; left: 0; width: 915px; height: 216px; top: max(80px, calc(100% - 336px)); }
+.piste svg.route { position: absolute; inset: 0; overflow: visible; }
+.noeud { position: absolute; transform: translate(-50%, -50%); }
+.fait { width: 54px; height: 54px; border-radius: 50%; background: var(--vinyle); border: 3px solid var(--encre);
+  box-shadow: 0 5px 0 var(--encre); display: grid; place-items: center; }
+.fait .num { font-family: var(--titre); font-size: 26px; line-height: 1; margin-top: 2px; }
+.fait .ok { position: absolute; right: -7px; bottom: -5px; width: 24px; height: 24px; border-radius: 50%; background: var(--p1);
+  border: 2.5px solid var(--encre); display: grid; place-items: center; }
+.fait .ok svg { width: 15px; height: 15px; }
+.fait .etoiles { position: absolute; left: 50%; top: -27px; transform: translateX(-50%); }
+.fait .etoiles svg:nth-child(2) { transform: translateY(-5px); }
+.ici { width: 84px; height: 84px; border-radius: 50%; background: var(--p1); border: 4px solid var(--encre);
+  box-shadow: 0 0 0 6px var(--vinyle), 0 0 0 9px var(--encre), 0 9px 0 6px rgba(43,29,20,0.55); }
+.ici .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--titre); font-size: 34px;
+  color: var(--vinyle); -webkit-text-stroke: 5px var(--encre); paint-order: stroke fill; padding-top: 18px; }
+.heros { position: absolute; left: 50%; bottom: 40px; width: 78px; transform: translateX(-50%); filter: drop-shadow(0 4px 0 rgba(43,29,20,0.5)); }
+.ombre-heros { position: absolute; left: 50%; bottom: 30px; width: 60px; height: 14px; margin-left: -30px; border-radius: 50%; background: rgba(43,29,20,0.45); }
+.avenir { width: 54px; height: 54px; border-radius: 50%; background: rgba(240,233,220,0.55); border: 3px dashed var(--encre);
+  display: grid; place-items: center; }
+.avenir .num { font-family: var(--titre); font-size: 26px; opacity: 0.6; margin-top: 2px; }
+.rival { position: absolute; width: 50px; filter: brightness(0) drop-shadow(0 0 0 #000); opacity: 0.88; }
+.rival-q { position: absolute; font-family: var(--titre); font-size: 26px; color: var(--vinyle); -webkit-text-stroke: 5px var(--encre); paint-order: stroke fill; }
+.poteau { position: absolute; width: 10px; background: #7A5232; border: 2.5px solid var(--encre); border-radius: 2px; }
+.etiquette { position: absolute; padding: 5px 14px 4px; background: rgba(240,233,220,0.92); font-family: var(--titre); font-size: 18px;
+  line-height: 1; letter-spacing: 0.02em; box-shadow: 0 3px 0 rgba(43,29,20,0.35); clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 94%); }
+.etiquette small { font-family: var(--texte); font-weight: 800; font-size: 14px; opacity: 0.7; margin-right: 6px; }
+
+.brume { position: absolute; top: 0; left: 716px; width: 200px; height: 420px; overflow: visible; }
+.verrou { position: absolute; left: 762px; width: 130px; top: max(126px, calc(100% - 290px)); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.verrou svg { position: relative; z-index: 1; display: block; width: 46px; height: 46px; flex: none; filter: drop-shadow(0 4px 0 rgba(43,29,20,0.5)); }
+.verrou .t { font-family: var(--titre); font-size: 18px; line-height: 1; }
+.verrou .billet { background: var(--vinyle); border: 3px solid var(--encre); border-radius: 10px; padding: 7px 8px 6px; display: grid; gap: 4px; box-shadow: 0 4px 0 rgba(43,29,20,0.4); transform: rotate(2deg); margin-top: -14px; }
+.verrou .c { font-size: 13px; line-height: 1.15; }
+.voile-brume { position: absolute; left: 0; right: 0; top: 0; bottom: 112px; overflow: hidden; pointer-events: none; }
+.mats { position: absolute; right: 70px; top: calc(50% - 128px); width: 64px; opacity: 0.6; }
+
+.jouer { left: calc(430px - 132px); width: 264px; height: 86px; bottom: 40px; }
+.jouer::after { content: ""; position: absolute; left: 50%; top: -21px; margin-left: -14px; border: 14px solid transparent;
+  border-bottom-color: var(--encre); border-top: 0; }
+.prochaine { left: 24px; bottom: 26px; }
+.coffres { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 14px; }
+</style>
+</head>
+<body>
+<!--SYMBOLES-->
+<div id="scene">
+  <div class="decor"><div class="pan c1"></div><div class="pan c2"></div><div class="pan c3"></div></div>
+  <div class="sol"></div>
+  <svg class="dechirure" viewBox="0 0 915 26" preserveAspectRatio="none" id="dechirure"></svg>
+
+  <div class="piste" id="piste">
+    <svg class="route" viewBox="0 0 915 216" id="route"></svg>
+
+    <!-- Chapitre 1 bouclé : le boss affiché, attrapé -->
+    <div class="poteau" style="left:83px; top:118px; height:30px"></div>
+    <div class="affiche" style="left:36px; top:-6px; transform:rotate(-5deg) scale(0.78); transform-origin:50% 100%; pointer-events:none">
+      <span class="aff-t">WANTED</span>
+      <span class="aff-p"><img src="img/p-barbarian-corps.png" alt=""></span>
+      <span class="aff-n">CHEF GRIZZ</span>
+      <span class="aff-r"><svg><use href="#capsule"/></svg>300</span>
+      <span class="tampon">BUSTED</span>
+    </div>
+
+    <div class="noeud fait" style="left:185px; top:150px"><span class="num">1</span>
+      <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg></span>
+      <span class="ok"><svg><use href="#coche"/></svg></span></div>
+    <div class="noeud fait" style="left:295px; top:128px"><span class="num">2</span>
+      <span class="etoiles"><svg><use href="#etoile"/></svg><svg><use href="#etoile"/></svg><svg><use href="#etoile-vide"/></svg></span>
+      <span class="ok"><svg><use href="#coche"/></svg></span></div>
+
+    <div class="noeud ici" style="left:430px; top:148px">
+      <span class="num">3</span>
+    </div>
+    <div class="ombre-heros" style="left:430px; top:138px; bottom:auto"></div>
+    <img class="heros" src="img/p-knight-cheer.png" alt="" style="left:430px; top:40px; bottom:auto">
+
+    <div class="noeud avenir" style="left:552px; top:128px"><span class="num">4</span></div>
+    <img class="rival" src="img/p-skmage-corps.png" alt="" style="left:566px; top:58px; transform:rotate(4deg)">
+    <span class="rival-q" style="left:572px; top:40px">?</span>
+
+    <div class="poteau" style="left:657px; top:118px; height:34px"></div>
+    <button class="affiche" aria-label="Wanted: the Sky Islands boss" style="left:606px; top:-38px; transform:rotate(4deg)">
+      <span class="aff-t">WANTED</span>
+      <span class="aff-p"><img class="silh" src="img/p-boss-corps.png" alt=""></span>
+      <span class="aff-n">? ? ?</span>
+      <span class="aff-r"><svg><use href="#capsule"/></svg>500</span>
+    </button>
+  </div>
+
+  <div class="voile-brume"><svg class="brume" id="brume" viewBox="0 0 200 420" preserveAspectRatio="xMinYMin slice"></svg></div>
+  <div class="verrou">
+      <svg><use href="#cadenas"/></svg>
+      <span class="billet"><span class="t">THE GALLEON</span>
+      <span class="c">Beat the boss<br>to set sail</span></span>
+  </div>
+
+  <div class="etiquette" style="left:calc(430px - 112px); top:24px; transform:rotate(-1.5deg)"><small>Chapter 2</small>SKY ISLANDS</div>
+
+  <div class="bourse"><svg class="capsule"><use href="#capsule"/></svg><b>1,240</b></div>
+  <button class="reglages" aria-label="Settings"><svg><use href="#engrenage"/></svg></button>
+
+  <button class="prochaine" aria-label="Next weapon: Crimson Clincher, 2 more wins">
+    <span class="trou"><img src="img/s-agrafeuse.png" alt=""><svg class="cadenas"><use href="#cadenas"/></svg></span>
+    <span class="txt"><small>Next weapon</small><strong>Crimson Clincher</strong>
+      <span class="jauge"><i style="width:50%"></i></span><small>2 more wins</small></span>
+  </button>
+
+  <button class="jouer"><span class="mot contour" style="color:var(--alerte); -webkit-text-stroke:8px var(--encre)">PLAY</span><span class="sous">Fight 3 · Cloud Gang</span></button>
+
+  <div class="coffres">
+    <button class="coffre" aria-label="Victory box, opens in 1 hour 42"><span class="carton-boite"></span><span class="minuteur">1h 42m</span></button>
+    <button class="coffre vide" aria-label="Empty box slot"><span class="carton-boite"></span><span class="minuteur">Empty</span></button>
+  </div>
+</div>
+<!--AJUSTE-->
+<script>
+// Route lissée entre les étapes (Catmull-Rom), la partie gagnée scotchée en rouge.
+const pts = [[-30,146],[88,146],[185,150],[295,128],[430,148],[552,128],[657,146],[760,138],[960,144]];
+function chemin(p){let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`;}return d;}
+const tout=chemin(pts), fait=chemin(pts.slice(0,5));
+document.getElementById('route').innerHTML=`
+<path d="${tout}" fill="none" stroke="rgba(43,29,20,0.35)" stroke-width="40" stroke-linecap="round" transform="translate(0,7)"/>
+<path d="${tout}" fill="none" stroke="#2B1D14" stroke-width="38" stroke-linecap="round"/>
+<path d="${tout}" fill="none" stroke="#D8B27F" stroke-width="31" stroke-linecap="round"/>
+<path d="${tout}" fill="none" stroke="#BE9161" stroke-width="31" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.6"/>
+<path d="${tout}" fill="none" stroke="#2B1D14" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round" opacity="0.55"/>
+<path d="${fait}" fill="none" stroke="#2B1D14" stroke-width="17" stroke-linecap="round"/>
+<path d="${fait}" fill="none" stroke="#E0452B" stroke-width="11" stroke-linecap="round"/>
+<path d="${fait}" fill="none" stroke="#F5B4A4" stroke-width="2.5" stroke-linecap="round" transform="translate(0,-2.5)" opacity="0.8"/>`;
+// Bord de papier déchiré entre le décor et le carton.
+let t='M0,26 L0,12';for(let x=0;x<=915;x+=13){t+=` L${x},${8+((x*7919)%11)}`;}t+=' L915,26 Z';
+document.getElementById('dechirure').innerHTML=`<path d="${t}" fill="#F0E9DC"/><path d="${t.replace(/L0,12/,'L0,16')}" fill="#C49A6C" transform="translate(0,6)"/>`;
+// Banc de nuages cartoon : contour d'encre puis remplissage, sur le chapitre verrouillé.
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const c=[];
+for(let i=0;i<60;i++){const y=r()*420;c.push([62+r()*150, y, 20+r()*26]);}
+for(let i=0;i<20;i++)c.push([40+Math.sin(i*1.7)*12, i*22, 16+r()*12]);
+const ronds=(dx,dy,dr,f)=>c.map(([x,y,R])=>`<circle cx="${x+dx}" cy="${y+dy}" r="${R+dr}" fill="${f}"/>`).join('');
+document.getElementById('brume').innerHTML=ronds(0,0,3.5,'#2B1D14')+ronds(0,0,0,'#D9D3CA')+ronds(-3,-5,-6,'#EEE8DE')+ronds(-6,-9,-15,'#FBF6EC');
+</script>
+</body>
+</html>

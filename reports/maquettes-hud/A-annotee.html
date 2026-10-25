@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=915, initial-scale=1">
+<title>BROSKIS · HUD A annoté · planche de tutoriel</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+/* La maquette A telle quelle (iframe), et par-dessus des bulles de légende reliées par des flèches.
+   Coordonnées posées pour un écran de 915 x 412. */
+body { background: var(--encre); }
+iframe { position: fixed; left: 0; top: 0; width: 915px; height: 412px; border: 0; }
+.calque { position: fixed; left: 0; top: 0; width: 915px; height: 412px; pointer-events: none; }
+svg.fleches { position: absolute; inset: 0; width: 915px; height: 412px; overflow: visible; }
+.fleches .fond { fill: none; stroke: var(--encre); stroke-width: 5; stroke-linecap: round; }
+.fleches .trait { fill: none; stroke: var(--alerte); stroke-width: 2.4; stroke-linecap: round; }
+.fleches circle { fill: var(--alerte); stroke: var(--encre); stroke-width: 2; }
+
+.leg { position: absolute; padding: 5px 8px 6px; border-radius: 9px; background: var(--encre); color: var(--vinyle);
+  border: 2px solid var(--alerte); box-shadow: 0 3px 0 rgba(43,29,20,.6);
+  font: 800 9.5px/1.25 var(--texte); }
+.leg b { display: block; font: 400 11.5px/1.05 var(--titre); color: var(--alerte); letter-spacing: .02em; margin-bottom: 2px; }
+.leg.ligne { padding: 2px 8px 3px; white-space: nowrap; line-height: 1.1; }
+.leg.ligne b { display: inline; margin: 0 4px 0 0; }
+</style>
+</head>
+<body>
+<iframe id="jeu" title="Maquette A"></iframe>
+<div class="calque">
+  <svg class="fleches" viewBox="0 0 915 412">
+    <g class="etat-debut">
+      <path d="M680 222 L668 268"/><circle cx="668" cy="270" r="3.5"/>
+    </g>
+  </svg>
+
+  <!-- haut -->
+  <div class="leg" data-n="toi" style="left:206px; top:24px; width:150px"><b>TOI · KNIGHT</b>Tes vies : une pastille rouge par vie.</div>
+  <div class="leg" data-n="bot" style="left:560px; top:24px; width:156px"><b>LE BOT · ROGUE</b>
+    <span class="etat-debut">Ses vies, en bleu, même lecture.</span><span class="etat-parade">Pastille vide : il a perdu une vie.</span></div>
+  <div class="leg" data-n="chrono" style="left:560px; top:80px; width:156px"><b>CHRONO</b>Temps restant du round.</div>
+  <div class="leg" data-n="pct" style="left:560px; top:124px; width:156px"><b>% DE DÉGÂTS</b>Au-dessus de chaque perso. Plus il monte, plus un coup l'envoie loin.</div>
+
+  <!-- armes -->
+  <div class="leg" data-n="armes" style="left:520px; top:192px; width:136px"><b>TES 3 ARMES</b>Touche pour choisir. Rouge = en main. Part sombre = elle recharge.</div>
+  <div class="leg" data-n="nom" style="left:404px; top:354px; width:126px"><b>ARME EN MAIN</b>Son nom, ici.</div>
+
+  <div class="leg etat-parade" data-n="perfect" style="left:40px; top:150px; width:150px"><b>PERFECT!</b>Ta parade est tombée pile au moment du tir.</div>
+
+  <!-- joystick -->
+  <div class="leg" data-n="joy" style="left:202px; top:290px; width:132px"><b>JOYSTICK</b>Pose le pouce n'importe où à gauche, glisse pour courir.</div>
+
+  <!-- pouce droit -->
+  <div class="leg" data-n="bro" style="left:740px; top:24px; width:151px"><b>BRO</b>
+    <span class="etat-debut">Le super coup. Prêt quand la jauge jaune est pleine.</span><span class="etat-parade">Jauge pleine, cerclé de jaune : le super coup est prêt.</span></div>
+  <div class="leg" data-n="block" style="left:810px; top:96px; width:81px"><b>BLOCK</b>
+    <span class="etat-debut">Maintiens pour bloquer. Pile au tir : parade.</span><span class="etat-parade">Un tir arrive : il grossit. Appuie !</span></div>
+  <div class="leg ligne" data-n="jump-fire" style="left:556px; top:389px"><b>JUMP</b>2e appui = double saut&nbsp;&nbsp;&nbsp;<b>FIRE</b>maintiens pour charger, relâche</div>
+</div>
+<script>
+  if (location.hash === '#parade') document.body.classList.add('parade-imminente');
+  document.getElementById('jeu').src = 'A.html' + location.hash;
+  // Flèches : [départ, arrivée, contrôle facultatif, état]
+  const F = [
+    [[356, 50], [382, 68]],                       // toi -> vies
+    [[560, 44], [538, 42]],                       // bot
+    [[560, 96], [470, 66], [500, 100]],           // chrono
+    [[560, 140], [508, 102], [530, 120]],         // % bot
+    [[560, 160], [404, 186], [470, 170]],         // % toi
+    [[656, 200], [732, 188]],                     // arme 3
+    [[656, 236], [670, 240]],                     // arme 2
+    [[600, 256], [660, 294], [612, 286]],         // arme 1
+    [[530, 372], [541, 372]],                     // nom
+    [[202, 316], [183, 316]],                     // joystick
+    [[150, 150], [232, 132], [180, 128], 'etat-parade'],  // perfect
+    [[800, 72], [785, 248], [800, 200], 'etat-debut'],   // bro
+    [[800, 72], [776, 236], [806, 200], 'etat-parade'],  // bro (parade)
+    [[850, 160], [842, 210], null, 'etat-debut'],         // block
+    [[850, 142], [842, 176], null, 'etat-parade'],        // block (parade, il a grossi)
+    [[600, 390], [744, 386], [660, 380]],         // jump
+    [[760, 390], [838, 384], [800, 384]],         // fire
+  ];
+  const svg = document.querySelector('svg.fleches');
+  svg.innerHTML = F.map(([a, b, c, etat]) => {
+    const d = c ? `M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}` : `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+    return `<g class="${etat || ''}"><path class="fond" d="${d}"/><path class="trait" d="${d}"/><circle cx="${b[0]}" cy="${b[1]}" r="3.5"/></g>`;
+  }).join('');
+</script>
+</body>
+</html>
