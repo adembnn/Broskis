@@ -5,9 +5,9 @@ import { preloadMap, PRIO } from '../core/preload';
 import { clear, el, menuScreen } from './dom';
 import { kbd } from './keys';
 import { mapThumbSvg } from './mapThumbs';
-import { MAP_PRESETS } from './presets';
+import { ARENES } from '../gameplay/catalogue';
 
-function mapTile(preset: (typeof MAP_PRESETS)[number], index: number, onPick: () => void): HTMLDivElement {
+function mapTile(preset: (typeof ARENES)[number], index: number, onPick: () => void): HTMLDivElement {
   const tile = el('div', 'map-tile');
   tile.tabIndex = 0;
   tile.setAttribute('role', 'button');
@@ -42,9 +42,9 @@ export function runMapSelect(screenLayer: HTMLElement): Promise<MapId> {
   return new Promise((resolve) => {
     const onKey = (e: KeyboardEvent) => {
       const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code);
-      if (i >= 0 && MAP_PRESETS[i]) {
-        preloadMap(MAP_PRESETS[i].id, PRIO.chosen);
-        pick(MAP_PRESETS[i].id);
+      if (i >= 0 && ARENES[i]) {
+        preloadMap(ARENES[i].id, PRIO.chosen);
+        pick(ARENES[i].id);
       }
     };
     function pick(id: MapId) {
@@ -52,6 +52,6 @@ export function runMapSelect(screenLayer: HTMLElement): Promise<MapId> {
       resolve(id);
     }
     window.addEventListener('keydown', onKey);
-    MAP_PRESETS.forEach((preset, i) => grid.append(mapTile(preset, i, () => pick(preset.id))));
+    ARENES.forEach((preset, i) => grid.append(mapTile(preset, i, () => pick(preset.id))));
   });
 }

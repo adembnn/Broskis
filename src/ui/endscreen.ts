@@ -1,14 +1,11 @@
 // Écran de fin (lot LUX) : le gagnant en grand (portrait, nom, couleur de son coin), puis pour chacun le % final,
-// les éjections infligées et les dégâts, l'arme MVP avec son sticker, les nouveautés du Scandex (lot LW).
+// les éjections infligées et les dégâts, l'arme MVP avec son sticker.
 // Deux choix seulement : REMATCH (touche R) et MENU. L'enchaînement (relance, retour au titre) vit dans index.ts.
-import { IA_ACTIVE } from '../core/flags';
 import type { Ctx, PlayerId } from '../core/types';
 import { button, el, menuScreen } from './dom';
 import { kbd } from './keys';
 import type { MatchLog } from './matchLog';
 import { fighterPortrait } from './portraits';
-import { openScandexScreen } from './scandex/screen';
-import { getNewSinceMatchStart } from './scandex/store';
 import { weaponSticker } from './sticker2d';
 
 /** 'none' : un autre match a été lancé pendant l'affichage (hooks, labo) — rien à faire. */
@@ -89,24 +86,16 @@ export function showEndScreen(ctx: Ctx, screenLayer: HTMLElement, log: MatchLog,
       card.append(row);
     }
 
-    // Lot LW (Scandex) : les armes fraîchement scannées pendant ce match.
-    const newWeapons = IA_ACTIVE ? getNewSinceMatchStart() : [];
     const actions = el('div', 'screen-foot end-actions');
     const rematchBtn = button('', 'b-btn cta');
     rematchBtn.append(kbd('R'), document.createTextNode(' Rematch'));
     const menuBtn = button('Menu', 'b-btn');
     actions.append(rematchBtn, menuBtn);
-    if (newWeapons.length) {
-      const keys = new Set(newWeapons.map((w) => w.object.trim().toLowerCase()));
-      actions.append(
-        button(`Scandex (+${newWeapons.length} new)`, 'b-btn small', () => openScandexScreen(screenLayer, { highlightObjects: keys })),
-      );
-    }
     card.append(actions);
     screenLayer.replaceChildren(root);
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || screenLayer.querySelector('.scandex-card')) return;
+      if (e.repeat) return;
       if (e.key.toLowerCase() === 'r') finish('rematch');
     };
     const offStart = ctx.bus.on('match:start', () => finish('none'));

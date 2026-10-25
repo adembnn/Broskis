@@ -1,8 +1,9 @@
-// Caisse Snap en temps réel : toutes les 35 s de combat, son ombre est annoncée (`crate:warn`), elle tombe 3 s
-// plus tard (`crate:land`) ; le premier qui la touche (`crate:grab`) reçoit INSTANTANÉMENT une arme bonus
-// (objet déjà scanné ou du cache, via src/ia), qui remplace son arme choisie. Aucune pause.
-import type { Ctx, PlayerId, Vec3, Weapon } from '../core/types';
-import { scanObject } from '../ia';
+// Caisse bonus en temps réel : toutes les 35 s de combat, son ombre est annoncée (`crate:warn`), elle tombe 3 s
+// plus tard (`crate:land`) ; le premier qui la touche (`crate:grab`) reçoit INSTANTANÉMENT une arme du catalogue,
+// tirée au sort, qui remplace son arme choisie. Aucune pause.
+import { createRng } from '../core/rng';
+import type { Ctx, PlayerId, Vec3 } from '../core/types';
+import { tirerArme } from './catalogue';
 import { getCrateSpots } from '../scene/maps/api';
 import { getArena, groundYBelow } from './arena';
 import { inFight } from './phases';
@@ -30,19 +31,14 @@ function grab(ctx: Ctx, player: PlayerId): void {
   if (!crate || !crate.landed) return;
   ctx.state.crate = null;
   ctx.bus.emit('crate:grab', { player });
-  const rt = getRuntime();
-  const give = (weapon: Weapon) => {
-    if (!inFight(ctx)) return;
-    const ps = ctx.state.players[player];
-    const slot = ps.selected;
-    ps.weapons[slot] = { ...weapon, cooldown: 0 };
-    ps.cooldowns[slot] = 0;
-    ctx.bus.emit('weapon:pick', { player, index: slot });
-    ctx.bus.emit('weapon:ready', { player, index: slot });
-  };
-  if (rt.crateWeapon) { give(rt.crateWeapon); rt.crateWeapon = null; return; }
-  // Sans arme préparée : clé de cache locale, résolue sans réseau (quasi instantané).
-  scanObject(`crate:${player}:${crateCount}`, { player }).then(give).catch(() => {});
+  // Tirage à part (graine = partie + n° de caisse) : le hasard du combat (ctx.rng) n'est pas décalé.
+  const weapon = tirerArme(createRng(ctx.rng.seed * 31 + crateCount * 7919 + player));
+  const ps = ctx.state.players[player];
+  const slot = ps.selected;
+  ps.weapons[slot] = weapon;
+  ps.cooldowns[slot] = 0;
+  ctx.bus.emit('weapon:pick', { player, index: slot });
+  ctx.bus.emit('weapon:ready', { player, index: slot });
 }
 
 /** Système : minuterie de la caisse (temps de combat) et ramassage au contact. */
@@ -55,10 +51,7 @@ export function stepCrate(ctx: Ctx): void {
     const pos = pickCratePosition(ctx);
     ctx.state.crate = { pos, landsInTurns: 0, landed: false };
     ctx.bus.emit('crate:warn', { pos });
-    // Arme bonus préparée pendant l'annonce : le ramassage sera instantané.
-    rt.crateWeapon = null;
     const seq = rt.matchSeq;
-    scanObject(`crate:${crateCount}`, {}).then((w) => { if (getRuntime().matchSeq === seq) getRuntime().crateWeapon = w; }).catch(() => {});
     ctx.loop.later(RT.crateWarnS, () => {
       const c = ctx.state.crate;
       if (getRuntime().matchSeq !== seq || !c || c.landed) return;

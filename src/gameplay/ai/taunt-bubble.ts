@@ -1,4 +1,4 @@
-// Provocation du bot : bulle au-dessus de sa tête (texte de Gemini, posture en tête) + bark de voix de son rôle
+// Provocation du bot : bulle au-dessus de sa tête (texte fixe, posture en tête) + bark de voix de son rôle
 // (voix pré-générée, src/audio/barks.ts). Jamais `commentary:line` : ce n'est pas l'animateur (lot LVOX).
 import * as THREE from 'three';
 import { playBark } from '../../audio/barks';

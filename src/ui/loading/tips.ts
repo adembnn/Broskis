@@ -9,7 +9,7 @@ export const TIPS: readonly string[] = [
   'Block right before the hit lands: a <b>perfect parry</b> sends it straight back.',
   'Hold <b>fire</b> to charge: stronger and further.',
   'Grenades lob over walls. Blasters stop at the first wall.',
-  'Touch the <b>Snap Crate</b>: an instant bonus weapon!',
+  'Touch the <b>bonus crate</b>: an instant new weapon!',
   'Knocked off? <b>Double jump</b> back to the arena.',
   'Knock them off the arena: a ring-out beats any damage.',
   'A shield wall blocks the line of fire for 5 seconds.',

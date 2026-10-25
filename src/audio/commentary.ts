@@ -3,8 +3,8 @@
 // de src/audio/barks.ts, d'où deux voix d'animateur qui se chevauchaient). Il se contente maintenant de
 // relayer toute ligne reçue vers la file unique de barks.ts (`playAnnouncerRawLine`), qui décide seule de
 // la lecture, du cooldown et des priorités. En pratique plus aucun code du lot ne devrait émettre
-// `commentary:line` (src/ia/commentary.ts et src/gameplay/ai/taunt-bubble.ts appellent directement
-// barks.ts), ce relais reste en place par sécurité pour tout code hors périmètre qui l'émettrait encore.
+// `commentary:line` (screenReveal.ts et src/gameplay/ai/taunt-bubble.ts appellent directement barks.ts),
+// ce relais reste en place par sécurité pour tout code qui l'émettrait encore.
 import type { Bus } from '../core/bus';
 import { playAnnouncerRawLine } from './barks';
 

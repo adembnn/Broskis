@@ -81,7 +81,7 @@ export function portraitUrl(f: Pick<FighterDef, 'model' | 'glbUrl'>): Promise<st
 }
 
 /** Précharge les portraits (à l'écran-titre) : la grille de choix s'affiche ensuite sans attente. */
-export function preloadPortraits(fighters: Pick<FighterDef, 'model' | 'glbUrl'>[]): Promise<unknown> {
+export function preloadPortraits(fighters: readonly Pick<FighterDef, 'model' | 'glbUrl'>[]): Promise<unknown> {
   return Promise.all(fighters.map((f) => portraitUrl(f)));
 }
 

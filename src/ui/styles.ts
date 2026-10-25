@@ -7,8 +7,8 @@ export const CSS_TEXT = `
 .broskis-ui { position:fixed; inset:0; pointer-events:none; font:700 16px/1.3 var(--b-body); color:var(--b-encre); }
 .broskis-ui * { box-sizing:border-box; }
 /* Fix LSCAN-PERSO : sans cette règle, [hidden] perd contre .fighter-grid/.weapon-rack (display:grid, règle
-   auteur) car une règle auteur bat toujours l'agent utilisateur, même à spécificité égale. Bouton "Snap yourself"
-   et la grille de persos restaient visibles pendant la capture. */
+   auteur) car une règle auteur bat toujours l'agent utilisateur, même à spécificité égale. Les grilles
+   masquées restaient visibles. */
 .broskis-ui [hidden] { display:none !important; }
 .broskis-ui svg { display:block; }
 .num { font-variant-numeric:tabular-nums; font-weight:800; }
@@ -64,33 +64,6 @@ h3.b-title { font-size:20px; margin-bottom:6px; }
 .b-bar i { background:var(--b-alerte); transition:transform var(--b-t-snap) linear; z-index:1; }
 .b-bar s { background:var(--b-vinyle); transition:transform var(--b-t-vidange) linear var(--b-t-fantome); }
 
-/* ---------- Capture (webcam / import / glisser-déposer) ---------- */
-.capture { display:grid; gap:12px; margin-top:12px; }
-.capture-zone { position:relative; min-height:200px; display:grid; place-items:center; gap:8px; padding:14px; background:var(--b-carton); border:2px dashed var(--b-encre); border-radius:10px; }
-.capture-zone.drag-over { border-color:var(--b-alerte); }
-.capture-video, .snap-video { width:100%; max-width:420px; border-radius:6px; }
-.capture-hint { color:var(--b-encre); font-size:14px; text-align:center; margin:0; }
-.capture-row { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
-.capture-file-input { display:none; }
-.capture-error { color:var(--b-danger); font-size:13px; margin:0; }
-
-/* ---------- Forge ---------- */
-.forge { display:grid; justify-items:center; gap:10px; padding:20px; }
-.forge-svg { width:140px; height:110px; overflow:visible; }
-.forge-anvil { fill:var(--b-muted); }
-.forge-hammer { transform-box:fill-box; transform-origin:90% 10%; animation:forgeSwing 700ms ease-in-out infinite; }
-.forge-handle { fill:var(--b-carton); }
-.forge-head { fill:var(--b-encre); }
-@keyframes forgeSwing { 0%, 60%, 100% { transform:rotate(0deg); } 78% { transform:rotate(38deg); } }
-.forge-spark { fill:var(--b-alerte); opacity:0; }
-.forge-spark-0 { animation:forgeSpark 700ms ease-out infinite; }
-.forge-spark-1 { animation:forgeSpark 700ms ease-out infinite; animation-delay:35ms; }
-.forge-spark-2 { animation:forgeSpark 700ms ease-out infinite; animation-delay:70ms; }
-.forge-spark-3 { animation:forgeSpark 700ms ease-out infinite; animation-delay:14ms; }
-.forge-spark-4 { animation:forgeSpark 700ms ease-out infinite; animation-delay:56ms; }
-@keyframes forgeSpark { 0%, 75% { opacity:0; translate:0 0; } 82% { opacity:1; } 100% { opacity:0; translate:0 -16px; } }
-.forge-label { margin:0; font-family:var(--b-display); font-size:18px; }
-
 /* ---------- Carte d'arme Wacky Packages (règle 5) ---------- */
 .weapon-card { aspect-ratio:5/7; width:min(320px,72vw); perspective:1000px; background:none; border:none; box-shadow:none; }
 .weapon-card.reveal-size { width:var(--b-card-w); }
@@ -106,10 +79,6 @@ h3.b-title { font-size:20px; margin-bottom:6px; }
 .wc-number { font-family:var(--b-display); font-size:15px; -webkit-text-stroke:2px var(--b-encre); paint-order:stroke fill; }
 .wc-illustration { position:relative; height:44%; background-color:var(--owner-light); background-image:radial-gradient(var(--b-encre) 1.2px, transparent 1.6px); background-size:var(--b-dot) var(--b-dot); display:grid; place-items:center; border-bottom:var(--b-trait) solid var(--b-encre); overflow:hidden; }
 .wc-glyph { width:44%; color:var(--b-encre); opacity:.85; }
-.wc-photo-wrap { position:absolute; top:8%; right:8%; width:46%; transform:rotate(var(--b-photo-tilt)); }
-.wc-photo { display:block; width:100%; border:3px solid var(--b-vinyle); outline:2px solid var(--b-encre); filter:grayscale(1) contrast(1.12); box-shadow:0 4px 0 var(--b-encre); }
-.wc-staple { position:absolute; top:-4px; left:22%; width:12px; height:5px; background:var(--b-encre); border-radius:1px; transform:rotate(-8deg); }
-.wc-staple.b { left:auto; right:22%; transform:rotate(8deg); }
 .wc-band-name { font-family:var(--b-display); font-size:18px; padding:5px 10px; background:var(--owner); color:var(--b-vinyle); border-top:var(--b-trait) solid var(--b-encre); border-bottom:var(--b-trait) solid var(--b-encre); }
 .wc-front .weapon-object { margin:6px 10px 0; }
 .wc-physics { margin:2px 10px 0; font-size:11px; font-weight:800; color:var(--b-muted); }
@@ -121,7 +90,6 @@ h3.b-title { font-size:20px; margin-bottom:6px; }
 .wc-pip-dots .pip.filled { background:var(--owner); }
 .wc-stamp { align-self:center; margin:4px auto; padding:2px 12px; font-family:var(--b-display); font-size:15px; text-transform:uppercase; color:var(--b-danger);
   border:2px solid var(--b-danger); box-shadow:none; transform:rotate(var(--b-stamp-tilt)); background:none; }
-.wc-front .category-pills { margin:4px 0; padding:0 10px; }
 .wc-front .weapon-why { margin:2px 10px 8px; font-size:11px; flex:1; }
 
 /* ---------- Présentation ---------- */
@@ -187,7 +155,6 @@ h3.b-title { font-size:20px; margin-bottom:6px; }
 .bill-total { display:flex; justify-content:space-between; align-items:baseline; margin:10px 0 0; padding-top:8px; border-top:3px double var(--b-encre); font-family:var(--b-display); font-size:20px; }
 .report-best, .report-mvp, .report-cause { font-size:15px; }
 .report-actions { display:flex; justify-content:center; gap:14px; margin-top:6px; }
-.snap-countdown { display:block; font-size:48px; margin:6px 0; }
 
 @media (max-width:760px) {
   .report-layout { grid-template-columns:minmax(0,1fr); }
@@ -196,6 +163,6 @@ h3.b-title { font-size:20px; margin-bottom:6px; }
   .commentary-portrait { width:64px; height:64px; min-width:64px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .turn-banner, .center-banner, .floater, .weapon-card-inner, .forge-hammer { animation-duration:.01s; transition-duration:.01s; }
+  .turn-banner, .center-banner, .floater, .weapon-card-inner { animation-duration:.01s; transition-duration:.01s; }
 }
 `;

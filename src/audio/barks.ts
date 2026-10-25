@@ -4,23 +4,16 @@
 // tout est no-op tant qu'il n'est pas prêt (le jeu doit tourner même si la banque de voix est absente/vide —
 // voir tools/voices/LISEZMOI.md, "stratégie de secours").
 //
-// Lot LVOX (26/09 14h20, une seule voix) : ce fichier est devenu le SEUL lecteur de voix du jeu, pour
-// l'animateur ET les persos — avant, `src/audio/commentary.ts` (barks LBK) ET `src/ia/commentary.ts` (Gemini
-// + Gradium, lot LI) parlaient chacun de leur côté, d'où deux voix qui se chevauchaient sur chaque coup.
-// Désormais :
-//  - tout ce qui joue une réplique passe par `barkPlayer` (file unique, une seule lecture à la fois) ;
-//  - `src/audio/commentary.ts` ne lit plus aucun audio lui-même, il relaie `commentary:line` ici ;
-//  - `src/ia/commentary.ts` (répliques Gemini : pesée + révélation d'arme scannée en match) synthétise son
-//    audio (api/tts.ts, Gemini Fenrir) puis appelle `playAnnouncerCustomLine` ci-dessous, au lieu d'émettre
-//    lui-même un son ;
-//  - `src/gameplay/ai/taunt-bubble.ts` appelle `playBark` (voix de perso), plus `commentary:line`.
+// Ce fichier est le SEUL lecteur de voix du jeu, pour l'animateur ET les persos : tout ce qui joue une réplique
+// passe par `barkPlayer` (file unique, une seule lecture à la fois). `src/audio/commentary.ts` relaie
+// `commentary:line` ici ; `src/gameplay/ai/taunt-bubble.ts` appelle `playBark` (voix de perso).
+// Toutes les répliques sont enregistrées d'avance (manifeste) : rien n'est généré pendant le jeu.
 import type { Bus } from '../core/bus';
-import { IA_ACTIVE } from '../core/flags';
-import type { Category, Ctx, ModelId, PlayerId, Weapon } from '../core/types';
+import type { Category, Ctx, ModelId, PlayerId } from '../core/types';
 import type { AudioEngine } from './engine';
 import type { MusicDirector } from './music';
 
-/** Rôles de voix (voir plan/lots/LBK-banque-voix.md, tableau des voix Gemini). */
+/** Rôles de voix (voir plan/lots/LBK-banque-voix.md). */
 export type BarkRole = 'announcer' | 'barbarian' | 'knight' | 'mage' | 'rogue';
 
 /** Événements « combattant » (répliques à la première personne). */
@@ -29,11 +22,10 @@ export type FighterBarkEvent =
   | 'throw_effort' | 'jump_effort' | 'taunt_turn' | 'low_hp' | 'ringout_scream' | 'ko' | 'victory'
   | 'crate_grab' | 'new_weapon';
 
-/** Événements « animateur » (répliques de commentaire, ton stade). `weigh_in` et `weapon_reveal` sont les
- *  deux seuls moments propres à une arme, vocalisés par Gemini (src/ia/commentary.ts) plutôt que piochés
- *  dans le manifeste de barks pré-générés (décision d'Adem, plan/lots/LVOX-une-seule-voix.md, point 2). */
+/** Événements « animateur » (répliques de commentaire, ton stade). `weigh_in` : présentation d'une arme
+ *  (screenReveal.ts) ; sert aussi de rang aux lignes relayées depuis `commentary:line`. */
 export type AnnouncerBarkEvent =
-  | 'match_intro' | 'weigh_in' | 'weapon_reveal' | 'hit' | 'crit' | 'perfect' | 'feint' | 'ringout' | 'ko'
+  | 'match_intro' | 'weigh_in' | 'hit' | 'crit' | 'perfect' | 'feint' | 'ringout' | 'ko'
   | 'sudden_death' | 'crate_drop' | 'comeback' | 'victory';
 
 export type BarkEvent = FighterBarkEvent | AnnouncerBarkEvent;
@@ -81,7 +73,6 @@ const PRIORITY: Record<BarkEvent, number> = {
   // animateur
   match_intro: 96,
   weigh_in: 70,
-  weapon_reveal: 72,
   crit: 80,
   perfect: 65,
   feint: 28,
@@ -111,8 +102,7 @@ const MAX_QUEUE_DELAY_MS = 1800;
 const MAX_QUEUE_LEN = 6;
 
 /** Une entrée jouable : soit un fichier du manifeste (résolu en URL), soit une URL fournie directement
- *  (ligne Gemini synthétisée à la volée par src/ia/commentary.ts, voix clonée du lot LW2, ou relayée
- *  depuis `commentary:line`). */
+ *  (ligne relayée depuis `commentary:line`). */
 interface PlayableEntry { text: string; url: string }
 
 interface QueuedBark {
@@ -123,19 +113,6 @@ interface QueuedBark {
   entry: PlayableEntry;
   priority: number;
   enqueuedAt: number;
-}
-
-// ---------------------------------------------------------------------------
-// Lot LW2 (clonage de voix Gradium, en parallèle) : un joueur peut avoir sa propre banque de sons pour
-// certains BarkEvent (URLs déjà prêtes, Gradium voix clonée). `setVoiceOverride` est le point d'entrée
-// public ; l'intégration dans la lecture se fait dans `BarkPlayer.pickEntry` (voir plus bas : priorité à
-// la voix clonée du joueur concerné quand elle existe pour cet événement, sinon le manifeste habituel).
-// ---------------------------------------------------------------------------
-const voiceOverrides = new Map<PlayerId, Partial<Record<BarkEvent, string[]>>>();
-
-export function setVoiceOverride(player: PlayerId, bank: Partial<Record<BarkEvent, string[]>> | null): void {
-  if (bank) voiceOverrides.set(player, bank);
-  else voiceOverrides.delete(player);
 }
 
 // ---------------------------------------------------------------------------
@@ -157,7 +134,7 @@ function makeShaperCurve(amount: number): Float32Array<ArrayBuffer> {
 }
 
 function buildVoiceChain(ctx: AudioContext, destination: AudioNode, withEcho: boolean): VoiceChain {
-  // Combattants : voix Gradium telle quelle, juste un compresseur doux pour tenir le niveau
+  // Combattants : voix enregistrée telle quelle, juste un compresseur doux pour tenir le niveau
   // (retour d'Adem : l'effet stade est réservé à l'animateur).
   if (!withEcho) {
     const soft = ctx.createDynamicsCompressor();
@@ -248,7 +225,7 @@ class BarkPlayer {
       this.ready = true;
     } catch (err) {
       // Filet de sécurité (voir tools/voices/LISEZMOI.md) : pas de manifeste → aucun bark pré-généré joué,
-      // le jeu continue normalement (les lignes Gemini de weigh-in / révélation d'arme restent possibles).
+      // le jeu continue normalement.
       console.warn('[barks] manifeste introuvable, barks pré-générés désactivés :', err);
       this.ready = false;
     }
@@ -262,22 +239,7 @@ class BarkPlayer {
     if (!this.announcerChain) this.announcerChain = buildVoiceChain(ctx, dest, true);
   }
 
-  /** Voix clonée (lot LW2) prioritaire sur le manifeste habituel si le joueur concerné en a une pour cet
-   *  événement. Le sous-titre reprend le texte du manifeste standard quand il existe (même réplique, juste
-   *  une autre voix) ; à défaut il reste vide plutôt que d'inventer un texte. */
-  private overrideEntry(role: BarkRole, event: BarkEvent, player: PlayerId | undefined): PlayableEntry | null {
-    if (player === undefined) return null;
-    const list = voiceOverrides.get(player)?.[event];
-    if (!list || list.length === 0) return null;
-    const url = list[Math.floor(Math.random() * list.length)];
-    const fallbackText = this.manifest[role]?.[event]?.[0]?.text ?? '';
-    return { text: fallbackText, url };
-  }
-
-  private pickEntry(role: BarkRole, event: BarkEvent, player?: PlayerId): PlayableEntry | null {
-    const override = this.overrideEntry(role, event, player);
-    if (override) return override;
-
+  private pickEntry(role: BarkRole, event: BarkEvent): PlayableEntry | null {
     const list = this.manifest[role]?.[event];
     if (!list || list.length === 0) return null;
     if (list.length === 1) return { text: list[0].text, url: `${VOICES_BASE}${list[0].file}` };
@@ -315,24 +277,19 @@ class BarkPlayer {
   }
 
   /** Point d'entrée public : joue (ou met en file) un bark pré-généré (ou une voix clonée LW2) d'un rôle
-   *  pour un événement donné. `opts.player` sert à retrouver une éventuelle voix clonée (lot LW2) et à
-   *  renseigner `speaker` sur `voice:line`. */
+   *  pour un événement donné. `opts.player` sert à renseigner `speaker` sur `voice:line`. */
   play(role: BarkRole, event: BarkEvent, opts?: { isAnnouncer?: boolean; player?: PlayerId }): void {
-    // Une voix clonée (lot LW2) peut être prête avant le manifeste (ou sans lui) : on ne bloque donc que le
-    // chemin manifeste habituel dans pickEntry/overrideEntry, jamais `play()` dans son ensemble — sauf que
-    // sans manifeste ET sans override, il n'y a de toute façon rien à jouer (pickEntry renverra null).
-    if (!this.ready && voiceOverrides.size === 0) return;
+    if (!this.ready) return; // pas de manifeste : rien à jouer
     const isAnnouncer = opts?.isAnnouncer ?? role === 'announcer';
     if (this.shouldThrottle(isAnnouncer, event)) return;
-    const entry = this.pickEntry(role, event, opts?.player);
-    if (!entry) return; // pas de manifeste ET pas de voix clonée pour ce couple rôle/événement : silence.
+    const entry = this.pickEntry(role, event);
+    if (!entry) return; // aucune réplique pour ce couple rôle/événement : silence.
     const priority = PRIORITY[event] ?? 30;
     this.enqueue({ role, isAnnouncer, player: opts?.player, event, entry, priority, enqueuedAt: performance.now() });
   }
 
-  /** Ligne de l'animateur synthétisée ailleurs (Gemini TTS, src/ia/commentary.ts, ou relayée depuis
-   *  `commentary:line`) : pas de pioche dans le manifeste, le texte/audio est déjà prêt. `audioUrl` peut être
-   *  absent (TTS indisponible) : la ligne « joue » alors en silence, tenue à l'écran par le sous-titre. */
+  /** Ligne de l'animateur fournie de l'extérieur (relayée depuis `commentary:line`) : pas de pioche dans le
+   *  manifeste. `audioUrl` peut être absent : la ligne « joue » alors en silence, tenue à l'écran par le sous-titre. */
   playCustom(text: string, audioUrl: string | undefined, event: AnnouncerBarkEvent, priorityOverride?: number): void {
     if (!text) return;
     if (this.shouldThrottle(true, event)) return;
@@ -360,8 +317,7 @@ class BarkPlayer {
     const ctx = this.engine.ctx!;
     let p = this.bufferCache.get(url);
     if (!p) {
-      // fetch() marche aussi bien sur une URL /assets/... que sur un blob: (lignes Gemini synthétisées à la
-      // volée, ou voix clonée du lot LW2) : pas besoin d'un chemin séparé pour les Blob URLs.
+      // fetch() marche aussi bien sur une URL /assets/... que sur un blob:.
       p = fetch(url)
         .then((r) => r.arrayBuffer())
         .then((buf) => ctx.decodeAudioData(buf));
@@ -473,17 +429,14 @@ function playPair(ctx: Ctx, player: PlayerId, fighterEvent: FighterBarkEvent, an
 
 function installBusHandlers(bus: Bus, ctx: Ctx): () => void {
   const tauntTurnCounter = new Map<number, number>();
-  const lastHitWeapon = new Map<PlayerId, Weapon>();
 
   const offs = [
     bus.on('match:start', () => {
-      // Animateur seulement (pas de combattant identifié à cet instant). La pesée par arme (weigh_in,
-      // répliques Gemini) est programmée séparément par src/ia/commentary.ts (prepareCommentary).
+      // Animateur seulement (pas de combattant identifié à cet instant).
       barkPlayer.play('announcer', 'match_intro', { isAnnouncer: true });
     }),
 
-    bus.on('hit', ({ target, weapon, crit }) => {
-      lastHitWeapon.set(target, weapon);
+    bus.on('hit', ({ target, crit }) => {
       playPair(ctx, target, crit ? 'crit_taken' : 'hit_light', crit ? 'crit' : 'hit');
     }),
 
@@ -520,21 +473,7 @@ function installBusHandlers(bus: Bus, ctx: Ctx): () => void {
     }),
 
     bus.on('stock:lost', ({ player: p }) => {
-      const w = lastHitWeapon.get(p);
-      // IA désactivée : pas de réplique synthétisée, seulement les voix préenregistrées.
-      if (IA_ACTIVE && w && w.object) {
-        barkPlayer.play(roleFor(ctx, p), 'ko', { player: p });
-        import('../ia/tts-client').then(({ synthesizeLine }) => {
-          const text = `Knocked out by… a ${w.object}!`;
-          synthesizeLine(text).then(audioUrl => {
-            barkPlayer.playCustom(text, audioUrl, 'ko', 105);
-          }).catch(() => {
-            barkPlayer.play('announcer', 'ko', { isAnnouncer: true });
-          });
-        });
-      } else {
-        playPair(ctx, p, 'ko', 'ko');
-      }
+      playPair(ctx, p, 'ko', 'ko');
     }),
 
     bus.on('ko', () => {
@@ -549,11 +488,6 @@ function installBusHandlers(bus: Bus, ctx: Ctx): () => void {
       playPair(ctx, p, 'crate_grab', 'crate_drop');
     }),
 
-    bus.on('scan:result', ({ player: p }) => {
-      // La révélation par l'animateur (Gemini, weapon_reveal) est gérée par src/ia/commentary.ts
-      // (sayScanReveal) : ici on ne joue que la réaction du combattant.
-      barkPlayer.play(roleFor(ctx, p), 'new_weapon', { player: p });
-    }),
   ];
 
   return () => { for (const off of offs) off(); };
@@ -568,15 +502,15 @@ export function installBarks(ctx: Ctx, engine: AudioEngine, music: MusicDirector
   installBusHandlers(ctx.bus, ctx);
 }
 
-/** Pour src/gameplay/ai/taunt-bubble.ts (lot LX) : fait crier au perso IA un de ses barks pré-générés
- *  (le texte Gemini de la bulle reste affiché visuellement, seule la source du SON change — lot LVOX, point 5). */
+/** Pour src/gameplay/ai/taunt-bubble.ts (lot LX) : fait crier au bot un de ses barks pré-générés
+ *  (le texte de la bulle reste affiché, seule la source du SON est ici). */
 export function playBark(ctx: Ctx, player: PlayerId, event: FighterBarkEvent): void {
   if (!barkPlayer) return;
   barkPlayer.play(roleFor(ctx, player), event, { player });
 }
 
-/** Pour src/ia/commentary.ts (pesée par arme + révélation d'arme scannée en match) : une ligne Gemini déjà
- *  écrite et déjà vocalisée (api/tts.ts, Gemini Fenrir) rejoint la file unique de l'animateur. */
+/** Pour src/ui/screenReveal.ts : la réplique de présentation d'une arme (texte et voix enregistrée) rejoint la file
+ *  unique de l'animateur. */
 export function playAnnouncerCustomLine(text: string, audioUrl: string | undefined, event: AnnouncerBarkEvent): void {
   if (!barkPlayer) return;
   barkPlayer.playCustom(text, audioUrl, event);

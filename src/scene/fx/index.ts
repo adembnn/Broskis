@@ -1,5 +1,5 @@
 // Orchestre les effets (contrat LA §6) : particules par catégorie d'arme, onomatopée-sticker, flash + chiffres
-// de dégâts, onde de parade, mur-sticker posé (shield), avertissement/atterrissage de la caisse Snap, lumière
+// de dégâts, onde de parade, mur-sticker posé (shield), avertissement/atterrissage de la caisse bonus, lumière
 // de victoire (juice.victoire.lumiere). Écoute le bus ; ne lit/n'écrit aucune position de perso directement
 // (ça, c'est fighters/).
 import * as THREE from 'three';
@@ -33,7 +33,7 @@ export function installFx(ctx: Ctx): void {
   const impact = installImpactFx(scene);
   const onomato = installOnomato(ctx);
 
-  // Alerte caisse Snap : disque pulsant (ombre annoncée), ui.alerte. Un seul à la fois (une caisse en vol).
+  // Alerte caisse bonus : disque pulsant (ombre annoncée), ui.alerte. Un seul à la fois (une caisse en vol).
   const crateWarn = new THREE.Mesh(
     new THREE.CircleGeometry(1.1, 24),
     new THREE.MeshBasicMaterial({ color: ui.alerte, transparent: true, opacity: 0.55, depthWrite: false }),

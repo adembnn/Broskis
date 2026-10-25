@@ -33,7 +33,7 @@ export interface BotLevel {
   idlePerTenS: number;
   /** 0..1 : part de pas chassés dans le déplacement (Facile marche droit sur vous, donc se fait toucher). */
   strafe: number;
-  /** Posture de départ (Gemini la change ensuite). */
+  /** Posture de départ (postures.ts la change ensuite). */
   stance: Stance;
 }
 
@@ -59,7 +59,7 @@ export const IDEAL_RANGE: Record<Category, [number, number]> = {
   shield: [6, 12],
 };
 
-/** Effet de la posture choisie par Gemini sur le réflexe. */
+/** Effet de la posture choisie sur le réflexe. */
 export interface StanceMods {
   /** Décalage de la portée idéale (m). */
   rangeShift: number;

@@ -1,5 +1,5 @@
-// La physique RÉELLE de l'objet scanné se sent en jeu (demande d'Adem : « une chaise n'est pas une canette ») :
-// `Weapon.physics` (masse, taille, matière, rebond, fragile, liquide ; estimée par Gemini, bornée par le code)
+// La physique RÉELLE de l'objet se sent en jeu (demande d'Adem : « une chaise n'est pas une canette ») :
+// `Weapon.physics` (masse, taille, matière, rebond, fragile, liquide ; fixée par le catalogue)
 // → réglages de jeu PURS et BORNÉS. Lourd = lent, cloche plus basse et plus courte, gros dégâts et gros recul
 // (quantité de mouvement), longue recharge ; léger = rapide, peu de dégâts, recharge courte. Aucune arme
 // dominante : dégâts ÷ recharge reste dans une même bande, et un objet lourd reste esquivable (il est lent).

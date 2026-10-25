@@ -43,12 +43,6 @@ export interface EventMap {
   'crate:warn': { pos: Vec3 };
   'crate:land': { pos: Vec3 };
   'crate:grab': { player: PlayerId };
-  'scan:start': { player: PlayerId; source: 'webcam' | 'upload' | 'crate' | 'cache' };
-  'scan:result': { player: PlayerId; weapon: Weapon };
-  /** Étapes réelles d'un scan photo (lot LUX, génération « en direct ») : lecture Gemini, stats reçues, sticker prêt ou raté.
-   *  Lot LLOAD : 'partial' = champs de la réponse Gemini arrivés au fil de l'eau (flux), dans `preview` (objet reconnu,
-   *  nom, phrase, déjà nettoyés) ; `preview` porte aussi l'arme complète à 'stats' et 'sticker'. */
-  'scan:progress': { player: PlayerId; step: 'reading' | 'partial' | 'stats' | 'sticker' | 'sticker-failed'; weaponId?: string; preview?: Partial<Weapon> };
   /** Lot LE2E : portrait d'un perso photo arrivé APRÈS le délai d'écran (réseau lent) ; `look.faceUrl` est déjà posé sur
    *  le FighterDef. La scène pose la grosse tête en plein match, l'interface met le portrait à jour. */
   'fighter:portrait': { fighterId: string; faceUrl: string; backUrl?: string };
@@ -75,7 +69,7 @@ export interface EventMap {
   /** Lot LLOAD : le rideau de chargement s'ouvre sur une scène prête (map construite, shaders compilés). Bon moment pour « READY? ». */
   'transition:open': { mapId: MapId };
   /** Lot LVOX (une seule voix) : émis par src/audio/barks.ts quand une réplique démarre RÉELLEMENT (que ce
-   *  soit un bark pré-généré ou une ligne Gemini). Le sous-titre affiché doit toujours venir d'ici, jamais
+   *  soit un bark pré-généré ou une ligne relayée). Le sous-titre affiché doit toujours venir d'ici, jamais
    *  de `commentary:line` (qui ne garantit pas que la ligne est effectivement jouée à voix haute). */
   'voice:line': { text: string; speaker: 'announcer' | PlayerId };
   'camera:cue': { shot: 'turn-swing' | 'follow-projectile' | 'impact' | 'ko-orbit' | 'overview'; target?: PlayerId };

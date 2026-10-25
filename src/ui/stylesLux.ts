@@ -17,13 +17,8 @@ export const LUX_CSS = `
 .wsticker { position:relative; display:grid; place-items:center; width:100%; height:100%; min-height:0; }
 .wsticker-img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; user-select:none;
   filter:drop-shadow(0 3px 0 color-mix(in srgb, var(--b-encre) 55%, transparent)); }
-.wsticker.forged .wsticker-img { animation:forged 560ms var(--b-claque) both; }
-@keyframes forged { 0% { transform:scale(.35) rotate(-14deg); filter:brightness(2.6); } 100% { transform:none; } }
 .wsticker-label { max-width:100%; padding:4px 8px; font:400 15px/1.05 var(--b-display); text-transform:uppercase; text-align:center;
   background:var(--b-vinyle); border:2px solid var(--b-encre); border-radius:8px; transform:rotate(-4deg); overflow-wrap:anywhere; }
-.wsticker .forge { padding:0; gap:0; width:100%; height:100%; place-items:center; }
-.wsticker .forge-svg { width:72%; height:auto; max-height:100%; }
-.wsticker .forge-label { display:none; }
 
 /* ---------- Étiquette de catégorie : pictogramme + mot ---------- */
 .cat-tag { display:inline-flex; align-items:center; gap:5px; font:800 12px/1 var(--b-body); text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
@@ -63,10 +58,6 @@ export const LUX_CSS = `
 .rack-tile { display:grid; justify-items:center; align-content:start; gap:5px; padding:10px 8px 10px; text-align:center; }
 .rack-sticker { height:74px; }
 .rack-name { font:800 14px/1.1 var(--b-body); }
-.snap-tile { background:var(--b-alerte); }
-.snap-icon { width:70px; height:62px; color:var(--b-p2); }
-.snap-icon svg { width:100%; height:100%; }
-.snap-sub { font-size:12px; font-weight:800; }
 
 /* ---------- Présentation : la carte tient dans l'écran (720p compris) ---------- */
 .reveal-card { width:min(760px, 100%); padding-top:18px; padding-bottom:16px; }
@@ -81,7 +72,6 @@ export const LUX_CSS = `
 .wc-category { display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; }
 .wc-category svg { width:13px; height:13px; }
 .wc-illustration .wc-sticker { width:78%; height:84%; }
-.wc-photo-wrap { width:34%; top:6%; right:5%; }
 
 /* ---------- HUD scindé (temps réel) : une moitié par joueur, P1 à gauche, P2 à droite ---------- */
 .hud-root { position:absolute; inset:0; z-index:5; }
@@ -237,9 +227,6 @@ export const LUX_CSS = `
 .fighter-tile-name { font:400 clamp(17px, 2.5vh, 24px)/1.1 var(--b-display); }
 .fighter-tokens { position:absolute; top:-12px; right:-8px; display:flex; gap:4px; }
 .ptoken.small { min-width:44px; height:32px; font-size:20px; }
-.fighter-tile.snap-tile { background:var(--b-alerte); align-content:center; }
-.fighter-tile.snap-tile .snap-icon { width:96px; height:84px; }
-.fighter-side:not(:empty) { margin:0 0 16px; }
 .fighter-panels { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
 .fighter-panel { position:relative; display:flex; align-items:center; gap:14px; min-height:112px; padding:12px 16px; text-align:left;
   border:var(--b-trait) solid var(--b-encre); border-radius:var(--b-rayon); box-shadow:0 5px 0 var(--b-encre); cursor:pointer; }
@@ -254,18 +241,12 @@ export const LUX_CSS = `
 .fighter-panel-name { font:400 clamp(24px, 3.6vh, 36px)/1 var(--b-display); }
 .fighter-panel .fighter-quote { margin:0; font-size:15px; font-style:italic; }
 .fighter-panel-empty { flex:1; font:400 24px/1 var(--b-display); color:var(--b-muted); text-align:center; }
-.voice-btn { flex:none; }
-.voice-badge { flex:none; padding:4px 10px; font:800 13px var(--b-body); background:var(--b-alerte); border:2px solid var(--b-encre); border-radius:999px; }
 /* Le bouton prêt luit sans bouger : une cible qui grossit et rétrécit se rate au doigt. */
 .ready-bar.go { animation:readyGlow 900ms var(--b-sortie) infinite; }
 @keyframes readyGlow { 50% { box-shadow:0 0 0 6px var(--b-vinyle), 0 0 0 9px var(--b-encre), var(--b-sticker-shadow); } }
 @keyframes readyPulse { 50% { transform:scale(1.06); } }
 .fighter-confirm { display:grid; justify-items:center; gap:8px; }
 .fighter-confirm .portrait { width:150px; }
-.voice-clone-panel { display:grid; justify-items:center; gap:8px; padding:12px; }
-.voice-script { max-width:52ch; font:800 20px/1.3 var(--b-body); }
-.voice-ring { position:relative; width:90px; height:90px; border-radius:50%; overflow:hidden; border:var(--b-trait) solid var(--b-encre); background:var(--b-carton); }
-.voice-ring-fill { position:absolute; left:0; right:0; bottom:0; height:0; background:var(--b-p1); }
 
 /* ---------- Écran de fin : le gagnant en grand, puis chacun ---------- */
 .end-card { width:min(900px, 100%); }
@@ -354,7 +335,7 @@ export const LUX_CSS = `
 .floater.streak { color:var(--b-alerte); font-size:calc(var(--b-taille-degats) * .9); }
 
 /* ---------- Menus au doigt (lot sans IA) : tuile choisie visible, bouton de validation toujours à l'écran ---------- */
-.fighter-grid:not(:has(.snap-tile)) { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.fighter-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); }
 .fighter-tile.picked { background:var(--b-p1-clair); outline:4px solid var(--b-p1); outline-offset:3px; }
 .fighter-tile, .rack-tile, .map-tile, .arsenal-slot { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .b-btn { touch-action:manipulation; }
