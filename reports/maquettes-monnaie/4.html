@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BROSKIS · Monnaie 4 · BUTTONS</title>
+<style>
+@font-face { font-family: "Lilita One"; src: url(../maquettes-accueil/img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(../maquettes-accueil/img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --lumiere:#FFF6DA;
+  --p1:#E0452B; --p1f:#A32A17; --p1c:#F5B4A4; --p2:#2F7DE1; --titre:"Lilita One", sans-serif; --texte:"Nunito", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+body { position: relative; font-family: var(--texte); font-weight: 800; color: var(--encre); -webkit-font-smoothing: antialiased;
+  background-color: var(--carton); background-image: radial-gradient(circle, rgba(43,29,20,0.14) 1.6px, transparent 2px); background-size: 16px 16px; }
+.titre { font-family: var(--titre); font-weight: 400; }
+.contour { -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+.abs { position: absolute; }
+
+/* En-tête : nom, raison, probabilité. */
+.tete { position: absolute; left: 24px; right: 24px; top: 8px; height: 88px; display: flex; align-items: center; gap: 22px; }
+.nom { flex: none; font-size: 64px; line-height: 1.1; color: var(--vinyle); letter-spacing: 0.02em; display: flex; align-items: center; gap: 14px; }
+.nom .num { width: 46px; height: 46px; border-radius: 50%; background: var(--encre); color: var(--alerte); font-size: 28px;
+  display: grid; place-items: center; -webkit-text-stroke: 0; padding-top: 2px; }
+.nom svg { width: 58px; height: 58px; filter: drop-shadow(0 4px 0 rgba(43,29,20,0.45)); }
+.pourquoi { flex: 1; font-size: 15px; line-height: 1.28; }
+.pourquoi b { font-family: var(--titre); font-weight: 400; font-size: 18px; }
+.proba { flex: none; width: 250px; white-space: nowrap; padding: 6px 10px 7px; border: 3px solid var(--p1);
+  color: var(--p1f); border-radius: 8px; transform: rotate(-3deg); background: rgba(243,227,195,0.7);
+  display: flex; align-items: center; gap: 10px; }
+.proba .v { font-family: var(--titre); font-size: 42px; line-height: 1; }
+.proba .l { font-size: 12.5px; line-height: 1.15; white-space: normal; }
+
+/* Écrans 16:9 et étiquettes de scotch. */
+.ecran { width: 600px; height: 338px; top: 112px; border: 4px solid var(--encre); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 6px 0 rgba(43,29,20,0.55); background: #6E8F95; }
+.etiq { top: 100px; z-index: 5; padding: 4px 12px 3px; background: rgba(240,233,220,0.92); font-family: var(--titre); font-size: 17px;
+  box-shadow: 0 3px 0 rgba(43,29,20,0.35); clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 94%); transform: rotate(-2deg); }
+.accueil { left: 24px; }
+.accueil img { width: 100%; height: 100%; display: block; }
+
+/* Fin de combat. */
+.fin { left: 656px; }
+.fin .fond { position: absolute; inset: 0; background: url(../maquettes-accueil/img/archipel.webp) center 45% / cover; filter: saturate(0.75) brightness(0.62); }
+.fin .fond::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 55%, rgba(255,246,218,0.38), transparent 55%); }
+.fin .sol { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: var(--carton);
+  background-image: radial-gradient(circle, rgba(43,29,20,0.14) 1.2px, transparent 1.6px); background-size: 12px 12px; border-top: 3px solid var(--encre); }
+.fin .victoire { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 50px; line-height: 1; color: var(--alerte); transform: rotate(-3deg); }
+.fin .heros { position: absolute; left: 30px; bottom: 34px; height: 172px; filter: drop-shadow(0 4px 0 rgba(43,29,20,0.5)); }
+.fin .ko { position: absolute; left: 372px; top: 206px; width: 92px; transform: rotate(-82deg); filter: brightness(0.85) drop-shadow(0 3px 0 rgba(43,29,20,0.5)); }
+.fin .traits { position: absolute; inset: 0; width: 600px; height: 338px; stroke: var(--lumiere); stroke-width: 3.5; stroke-linecap: round; opacity: 0.9; }
+.fin .eclat { position: absolute; filter: drop-shadow(0 3px 0 rgba(43,29,20,0.5)); }
+.fin .gain { position: absolute; right: 26px; top: 76px; display: flex; align-items: center; gap: 6px; transform: rotate(-4deg); }
+.fin .gain svg { width: 74px; height: 74px; filter: drop-shadow(0 4px 0 rgba(43,29,20,0.5)); }
+.fin .gain b { font-family: var(--titre); font-weight: 400; font-size: 66px; line-height: 1; color: var(--vinyle); -webkit-text-stroke: 9px var(--encre); paint-order: stroke fill; }
+.fin .bourse-mini { position: absolute; left: 12px; top: 12px; height: 34px; display: flex; align-items: center; gap: 5px; padding: 0 12px 0 4px;
+  background: var(--encre); border-radius: 17px; color: var(--vinyle); box-shadow: 0 0 0 3px var(--alerte); }
+.fin .bourse-mini svg { width: 28px; height: 28px; }
+.fin .bourse-mini b { font-family: var(--titre); font-weight: 400; font-size: 19px; }
+.fin .arc { position: absolute; left: 0; top: 0; width: 600px; height: 338px; fill: none; stroke: var(--vinyle); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.fin .vol { position: absolute; left: 118px; top: 46px; width: 30px; height: 30px; transform: rotate(-20deg); filter: drop-shadow(0 3px 0 rgba(43,29,20,0.5)); }
+.fin .suite { position: absolute; right: 16px; bottom: 12px; padding: 8px 18px 6px; background: var(--alerte); border: 3px solid var(--encre); border-radius: 14px;
+  box-shadow: 0 5px 0 var(--encre); font-family: var(--titre); font-size: 22px; line-height: 1; }
+.fin .combat { position: absolute; left: 0; right: 0; top: 62px; text-align: center; font-size: 14px; color: var(--vinyle); text-shadow: 0 2px 0 var(--encre); }
+
+/* Tailles de l'icône. */
+.tailles { left: 24px; top: 470px; width: 420px; height: 226px; background: var(--papier); border: 3px solid var(--encre); border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(43,29,20,0.45); padding: 14px 18px; }
+.tailles .rang { display: flex; align-items: flex-end; gap: 26px; height: 112px; }
+.tailles figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.tailles figcaption { font-size: 12px; line-height: 1; opacity: 0.75; }
+.tailles .bas { display: flex; align-items: center; gap: 18px; margin-top: 16px; }
+.bourse { height: 62px; display: flex; align-items: center; gap: 10px; padding: 0 22px 0 8px; background: var(--encre); border-radius: 31px;
+  color: var(--vinyle); box-shadow: 0 5px 0 rgba(43,29,20,0.35); }
+.bourse svg { width: 48px; height: 48px; }
+.bourse b { font-family: var(--titre); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: 0.02em; }
+.tailles .note { font-size: 12px; line-height: 1.25; opacity: 0.75; width: 150px; }
+
+/* Fusion. */
+.fusion { left: 464px; top: 470px; width: 792px; height: 226px; background: var(--papier); border: 3px solid var(--encre); border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(43,29,20,0.45); }
+.carte { position: absolute; background: var(--vinyle); border: 3px solid var(--encre); border-radius: 14px; box-shadow: 0 4px 0 var(--encre);
+  display: grid; justify-items: center; align-content: start; }
+.carte img { width: 92%; margin-top: 8px; }
+.carte .n { font-family: var(--titre); font-size: 17px; line-height: 1; margin-top: 4px; }
+.carte .lv { position: absolute; left: -8px; top: -10px; padding: 3px 8px 2px; background: var(--encre); color: var(--vinyle); border-radius: 10px;
+  font-family: var(--titre); font-size: 15px; }
+.carte.c1 { left: 22px; top: 32px; width: 124px; height: 140px; transform: rotate(-4deg); }
+.carte.c2 { left: 176px; top: 32px; width: 124px; height: 140px; transform: rotate(3deg); }
+.signe { position: absolute; font-family: var(--titre); font-size: 44px; line-height: 1; color: var(--vinyle); -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+.carte.res { left: 360px; top: 18px; width: 170px; height: 188px; background: var(--lumiere); box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre), 0 9px 0 5px var(--encre); }
+.carte.res .lv { background: var(--p1); font-size: 18px; }
+.carte.res .stat { font-size: 13px; margin-top: 3px; }
+.fuser { position: absolute; left: 576px; top: 44px; width: 192px; height: 96px; background: var(--alerte); border: 4px solid var(--encre); border-radius: 20px;
+  box-shadow: 0 9px 0 var(--encre); display: grid; place-items: center; align-content: center; gap: 2px; }
+.fuser .mot { font-family: var(--titre); font-size: 34px; line-height: 0.95; color: var(--alerte); -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+.fuser .prix { display: flex; align-items: center; gap: 5px; font-family: var(--titre); font-size: 26px; line-height: 1; }
+.fuser .prix svg { width: 24px; height: 24px; }
+.solde { position: absolute; left: 576px; top: 160px; width: 192px; text-align: center; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+.solde svg { width: 18px; height: 18px; }
+
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="m" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#E0452B" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M7.4 25a13.6 13.6 0 0 0 25.2 0" fill="none" stroke="#A32A17" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="11.8" fill="none" stroke="#A32A17" stroke-width="2.2"/>
+      <path d="M15.6 15.6H24.4M15.6 24.4H24.4" stroke="#F3E3C3" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="15.6" cy="15.6" r="2.6" fill="#2B1D14"/><circle cx="24.4" cy="15.6" r="2.6" fill="#2B1D14"/>
+      <circle cx="15.6" cy="24.4" r="2.6" fill="#2B1D14"/><circle cx="24.4" cy="24.4" r="2.6" fill="#2B1D14"/>
+      <path d="M18.2 15.6H21.8M18.2 24.4H21.8" stroke="#F3E3C3" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M9.2 14.4a12 12 0 0 1 6.2 -6.2" fill="none" stroke="#F5B4A4" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="tete"><div class="nom titre contour"><span class="num titre">4</span><svg><use href="#m"/></svg>BUTTONS</div>
+<div class="pourquoi"><b>Les boutons de chemise qui sautent à chaque coup.</b><br>Le bouton qui saute de la chemise est le gag de bagarre cartoon par excellence. Rond, quatre trous, deux points de fil : lisible à toute taille et jamais pris pour une pièce.</div>
+<div class="proba"><span class="v">12 %</span><span class="l">de chances qu'une autre IA la propose</span></div></div>
+
+<span class="abs etiq" style="left:40px">Accueil · la route</span>
+<div class="abs ecran accueil"><img src="img/accueil-4.png" alt=""></div>
+
+<span class="abs etiq" style="left:672px">Fin de combat · gain figé</span>
+<div class="abs ecran fin">
+  <div class="fond"></div><div class="sol"></div>
+  <img class="heros" src="../maquettes-accueil/img/p-knight-cheer.png" alt="">
+  <img class="ko" src="../maquettes-accueil/img/p-skmage-corps.png" alt="">
+  
+  <svg class="traits" viewBox="0 0 600 338"><line x1="354.3740097772402" y1="211.74915123763444" x2="371.0776550292767" y2="226.06656145366574" /><line x1="384.6394283774276" y1="168.65363210801075" x2="392.0165710190137" y2="189.3798900058005" /><line x1="457.27259430264587" y1="209.22398590736614" x2="445.49066974476256" y2="227.80317463325906" /><line x1="515.2442973213793" y1="237.38576157527092" x2="494.2996689731035" y2="244.11796354435958" /><line x1="313.23507159904705" y1="252.24779744903972" x2="334.99945959768576" y2="255.45893666195363" /><line x1="547.8065532643226" y1="169.40637319609405" x2="530.3873436419261" y2="182.8440491905141" /><line x1="273.7764744876489" y1="193.96277189248045" x2="293.4039319670637" y2="203.90072504661453" /><line x1="478.8" y1="268" x2="456.8" y2="268" /><line x1="426.99552720699194" y1="230.2241530822436" x2="422.98956348298117" y2="251.8563571919017" /><line x1="360.57676342404903" y1="284.97806759312886" x2="381.73029027214716" y2="278.9342027793865" /></svg><svg class="eclat" style="left:314px;top:174px;width:44px;height:44px;transform:rotate(-18deg)"><use href="#m"/></svg><svg class="eclat" style="left:360px;top:132px;width:36px;height:36px;transform:rotate(16deg)"><use href="#m"/></svg><svg class="eclat" style="left:447px;top:161px;width:50px;height:50px;transform:rotate(28deg)"><use href="#m"/></svg><svg class="eclat" style="left:516px;top:216px;width:32px;height:32px;transform:rotate(-34deg)"><use href="#m"/></svg><svg class="eclat" style="left:284px;top:236px;width:28px;height:28px;transform:rotate(40deg)"><use href="#m"/></svg><svg class="eclat" style="left:546px;top:146px;width:28px;height:28px;transform:rotate(12deg)"><use href="#m"/></svg><svg class="eclat" style="left:250px;top:176px;width:24px;height:24px;transform:rotate(-14deg)"><use href="#m"/></svg><svg class="eclat" style="left:480px;top:256px;width:24px;height:24px;transform:rotate(60deg)"><use href="#m"/></svg><svg class="eclat" style="left:415px;top:199px;width:30px;height:30px;transform:rotate(-6deg)"><use href="#m"/></svg><svg class="eclat" style="left:340px;top:278px;width:20px;height:20px;transform:rotate(22deg)"><use href="#m"/></svg>
+  <svg class="arc" viewBox="0 0 600 338"><path d="M262 188 C210 120 190 70 150 62"/></svg>
+  <svg class="vol"><use href="#m"/></svg>
+  <div class="bourse-mini"><svg><use href="#m"/></svg><b>1,326</b></div>
+  <div class="victoire titre contour">K.O.!</div>
+  <div class="gain"><svg><use href="#m"/></svg><b>+86</b></div>
+  
+  <span class="combat">Fight 3 · Cloud Gang</span>
+  <span class="suite">NEXT</span>
+</div>
+
+<div class="abs tailles">
+  <div class="rang">
+    <figure><svg style="width:96px;height:96px"><use href="#m"/></svg><figcaption>gain · 96 px</figcaption></figure>
+    <figure><svg style="width:48px;height:48px"><use href="#m"/></svg><figcaption>compteur · 48</figcaption></figure>
+    <figure><svg style="width:24px;height:24px"><use href="#m"/></svg><figcaption>prix · 24</figcaption></figure>
+    <figure style="background:var(--encre);border-radius:8px;padding:8px 8px 6px"><svg style="width:24px;height:24px"><use href="#m"/></svg><figcaption style="color:var(--vinyle)">sur encre</figcaption></figure>
+  </div>
+  <div class="bas"><div class="bourse"><svg><use href="#m"/></svg><b>1,240</b></div><span class="note">Deux points de fil : une croix rouge se lirait « annuler ».</span></div>
+</div>
+
+<span class="abs etiq" style="left:480px;top:458px">Dépense · fusion de deux doublons</span>
+<div class="abs fusion">
+  <div class="carte c1"><span class="lv">Lv 1</span><img src="../maquettes-accueil/img/s-poele.png" alt=""><span class="n">Skillet</span></div>
+  <span class="signe" style="left:148px;top:78px">+</span>
+  <div class="carte c2"><span class="lv">Lv 1</span><img src="../maquettes-accueil/img/s-poele.png" alt=""><span class="n">Skillet</span></div>
+  <span class="signe" style="left:312px;top:78px">=</span>
+  <div class="carte res"><span class="lv">Lv 2</span><img src="../maquettes-accueil/img/s-poele.png" alt="" style="width:88%;margin-top:14px"><span class="n" style="font-size:20px">Skillet</span><span class="stat">Bonk +20 %</span></div>
+  <div class="fuser"><span class="mot">FUSE</span><span class="prix"><svg><use href="#m"/></svg>150</span></div>
+  <div class="solde">You have <svg><use href="#m"/></svg>1,240</div>
+</div>
+</body></html>
