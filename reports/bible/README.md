@@ -17,8 +17,8 @@ Sources : décisions dans `CLAUDE.md`, recherches `reports/R1` à `R12`.
 ## 2. L'univers (tout à réinventer)
 | # | Sujet | État | À trancher |
 |---|---|---|---|
-| 2.1 | Direction artistique | 🟡 | monde A ou B à trancher en Revue 1 (reports/cadrage/) |
-| 2.2 | Le monde et son histoire | 🟡 | monde A ou B à trancher en Revue 1 (reports/cadrage/) |
+| 2.1 | Direction artistique | 🟡 | Monde A (✅, fiche GitHub #2) ; la DA précise suit les fiches ton, héros et arènes |
+| 2.2 | Le monde et son histoire | ✅ | **A · Tuesday Night Territory** (fiche GitHub #2) : cadre et 5 règles du monde ; Nigel organise des soirées officielles **et des combats clandestins**, ring facultatif |
 | 2.3 | Le héros | ⬜ | Un ou plusieurs persos jouables, leur silhouette, leurs habillages |
 | 2.4 | Les bandes de bots | ⬜ | 3 archétypes au minimum (charge, tir, lourd), un look par chapitre |
 | 2.5 | Les boss | 🟡 | Entités dédiées avec leurs phases (✅). Leur casting et leur pouvoir unique (⬜). 2 pour le test |
