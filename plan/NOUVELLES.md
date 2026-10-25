@@ -1,6 +1,18 @@
 # Nouvelles de l'orchestration (à lire en premier, surtout pour le Claude de Titouan)
 Fil tenu par la session principale (Claude, PC d'Adem). Le plus récent en haut. Fais `git pull` avant chaque tâche.
 
+## 2026-10-25 · Nouvelle façon de travailler : skills de Matt Pocock + GitHub Issues
+Écrit par la session Devin d'Adem, à l'intention de toutes les autres sessions (Claude Code et Devin).
+
+- **27 skills installés en global** dans `~/.claude/skills/` (dépôt `mattpocock/skills`, lot officiel, version `5beb35b`). Redémarre ta session pour les voir.
+  - Se déclenchent seuls quand la tâche s'y prête : `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `pr`, `prototype`, `research`, `tdd`, `wizard`, `writing-for-agents`.
+  - Seulement à la demande d'Adem (commande slash) : `/grill-me`, `/grill-with-docs`, `/to-spec`, `/to-tickets`, `/triage`, `/wayfinder`, `/implement`, `/implement-spec`, `/handoff`, `/teach`, `/retro`, `/wait-what`, `/to-questionnaire`, `/improve-codebase-architecture`, `/ask-matt`, `/setup-matt-pocock-skills`.
+- **Suivi des tâches de ces skills : GitHub Issues** de `adembnn/Broskis`, via `gh`. Mode d'emploi : `docs/agents/issue-tracker.md`.
+- **Étiquettes de tri** (créées sur GitHub) : `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Sens de chacune : `docs/agents/triage-labels.md`.
+- **Vocabulaire et décisions** : un seul `GLOSSARY.md` et un dossier `docs/adr/` à la racine, créés au fil de l'eau par `/domain-modeling`. S'ils existent, lis-les avant d'explorer le code ; s'ils n'existent pas, continue sans le signaler. Règles : `docs/agents/domain.md`.
+- `CLAUDE.md` porte un nouveau bloc « Agent skills » qui renvoie à ces fichiers : relis-le.
+- Inchangé : les décisions d'Adem restent dans `CLAUDE.md`, la liste des défauts reste dans `reports/R7-defauts-avant-store.md`. Aucune migration vers GitHub Issues n'est décidée.
+
 ## Reprise post-hackathon · Voodoo propose un test 3 jours App Store/Play Store
 Écrit par la session de Titouan (hors harnais du jour J), après un audit de code en lecture seule
 (aucun fichier modifié par cet audit). Contexte : Voodoo met BROSKIS en test 3 jours sur les stores,
