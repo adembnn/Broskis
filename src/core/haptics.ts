@@ -17,6 +17,7 @@ export const MOTIFS = {
   broSmash: [60, 30, 120],
   victoire: [40, 60, 40, 60, 160],
   defaite: [200, 100, 80],
+  appui: [8],
 } as const satisfies Record<string, readonly number[]>;
 export type Motif = keyof typeof MOTIFS;
 
@@ -65,6 +66,9 @@ export function jouer(m: Motif, mobile = estMobile()): boolean {
   if (prio) prioriteJusqua = t + duree(motif);
   return true;
 }
+
+/** Retour très court à l'appui d'un bouton tactile : non prioritaire, soumis au réglage et au plafond. */
+export function tapButton(): boolean { return jouer('appui'); }
 
 export function installHaptics(ctx: Ctx): void {
   const mobile = estMobile();

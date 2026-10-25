@@ -5,6 +5,7 @@
 // pointer events suivis par pointerId, chaque commande capture son doigt.
 import type { Action } from '../../core/input';
 import { touchInput } from '../../core/input';
+import { tapButton } from '../../core/haptics';
 import type { Ctx } from '../../core/types';
 import { el } from '../dom';
 import { isTouchDevice } from './detect';
@@ -15,10 +16,6 @@ import { TOUCH_CSS } from './styles';
 /** Phases où les commandes sont actives ; ailleurs elles sont cachées et tout est relâché. */
 const ACTIVE = new Set(['countdown', 'fight']);
 const WEAPONS: Action[] = ['weapon1', 'weapon2', 'weapon3'];
-
-function vibrate(pattern: number | number[]): void {
-  try { navigator.vibrate?.(pattern); } catch { /* pas de vibreur */ }
-}
 
 function px(n: number): string { return `${n}px`; }
 
@@ -38,7 +35,7 @@ function bindHold(node: HTMLElement, action: Action, releasers: (() => void)[]):
     try { node.setPointerCapture(e.pointerId); } catch { /* pointeur déjà parti */ }
     node.classList.add('down');
     touchInput.action(action, true, e.timeStamp);
-    vibrate(L.vibrate.press);
+    tapButton(); // seule source de vibration : core/haptics.ts
   });
   const onUp = (e: PointerEvent) => { if (e.pointerId === finger) release(); };
   node.addEventListener('pointerup', onUp);
@@ -170,10 +167,9 @@ export function mountTouch(ctx: Ctx, hudRoot: HTMLElement): TouchControls | null
       window.clearTimeout(alertTimer);
       alertTimer = window.setTimeout(alertOff, Math.max(0, etaMs) + L.parryAlertTailMs);
     }),
-    ctx.bus.on('parry:result', ({ player, grade }) => {
-      if (player !== 0) return;
-      if (grade === 'perfect') vibrate(L.vibrate.perfect);
-      alertOff();
+    ctx.bus.on('parry:result', ({ player }) => {
+      // Le double motif du PERFECT est joué par core/haptics.ts sur ce même événement.
+      if (player === 0) alertOff();
     }),
     ctx.bus.on('hit', ({ target }) => { if (target === 0) alertOff(); }),
     ctx.bus.on('phase:change', ({ to }) => {
