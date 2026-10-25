@@ -23,6 +23,7 @@ const MODULES: [string, Install][] = [
   ['ia', installIa],
   ['audio', installAudio],
   ['ui', installUi],
+  ['haptics', (c) => import('./core/haptics').then((m) => m.installHaptics(c))], // R12 : vibrations sur téléphone
   ['preload', installPreload], // lot LLOAD : charge persos et maps pendant les menus
 ];
 
