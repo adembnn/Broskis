@@ -55,3 +55,6 @@ reports/boutons-hud/captures/
 reports/boutons-hud/captures-e/
 reports/boutons-hud/img/*.png
 reports/planches-monde/img/
+
+# Prototype #26 : captures generees
+prototypes/ciblage-bande/captures/

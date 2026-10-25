@@ -20,7 +20,8 @@
     "demo:chrome": "node tools/perf/chrome-nvidia.mjs",
     "e2e:photo": "node tools/e2e/photo-jouable.mjs",
     "e2e:attente": "node tools/e2e/film-attente.mjs",
-    "deploy:vercel": "npx vercel build --prod --yes && node tools/vercel-bundle.mjs && npx vercel deploy --prebuilt --prod --yes"
+    "deploy:vercel": "npx vercel build --prod --yes && node tools/vercel-bundle.mjs && npx vercel deploy --prebuilt --prod --yes",
+    "proto:ciblage": "vite --host --port 5192 --strictPort --open /prototypes/ciblage-bande/"
   },
   "devDependencies": {
     "@types/three": "^0.186.0",
