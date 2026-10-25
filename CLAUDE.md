@@ -21,6 +21,15 @@
   - arme suivante grisée et coffre à ouverture différée.
 
   Les bots **peuvent se blesser entre eux** (un tir renvoyé touche un autre bot). Un boss est **un type à part** (ses attaques, ses phases). La refonte N combattants (`reports/R11`) attend que la version soit figée.
+- 2026-10-25 · Réponses d'Adem à R12 :
+  - promesse photo **abandonnée** : un catalogue de 30 objets ;
+  - test Voodoo : **2 chapitres** (4 bandes + 1 boss chacun, soit 10 combats) ;
+  - **une nouvelle arène par chapitre** ;
+  - boss = entité dédiée, avec ses attaques et ses phases ;
+  - **une monnaie et la fusion des doublons** ;
+  - public déclaré **13 ans et plus**.
+
+  HUD de combat : la maquette A (Brawl Stars) lui plaît, mais le groupe de boutons du pouce droit n'est pas compris : à clarifier par une maquette annotée. Toute proposition de design se fait en **maquettes visuelles**, jamais en texte.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
