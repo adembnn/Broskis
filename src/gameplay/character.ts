@@ -4,7 +4,7 @@
 // Le recul (règles v2) est un vol cinématique intégré par launch.ts, qui passe aussi par `moveKinematic`.
 import type * as RAPIER from '@dimforge/rapier3d-compat';
 import type { Ctx, PlayerId, Vec3 } from '../core/types';
-import { groundYBelow, isFallingDebris, isGroundCollider } from './arena';
+import { downRay, groundYBelow, isGroundCollider, isListedFallingDebris, refreshFallingDebris } from './arena';
 import { isGroundReady } from './fallback-ground';
 import { getRuntime } from './runtime';
 import {
@@ -16,8 +16,8 @@ const CONTROLLER_OFFSET = 0.04;
 
 /** Lance un rayon vers le bas depuis `point` ; renvoie la distance jusqu'au premier obstacle, ou null. */
 export function raycastDown(ctx: Ctx, point: Vec3, maxDist: number, exclude?: RAPIER.Collider): number | null {
-  const { RAPIER: R, world } = ctx.physics;
-  const ray = new R.Ray({ x: point[0], y: point[1], z: point[2] }, { x: 0, y: -1, z: 0 });
+  const { world } = ctx.physics;
+  const ray = downRay(ctx, point[0], point[1], point[2]);
   const hit = world.castRay(ray, maxDist, true, undefined, undefined, exclude);
   return hit ? hit.timeOfImpact : null;
 }
@@ -104,35 +104,50 @@ function colliderTopY(c: RAPIER.Collider): number {
 
 /** Filtre du contrôleur : ignore l'adversaire en vol d'éjection et les plateformes traversables (`userData.oneWay`,
  * lot LMAP2) tant qu'on monte ou qu'on est sous leur dessus : on les traverse par-dessous, on s'y pose par-dessus. */
-function controllerFilter(ctx: Ctx, player: PlayerId, rising: boolean): (c: RAPIER.Collider) => boolean {
-  const feetY = ctx.state.players[player].pos[1];
-  return (c) => {
-    const data = c.parent()?.userData as { kind?: string; oneWay?: boolean; player?: PlayerId } | undefined;
-    if (data?.kind === 'player') {
-      const other = getRuntime().players[data.player === 0 ? 0 : 1];
-      return !other.launch && !getRuntime().players[player].launch && !other.dead;
-    }
-    if (!data?.oneWay) return !isFallingDebris(c);
-    if (rising || ctx.loop.time < getRuntime().players[player].dropUntil) return false; // on monte, ou on descend à travers
-    return feetY >= colliderTopY(c) - 0.15;
-  };
+// Paramètres du filtre en cours (un seul `computeColliderMovement` à la fois) : le filtre est créé une fois.
+let fCtx: Ctx | null = null;
+let fPlayer: PlayerId = 0;
+let fRising = false;
+let fFeetY = 0;
+function controllerFilterFn(c: RAPIER.Collider): boolean {
+  const ctx = fCtx!;
+  const player = fPlayer;
+  const data = c.parent()?.userData as { kind?: string; oneWay?: boolean; player?: PlayerId } | undefined;
+  if (data?.kind === 'player') {
+    const other = getRuntime().players[data.player === 0 ? 0 : 1];
+    return !other.launch && !getRuntime().players[player].launch && !other.dead;
+  }
+  // Liste relevée avant l'appel : lire le corps ici lèverait « recursive use » (voir arena.ts).
+  if (!data?.oneWay) return !isListedFallingDebris(c);
+  if (fRising || ctx.loop.time < getRuntime().players[player].dropUntil) return false; // on monte, ou on descend à travers
+  return fFeetY >= colliderTopY(c) - 0.15;
 }
+
+/** Filtre du contrôleur pour ce joueur et ce mouvement (relève d'abord les débris qui tombent). */
+function controllerFilter(ctx: Ctx, player: PlayerId, rising: boolean): (c: RAPIER.Collider) => boolean {
+  refreshFallingDebris(ctx);
+  fCtx = ctx; fPlayer = player; fRising = rising;
+  fFeetY = ctx.state.players[player].pos[1];
+  return controllerFilterFn;
+}
+
+const _delta = { x: 0, y: 0, z: 0 };
+const _next = { x: 0, y: 0, z: 0 };
 
 /** Déplacement cinématique avec collisions (glisse sur les murs) ; renvoie le déplacement réel et le contact au sol. */
 export function moveKinematic(ctx: Ctx, player: PlayerId, delta: Vec3, rising: boolean): { moved: Vec3; grounded: boolean } {
   const rt = getRuntime().players[player];
   const cur = ctx.state.players[player].pos;
   if (!rt.body || !rt.controller || !rt.collider) return { moved: [0, 0, 0], grounded: rt.grounded };
-  rt.controller.computeColliderMovement(rt.collider, { x: delta[0], y: delta[1], z: delta[2] }, undefined, undefined,
-    controllerFilter(ctx, player, rising));
+  _delta.x = delta[0]; _delta.y = delta[1]; _delta.z = delta[2];
+  rt.controller.computeColliderMovement(rt.collider, _delta, undefined, undefined, controllerFilter(ctx, player, rising));
   const m = rt.controller.computedMovement();
   const grounded = rt.controller.computedGrounded();
   // Base = state.pos (pas rt.body.translation(), qui ne bouge qu'au world.step() suivant) : ainsi plusieurs
   // mouvements (horizontal, vertical, éjection) peuvent s'accumuler dans la même frame.
-  const base = centerFromFeet(cur);
-  const next = { x: base.x + m.x, y: base.y + m.y, z: base.z + m.z };
-  rt.body.setNextKinematicTranslation(next);
-  ctx.state.players[player].pos = [next.x, next.y - HEIGHT_OFFSET, next.z];
+  _next.x = cur[0] + m.x; _next.y = cur[1] + HEIGHT_OFFSET + m.y; _next.z = cur[2] + m.z;
+  rt.body.setNextKinematicTranslation(_next);
+  ctx.state.players[player].pos = [_next.x, _next.y - HEIGHT_OFFSET, _next.z];
   return { moved: [m.x, m.y, m.z], grounded };
 }
 
@@ -211,11 +226,14 @@ export function stepVerticalMotion(ctx: Ctx, player: PlayerId, dt: number): void
 
 /** Sol solide (hors plateformes traversables, lues par leur boîte) sous (x, z), du point `fromY` sur `len` m.
  * null si rien, ou si le rayon part DANS un solide (perso collé à un mur : on ne l'escalade pas). */
+function isSolidGround(c: RAPIER.Collider): boolean {
+  return isGroundCollider(c) && !(c.parent()?.userData as { oneWay?: boolean } | undefined)?.oneWay;
+}
+
 function solidGroundY(ctx: Ctx, x: number, fromY: number, z: number, len: number): number | null {
-  const { RAPIER: R, world } = ctx.physics;
-  const ray = new R.Ray({ x, y: fromY, z }, { x: 0, y: -1, z: 0 });
-  const hit = world.castRay(ray, len, true, undefined, undefined, undefined, undefined,
-    (c) => isGroundCollider(c) && !(c.parent()?.userData as { oneWay?: boolean } | undefined)?.oneWay);
+  const { world } = ctx.physics;
+  const ray = downRay(ctx, x, fromY, z);
+  const hit = world.castRay(ray, len, true, undefined, undefined, undefined, undefined, isSolidGround);
   if (!hit || hit.timeOfImpact < 1e-4) return null;
   return fromY - hit.timeOfImpact;
 }
@@ -235,6 +253,8 @@ function oneWayTopY(ctx: Ctx, x: number, z: number, lo: number, hi: number, marg
 /** Perso posé : cherche le sol au centre, de GROUND_PROBE_UP au-dessus des pieds à GROUND_SNAP_DOWN dessous, et y
  * pose les pieds ; sinon, appui sur un rebord (4 rayons dans l'emprise de la capsule) sans bouger. Faux = plus
  * d'appui : le perso tombe. */
+const EDGE_OFFSETS = [[GROUND_EDGE_R, 0], [-GROUND_EDGE_R, 0], [0, GROUND_EDGE_R], [0, -GROUND_EDGE_R]] as const;
+
 function followGround(ctx: Ctx, player: PlayerId): boolean {
   const [x, y, z] = ctx.state.players[player].pos;
   let g = solidGroundY(ctx, x, y + GROUND_PROBE_UP, z, GROUND_PROBE_UP + GROUND_SNAP_DOWN);
@@ -245,7 +265,7 @@ function followGround(ctx: Ctx, player: PlayerId): boolean {
     return true;
   }
   const r = GROUND_EDGE_R;
-  for (const [ox, oz] of [[r, 0], [-r, 0], [0, r], [0, -r]] as const) {
+  for (const [ox, oz] of EDGE_OFFSETS) {
     if (solidGroundY(ctx, x + ox, y + 0.1, z + oz, 0.1 + GROUND_EDGE_DOWN) != null) return true;
   }
   return oneWayTopY(ctx, x, z, y - GROUND_EDGE_DOWN, y + 0.15, r) != null;

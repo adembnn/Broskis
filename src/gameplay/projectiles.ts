@@ -109,13 +109,14 @@ function end(ctx: Ctx, p: Projectile, reason: 'hit' | 'world' | 'parried' | 'exp
 /** Distance du segment [a, b] à l'axe vertical de la capsule d'un perso ; renvoie le paramètre t le plus proche. */
 function segmentToCapsule(a: Vec3, b: Vec3, feet: Vec3): { dist: number; t: number } {
   const y0 = feet[1] + CHARACTER_RADIUS, y1 = feet[1] + CHARACTER_RADIUS + 2 * CHARACTER_HALF_HEIGHT;
-  let best = { dist: Infinity, t: 0 };
+  const best = _capsule; // réutilisé : lu aussitôt par l'appelant
+  best.dist = Infinity; best.t = 0;
   for (let k = 0; k <= 8; k++) {
     const t = k / 8;
     const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t;
     const cy = Math.max(y0, Math.min(y1, y));
     const d = Math.hypot(x - feet[0], y - cy, z - feet[2]);
-    if (d < best.dist) best = { dist: d, t };
+    if (d < best.dist) { best.dist = d; best.t = t; }
   }
   return best;
 }
@@ -168,17 +169,31 @@ function hitPlayer(ctx: Ctx, p: Projectile, target: PlayerId, at: Vec3): 'hit' |
   return 'hit';
 }
 
+// Vecteurs de travail réutilisés à chaque image (aucune allocation dans la boucle de vol).
+const _a: Vec3 = [0, 0, 0];
+const _b: Vec3 = [0, 0, 0];
+const _seg: Vec3 = [0, 0, 0];
+const _normal: Vec3 = [0, 1, 0];
+const _capsule = { dist: Infinity, t: 0 };
+const _batch: Projectile[] = [];
+let _ray: RAPIER.Ray | null = null;
+function isProjectileObstacle(c: RAPIER.Collider): boolean { return isGroundCollider(c); }
+
 /** Système : fait voler tous les projectiles (temps de jeu : le ralenti les ralentit). */
 export function stepProjectiles(ctx: Ctx, dt: number): void {
   if (!inFight(ctx)) { for (const p of [...live]) end(ctx, p, 'expired'); return; }
-  if (dt <= 0) return;
+  if (dt <= 0 || live.length === 0) return;
   const { RAPIER: R, world } = ctx.physics;
-  for (const p of [...live]) {
+  // Copie de la liste (un renvoi en ajoute un, une fin en retire), dans un tableau réutilisé.
+  _batch.length = 0;
+  for (const p of live) _batch.push(p);
+  for (const p of _batch) {
     const target = otherPlayer(p.owner);
     const tpos = ctx.state.players[target].pos;
-    const a: Vec3 = [p.pos[0], p.pos[1], p.pos[2]];
-    p.vel = [p.vel[0], p.vel[1] - p.gravity * dt, p.vel[2]];
-    const b: Vec3 = [a[0] + p.vel[0] * dt, a[1] + p.vel[1] * dt, a[2] + p.vel[2] * dt];
+    const a = _a, b = _b;
+    a[0] = p.pos[0]; a[1] = p.pos[1]; a[2] = p.pos[2];
+    p.vel[1] -= p.gravity * dt;
+    b[0] = a[0] + p.vel[0] * dt; b[1] = a[1] + p.vel[1] * dt; b[2] = a[2] + p.vel[2] * dt;
     p.age += dt;
     // Repère de parade : une seule fois, ~400 ms avant l'impact prévu sur la cible.
     if (!p.incomingSent) {
@@ -189,14 +204,18 @@ export function stepProjectiles(ctx: Ctx, dt: number): void {
       }
     }
     // Décor (sol, murs, boucliers) le long du segment.
-    const seg: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const seg = _seg;
+    seg[0] = b[0] - a[0]; seg[1] = b[1] - a[1]; seg[2] = b[2] - a[2];
     const len = Math.hypot(seg[0], seg[1], seg[2]);
     let worldT = Infinity;
-    let normal: Vec3 = [0, 1, 0];
+    const normal = _normal;
+    normal[0] = 0; normal[1] = 1; normal[2] = 0;
     if (len > 1e-5) {
-      const ray = new R.Ray({ x: a[0], y: a[1], z: a[2] }, { x: seg[0] / len, y: seg[1] / len, z: seg[2] / len });
-      const hit = world.castRayAndGetNormal(ray, len, true, undefined, undefined, undefined, undefined, (c: RAPIER.Collider) => isGroundCollider(c));
-      if (hit) { worldT = hit.timeOfImpact / len; normal = [hit.normal.x, hit.normal.y, hit.normal.z]; }
+      const ray = _ray ??= new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+      ray.origin.x = a[0]; ray.origin.y = a[1]; ray.origin.z = a[2];
+      ray.dir.x = seg[0] / len; ray.dir.y = seg[1] / len; ray.dir.z = seg[2] / len;
+      const hit = world.castRayAndGetNormal(ray, len, true, undefined, undefined, undefined, undefined, isProjectileObstacle);
+      if (hit) { worldT = hit.timeOfImpact / len; normal[0] = hit.normal.x; normal[1] = hit.normal.y; normal[2] = hit.normal.z; }
     }
     // Perso visé (capsule), s'il est touchable.
     let playerT = Infinity;
@@ -204,6 +223,7 @@ export function stepProjectiles(ctx: Ctx, dt: number): void {
       const c = segmentToCapsule(a, b, tpos);
       if (c.dist <= CHARACTER_RADIUS + p.radius) playerT = c.t;
     }
+    // Les impacts gardent un tableau neuf (p.pos part dans les effets et les événements) ; le vol libre le réutilise.
     if (playerT < Infinity && playerT <= worldT) {
       p.pos = [a[0] + seg[0] * playerT, a[1] + seg[1] * playerT, a[2] + seg[2] * playerT];
       const how = hitPlayer(ctx, p, target, p.pos);
@@ -228,7 +248,8 @@ export function stepProjectiles(ctx: Ctx, dt: number): void {
       end(ctx, p, 'world');
       continue;
     }
-    p.pos = b;
+    p.pos[0] = b[0]; p.pos[1] = b[1]; p.pos[2] = b[2];
     if (p.age > RT.projectileMaxLifeS || p.pos[1] < -20) end(ctx, p, 'expired');
   }
+  _batch.length = 0;
 }
