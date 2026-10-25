@@ -30,6 +30,7 @@
   - public déclaré **13 ans et plus**.
 
   HUD de combat : la maquette A (Brawl Stars) lui plaît, mais le groupe de boutons du pouce droit n'est pas compris : à clarifier par une maquette annotée. Toute proposition de design se fait en **maquettes visuelles**, jamais en texte.
+- 2026-10-25 · Accueil : **la route** (maquette `reports/maquettes-accueil/A`). HUD : Adem hésite entre **A2 et A3** (`reports/maquettes-hud/`). Monnaie : à proposer en maquettes. **Tout est à réinventer** (arènes, persos, bots, boss, armes, univers) : les 3 arènes et les 4 persos actuels ne sont pas acquis, donc on n'optimise plus le contenu existant (par exemple le chargement des maps actuelles). « Il faut penser à tout » : chaque partie du jeu passe par la bible (`reports/bible/`) et ses maquettes avant d'être codée.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
