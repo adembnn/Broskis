@@ -64,6 +64,16 @@ Classement : **B** bloque la publication · **G** gênant · **D** détail. « H
 
 Le test hors ligne dans le navigateur (rechargement de page sans réseau, donc jeu jamais prêt) n'est pas représentatif d'une appli Capacitor, qui embarque ses fichiers. Les vrais risques hors ligne sont les défauts 30 et 32.
 
+## Suivi des corrections (2026-10-25)
+- **Fusionnés sur main :**
+  - le lot poids corrige 20 à 22 (124 → 49 Mo) ;
+  - le lot robustesse corrige 7, 13, 24, 32, 34 et 35 ;
+  - le lot saccades corrige en partie 19 : plus aucune exception Rapier, et les tâches longues passent de 103 à 30, mais la pire image ne baisse pas ;
+  - le lot arènes : le tremplin grille-pain atteint enfin sa planche.
+- **Galion et cuisine :** un script déterministe (`tools/playtest/collisions.mjs`) fait environ 70 000 essais, sans un seul blocage. Le défaut semble déjà corrigé dans main par des lots du hackathon.
+- **Archipel :** en appelant seulement le moteur de déplacement, avec les pieds pile au niveau du dessus, le personnage bute sur les jointures entre dalles (43 cas sur 11 480). En jeu réel, 0 blocage sur 656 essais.
+- **En cours :** effets (19, la pire image), tactile (1, 4), sans-IA (2, 3, 16, 17, 29 à 31, 33), maquettes du HUD (8 à 11).
+
 ## Non reproduits par la campagne
 - **Blocage sur le pont du galion et sur la cuisine (R6) :** 3 minutes d'actions aléatoires sur chaque arène, aucun personnage immobile détecté. En cuisine, la détection a pourtant déclenché une capture « immobile » qui a expiré (`casseur/console.txt`). **À rejouer à la main** avant de classer.
 - Tremplin grille-pain et « reculer + saut » qui traverse les plateformes : connus par `plan/rendus/RTFIX.md`, mais non joués.
