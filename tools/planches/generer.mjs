@@ -17,8 +17,10 @@ const env = readFileSync(join(ROOT, '.env'), 'utf8');
 const cle = env.split(/\r?\n/).find((l) => l.startsWith('OPENAI_API_KEY='))?.slice('OPENAI_API_KEY='.length).trim();
 if (!cle) { console.error('OPENAI_API_KEY absente de .env'); process.exit(1); }
 
-const conf = JSON.parse(readFileSync(join(BASE, 'prompts.json'), 'utf8'));
-const voulus = process.argv.slice(2).filter((a) => !a.startsWith('--') && a !== process.argv[iDossier + 1]);
+// --prompts <fichier> : autre consigne que prompts.json, relative au dossier.
+const iPrompts = process.argv.indexOf('--prompts');
+const conf = JSON.parse(readFileSync(join(BASE, iPrompts >= 0 ? process.argv[iPrompts + 1] : 'prompts.json'), 'utf8'));
+const voulus = process.argv.slice(2).filter((a) => !a.startsWith('--') && a !== process.argv[iDossier + 1] && (iPrompts < 0 || a !== process.argv[iPrompts + 1]));
 const images = conf.images.filter((im) => (!voulus.length || voulus.includes(im.id)) && !existsSync(join(IMG, `${im.id}.png`)));
 const sautees = conf.images.length - images.length - (voulus.length ? conf.images.filter((im) => !voulus.includes(im.id)).length : 0);
 if (sautees > 0) console.log(`${sautees} image(s) déjà présente(s), sautée(s).`);

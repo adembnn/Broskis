@@ -1,0 +1,164 @@
+/* HUD A3 · style e (stickers vinyle épais), trois variantes.
+   e1 : tout le HUD en stickers (marge vinyle 3 u, ombre dure encre 3 u en bas à droite, inclinaisons).
+   e2 : la liste d'armes = les objets seuls, nom sur scotch de masquage ; le reste comme la maquette e.
+   e3 : base e1, chaque état se lit par la physique du sticker (écrasé, sauté, décollé, gonflé).
+   Règle de mesure : la zone de toucher (data-bloc) reste droite, seule la peau dessinée s'incline. */
+
+:root { --masquage: #EADFC0; }
+
+/* Situations : un élément .sit-x n'apparaît que dans la situation x */
+.hud .sit-parade, .hud .sit-ramassage { display: none; }
+body.sit-parade .hud .sit-parade, body.sit-ramassage .hud .sit-ramassage { display: block; }
+body.sit-ramassage .hud .vol.sit-ramassage { display: flex; }
+
+/* Pose fixe pour la capture : animations arrêtées à mi-course */
+body.fixe *, body.fixe *::before, body.fixe *::after { animation-play-state: paused !important; }
+
+/* Texte ≥ 11 px à 640 × 360 : 13 u minimum */
+.bulle .pct { font-size: calc(20 * var(--u)); }
+.bulle .pct small { font-size: calc(13 * var(--u)); }
+
+/* ---------- Joystick : anneau translucide, pouce crème opaque à contour d'encre ---------- */
+.joy { position: absolute; width: calc(124 * var(--u)); height: calc(124 * var(--u)); border-radius: 50%;
+  background: rgba(255, 255, 255, .12); border: calc(4 * var(--u)) solid rgba(43, 29, 20, .35); }
+.joy i { position: absolute; left: 50%; top: 50%; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%;
+  transform: translate(calc(-50% + 14 * var(--u)), calc(-50% - 8 * var(--u)));
+  background: #F0E9DC; border: calc(3 * var(--u)) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); }
+
+/* ---------- Grappe du pouce droit (places A3) ---------- */
+.grappe { position: absolute; right: var(--bord); bottom: var(--bord); width: 0; height: 0; }
+.cbtn { position: absolute; width: var(--s); height: var(--s); display: grid; place-items: center;
+  transition: transform 120ms var(--claque); }
+.cbtn > img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: drop-shadow(0 calc(3 * var(--u)) 0 rgba(43, 29, 20, .45)); }
+.cbtn.tir { --s: calc(101 * var(--u)); right: calc(6 * var(--u)); bottom: calc(6 * var(--u)); }
+.cbtn.saut { --s: calc(66 * var(--u)); right: calc(113 * var(--u)); bottom: calc(19 * var(--u)); }
+.cbtn.parade { --s: calc(60 * var(--u)); right: calc(22 * var(--u)); bottom: calc(112 * var(--u)); }
+.cbtn.bro { --s: calc(62 * var(--u)); right: calc(113 * var(--u)); bottom: calc(96 * var(--u)); }
+.cbtn.bro .anneau { position: absolute; inset: calc(-4 * var(--u)); border-radius: 50%;
+  background: conic-gradient(var(--alerte) calc(var(--b) * 1turn), rgba(43, 29, 20, .3) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u))); }
+body.bro-plein .cbtn.bro .anneau { display: none; }
+body.bro-plein .cbtn.bro::before { content: ""; position: absolute; inset: calc(-14 * var(--u)); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(247, 195, 37, .75), rgba(247, 195, 37, 0) 70%); }
+.cbtn .rayures { display: none; }
+/* e1, e2 : parade imminente comme la maquette e (BLOCK +35 %), super prêt BRO +15 % */
+/* grossit vers le haut et la gauche : ni TIR dessous, ni la liste au-dessus */
+.cbtn.parade { transform-origin: 70% 75%; }
+body.parade-imminente .cbtn.parade { transform: scale(1.3); }
+body.bro-plein .cbtn.bro { transform: scale(1.15); }
+
+/* ---------- Liste d'armes ---------- */
+.armes { position: absolute; right: var(--bord); top: var(--bord); display: flex; flex-direction: column; align-items: flex-end; gap: calc(3 * var(--u)); }
+.ligne { position: relative; height: calc(55 * var(--u)); display: flex; align-items: center; }
+.ligne .peau { position: relative; display: flex; align-items: center; height: 100%; }
+.objet { position: relative; flex: none; display: block; width: var(--o); height: var(--o); }
+.objet .obj { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.nom { position: relative; white-space: nowrap; color: var(--encre); }
+.etiq { display: none; }
+/* Rechargement : anneau sombre qui se vide autour de l'objet */
+.objet .recharge { display: none; position: absolute; inset: calc(-4 * var(--u)); border-radius: 50%;
+  background: conic-gradient(rgba(43, 29, 20, .75) calc(var(--cd) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5 * var(--u)), #000 calc(100% - 4 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5 * var(--u)), #000 calc(100% - 4 * var(--u))); }
+.recharge-en-cours .objet .recharge { display: block; }
+/* e1, e3 : piste vinyle claire sous l'arc sombre, lisible sur l'étiquette comme sur le ciel */
+body.stk .objet .recharge { inset: calc(-5 * var(--u)); background: conic-gradient(rgba(43, 29, 20, .85) calc(var(--cd) * 1turn), rgba(240, 233, 220, .9) 0); }
+
+/* Coin décollé : l'image perd un triangle de coin, son rabat (le dos du vinyle) est replié par symétrie
+   sur la ligne de pliure. bd = bas droit (pliure x + y = 2S - d), hd = haut droit (x - y = S - d). */
+.objet .rabat { display: none; }
+.objet.decolle { --d: .5; }
+.objet.decolle .rabat { display: block; position: absolute; left: 0; top: 0; width: var(--o); height: var(--o); transform-origin: 0 0;
+  filter: drop-shadow(calc(-2 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) rgba(43, 29, 20, .55)); }
+.objet.decolle .rabat img { width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: brightness(0) invert(.93) sepia(.3) drop-shadow(0 0 calc(.5 * var(--u)) var(--encre)); }
+.objet.decolle[data-coin="bd"] .obj { clip-path: polygon(0 0, 100% 0, 100% calc((1 - var(--d)) * 100%), calc((1 - var(--d)) * 100%) 100%, 0 100%); }
+.objet.decolle[data-coin="bd"] .rabat { transform: translate(calc((2 - var(--d)) * var(--o)), calc((2 - var(--d)) * var(--o))) scale(1, -1) rotate(90deg); }
+.objet.decolle[data-coin="bd"] .rabat img { clip-path: polygon(100% calc((1 - var(--d)) * 100%), 100% 100%, calc((1 - var(--d)) * 100%) 100%); }
+.objet.decolle[data-coin="hd"] .obj { clip-path: polygon(0 0, calc((1 - var(--d)) * 100%) 0, 100% calc(var(--d) * 100%), 100% 100%, 0 100%); }
+.objet.decolle[data-coin="hd"] .rabat { transform: translate(calc((1 - var(--d)) * var(--o)), calc((var(--d) - 1) * var(--o))) scale(-1, 1) rotate(90deg); }
+.objet.decolle[data-coin="hd"] .rabat img { clip-path: polygon(calc((1 - var(--d)) * 100%) 0, 100% 0, 100% calc(var(--d) * 100%)); }
+
+/* Ramassage : la poêle sort de la liste en se décollant, le scotch arrive */
+.ligne.sort { z-index: 0; }
+.ligne.sort .peau { transform: translate(calc(-112 * var(--u)), calc(54 * var(--u))) rotate(-13deg) !important; opacity: .7; filter: grayscale(.6); }
+.armes .ligne { z-index: 1; }
+.trace { z-index: 0; }
+/* le scotch arrive presque à sa place, dans la case laissée par la poêle */
+.vol { position: absolute; z-index: 2; right: calc(var(--bord) + 22 * var(--u)); top: calc(var(--bord) + 66 * var(--u)); align-items: center;
+  transform: rotate(-6deg); }
+.vol .objet { --o: calc(52 * var(--u)); z-index: 1; filter: drop-shadow(calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); }
+/* l'étiquette passe sous le scotch, comme une ligne de la liste */
+.etiquette-vol { margin-left: calc(-16 * var(--u)); padding-left: calc(20 * var(--u)) !important; font-size: calc(14 * var(--u)); color: var(--encre); background: var(--vinyle); padding: calc(5 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u));
+  border-radius: calc(6 * var(--u)); border: var(--trait) solid var(--encre); box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--encre); }
+
+/* ========== e1 et e3 : tout en stickers ========== */
+body.stk .tete .qui, body.stk .chrono { transform: rotate(var(--r)); }
+body.stk .tete .portrait { box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .tete .qui.cible .portrait { box-shadow: 0 0 0 calc(3 * var(--u)) var(--alerte), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .chrono { box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .bulle { transform: translate(-50%, -100%) rotate(var(--r));
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .bulle.visee { box-shadow: 0 0 0 calc(3 * var(--u)) var(--alerte), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .cbtn > img { transform: rotate(var(--r)); filter: drop-shadow(calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); transition: filter 120ms, transform 120ms var(--claque); }
+
+/* Ligne = étiquette sticker horizontale ; le sticker de l'objet déborde sur son bord gauche */
+body.stk .ligne .peau { transform: rotate(var(--r)); padding-right: calc(12 * var(--u)); gap: calc(7 * var(--u)); }
+body.stk .ligne .etiq { display: block; position: absolute; left: calc(var(--o) * .55); right: 0; top: 50%; height: calc(34 * var(--u)); transform: translateY(-50%);
+  border-radius: calc(9 * var(--u)); background: var(--papier); border: var(--trait) solid var(--encre);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre); }
+body.stk .ligne { --o: calc(46 * var(--u)); }
+body.stk .ligne .objet { filter: drop-shadow(calc(2 * var(--u)) calc(2 * var(--u)) 0 var(--encre)); }
+body.stk .ligne .nom { font-size: calc(13 * var(--u)); }
+body.stk .ligne.choisie .etiq { height: calc(42 * var(--u)); background: var(--p1); }
+body.stk .ligne.choisie { --o: calc(56 * var(--u)); }
+body.stk .ligne.choisie .nom { font-size: calc(17 * var(--u)); color: var(--vinyle); -webkit-text-stroke: calc(4 * var(--u)) var(--encre); paint-order: stroke fill; }
+
+/* ========== e2 : les objets seuls, nom sur scotch de masquage ========== */
+body.e2 .ligne .peau { flex-direction: row-reverse; }
+body.e2 .ligne { --o: calc(46 * var(--u)); }
+body.e2 .ligne .objet { filter: drop-shadow(0 calc(1.5 * var(--u)) 0 rgba(43, 29, 20, .5)); }
+body.e2 .ligne .nom { font-size: calc(13 * var(--u)); margin-right: calc(-16 * var(--u)); z-index: 1;
+  transform: translateY(calc(9 * var(--u))) rotate(-5deg);
+  padding: calc(4 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u));
+  background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 40%, rgba(43, 29, 20, .06)), var(--masquage);
+  clip-path: polygon(0 8%, 3% 0, 6% 10%, 9% 2%, 91% 0, 94% 9%, 97% 1%, 100% 10%, 100% 92%, 97% 100%, 94% 91%, 91% 99%, 9% 100%, 6% 90%, 3% 98%, 0 90%, 2% 50%);
+  filter: drop-shadow(0 calc(1.5 * var(--u)) 0 rgba(43, 29, 20, .35)); }
+body.e2 .ligne.choisie .peau { transform: rotate(-4deg); }
+body.e2 .ligne.choisie { --o: calc(64 * var(--u)); height: calc(58 * var(--u)); }
+body.e2 .armes { gap: calc(1.5 * var(--u)); }
+body.e2 .ligne.choisie .objet { filter: drop-shadow(calc(3 * var(--u)) calc(4 * var(--u)) 0 var(--encre)); }
+body.e2 .ligne.choisie .nom { font-size: calc(16 * var(--u)); margin-right: calc(-22 * var(--u)); transform: translateY(calc(13 * var(--u))) rotate(4deg); }
+/* le nom passe sous le scotch, pas sur un fond rouge : la marque de l'arme en main reste la taille et le coin */
+
+/* l'arme qui arrive parle comme la liste : en e2, son nom est aussi sur du scotch */
+body.e2 .etiquette-vol { border: 0; border-radius: 0; box-shadow: none; background: var(--masquage);
+  clip-path: polygon(0 8%, 3% 0, 6% 10%, 9% 2%, 91% 0, 94% 9%, 97% 1%, 100% 10%, 100% 92%, 97% 100%, 94% 91%, 91% 99%, 9% 100%, 6% 90%, 3% 98%, 0 90%, 2% 50%); }
+
+/* ========== e3 : les états par la physique du sticker ========== */
+/* Appuyé : écrasé à 92 %, ombre 1 u */
+body.e3 .cbtn.appuye { transform: scale(.92); }
+body.e3 .cbtn.appuye > img { filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--encre)); }
+/* Prêt : le sticker saute, 115 %, ombre 6 u, +6° */
+body.e3.bro-plein .cbtn.bro { transform: scale(1.15); }
+body.e3.bro-plein .cbtn.bro > img { transform: rotate(6deg) translate(calc(-3 * var(--u)), calc(-3 * var(--u))); filter: drop-shadow(calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--encre)); }
+/* En recharge : coin décollé recourbé, désaturé, anneau sombre qui se vide */
+body.e3 .recharge-en-cours .peau { filter: grayscale(.9) brightness(.9); }
+body.e3 .recharge-en-cours .nom { opacity: .7; }
+body.e3 .recharge-en-cours .objet { filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--encre)); }
+/* Parade imminente : BLOCK 125 %, rayures alerte / encre qui défilent autour */
+body.e3.parade-imminente .cbtn.parade { transform: scale(1.25); transform-origin: 50% 72%; }
+body.e3.parade-imminente .cbtn.parade > img { filter: drop-shadow(calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--encre)); }
+body.e3.parade-imminente .cbtn.parade .rayures { display: block; position: absolute; inset: calc(-4 * var(--u)); border-radius: 50%;
+  background: repeating-linear-gradient(45deg, var(--alerte) 0 calc(6 * var(--u)), var(--encre) calc(6 * var(--u)) calc(12 * var(--u)));
+  background-size: calc(16.97 * var(--u)) calc(16.97 * var(--u));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u)));
+  animation: defile 600ms linear infinite; animation-delay: -300ms; }
+@keyframes defile { to { background-position: calc(16.97 * var(--u)) 0; } }
+
+.joy { left: calc(var(--bord) + 34 * var(--u)); bottom: calc(var(--bord) + 6 * var(--u)); }
+.trans {}
+.transitoire {}

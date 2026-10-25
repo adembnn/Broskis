@@ -76,5 +76,18 @@
       "text_tokens": 0
     },
     "total_tokens": 6039
+  },
+  "e-armes": {
+    "input_tokens": 368,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 368
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5856
   }
 }

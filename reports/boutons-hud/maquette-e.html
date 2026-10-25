@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD A3 · style e, variantes e1 e2 e3</title>
+<link rel="stylesheet" href="../maquettes-hud/commun.css">
+<link rel="stylesheet" href="../maquettes-hud/situations.css">
+<link rel="stylesheet" href="maquette-e.css">
+</head>
+<!-- Paramètres : ?v=e1|e2|e3 & sit=repos|parade|ramassage|pret & anim (sinon pose fixe pour la capture) -->
+<body>
+<div class="scene bande"></div>
+<div class="hud">
+  <div class="tete" data-bloc="haut">
+    <div class="qui" style="--r:-3deg"><div class="portrait"><img src="../maquettes-hud/assets/p1.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>
+    <div class="chrono titre" style="--r:2deg">1:42</div>
+    <div class="bots">
+      <div class="qui bot cible" style="--r:3deg"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>
+      <div class="qui bot" style="--r:-2deg"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>
+      <div class="qui bot" style="--r:4deg"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie perdue"></span></div></div>
+    </div>
+  </div>
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord style="--r:-3deg"><span class="pct contour" style="--c:#F6BA26">58<small>%</small></span></div>
+  <div class="bulle titre" data-bloc="bulle bot 1" data-hors-bord style="left:451px;top:124px;--r:3deg"><span class="pct contour">47<small>%</small></span></div>
+  <div class="bulle titre secouee" data-bloc="bulle bot 2" data-hors-bord style="left:523px;top:140px;--r:-7deg"><span class="pct contour" style="--c:#EA792A">112<small>%</small></span></div>
+  <div class="saut-pct transitoire" data-bloc="+9" style="left:556px;top:98px">+9</div>
+  <div class="paf transitoire" style="left:490px;top:163px"><svg viewBox="0 0 40 40"><path d="M20 1l4 11 11-5-5 11 9 5-11 3 3 12-9-8-7 10-1-12-12 1 8-9-8-8 12 0z" fill="#F7C325" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 13l2 5 5-1-3 4 3 4-5-1-2 5-2-5-5 1z" fill="#F0E9DC"/></svg></div>
+  <div class="bulle titre visee" data-bloc="bulle bot 3" data-hors-bord style="left:125px;top:188px;--r:2deg"><span class="pct contour">18<small>%</small></span></div>
+  <div class="vise" data-bloc="cible" data-hors-bord style="left:125px;top:148px"><svg viewBox="0 0 30 26"><path d="M3 3h24L15 23z" fill="currentColor" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="10" r="3" fill="#2B1D14"/></svg></div>
+  <!-- Parade imminente : le bot au contact arme son coup -->
+  <div class="alerte-boss sit-parade" data-bloc="coup qui arrive" data-hors-bord style="left:523px;top:96px">!</div>
+
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+
+  <!-- Liste d'armes : en main d'abord. Chaque ligne = zone de toucher (>= 55 u) + peau dessinée inclinée. -->
+  <div class="armes">
+    <div class="ligne tap choisie" data-bloc="arme 1" style="--r:-2deg"><span class="peau"><span class="etiq"></span><span class="objet" data-obj="canard" data-coin="bd"></span><span class="nom titre">RUBBER DUCK</span></span></div>
+    <div class="ligne tap recharge-en-cours" data-bloc="arme 2" style="--r:3deg"><span class="peau"><span class="etiq"></span><span class="objet" data-obj="poele" data-coin="hd" style="--cd:0.4"></span><span class="nom titre">THE BREAKFAST ENDER</span></span></div>
+    <div class="ligne tap" data-bloc="arme 3" style="--r:-3deg"><span class="peau"><span class="etiq"></span><span class="objet" data-obj="banane"></span><span class="nom titre">BOOMERNANA</span></span></div>
+  </div>
+
+  <!-- Ramassage : le scotch vole du sol vers la liste, la poêle en sort -->
+  <svg class="trace sit-ramassage" aria-hidden="true"><path d=""/></svg>
+  <div class="vol transitoire sit-ramassage" data-bloc="ramassage"><span class="objet" data-obj="scotch"></span><span class="etiquette-vol titre">+ STICKY SITUATION</span></div>
+
+  <div class="grappe">
+    <div class="cbtn tir trans tap" data-bloc="TIR" style="--r:-3deg"><img data-obj="fire" alt=""></div>
+    <div class="cbtn saut trans tap" data-bloc="SAUT" style="--r:4deg"><img data-obj="jump" alt=""></div>
+    <div class="cbtn parade trans tap" data-bloc="PARADE" style="--r:-2deg"><span class="rayures"></span><img data-obj="block" alt=""></div>
+    <div class="cbtn bro trans tap" data-bloc="BRO" style="--b:0.6;--r:3deg"><span class="anneau"></span><img data-obj="bro" alt=""></div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const V = q.get('v') || 'e1';
+const SIT = q.get('sit') || 'repos';
+const B = document.body.classList;
+B.add(V, 'sit-' + SIT);
+if (V !== 'e2') B.add('stk'); // e1 et e3 : tout le HUD en stickers
+if (SIT === 'pret') B.add('bro-plein');
+if (SIT === 'parade') B.add('parade-imminente');
+if (!q.has('anim')) B.add('fixe');
+
+// En main : coin décollé en e2. En recharge : coin décollé en e3. Appuyé (e3) : SAUT pendant le ramassage.
+const enMain = document.querySelector('.ligne.choisie .objet');
+const poele = document.querySelector('.ligne.recharge-en-cours');
+if (V === 'e2') enMain.classList.add('decolle');
+if (V === 'e3') poele.querySelector('.objet').classList.add('decolle');
+if (SIT === 'ramassage') {
+  poele.classList.add('sort', 'transitoire');
+  poele.classList.remove('recharge-en-cours');
+  if (V === 'e3') document.querySelector('.cbtn.saut').classList.add('appuye');
+}
+
+// Objets de la liste : sticker découpé ; coin décollé = l'image coupée en biais + son rabat replié.
+for (const o of document.querySelectorAll('.objet[data-obj]')) {
+  const src = `img/e-armes/${o.dataset.obj}.png`;
+  o.innerHTML = `<img class="obj" src="${src}" alt=""><span class="rabat"><img src="${src}" alt=""></span><span class="recharge"></span>`;
+}
+for (const img of document.querySelectorAll('img[data-obj]')) {
+  const n = img.dataset.obj;
+  img.src = `img/e/${n === 'bro' ? (SIT === 'pret' ? 'bro-pret' : 'bro-charge') : n}.png`;
+}
+
+// À 640 × 360, le décor (fond-640) place les persos ailleurs : les bulles suivent leurs têtes.
+if (innerWidth < 800) {
+  const P = { 'bulle P1': [252, 178], 'bulle bot 1': [315, 112], 'bulle bot 2': [378, 124], 'bulle bot 3': [40, 166],
+    'cible': [40, 128], '+9': [398, 84], 'coup qui arrive': [378, 84] };
+  for (const [b, [x, y]] of Object.entries(P)) { const e = document.querySelector(`[data-bloc="${b}"]`); e.style.left = x + 'px'; e.style.top = y + 'px'; }
+  const paf = document.querySelector('.paf'); paf.style.left = '347px'; paf.style.top = '146px';
+}
+
+// Trajectoire du ramassage : du sol (devant le joueur) jusqu'au sticker en vol.
+if (SIT === 'ramassage') {
+  const svg = document.querySelector('.trace');
+  svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+  const v = document.querySelector('.vol .objet').getBoundingClientRect();
+  const x0 = innerWidth * 0.62, y0 = innerHeight * 0.80, x1 = v.left + v.width / 2, y1 = v.top + v.height / 2;
+  svg.querySelector('path').setAttribute('d', `M${x0} ${y0} Q${x0 + (x1 - x0) * 0.2} ${y1 - innerHeight * 0.12} ${x1} ${y1}`);
+}
+</script>
+</body>
+</html>

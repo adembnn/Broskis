@@ -17,8 +17,8 @@ Sources : décisions dans `CLAUDE.md`, recherches `reports/R1` à `R12`.
 ## 2. L'univers (tout à réinventer)
 | # | Sujet | État | À trancher |
 |---|---|---|---|
-| 2.1 | Direction artistique | ⬜ | 3 univers en planches : palette, matières, lumière, typographie, ton |
-| 2.2 | Le monde et son histoire | ⬜ | Pourquoi on se bat, qui sont les bandes, où on est |
+| 2.1 | Direction artistique | 🟡 | monde A ou B à trancher en Revue 1 (reports/cadrage/) |
+| 2.2 | Le monde et son histoire | 🟡 | monde A ou B à trancher en Revue 1 (reports/cadrage/) |
 | 2.3 | Le héros | ⬜ | Un ou plusieurs persos jouables, leur silhouette, leurs habillages |
 | 2.4 | Les bandes de bots | ⬜ | 3 archétypes au minimum (charge, tir, lourd), un look par chapitre |
 | 2.5 | Les boss | 🟡 | Entités dédiées avec leurs phases (✅). Leur casting et leur pouvoir unique (⬜). 2 pour le test |
@@ -44,7 +44,7 @@ Sources : décisions dans `CLAUDE.md`, recherches `reports/R1` à `R12`.
 |---|---|---|
 | 4.1 | Premier lancement et tutoriel dans l'arène, sans texte | ⬜ |
 | 4.2 | Accueil (la route) | ✅ |
-| 4.3 | HUD de combat | 🟡 A2 ou A3, comparés en situation (bande, boss, ramassage, super coup) |
+| 4.3 | HUD de combat | 🟡 A3 en stickers (reports/boutons-hud/planche-e.png), variante e1, e2 ou e3 à choisir en Revue 1 |
 | 4.4 | Affiche du boss avant le combat | ⬜ |
 | 4.5 | Fin de combat : victoire, défaite, gains, étoiles, revanche | ⬜ |
 | 4.6 | Ouverture de coffre | ⬜ |
@@ -70,8 +70,8 @@ Sources : décisions dans `CLAUDE.md`, recherches `reports/R1` à `R12`.
 | 6.3 | Performance | 🟡 il reste des pics de 180 à 470 ms au début du combat, à revoir avec les nouvelles maps |
 | 6.4 | Poids | ✅ 49 Mo |
 | 6.5 | Sauvegarde et reprise | ⬜ |
-| 6.6 | Suppression du code IA | ⬜ après le déplacement des armes par défaut |
-| 6.7 | Emballage Android (Capacitor) | ⬜ à confirmer par Adem |
+| 6.6 | Suppression du code IA | ✅ (IA supprimée, d8af529) |
+| 6.7 | Emballage Android (Capacitor) | ✅ (Capacitor, choisi par Adem) |
 | 6.8 | Mesures pour Voodoo et remontée des plantages | ⬜ à voir avec Voodoo (SDK) |
 | 6.9 | Test sur un vrai téléphone | ⬜ |
 
