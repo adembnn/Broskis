@@ -15,6 +15,7 @@ import { kbd, onBindingsChange, weaponKeys } from './keys';
 import { fighterPortrait } from './portraits';
 import { weaponSticker } from './sticker2d';
 import { LOCAL_TOKENS } from './theme';
+import { mountTouch } from './touch';
 
 /** Champs du temps réel (plan/PIVOT-TEMPS-REEL.md), ajoutés par le lot règles : lus s'ils existent. */
 type RtPlayer = PlayerState & { cooldowns?: number[]; charge?: number; blocking?: boolean };
@@ -249,6 +250,8 @@ export function mountHud(ctx: Ctx): Hud {
   top.append(clock, commentary.root);
   const floaters = createFloaters(ctx);
   root.append(halves[0].root, halves[1].root, sep, top, centerBanner, bigBanner, floaters.root);
+  const touch = mountTouch(ctx, root); // commandes tactiles de P1 (appareil tactile seulement)
+  if (touch) root.append(touch.root);
 
   const isAI = (p: PlayerId) => ctx.state.vsAI && p === 1;
   function layout() {
@@ -415,6 +418,7 @@ export function mountHud(ctx: Ctx): Hud {
       window.clearTimeout(bigTimer);
       commentary.dispose();
       floaters.dispose();
+      touch?.dispose();
     },
   };
 }

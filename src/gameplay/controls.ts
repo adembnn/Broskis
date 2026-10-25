@@ -4,9 +4,10 @@
 // (stick ou touches), actions maintenues, fronts « appuyé » / « relâché » depuis l'image précédente
 // (un appui plus court qu'une image n'est jamais perdu) et l'heure exacte de l'appui (parade parfaite).
 // En solo (vs IA), les DEUX jeux de touches et la 1re manette pilotent P1 ; le clavier ne pilote jamais P2,
-// joué par le bot (lot RTBOT) uniquement par `gameHooks.input`.
+// joué par le bot (lot RTBOT) uniquement par `gameHooks.input`. Sur téléphone, les commandes tactiles
+// (src/ui/touch/) pilotent P1 par `setTouchAction` et `setTouchMove` (vecteur analogique du joystick).
 import type { Ctx, InputAction, PlayerId } from '../core/types';
-import { actionsOf, getBindings } from '../core/input';
+import { actionsOf, connectTouch, getBindings } from '../core/input';
 
 export interface PlayerInput {
   /** x = droite, y = avant (relatif à la vue du joueur), longueur ≤ 1. */
@@ -25,6 +26,9 @@ const pressedSince: [Set<InputAction>, Set<InputAction>] = [new Set(), new Set()
 const releasedSince: [Set<InputAction>, Set<InputAction>] = [new Set(), new Set()];
 const downAt: [Map<InputAction, number>, Map<InputAction, number>] = [new Map(), new Map()];
 const prevHeld: [Set<InputAction>, Set<InputAction>] = [new Set(), new Set()];
+// Commandes tactiles (src/ui/touch/) : P1 seulement. Boutons maintenus et vecteur analogique du joystick.
+const touchHeld = new Set<InputAction>();
+let touchMove: [number, number] = [0, 0];
 
 // Manette standard : A = saut, X ou RT = tir, RB = blocage, croix gauche / haut / droite = armes 1 / 2 / 3.
 const PAD_BUTTONS: [number, InputAction][] = [[0, 'jump'], [2, 'fire'], [7, 'fire'], [5, 'parry'], [14, 'weapon1'], [12, 'weapon2'], [15, 'weapon3']];
@@ -58,8 +62,10 @@ export function pollInputs(): [PlayerInput, PlayerInput] {
   return ([0, 1] as const).map((p) => {
     const held = keyboardHeld(p);
     for (const a of hookHeld[p]) held.add(a);
+    if (p === 0) for (const a of touchHeld) held.add(a);
     let mx = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
     let my = (held.has('up') ? 1 : 0) - (held.has('down') ? 1 : 0);
+    if (p === 0) { mx += touchMove[0]; my += touchMove[1]; }
     const pad = solo() && p === 1 ? undefined : connected[p];
     if (pad) {
       for (const [i, a] of PAD_BUTTONS) if (pad.buttons[i]?.pressed) held.add(a);
@@ -90,8 +96,31 @@ export function setHookInput(player: PlayerId, action: InputAction, down: boolea
   }
 }
 
+/** Bouton tactile de P1 appuyé ou relâché. `atMs` = heure de l'événement (performance.now), pour la parade parfaite. */
+export function setTouchAction(action: InputAction, down: boolean, atMs: number = performance.now()): void {
+  if (down) {
+    if (!touchHeld.has(action)) { pressedSince[0].add(action); downAt[0].set(action, atMs); }
+    touchHeld.add(action);
+  } else if (touchHeld.delete(action)) {
+    releasedSince[0].add(action);
+  }
+}
+
+/** Joystick tactile de P1 : x = droite, y = avant (repère de la vue), longueur ≤ 1 ; [0, 0] au repos. */
+export function setTouchMove(x: number, y: number): void {
+  touchMove = [x, y];
+}
+
+/** Relâche toutes les commandes tactiles (doigt perdu, fin de combat). */
+export function clearTouch(): void {
+  for (const a of [...touchHeld]) setTouchAction(a, false);
+  touchMove = [0, 0];
+}
+
 export function clearInputs(): void {
   keysDown.clear();
+  touchHeld.clear();
+  touchMove = [0, 0];
   for (const p of [0, 1] as const) {
     hookHeld[p].clear(); pressedSince[p].clear(); releasedSince[p].clear(); prevHeld[p].clear();
   }
@@ -99,6 +128,7 @@ export function clearInputs(): void {
 
 export function installControls(ctx: Ctx): void {
   solo = () => ctx.state.vsAI;
+  connectTouch({ action: setTouchAction, move: setTouchMove, clear: clearTouch });
   window.addEventListener('keydown', (e) => {
     if (e.repeat) return;
     let used = false;
