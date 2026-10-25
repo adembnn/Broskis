@@ -164,6 +164,11 @@ export function installSmashFx(ctx: Ctx): void {
 
   // 5. Réapparition (respawn)
   const respawnPlatforms: THREE.Mesh[] = [];
+  // Plateforme et halo : un exemplaire par joueur, créé au 1er retour puis réutilisé (avant : géométries et
+  // matériaux neufs à chaque retour, jamais libérés).
+  const platGeo = new THREE.CylinderGeometry(0.8, 0.8, 0.1, 16);
+  const haloGeo = new THREE.SphereGeometry(1.2, 16, 16);
+  const respawnMeshes = new Map<PlayerId, [THREE.Mesh, THREE.Mesh]>();
   ctx.bus.on('respawn', ({ player, pos }) => {
     const rig = registry.fighterRoots[player];
     if (rig) {
@@ -172,17 +177,23 @@ export function installSmashFx(ctx: Ctx): void {
     }
 
     const pColor = player === 0 ? joueurs.p1.principal : joueurs.p2.principal;
-    const platGeo = new THREE.CylinderGeometry(0.8, 0.8, 0.1, 16);
-    const platMat = new THREE.MeshBasicMaterial({ color: pColor, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
-    const plat = new THREE.Mesh(platGeo, platMat);
+    let pair = respawnMeshes.get(player);
+    if (!pair) {
+      pair = [
+        new THREE.Mesh(platGeo, new THREE.MeshBasicMaterial({ color: pColor, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending })),
+        new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: pColor, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, wireframe: true })),
+      ];
+      respawnMeshes.set(player, pair);
+    }
+    const [plat, halo] = pair;
+    // Retour rapproché du même joueur : on reprend son exemplaire déjà affiché.
+    for (const m of pair) { const i = respawnPlatforms.indexOf(m); if (i > -1) respawnPlatforms.splice(i, 1); }
+    plat.visible = true; halo.visible = true;
     plat.position.set(...pos);
     plat.position.y += 0.05;
     scene.add(plat);
     excludeFromOcclusion(plat);
     
-    const haloGeo = new THREE.SphereGeometry(1.2, 16, 16);
-    const haloMat = new THREE.MeshBasicMaterial({ color: pColor, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, wireframe: true });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
     halo.position.set(...pos);
     halo.position.y += 1.0;
     scene.add(halo);
@@ -191,7 +202,9 @@ export function installSmashFx(ctx: Ctx): void {
     respawnPlatforms.push(plat);
     respawnPlatforms.push(halo);
     
+    const seq = (plat.userData.seq = ((plat.userData.seq as number | undefined) ?? 0) + 1);
     setTimeout(() => {
+      if (plat.userData.seq !== seq) return; // repris par un retour plus récent
       plat.removeFromParent();
       halo.removeFromParent();
       const idx1 = respawnPlatforms.indexOf(plat);

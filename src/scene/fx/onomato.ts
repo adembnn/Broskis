@@ -85,22 +85,33 @@ export function installOnomato(ctx: Ctx): OnomatoSystem {
   const size = rendu.traces.taille;
   const aspect = CANVAS_W / CANVAS_H;
 
+  // Une géométrie pour toutes ; quand le plafond est atteint, la plus ancienne trace resert (même maillage, même
+  // matériau, nouvelle image) au lieu d'être jetée sans être libérée et remplacée par une neuve (lot effets).
+  const geo = new THREE.PlaneGeometry(size * aspect, size);
+
   function spawn(category: Category, pos: [number, number, number], accent: string): void {
     const word = pick(WORDS[category] ?? WORDS.blaster);
     const tex = stickerTexture(word, accent);
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(size * aspect, size),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }),
-    );
+    const y = 0.02 + alive.length * 0.0005; // même hauteur qu'avant le recyclage (ordre des traces superposées)
+    const recycled = alive.length >= rendu.traces.max ? alive.shift() : undefined;
+    let wrap: THREE.Group;
+    let mesh: THREE.Mesh;
+    if (recycled) {
+      wrap = recycled;
+      mesh = wrap.children[0].children[0] as THREE.Mesh;
+      (mesh.material as THREE.MeshBasicMaterial).map = tex;
+    } else {
+      mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+      const flat = new THREE.Group();
+      flat.rotation.x = -Math.PI / 2;
+      flat.add(mesh);
+      wrap = new THREE.Group();
+      wrap.add(flat);
+      root.add(wrap);
+    }
     mesh.rotation.z = THREE.MathUtils.degToRad((Math.random() * 2 - 1) * rendu.traces.alea);
-    const flat = new THREE.Group();
-    flat.rotation.x = -Math.PI / 2;
-    flat.add(mesh);
-    const wrap = new THREE.Group();
-    wrap.position.set(pos[0], 0.02 + alive.length * 0.0005, pos[2]);
-    wrap.add(flat);
+    wrap.position.set(pos[0], y, pos[2]);
     wrap.scale.setScalar(0.01);
-    root.add(wrap);
     alive.push(wrap);
 
     // Petite claque : pop-in élastique (durees.snap), pas un simple fondu (design system §5).
@@ -112,11 +123,6 @@ export function installOnomato(ctx: Ctx): OnomatoSystem {
       if (t < 1) requestAnimationFrame(anim);
     };
     requestAnimationFrame(anim);
-
-    while (alive.length > rendu.traces.max) {
-      const oldest = alive.shift();
-      oldest?.removeFromParent();
-    }
   }
 
   return { spawn };
