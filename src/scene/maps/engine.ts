@@ -13,6 +13,7 @@ import type RAPIER from '@dimforge/rapier3d-compat';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Ctx, MapId, PlayerId, Vec3 } from '../../core/types';
+import { LAUNCH_AIR_DECEL, LAUNCH_END_SPEED, LAUNCH_GRAVITY, LAUNCH_GROUND_DECEL } from '../../gameplay/tuning';
 import { excludeFromOcclusion } from '../registry';
 import { buildArchipelDef } from './archipel';
 import { buildCuisineDef } from './cuisine';
@@ -34,6 +35,10 @@ const MAX_TRIGGERS_PER_SHOT = 3;
 const RAY_STEP = 0.05;
 const RAY_MAX_TIME = 3;
 const GRAVITY = 9.81;
+/** Tremplin : vitesse horizontale à l'atterrissage par défaut (m/s) ; la glissade qui suit reste sous 1 m. */
+const LAUNCHER_LAND_SPEED = 6.5;
+/** Pas fixe du vol d'éjection (launch.ts, STEP). */
+const LAUNCH_STEP = 1 / 60;
 /** One-way : marge autour de l'empreinte, seuil d'entrée « au-dessus » et hystérésis de sortie (m). */
 const ONEWAY_MARGIN = 0.75;
 const ONEWAY_ENTER = 0.02;
@@ -407,6 +412,24 @@ function hexPrismDesc(R: typeof RAPIER, r: number, height: number): RAPIER.Colli
     pts.push(x, 0, z, x, -height, z);
   }
   return R.ColliderDesc.convexHull(new Float32Array(pts)) ?? R.ColliderDesc.cylinder(height / 2, r).setTranslation(0, -height / 2, 0);
+}
+
+/** Tremplin : vitesse d'éjection qui finit le vol POSÉ sur `target`, avec la loi du vol réel (launch.ts,
+ * formulas.ts) : gravité LAUNCH_GRAVITY, ralentissement horizontal LAUNCH_AIR_DECEL en l'air, puis glissade
+ * LAUNCH_GROUND_DECEL jusqu'à LAUNCH_END_SPEED. On atterrit à `landSpeed` m/s, en retrait de la glissade ; la
+ * durée du vol en découle. Les termes en `LAUNCH_STEP` compensent l'intégration par pas fixes. */
+export function launcherVelocity(from: Vec3, target: Vec3, landSpeed: number): { vel: Vec3; T: number } {
+  const dx = target[0] - from[0], dz = target[2] - from[2];
+  const d = Math.hypot(dx, dz);
+  const ux = d > 1e-6 ? dx / d : 0, uz = d > 1e-6 ? dz / d : 0;
+  const vL = Math.max(LAUNCH_END_SPEED, landSpeed);
+  const slide = (vL * vL - LAUNCH_END_SPEED * LAUNCH_END_SPEED) / (2 * LAUNCH_GROUND_DECEL);
+  const air = Math.max(0.5, d - slide);
+  const a = LAUNCH_AIR_DECEL;
+  const T = (-vL + Math.sqrt(vL * vL + 2 * a * air)) / a;
+  const h = vL + a * T + 0.5 * a * LAUNCH_STEP;
+  const vy = (target[1] - from[1]) / T + 0.5 * LAUNCH_GRAVITY * (T + LAUNCH_STEP);
+  return { vel: [ux * h, vy, uz * h], T };
 }
 
 function buildPhysics(ctx: Ctx, map: LoadedMap) {
@@ -1138,9 +1161,7 @@ function tick(ctx: Ctx, dt: number) {
         if (d > (prop.spec.triggerRadius ?? 1.2) || Math.abs(p.pos[1] - prop.worldPos.y) > 1.2) continue;
         const targets = prop.spec.launchTargets ?? [];
         const target = targets[prop.launchIdx++ % Math.max(1, targets.length)] ?? [prop.worldPos.x, 0, prop.worldPos.z];
-        const T = prop.spec.launchDuration ?? 1.1;
-        // Vitesse balistique (gravité du monde Rapier) pour atterrir sur la cible en T secondes.
-        const vel: Vec3 = [(target[0] - p.pos[0]) / T, (target[1] - p.pos[1]) / T + 0.5 * GRAVITY * T, (target[2] - p.pos[2]) / T];
+        const { vel, T } = launcherVelocity(p.pos, target, prop.spec.launchLandSpeed ?? LAUNCHER_LAND_SPEED);
         effect({ kind: 'push', player: p.id, vel });
         prop.cooldownUntil = ctx.loop.time + T + 0.8;
         ctx.bus.emit('prop:triggered', { propId: prop.id, kind: 'launcher' });

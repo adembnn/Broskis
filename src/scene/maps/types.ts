@@ -44,9 +44,8 @@ export interface PropSpec {
   blastRadius?: number;         // explosive : rayon de la poussée
   impulse?: number;             // explosive / knockable : vitesse de poussée (m/s)
   lieOnSide?: boolean;          // knockable : cylindre couché (roule)
-  launchTargets?: Vec3[];       // launcher
-  launchDuration?: number;
-  launchArcHeight?: number;
+  launchTargets?: Vec3[];       // launcher : points où le joueur finit posé (glissade comprise), tour à tour
+  launchLandSpeed?: number;     // launcher : vitesse horizontale à l'atterrissage (m/s) ; la durée du vol en découle
   cannonAxis?: Vec3;            // cannon : direction monde normalisée
   cannonRange?: number;
 }

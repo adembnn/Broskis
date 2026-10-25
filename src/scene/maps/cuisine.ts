@@ -79,7 +79,9 @@ function accessoires(): PropSpec[] {
       id: 'toaster', kind: 'launcher', pos: [-10, 0, 5.2],
       build: { kind: 'procedural', shape: 'toaster', size: [2.6, 1.9, 1.7] },
       collider: { type: 'box', hx: 1.3, hy: 1.0, hz: 0.9, offset: [0, 0.95, 0] },
-      triggerRadius: 1.5, launchTargets: [[BOARD_RIGHT[0], BOARD_RIGHT[1] + 0.1, BOARD_RIGHT[2]], [0, 0.1, 0]], launchDuration: 1.2,
+      // Atterrissage à 6,5 m/s : glissade de 0,95 m, posé sur la planche droite (3,1 m de long) avec 0,6 m de marge.
+      // 2e cible : le centre, derrière la planche centrale (visé en (0, 0, 0), on finissait posé dessus).
+      triggerRadius: 1.5, launchTargets: [[BOARD_RIGHT[0], BOARD_RIGHT[1], BOARD_RIGHT[2]], [0, 0, -2.4]], launchLandSpeed: 6.5,
     },
     {
       id: 'rolling_pin', kind: 'knockable', pos: [0.8, 0, -5.6], yaw: 0.1, lieOnSide: true,
