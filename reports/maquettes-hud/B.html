@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD B · d'après Stumble Guys</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+/* B · Stumble Guys : tout ce qui se lit monte dans le ciel, le bas de l'écran n'appartient qu'aux pouces.
+   Les armes pendent sous l'étiquette du joueur comme des onglets ; le saut est le plus gros bouton. */
+
+.etiq { position: absolute; top: var(--bord); display: flex; align-items: center; height: calc(58 * var(--u));
+  border-radius: calc(16 * var(--u)); padding: 0 calc(12 * var(--u)) 0 calc(4 * var(--u)); gap: calc(8 * var(--u)); }
+.etiq.j1 { left: calc(var(--bord) + 4 * var(--u)); top: calc(var(--bord) + 3 * var(--u)); transform: rotate(-1.5deg); }
+.etiq.j2 { right: calc(var(--bord) + 4 * var(--u)); top: calc(var(--bord) + 3 * var(--u)); flex-direction: row-reverse; padding: 0 calc(4 * var(--u)) 0 calc(12 * var(--u)); transform: rotate(1.5deg); }
+.etiq .portrait { width: calc(50 * var(--u)); height: calc(50 * var(--u)); flex: none; }
+.etiq .infos { display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
+.etiq.j2 .infos { align-items: flex-end; }
+.etiq .ligne { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.etiq.j2 .ligne { flex-direction: row-reverse; }
+.etiq .pct { font-size: calc(34 * var(--u)); color: var(--c, var(--vinyle)); }
+.etiq .pct small { font-size: .5em; }
+.etiq .vies { display: flex; gap: calc(3 * var(--u)); }
+.etiq .nom { font: 800 calc(13 * var(--u)) var(--texte); color: var(--p1-fonce); line-height: 1; }
+.etiq.j2 .nom { color: var(--p2-fonce); }
+/* jauge BRO dans l'étiquette */
+.bro { width: calc(96 * var(--u)); height: calc(12 * var(--u)); border-radius: 999px; background: var(--carton); border: calc(2 * var(--u)) solid var(--encre); overflow: hidden; position: relative; }
+.bro i { position: absolute; inset: 0; right: calc((1 - var(--b)) * 100%); background: var(--alerte); }
+body.parade-imminente .bro { box-shadow: 0 0 0 calc(2 * var(--u)) var(--alerte); }
+
+/* Onglets d'armes, sous l'étiquette : l'arme en main déplie son nom */
+.onglets { position: absolute; left: calc(var(--bord) + 10 * var(--u)); top: calc(var(--bord) + 82 * var(--u)); display: flex; gap: calc(10 * var(--u)); align-items: flex-start; }
+.onglet { position: relative; height: calc(56 * var(--u)); min-width: calc(56 * var(--u)); border-radius: calc(14 * var(--u)); display: flex; align-items: center; gap: calc(7 * var(--u)); padding: 0 calc(10 * var(--u)); }
+.onglet .rond { width: calc(32 * var(--u)); height: calc(32 * var(--u)); flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--cat); border: calc(2 * var(--u)) solid var(--encre); position: relative; overflow: hidden; }
+.onglet .nom { font-size: calc(15 * var(--u)); line-height: 1; padding-right: calc(4 * var(--u)); }
+.onglet.choisi { background: var(--p1); color: var(--vinyle); }
+.onglet.choisi .nom { -webkit-text-stroke: calc(3.5 * var(--u)) var(--encre); paint-order: stroke fill; }
+.onglet:not(.choisi) { transform: translateY(calc(-4 * var(--u))); }
+
+.chrono { position: absolute; top: var(--bord); left: 50%; transform: translateX(-50%); font-size: calc(26 * var(--u));
+  padding: calc(6 * var(--u)) calc(14 * var(--u)) calc(5 * var(--u)); border-radius: calc(14 * var(--u)); background: var(--encre); color: var(--vinyle);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre), 0 calc(4 * var(--u)) 0 calc(5 * var(--u)) var(--encre); }
+
+/* Pouce droit : SAUT énorme (le geste roi de Stumble Guys), TIR à côté, PARADE au-dessus */
+.grappe { position: absolute; right: var(--bord); bottom: var(--bord); width: 0; height: 0; }
+.grappe > * { position: absolute; }
+.btn.saut { --s: calc(96 * var(--u)); right: calc(4 * var(--u)); bottom: calc(4 * var(--u)); background: rgba(240, 233, 220, .32); }
+.btn.saut svg { width: 44%; height: 44%; }
+.btn.tir { --s: calc(80 * var(--u)); right: calc(126 * var(--u)); bottom: calc(10 * var(--u)); }
+.btn.parade { --s: calc(60 * var(--u)); right: calc(22 * var(--u)); bottom: calc(132 * var(--u)); }
+body.parade-imminente .btn.parade { transform: scale(1.35); }
+.btn.bro-pret { --s: calc(58 * var(--u)); right: calc(128 * var(--u)); bottom: calc(120 * var(--u)); background: var(--alerte); color: var(--encre); border-color: var(--vinyle); }
+.btn.bro-pret .lib.dedans { font-size: calc(17 * var(--u)); color: var(--encre); -webkit-text-stroke: 0; }
+
+.joy { left: calc(var(--bord) + 34 * var(--u)); bottom: calc(var(--bord) + 6 * var(--u)); }
+.go { left: 62%; top: calc(80 * var(--u)); transform: translateX(-50%) rotate(-4deg); }
+.perfect { left: 62%; top: calc(100 * var(--u)); transform: translateX(-50%) rotate(-3deg); }
+</style>
+</head>
+<body>
+<div class="scene"></div>
+<div class="hud">
+  <div class="etiq j1 sk" data-bloc="etiquette P1">
+    <div class="portrait"><img src="assets/p1.png" alt="Knight"></div>
+    <div class="infos">
+      <div class="ligne"><span class="pct titre contour etat-debut">0<small>%</small></span><span class="pct titre contour etat-parade" style="--c:#F6BA26">58<small>%</small></span><span class="vies"><span class="vie"></span><span class="vie"></span></span></div>
+      <div class="bro etat-debut" style="--b:.35"><i></i></div><div class="bro etat-parade" style="--b:1"><i></i></div>
+    </div>
+  </div>
+  <div class="onglets">
+    <div class="onglet sk choisi tap titre" data-bloc="arme 1"><span class="rond" style="--cat:var(--cat-blaster)"><svg class="ico" viewBox="0 0 24 24" fill="var(--encre)"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="var(--encre)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg></span><span class="nom">BACKUP BLASTER</span></div>
+    <div class="onglet sk tap" data-bloc="arme 2"><span class="rond" style="--cat:var(--cat-grenade)"><svg class="ico" viewBox="0 0 24 24" fill="var(--encre)"><circle cx="12" cy="14" r="7"/><path d="M12 7V4m-2.5 0h5M9 6l-1.5-2" fill="none" stroke="var(--encre)" stroke-width="2" stroke-linecap="round"/></svg><span class="recharge" style="--cd:.4"></span></span></div>
+    <div class="onglet sk tap" data-bloc="arme 3"><span class="rond" style="--cat:var(--cat-shield)"><svg class="ico" viewBox="0 0 24 24" fill="var(--encre)"><path d="M12 2.5 19.5 5.5v6c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10v-6z"/></svg></span></div>
+  </div>
+
+  <div class="chrono titre" data-bloc="chrono">2:59</div>
+
+  <div class="etiq j2 sk" data-bloc="etiquette bot">
+    <div class="portrait bot"><img src="assets/p2.png" alt="Rogue"></div>
+    <div class="infos">
+      <div class="ligne"><span class="pct titre contour etat-debut">0<small>%</small></span><span class="pct titre contour etat-parade" style="--c:#EA792A">112<small>%</small></span><span class="vies bot"><span class="vie"></span><span class="vie etat-debut"></span><span class="vie perdue etat-parade"></span></span></div>
+      <div class="nom">Rogue</div>
+    </div>
+  </div>
+
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+  <div class="grappe">
+    <div class="btn saut trans" data-bloc="SAUT"><svg viewBox="0 0 24 24"><path d="M5 16l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lib">JUMP</span></div>
+    <div class="btn tir trans" data-bloc="TIR"><span class="charge" style="--k:.62"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h9M8 7l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="2"/></svg></div>
+    <div class="btn parade trans" data-bloc="PARADE"><svg viewBox="0 0 24 24"><path d="M9 3.5a10 10 0 0 0 0 17M14.5 7a6 6 0 0 0 0 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="lib">BLOCK</span></div>
+    <div class="btn bro-pret etat-parade" data-bloc="BRO"><span class="lib dedans titre">BRO!</span></div>
+  </div>
+
+  <div class="go transitoire etat-debut" data-bloc="GO">GO!</div>
+  <div class="perfect transitoire etat-parade" data-bloc="PERFECT">PERFECT!</div>
+</div>
+<script>if (location.hash === '#parade') document.body.classList.add('parade-imminente');</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BROSKIS · HUD combat · planche A / B / C</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+  html, body { height: auto; overflow: visible; background: var(--carton); }
+  body { padding: 28px 32px 36px; width: 1920px; }
+  h1 { font: 400 34px var(--titre); color: var(--encre); margin-bottom: 18px; }
+  .rang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  figure { background: var(--papier); border: 3px solid var(--encre); border-radius: 14px; padding: 10px 10px 14px; box-shadow: 0 6px 0 var(--encre); }
+  figure:nth-child(2) { transform: rotate(.6deg); }
+  figure:nth-child(1) { transform: rotate(-.5deg); }
+  img.cap { width: 100%; display: block; border: 3px solid var(--encre); border-radius: 8px; }
+  img.par { width: 49%; display: inline-block; border: 2px solid var(--encre); border-radius: 6px; margin-top: 8px; }
+  .duo { display: flex; justify-content: space-between; }
+  h2 { font: 400 28px var(--titre); margin: 10px 4px 6px; display: flex; align-items: baseline; gap: 12px; }
+  h2 span { font: 800 15px var(--texte); color: var(--p1-fonce); }
+  dl { display: grid; grid-template-columns: 92px 1fr; gap: 5px 10px; font: 700 15px/1.3 var(--texte); margin: 0 4px; }
+  dt { font: 400 15px var(--titre); color: var(--p1-fonce); }
+</style>
+</head>
+<body>
+<h1>HUD de combat · 915 × 412 · trois partis</h1>
+<div class="rang">
+  <figure>
+    <img class="cap" src="captures/A-915.png" alt="">
+    <div class="duo"><img class="par" src="captures/A-915-parade.png" alt=""><img class="par" src="captures/A-640.png" alt=""></div>
+    <h2>A <span id="mA"></span></h2>
+    <dl>
+      <dt>Référence</dt><dd>Brawl Stars : l'état au-dessus des têtes, gros tir au coin et satellites (super, gadgets).</dd>
+      <dt>Parti pris</dt><dd>Les % vivent dans le monde ; l'écran ne garde que visages + chrono en haut et la grappe du pouce droit.</dd>
+      <dt>Risque</dt><dd>Sept boutons sous un pouce, faux appuis ; bulles à projeter à chaque image, perdues quand le perso sort du cadre.</dd>
+    </dl>
+  </figure>
+  <figure>
+    <img class="cap" src="captures/B-915.png" alt="">
+    <div class="duo"><img class="par" src="captures/B-915-parade.png" alt=""><img class="par" src="captures/B-640.png" alt=""></div>
+    <h2>B <span id="mB"></span></h2>
+    <dl>
+      <dt>Référence</dt><dd>Stumble Guys : bandeau d'infos en haut, saut énorme sous le pouce droit.</dd>
+      <dt>Parti pris</dt><dd>Tout ce qui se lit monte dans le ciel, armes comprises ; le bas n'est qu'aux pouces.</dd>
+      <dt>Risque</dt><dd>Changer d'arme oblige à lever le pouce droit jusqu'en haut à gauche, en plein combat.</dd>
+    </dl>
+  </figure>
+  <figure>
+    <img class="cap" src="captures/C-915.png" alt="">
+    <div class="duo"><img class="par" src="captures/C-915-parade.png" alt=""><img class="par" src="captures/C-640.png" alt=""></div>
+    <h2>C <span id="mC"></span></h2>
+    <dl>
+      <dt>Référence</dt><dd>Brawlhalla mobile (et le gros % de Smash) : tous les visages dans un seul coin.</dd>
+      <dt>Parti pris</dt><dd>Un coin pour l'état, le bord droit pour les armes, la moitié gauche nue sauf le joystick.</dd>
+      <dt>Risque</dt><dd>Le côté droit se charge : un bot qui arrive par la droite passe sous le rail d'armes.</dd>
+    </dl>
+  </figure>
+</div>
+<script>
+  // Arène visible mesurée (captures/mesures.json, rempli par outil/capturer.mjs)
+  fetch('captures/mesures.json').then((r) => r.json()).then((m) => {
+    for (const k of ['A', 'B', 'C']) document.getElementById('m' + k).textContent = `arène visible ${m[k + '-915'].arene} % en 915 · ${m[k + '-640'].arene} % en 640`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Socle commun aux trois maquettes : jetons de src/art/tokens.js et src/ui/theme.ts recopiés tels quels. */
+@font-face { font-family: "Lilita One"; src: url(assets/lilita-one-latin.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url(assets/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+
+:root {
+  --encre: #2B1D14; --vinyle: #F0E9DC; --papier: #F3E3C3; --carton: #C49A6C; --alerte: #F7C325;
+  --p1: #E0452B; --p1-fonce: #A32A17; --p1-clair: #F5B4A4;
+  --p2: #2F7DE1; --p2-fonce: #1C4F99; --p2-clair: #B2CCF4;
+  --cat-blaster: #D98A3D; --cat-grenade: #7A8F4A; --cat-shield: #3E6E77;
+  --titre: "Lilita One", "Arial Rounded MT Bold", sans-serif;
+  --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --claque: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* unité : 1 px de maquette à 412 px de haut, 0,874 px à 360 */
+  --u: calc(100vh / 412);
+  --bord: calc(24 * var(--u));         /* zone sûre : encoche, barre gestuelle */
+  --trait: calc(2.5 * var(--u));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--encre); }
+body { font-family: var(--texte); color: var(--encre); }
+
+.scene { position: fixed; inset: 0; background: url(fond.png) center / cover no-repeat; }
+@media (max-aspect-ratio: 2/1) { .scene { background-image: url(fond-640.png); } }
+.hud { position: fixed; inset: 0; }
+.hud * { pointer-events: auto; }
+
+/* Sticker : face papier, trait d'encre, marge vinyle, liseré d'encre, ombre dure sans flou */
+.sk {
+  background: var(--papier);
+  border: var(--trait) solid var(--encre);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(5 * var(--u)) var(--encre), 0 calc(4 * var(--u)) 0 calc(5 * var(--u)) var(--encre);
+}
+.contour { -webkit-text-stroke: calc(4 * var(--u)) var(--encre); paint-order: stroke fill; }
+.contour-g { -webkit-text-stroke: calc(7 * var(--u)) var(--encre); paint-order: stroke fill; }
+.titre { font-family: var(--titre); font-weight: 400; line-height: 1; white-space: nowrap; }
+
+.portrait { border-radius: 50%; overflow: hidden; background: var(--p1-clair); border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre); }
+.portrait.bot { background: var(--p2-clair); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Pastille de vie */
+.vie { display: inline-block; width: calc(11 * var(--u)); height: calc(11 * var(--u)); border-radius: 50%; border: calc(2 * var(--u)) solid var(--encre); background: var(--p1); }
+.bot .vie, .vie.bleue { background: var(--p2); }
+.vie.perdue { background: transparent; border-style: dashed; opacity: .7; }
+
+/* Pictogrammes d'arme (src/ui/icons.ts) */
+svg.ico { width: 60%; height: 60%; display: block; }
+
+/* Commandes tactiles : translucides, l'arène reste lisible dessous */
+.btn {
+  position: absolute; border-radius: 50%; display: grid; place-items: center;
+  width: var(--s); height: var(--s);
+  background: rgba(43, 29, 20, .42);
+  border: calc(3 * var(--u)) solid var(--vinyle);
+  box-shadow: 0 0 0 var(--trait) var(--encre), 0 calc(4 * var(--u)) 0 var(--trait) var(--encre);
+  color: var(--vinyle);
+}
+.btn .lib { position: absolute; bottom: calc(-2 * var(--u)); transform: translateY(100%); font: 400 calc(13 * var(--u)) var(--titre); color: var(--vinyle); -webkit-text-stroke: calc(3.5 * var(--u)) var(--encre); paint-order: stroke fill; white-space: nowrap; }
+.btn .lib.dedans { position: static; transform: none; }
+.btn.tir { background: rgba(224, 69, 43, .88); }
+.btn svg { width: 46%; height: 46%; }
+
+/* Anneau de charge autour du tir (maintenir = charger) */
+.charge { position: absolute; inset: calc(-9 * var(--u)); border-radius: 50%;
+  background: conic-gradient(var(--alerte) calc(var(--k) * 1turn), rgba(43,29,20,.25) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u))); }
+
+/* Joystick flottant : socle là où le pouce s'est posé */
+.joy { position: absolute; width: calc(124 * var(--u)); height: calc(124 * var(--u)); border-radius: 50%;
+  background: rgba(43, 29, 20, .22); border: calc(3 * var(--u)) solid rgba(240, 233, 220, .7); }
+.joy i { position: absolute; left: 50%; top: 50%; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%;
+  transform: translate(calc(-50% + 14 * var(--u)), calc(-50% - 8 * var(--u)));
+  background: rgba(240, 233, 220, .85); border: var(--trait) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); }
+
+/* Recharge : secteur d'encre à 0,55, sans chiffre */
+.recharge { position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(rgba(43,29,20,.55) calc(var(--cd) * 1turn), transparent 0); }
+
+/* Bandeaux */
+.go { position: absolute; font: 400 calc(96 * var(--u)) var(--titre); color: var(--alerte); -webkit-text-stroke: calc(9 * var(--u)) var(--encre); paint-order: stroke fill;
+  text-shadow: 0 calc(7 * var(--u)) 0 var(--encre); transform: rotate(-4deg); white-space: nowrap; }
+.perfect { position: absolute; font: 400 calc(44 * var(--u)) var(--titre); color: var(--alerte); -webkit-text-stroke: calc(6 * var(--u)) var(--encre); paint-order: stroke fill;
+  text-shadow: 0 calc(5 * var(--u)) 0 var(--encre); white-space: nowrap; }
+
+/* Parade imminente : le bouton grossit, rayé alerte / encre (le danger est toujours rayé) */
+.btn.parade { transition: width 120ms var(--claque), height 120ms var(--claque); }
+body.parade-imminente .btn.parade {
+  background: repeating-linear-gradient(45deg, var(--alerte) 0 calc(8 * var(--u)), var(--encre) calc(8 * var(--u)) calc(16 * var(--u)));
+  border-color: var(--alerte); color: var(--encre); }
+body.parade-imminente .btn.parade::after { content: ""; position: absolute; inset: calc(-8 * var(--u)); border-radius: 50%; border: calc(4 * var(--u)) solid var(--alerte); box-shadow: 0 0 0 var(--trait) var(--encre); }
+body.parade-imminente .btn.parade .lib { color: var(--alerte); bottom: auto; top: calc(-6 * var(--u)); transform: translateY(-100%); }
+body.parade-imminente .btn.parade svg { color: var(--vinyle); filter: drop-shadow(0 0 0 var(--encre)); }
+body:not(.parade-imminente) .etat-parade { display: none !important; }
+body.parade-imminente .etat-debut { display: none !important; }
+
+/* Pour la mesure : surfaces translucides et bandeaux éphémères */
+.trans {}
+.transitoire {}
