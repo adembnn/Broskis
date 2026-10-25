@@ -45,3 +45,7 @@ captures
 
 # Captures et mesures brutes de la campagne de jeu (données générées, jamais commitées)
 reports/playtest/
+
+# Captures de jeux tiers : étude seulement, jamais commitées
+reports/references-hud/img/
+reports/references-hud/.tmp-ref/
