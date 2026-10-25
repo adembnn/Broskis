@@ -5,7 +5,8 @@
 // Les images clés (armé, lâcher, impact) et la vitesse naturelle de la course sont MESURÉES sur le squelette
 // du pack (vitesse de la main, pied d'appui), pas devinées.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { loadGltf } from '../gltf-cache';
 
 const DIR = '/assets/packs/animations/Rig_Medium_';
 
@@ -81,10 +82,10 @@ function keepTrack(t: THREE.KeyframeTrack): boolean {
 }
 
 async function doLoad(): Promise<PackData> {
-  const loader = new GLTFLoader();
+  // Cache partagé : MovementBasic est aussi lu par fighters/loader.ts (clips de saut), un seul téléchargement.
   const files = [...new Set(Object.values(PACK_CLIPS).map(([f]) => f))];
-  const gltfs = new Map<PackFile, Awaited<ReturnType<GLTFLoader['loadAsync']>>>();
-  await Promise.all(files.map(async (f) => { gltfs.set(f, await loader.loadAsync(`${DIR}${f}.glb`)); }));
+  const gltfs = new Map<PackFile, GLTF>();
+  await Promise.all(files.map(async (f) => { gltfs.set(f, await loadGltf(`${DIR}${f}.glb`)); }));
 
   const clips = new Map<string, THREE.AnimationClip>();
   for (const [name, [file, clipName]] of Object.entries(PACK_CLIPS)) {

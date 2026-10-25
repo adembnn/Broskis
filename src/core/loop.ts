@@ -106,7 +106,7 @@ export function createLoop(bus: Bus): Loop {
       }
     } else if (loop.paused) {
       loop.paused = false;
-      clock.getDelta(); // jette le temps passé caché
+      timer.reset(); // jette le temps passé caché (prochain pas mesuré depuis maintenant)
       dernierRaf = 0;
       dernierTraite = 0;
       intervalles.length = 0;
@@ -133,7 +133,10 @@ export function createLoop(bus: Bus): Loop {
   let dernierRaf = 0;
   let dernierTraite = 0;
 
-  const clock = new THREE.Clock();
+  // THREE.Timer (THREE.Clock est obsolète) : update() lit performance.now() comme Clock.getDelta(), et le tout
+  // premier pas vaut 0 comme avec Clock (démarrage au premier appel), donc pas de temps inchangé.
+  const timer = new THREE.Timer();
+  let premierPas = true;
   function frame(t: number) {
     if (loop.paused) { requestAnimationFrame(frame); return; } // page cachée : rien n'avance
     if (plafond) {
@@ -151,7 +154,10 @@ export function createLoop(bus: Bus): Loop {
       dernierTraite = t;
     }
     window.__perfTick?.(t); // banc tools/perf : images réellement traitées
-    const real = Math.min(clock.getDelta(), 0.05) * (window.__fast || 1);
+    timer.update();
+    const brut = premierPas ? 0 : timer.getDelta();
+    premierPas = false;
+    const real = Math.min(brut, 0.05) * (window.__fast || 1);
     loop.realTime += real;
     let dt = real * loop.timeScale;
     if (loop.hitstop > 0) { loop.hitstop -= real; dt = 0; }

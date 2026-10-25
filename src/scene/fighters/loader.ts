@@ -1,23 +1,11 @@
 // Chargement KayKit : GLTFLoader + décodeur meshopt (obligatoire, EXT_meshopt_compression), SkeletonUtils.clone
 // pour instancier plusieurs fois le même perso (public/assets/characters, voir manifest.json).
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import type { FighterDef, ModelId, PlayerId } from '../../core/types';
 import { addVinylShells, type VinylShells } from '../render/toon';
 import { teamColor } from '../team';
-
-let sharedLoader: GLTFLoader | null = null;
-function getLoader(): GLTFLoader {
-  if (!sharedLoader) {
-    sharedLoader = new GLTFLoader();
-    sharedLoader.setMeshoptDecoder(MeshoptDecoder);
-  }
-  return sharedLoader;
-}
-
-const gltfCache = new Map<string, Promise<GLTF>>();
+import { loadGltf } from '../gltf-cache';
 
 /** modèle 'custom' + glbUrl (vedettes LP2) → ce GLB ; 'custom' sans glbUrl (photo en direct, LP) → corps par défaut. */
 export function resolveModelUrl(fighter: Pick<FighterDef, 'model' | 'glbUrl'>): string {
@@ -26,14 +14,9 @@ export function resolveModelUrl(fighter: Pick<FighterDef, 'model' | 'glbUrl'>): 
   return `/assets/characters/${model}.glb`;
 }
 
-function loadGltf(url: string): Promise<GLTF> {
-  let p = gltfCache.get(url);
-  if (!p) { p = getLoader().loadAsync(url); gltfCache.set(url, p); }
-  return p;
-}
-
 // Clips de déplacement du pack KayKit Rig_Medium (même squelette que les persos) : le saut en 3 temps
 // (impulsion → en l'air → réception) que les GLB persos n'ont pas (ils n'ont qu'un « jump » complet).
+// Même fichier que celui du pack (animation/pack.ts) : le cache partagé ne le télécharge qu'une fois.
 const MOVEMENT_PACK_URL = '/assets/packs/animations/Rig_Medium_MovementBasic.glb';
 const MOVEMENT_CLIPS: Record<string, string> = { Jump_Start: 'jumpStart', Jump_Idle: 'jumpAir', Jump_Land: 'jumpLand' };
 let movementClips: Promise<THREE.AnimationClip[]> | null = null;
