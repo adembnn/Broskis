@@ -1,7 +1,7 @@
 ---
 name: playtesteur
 description: Testeur QA à personas pour le combat temps réel en écran scindé. À lancer après chaque changement de code. Joue par script via window.gameHooks.input (spammeur, campeur au bouclier, fuyard au bord, débutant, 2 joueurs sur 1 clavier), casse tout ce qu'il peut, lit la console, rapporte des bugs reproductibles.
-model: sonnet
+model: swe
 allowed-tools: read, glob, grep, exec, get_output, write
 ---
 

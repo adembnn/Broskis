@@ -1,7 +1,7 @@
 ---
 name: inspecteur-harnais
 description: Vérifie le harnais lui-même (skills, agents, hooks, outils, CLAUDE.md) — cohérence, redondances, instructions vagues, commandes qui ne marchent pas. À lancer une fois ce soir et après toute modification du dossier .claude.
-model: sonnet
+model: swe
 allowed-tools: read, glob, grep, exec, get_output
 ---
 

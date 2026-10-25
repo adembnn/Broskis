@@ -27,7 +27,8 @@ const MAP = {
   WebSearch: ['web_search'],
 };
 const DEFAUT = ['read', 'grep', 'glob', 'exec', 'get_output', 'write', 'edit', 'webfetch', 'web_search', 'todo_write', 'skill'];
-const MODELES = { opus: 'opus', sonnet: 'sonnet', haiku: 'sonnet' };
+// Sous Devin, tous les agents tournent sur le modèle bon marché (décision d'Adem, 2026-10-25).
+const MODELES = { opus: 'swe', sonnet: 'swe', haiku: 'swe' };
 
 const mapper = (liste) => {
   const out = [];

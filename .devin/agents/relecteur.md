@@ -1,7 +1,7 @@
 ---
 name: relecteur
 description: À utiliser pour relire un diff ou une liste de commits face au fichier de lot (`plan/lots/*.md`) et à `CLAUDE.md`, jamais pour produire du contenu ou du code. Ne peut rien écrire (Write, Edit, NotebookEdit interdits). Rend un verdict par point, preuve fichier:ligne à l'appui : conforme / à réparer / à arbitrer.
-model: sonnet
+model: swe
 allowed-tools: read, grep, glob, exec, get_output, webfetch, web_search, todo_write, skill
 ---
 

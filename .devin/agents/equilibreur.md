@@ -1,7 +1,7 @@
 ---
 name: equilibreur
 description: Game designer chargé de l'équilibrage du combat temps réel (recharges, dégâts en %, éjection, blocage, parade, durée de match, catégories d'armes et traits). À lancer après tout changement de tuning.ts, formulas.ts, des traits ou du prompt de scan ; quand un testeur dit « X est trop fort » ; et avant le gel de 18h. Simule, note sur 100, refuse sous 80 ou dès la première alerte rouge.
-model: opus
+model: swe
 allowed-tools: read, glob, grep, exec, get_output
 ---
 

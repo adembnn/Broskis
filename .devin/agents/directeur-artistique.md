@@ -1,7 +1,7 @@
 ---
 name: directeur-artistique
 description: Directeur artistique. À lancer pour juger toute scène, personnage, effet ou interface, en particulier le HUD scindé du combat temps réel (symétrie P1/P2, lisibilité au projecteur, icônes d'armes = stickers scannés). Traque l'AI slop, exige une identité unique et une seule audace poussée à fond.
-model: opus
+model: swe
 allowed-tools: read, glob, grep, exec, get_output, web_search, webfetch
 ---
 

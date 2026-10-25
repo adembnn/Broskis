@@ -1,7 +1,7 @@
 ---
 name: auditeur-juice
 description: Audite le game feel de chaque action temps réel (tir, charge, impact, blocage, parade parfaite, éjection, KO, sauts, caisse Snap) contre la table chiffrée du skill game-feel, vue par vue en écran scindé. À lancer après toute nouvelle action jouable.
-model: sonnet
+model: swe
 allowed-tools: read, glob, grep, exec, get_output, write
 ---
 

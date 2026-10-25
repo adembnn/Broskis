@@ -1,7 +1,7 @@
 ---
 name: critique-perf
 description: Critique de fluidité du combat temps réel en écran scindé. À lancer après tout changement du rendu, des caméras, des maps, des effets ou du HUD, et avant le gel de 18h. Mesure par script (i/s moyen, 1 % bas, pire image, tâches longues, appels de dessin par vue, shaders compilés en combat, mémoire), note sur 10, refuse sous 8, rend 5 corrections max classées par gain.
-model: sonnet
+model: swe
 allowed-tools: read, glob, grep, exec, get_output, write
 ---
 
