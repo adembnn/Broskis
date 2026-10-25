@@ -42,3 +42,6 @@ captures
 
 .vercel
 .env*
+
+# Captures et mesures brutes de la campagne de jeu (données générées, jamais commitées)
+reports/playtest/
