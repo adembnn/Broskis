@@ -3,8 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Mobile (défaut 13) : plein écran jusque sous l'encoche, pas de zoom par pincement ni double toucher. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Broskis</title>
+    <style>
+      /* Marges de sécurité (encoche, barre de gestes) pour le HUD : var(--safe-top) etc. */
+      :root {
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+      }
+      /* Pas de zoom au double toucher ni au pincement (pan-x pan-y : les listes défilent encore), pas de surlignage bleu. */
+      html, body { touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+    </style>
   </head>
   <body>
     <div id="app"></div>

@@ -34,8 +34,30 @@ function pixelRatioFor(mode: ViewMode): number {
   return mode === 'split' ? RTVIEW.ratioPixelsScinde : Math.min(window.devicePixelRatio, rendu.pixelRatioMax);
 }
 
+/** Erreur levée quand la 3D (WebGL2) est indisponible : main.ts affiche alors un message joueur clair. */
+export class ErreurWebGL extends Error {}
+
+/** WebGL2 disponible ? Testé sur un canvas jetable avant de créer le rendu (three.js r163+ exige WebGL2). */
+export function webgl2Disponible(): boolean {
+  try {
+    if (typeof WebGL2RenderingContext === 'undefined') return false;
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext(); // libère le contexte d'essai
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function createThree(root: HTMLElement): { three: Three; drawer: ViewsDrawer } {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  if (!webgl2Disponible()) throw new ErreurWebGL('WebGL2 indisponible');
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    throw new ErreurWebGL(`Création du rendu WebGL impossible : ${String(e)}`);
+  }
   renderer.setPixelRatio(pixelRatioFor('solo'));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
