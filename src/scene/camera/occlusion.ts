@@ -1,6 +1,8 @@
 // Occlusion PAR VUE (lot RTVIEW, repris de LFIX2/LPERF) : le décor qui masque un perso devient transparent
-// dans la vue où il masque, et seulement là. Le fondu porte sur un CLONE du matériau, pris au 1er fondu et
-// rendu à la fin : un accessoire qui partage son matériau avec d'autres ne les estompe pas avec lui. Les
+// dans la vue où il masque, et seulement là. Le fondu porte sur un CLONE du matériau : un accessoire qui partage son
+// matériau avec d'autres ne les estompe pas avec lui. Lot saccades2 : les clones ne sont plus libérés à la fin du
+// fondu (leur libération relâchait le programme GPU, recompilé au fondu suivant) ; ils retournent dans une réserve
+// par matériau d'origine, où le clone de préchauffe est le premier servi, et ne partent qu'au changement de map. Les
 // opacités de chaque vue sont posées juste avant de dessiner cette vue (ctx.three.onBeforeView).
 // Perf (mesuré sur le Galion) : un rayon « triangle par triangle » sur toute la map coûtait ~30 ms par passage
 // en écran scindé (pics à 15 Hz). On teste donc des BOÎTES, sur une liste d'objets du décor de taille
@@ -38,6 +40,10 @@ type Warmer = (mesh: THREE.Mesh, clone: THREE.Material) => Promise<unknown>;
 let warmer: Warmer | null = null;
 const warmed = new Map<string, THREE.Material>(); // uuid du matériau d'origine -> clone de préchauffe
 const warming = new Set<string>();
+/** Clones libres, par uuid du matériau d'origine : réutilisés au fondu suivant, jamais libérés en combat. */
+const reserve = new Map<string, FadeMaterial[]>();
+/** Tous les clones créés (préchauffe comprise), libérés au changement de map. */
+const crees = new Set<FadeMaterial>();
 
 export function setOcclusionWarmer(fn: Warmer): void { warmer = fn; }
 
@@ -56,9 +62,34 @@ function readyToFade(mesh: THREE.Mesh, original: FadeMaterial): boolean {
   if (!warming.has(original.uuid)) {
     warming.add(original.uuid);
     const clone = fadeClone(original);
-    warmer(mesh, clone).catch(() => {}).finally(() => { warming.delete(original.uuid); warmed.set(original.uuid, clone); });
+    crees.add(clone);
+    warmer(mesh, clone).catch(() => {}).finally(() => {
+      warming.delete(original.uuid);
+      if (!crees.has(clone)) return; // la map a changé pendant la compilation : clone déjà libéré
+      warmed.set(original.uuid, clone);
+      rendre(original, clone); // 1er servi : c'est lui dont le programme est déjà compilé
+    });
   }
   return false;
+}
+
+/** Un clone estompable de `original` : pris dans la réserve (remis à jour sur l'original), sinon créé. */
+function prendre(original: FadeMaterial): FadeMaterial {
+  const libre = reserve.get(original.uuid)?.pop();
+  if (!libre) { const c = fadeClone(original); crees.add(c); return c; }
+  // Material.copy ne touche pas au programme : mêmes réglages qu'à la création, couleurs du moment.
+  libre.copy(original);
+  libre.onBeforeCompile = original.onBeforeCompile;
+  libre.customProgramCacheKey = original.customProgramCacheKey;
+  libre.transparent = true;
+  return libre;
+}
+
+/** Range un clone dont le fondu est fini. */
+function rendre(original: THREE.Material, clone: FadeMaterial): void {
+  let l = reserve.get(original.uuid);
+  if (!l) { l = []; reserve.set(original.uuid, l); }
+  l.push(clone);
 }
 
 function collect(o: THREE.Object3D, out: THREE.Mesh[]): void {
@@ -109,7 +140,7 @@ export function raycastOcclusion(view: PlayerId, camera: THREE.Camera, targets: 
     if (faded.has(mesh)) continue;
     const original = mesh.material as FadeMaterial;
     if (!readyToFade(mesh, original)) { set.delete(mesh); continue; } // shader en préparation : fondu au prochain passage
-    const clone = fadeClone(original);
+    const clone = prendre(original);
     mesh.material = clone;
     faded.set(mesh, { original, clone, base: original.opacity, baseDepthWrite: original.depthWrite, opacity: [original.opacity, original.opacity] });
   }
@@ -154,7 +185,7 @@ export function stepOcclusion(dt: number): void {
     }
     if (settled) {
       mesh.material = e.original;
-      e.clone.dispose();
+      rendre(e.original, e.clone);
       faded.delete(mesh);
     }
   }
@@ -171,14 +202,13 @@ export function applyOcclusion(view: PlayerId): void {
 
 /** Nouveau match (autre map) : tout redevient opaque tout de suite, la liste du décor est à relire. */
 export function resetOcclusion(): void {
-  for (const [mesh, e] of faded) {
-    mesh.material = e.original;
-    e.clone.dispose();
-  }
+  for (const [mesh, e] of faded) mesh.material = e.original;
   faded.clear();
   hits[0].clear();
   hits[1].clear();
   candidates = [];
-  for (const m of warmed.values()) m.dispose(); // autre map : ses matériaux ne reviendront pas
+  for (const m of crees) m.dispose(); // autre map : ses matériaux ne reviendront pas
+  crees.clear();
+  reserve.clear();
   warmed.clear();
 }
