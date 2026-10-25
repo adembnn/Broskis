@@ -9,6 +9,7 @@
 - 2026-10-25 · Objectif qualité : un jeu parfait. Tout défaut qui empêche de publier sur le store mobile est noté et corrigé.
 - 2026-10-25 · Les 3 concepts du brainstorm (`reports/brainstorm/convergence-3-concepts.md`) sont rejetés : ils sortaient du genre. Broskis reste un **jeu de combat dans une arène**. On peut y mettre plusieurs adversaires à la fois, des boss et toute sorte de features. Le combat actuel est déjà fun : on l'améliore, on ne le remplace pas. Ce qui faisait réagir au hackathon : l'animateur et le combat lui-même.
 - 2026-10-25 · Pistes retenues par Adem pour la structure : **tournoi par ligues** (combats qui s'enchaînent, boss en fin de ligue), **vagues** (groupes de bots de plus en plus gros, boss régulier), **armes qui tombent** (un bot K.O. lâche son objet, on le ramasse en plein combat). Écartées : la maison pièce par pièce, les règles imposées par l'animateur, le boss-arène. L'animateur revient sans IA, en répliques enregistrées déclenchées par les événements du combat.
+- 2026-10-25 · Adem : chaque défaut trouvé part aussitôt en correction par des agents (un lot par groupe de fichiers disjoints, dans sa copie du dépôt), sans attendre qu'on le redemande. Seuls les défauts qui demandent un choix de design ou de produit attendent sa réponse. Liste des défauts : `reports/R7-defauts-avant-store.md`.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
