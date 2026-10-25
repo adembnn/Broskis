@@ -7,6 +7,7 @@
 - 2026-10-25 · Environ 30 objets 3D, à créer nous-mêmes. Aucune pub ni achat intégré pendant le test Voodoo. Qui publie sur le Play Store (nous ou Voodoo) : pas encore décidé. Promesse « photographie tes objets » : tranchée pendant le brainstorm.
 - 2026-10-25 · Conseil de Voodoo : faire des niveaux de difficulté (progression). Le bot a déjà 4 niveaux (`src/gameplay/ai/bot.ts`), aucune progression de niveaux n'existe encore. Adem : « niveaux » = un parcours de niveaux qui s'enchaînent, et il faut un brainstorm de plus pour le rendre vraiment addictif. Références : les jeux qui marchent dans la catégorie de Broskis (pas de préférence personnelle).
 - 2026-10-25 · Objectif qualité : un jeu parfait. Tout défaut qui empêche de publier sur le store mobile est noté et corrigé.
+- 2026-10-25 · Les 3 concepts du brainstorm (`reports/brainstorm/convergence-3-concepts.md`) sont rejetés : ils sortaient du genre. Broskis reste un **jeu de combat dans une arène**. On peut y mettre plusieurs adversaires à la fois, des boss et toute sorte de features. Le combat actuel est déjà fun : on l'améliore, on ne le remplace pas. Ce qui faisait réagir au hackathon : l'animateur et le combat lui-même.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
