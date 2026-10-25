@@ -37,6 +37,7 @@
 - 2026-10-25 · Monde : **A · Tuesday Night Territory** (fiche #2, B écarté). Le joueur est un jobber payé pour perdre qui gagne. Nigel (promoteur, annonceur, imprimeur) organise des soirées officielles **et des combats clandestins** ; **le ring n'est pas obligatoire** : l'originalité des lieux prime. Les détails (bandes, boss, arènes, persos, monnaie, Nigel) se fixent dans leurs fiches, avec le lore A comme point de départ.
 - 2026-10-25 · Moveset v1 (fiche #3) : ni esquive ni prise ; bousculade quand aucune arme n'est prête ; BRO SMASH = tir chargé à fond jauge pleine, **pas de bouton BRO** ; ciblage « le bot vers lequel tu cours » provisoire jusqu'à la maquette #26.
 - 2026-10-25 · **Chaque commit est poussé aussitôt** (Adem : « il faut que tu push tes commits, et que toutes les sessions fassent pareil ») : `git fetch` puis `git pull --rebase` si `origin/main` a bougé, puis `git push origin main`. Jamais de force-push. Une session ne se termine pas avec des commits non poussés.
+- 2026-10-25 · **Réserver une fiche avant d'y toucher** (des sessions travaillaient sur la même fiche sans le savoir) : étiquette `in-progress` + commentaire « Claimed by … » (outil, worktree, branche), et on la retire en fermant ou en abandonnant. Une fiche `in-progress` ne se prend pas. L'assignation seule ne compte pas : toutes les sessions partagent le compte `adembnn`. Protocole : `docs/agents/issue-tracker.md`, « Claiming a ticket ».
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
@@ -85,7 +86,7 @@ Agents : la source est `.claude/agents/` ; après toute modification, `node tool
 
 ### Issue tracker
 
-Les tâches vivent dans les GitHub Issues de adembnn/Broskis (CLI `gh`). See `docs/agents/issue-tracker.md`.
+Les tâches vivent dans les GitHub Issues de adembnn/Broskis (CLI `gh`). See `docs/agents/issue-tracker.md`. **Avant de travailler sur une fiche : la réserver** (étiquette `in-progress` + commentaire « Claimed by », section « Claiming a ticket ») ; ne jamais prendre une fiche déjà `in-progress`.
 
 ### Triage labels
 

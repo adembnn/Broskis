@@ -41,6 +41,18 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible representation. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only, the live gate). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or the `in-progress` label; first in map order wins. An assignee alone means nothing (see **Claiming** below).
+- **Claim**: see **Claiming a ticket** below. It is the session's first write.
+- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>` (also remove `in-progress`), then append a context pointer (gist + link) to the map's Decisions-so-far.
+
+## Claiming a ticket (every session, every ticket type)
+
+All sessions (Claude Code, Devin, Adem) share the GitHub account `adembnn`, so an assignee does not say who is working. The `in-progress` label plus a `Claimed by` comment does.
+
+1. **Check**: `gh issue view <n> --json labels,comments`. If it has `in-progress`, pick another ticket. Never take over a claimed ticket without Adem's ok.
+2. **Claim, before any other work** (research, code, mockup):
+   `gh issue edit <n> --add-label in-progress --add-assignee @me` then
+   `gh issue comment <n> --body "Claimed by <tool> session · worktree <path> · branch <branch>. Other sessions: pick another ticket."`
+3. **Race check**: re-read the comments. If another `Claimed by` comment without a matching `Released` is older than yours, you lost: comment `Released (lost the race)`, keep the label, and pick another ticket.
+4. **Release**: when you close the ticket, remove the label. If you stop without finishing (session ends, blocked, waiting on Adem), run `gh issue edit <n> --remove-label in-progress` and comment `Released: <state, where the work is, what's next>`. A session never ends holding a claim it is not actively working on, except when the ticket waits on Adem: then say so in the comment and keep the label.
+5. **List what is taken**: `gh issue list --label in-progress`.
