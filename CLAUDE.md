@@ -3,6 +3,9 @@
 ## Décisions post-hackathon (priment sur tout le reste de ce fichier)
 - 2026-10-25 · Hackathon gagné. Objectif : porter BROSKIS sur mobile et le publier sur le Play Store.
 - 2026-10-25 · Toutes les fonctionnalités d'IA sont retirées du jeu (scan d'objet, visage, animateur, voix en direct). Une alternative sans IA reste à choisir. Plus d'agent Gemini pour coder : Claude Code et Devin seulement.
+- 2026-10-25 · Le jeu n'est pas fini : le finir fait partie du chantier, au même rang que le portage mobile.
+- 2026-10-25 · Environ 30 objets 3D, à créer nous-mêmes. Aucune pub ni achat intégré pendant le test Voodoo. Qui publie sur le Play Store (nous ou Voodoo) : pas encore décidé. Promesse « photographie tes objets » : tranchée pendant le brainstorm.
+- Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
 - Concept en une phrase : « Snap any real object: it becomes your weapon. » Duels 3D cartoon en temps réel à 2 sur le même PC, écran scindé (P1 gauche, P2 droite), sur des maps qui s'effondrent (façon Smash), commentés par un animateur de ring IA. Référence depuis le pivot de 15h25 : `plan/PIVOT-TEMPS-REEL.md`.
