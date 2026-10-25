@@ -1,0 +1,55 @@
+/* e1 final : base e1 (tout en stickers) + deux réglages tranchés.
+   noms=0 : la liste n'est que les objets (même vinyle, même ombre d'encre), l'arme en main
+   plus grande avec un anneau rouge ; son nom ne flashe qu'au ramassage (« + NOM », ~1 s).
+   sit=boss : barre du boss large en haut au centre ; la liste passe en compact (objets seuls)
+   pour ne jamais la pousser ; le bandeau se replie à gauche (joueur + chrono). */
+
+/* Éléments propres à la situation boss */
+.hud .sit-boss { display: none; }
+body.sit-boss .hud .sit-boss { display: block; }
+body.sit-boss .hud .boss-barre { display: flex; }
+body.sit-boss .pas-boss { display: none !important; }
+body.sit-boss .scene { background-image: url(../maquettes-hud/fond-boss.png); }
+
+/* ---------- noms=0 : les objets seuls ---------- */
+body.noms-0 .armes .etiq, body.noms-0 .armes .nom { display: none; }
+body.noms-0 .ligne .peau { padding-right: 0; gap: 0; }
+/* la zone de toucher reste >= 48 px même sans nom ni cadre */
+body.noms-0 .ligne { min-width: 48px; justify-content: flex-end; }
+body.noms-0 .ligne { --o: calc(46 * var(--u)); }
+body.noms-0 .ligne .objet { filter: drop-shadow(calc(2 * var(--u)) calc(2 * var(--u)) 0 var(--encre)); }
+body.noms-0 .ligne.choisie { --o: calc(62 * var(--u)); }
+body.noms-0 .ligne.choisie .objet { filter: drop-shadow(calc(3 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); }
+/* Anneau rouge = l'arme en main (remplace l'étiquette rouge de noms=1) */
+body.noms-0 .ligne.choisie .objet::before,
+.vol .objet::before { content: ""; position: absolute; inset: calc(-7 * var(--u)); border-radius: 50%;
+  border: calc(4 * var(--u)) solid var(--p1); box-shadow: 0 0 0 calc(1.5 * var(--u)) var(--encre); }
+body.noms-1 .vol .objet::before { border-color: var(--p1); }
+
+/* ---------- Ramassage : la nouvelle arme prend la place en main ---------- */
+/* l'ancienne arme en main s'éjecte : elle se décolle et tombe comme un sticker lâché */
+.ligne.sort .peau { transform: translate(calc(-140 * var(--u)), calc(96 * var(--u))) rotate(-18deg) !important;
+  opacity: .6; filter: grayscale(.7); }
+/* le scotch arrive presque à sa place : la grosse place en main, en haut de la liste */
+.vol { right: calc(var(--bord) + 4 * var(--u)); top: calc(var(--bord) + 4 * var(--u)); }
+.vol .objet { --o: calc(56 * var(--u)); }
+body.noms-0 .vol .objet { --o: calc(62 * var(--u)); }
+
+/* ---------- Boss ---------- */
+.boss-barre { left: 50%; transform: translateX(-50%); }
+.boss-barre .tube { width: min(330px, 46vw); }
+.boss-barre .nom { font-size: calc(20 * var(--u)); }
+.boss-barre .nom small { font-size: calc(13 * var(--u)); }
+/* le bandeau se replie à gauche : joueur + chrono, les portraits de bots ne servent pas en duel de boss */
+body.sit-boss .tete { left: var(--bord); transform: none; }
+body.sit-boss .tete .bots { display: none; }
+/* liste compacte : objets seuls, sans nom ni cadre, serrés dans le coin */
+body.sit-boss .armes .etiq, body.sit-boss .armes .nom { display: none; }
+body.sit-boss .armes { gap: calc(1 * var(--u)); }
+/* compact visuel, mais la zone de toucher garde 48 px minimum */
+body.sit-boss .ligne { --o: calc(38 * var(--u)); height: max(calc(44 * var(--u)), 48px); min-width: 48px; justify-content: flex-end; }
+body.sit-boss .ligne .peau { padding-right: 0; gap: 0; }
+body.sit-boss .ligne.choisie { --o: calc(50 * var(--u)); }
+body.sit-boss .ligne.choisie .objet::before { content: ""; position: absolute; inset: calc(-6 * var(--u));
+  border-radius: 50%; border: calc(3.5 * var(--u)) solid var(--p1); box-shadow: 0 0 0 calc(1.5 * var(--u)) var(--encre); }
+body.sit-boss .recharge-en-cours .objet .recharge { display: block; }
