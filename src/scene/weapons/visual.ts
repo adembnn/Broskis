@@ -9,6 +9,15 @@ import * as THREE from 'three';
 import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
+import { loadGltf } from '../gltf-cache';
+
+// TRIAL #23 (temporaire, branche trial/3d-pipeline uniquement) : les 3 armes de l'essai pipeline
+// Blender chargent leur .glb meshopt au lieu du sticker 2D. À supprimer après la décision #24.
+const TRIAL_GLB: Record<string, string> = {
+  '/assets/armes/frying-pan.jpg': '/assets/pipeline-3d/frying-pan.glb',
+  '/assets/armes/stapler.jpg': '/assets/pipeline-3d/stapler.glb',
+  '/assets/armes/rubber-duck.jpg': '/assets/pipeline-3d/rubber-duck.glb',
+};
 
 const templates = new Map<string, Promise<THREE.Group>>();
 
@@ -112,7 +121,17 @@ export class WeaponModel {
     if (weapon.category === 'shield') fallback.rotation.x = Math.PI / 2; // disque debout, face à +Z comme un sticker
     this.setModel(normalize(fallback));
     const url = weapon.stickerUrl;
-    if (url) {
+    const trialGlb = url ? TRIAL_GLB[url] : undefined;
+    if (trialGlb) {
+      const t0 = performance.now();
+      loadGltf(trialGlb)
+        .then((g) => {
+          if (this.disposed) return;
+          console.info(`[pipeline-3d] ${trialGlb} chargé en ${(performance.now() - t0).toFixed(1)} ms`);
+          this.setModel(normalize(g.scene.clone(true)));
+        })
+        .catch((e) => console.warn('[weapons] trial glb', e));
+    } else if (url) {
       template(url, weapon)
         .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true))); })
         .catch((e) => console.warn('[weapons] sticker', e));
