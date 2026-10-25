@@ -1,0 +1,268 @@
+// Téléphone simulé (fiche #27) : juge la perf de la v1 sur un téléphone d'entrée de gamme,
+// le moto g24 (MediaTek Helio G85, GPU Mali-G52 MC2, écran 1612x720), SANS téléphone réel,
+// sans ferme d'appareils ni émulateur Android. Tout tourne dans Playwright Chromium sur ce PC.
+//
+// Ce qui est simulé :
+//   - l'écran exact (921x411 CSS × 1.75 ≈ 1612x720 pixels physiques, tactile, paysage) ;
+//   - le processeur, ralenti via CDP Emulation.setCPUThrottlingRate à un taux CALIBRÉ
+//     (voir --calibrer ci-dessous) pour que ce PC donne le même score JetStream 2 qu'un Helio G85.
+// Ce qui N'EST PAS simulé : la vitesse du GPU. Chromium dessine avec le GPU du PC (ou SwiftShader),
+// jamais à la vitesse d'un Mali-G52. À la place, on compte la CHARGE GPU par image (appels de dessin,
+// triangles, pixels, programmes liés, textures) et on la compare à un budget propre à cette classe de
+// GPU : un juge déterministe, pas une simulation d'images par seconde.
+//
+// Calibration CPU : `--calibrer` lance JetStream 2.0 (https://browserbench.org/JetStream2.0/) dans ce
+// même Chromium, non ralenti puis ralenti au taux calculé. Cible : 53 points, moyenne des scores
+// publiés d'appareils à Helio G85 sous Chrome récent (54.9 Lenovo Tab K9, 51.6 Redmi Pad SE —
+// source : Notebookcheck). Le résultat est écrit dans tools/perf/telephone.calibration.json
+// (fichier par-PC, gitignoré) ; la mesure refuse de tourner sans lui.
+//
+// Le jeu testé est le BUILD DE PRODUCTION servi par `vite preview` lancé ici-même sur le port 4182
+// (même serveur que tools/perf/saccades.mjs, sauf qu'ici le script le démarre et l'arrête lui-même ;
+// faire `npm run build` avant si dist/ est périmé).
+//
+// Usage : node tools/perf/telephone.mjs [--secs 60] [--label mesure] [--url http://localhost:4182/]
+//         node tools/perf/telephone.mjs --calibrer
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cpus } from 'node:os';
+import { ROOT, dort } from '../playtest/lib.mjs';
+
+const args = process.argv.slice(2);
+const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
+const CALIBRER = args.includes('--calibrer');
+const PORT = 4182;
+const URL = opt('url', `http://localhost:${PORT}/`);
+const SECS = +opt('secs', '60');
+const LABEL = opt('label', 'mesure');
+const DIR = join(ROOT, 'reports', 'perf', 'telephone');
+const CALIBRE = join(ROOT, 'tools', 'perf', 'telephone.calibration.json');
+mkdirSync(DIR, { recursive: true });
+
+// Profil fixe du moto g24 : écran 1612x720 physique ≈ 921x411 CSS à deviceScaleFactor 1.75.
+const MOTOG24 = {
+  viewport: { width: 921, height: 411 },
+  deviceScaleFactor: 1.75,
+  isMobile: true,
+  hasTouch: true,
+  userAgent: 'Mozilla/5.0 (Linux; Android 14; moto g24) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
+};
+
+// Score JetStream 2 visé pour un Helio G85 sous Chrome récent : 53 points.
+// Sources publiées (Notebookcheck) : Lenovo Tab K9 54.9, Redmi Pad SE 51.6 → milieu ≈ 53.
+const JETSTREAM_CIBLE = 53;
+// Fourchette acceptée pour la passe de vérification (±15 % autour de la cible).
+const JETSTREAM_MIN = 45, JETSTREAM_MAX = 61;
+const JETSTREAM_TIMEOUT_MS = 20 * 60 * 1000; // au-delà on arrête plutôt que d'inventer un chiffre.
+
+// Budget (brouillon de la fiche #9 pour le CPU, classe Mali-G52 MC2 pour le GPU).
+// Chaque limite porte sa raison.
+const BUDGET = {
+  fpsMoyen: 30,             // #9 : jouable sur entrée de gamme, sous les 60 du PC.
+  fps1pctBas: 20,           // #9 : les pires images restent au-dessus du saccadé.
+  pireImageMs: 250,         // #9 : aucun gel d'un quart de seconde en combat.
+  tachesSup50ms: 5,         // #9 : presque aucune tâche longue par match.
+  premierCombatMs: 8000,    // #9 : du chargement de la page au combat jouable en 8 s.
+  appelsP95: 120,           // Mali-G52 : ~22 i/s à GFXBench Manhattan sur G85 ; rester bas en draw calls.
+  trianglesP95: 150000,     // classe Mali-G52 MC2 : budget triangles par image.
+  pixelsP95: 3 * 1612 * 720,// ~3 écrans physiques par image (scène + post-traitement + HUD).
+  liensApres2s: 0,          // aucun shader compilé en combat : un lien = une saccade garantie.
+  erreursConsole: 0,        // zéro erreur console / exception de page.
+};
+
+const LAUNCH_ARGS = ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default',
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'];
+
+async function serveurPreview() {
+  const up = async () => { try { return (await fetch(URL)).ok; } catch { return false; } };
+  if (await up()) return null; // déjà servi (ex. un preview lancé à la main) : on le réutilise.
+  if (!existsSync(join(ROOT, 'dist', 'index.html'))) {
+    console.error('Pas de build : faire `npm run build` avant.');
+    process.exit(1);
+  }
+  const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'],
+    { cwd: ROOT, stdio: 'ignore' });
+  for (let i = 0; i < 60 && !(await up()); i++) await dort(500);
+  if (!(await up())) { server.kill(); console.error(`vite preview injoignable sur ${URL}`); process.exit(1); }
+  console.log(`vite preview lancé (PID ${server.pid}) sur ${URL}`);
+  return server;
+}
+
+async function scoreJetStream(rate) {
+  const browser = await chromium.launch({ args: LAUNCH_ARGS });
+  const context = await browser.newContext(MOTOG24);
+  const page = await context.newPage();
+  if (rate > 1) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+  }
+  const t0 = Date.now();
+  await page.goto('https://browserbench.org/JetStream2.0/', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForSelector('.button', { timeout: 120000 });
+  await page.click('.button');
+  await page.waitForSelector('#result-summary.done .score', { timeout: JETSTREAM_TIMEOUT_MS });
+  const txt = await page.textContent('#result-summary.done .score');
+  const score = parseFloat(String(txt).replace(',', '.').replace(/[^0-9.]/g, ''));
+  const dureeMin = +((Date.now() - t0) / 60000).toFixed(1);
+  await browser.close();
+  return { score, dureeMin };
+}
+
+if (CALIBRER) {
+  console.log(`JetStream 2.0 non ralenti (cible Helio G85 : ${JETSTREAM_CIBLE} pts)…`);
+  const libre = await scoreJetStream(1);
+  if (!Number.isFinite(libre.score) || libre.score <= 0) { console.error('Score JetStream illisible :', libre.score); process.exit(1); }
+  let rate = Math.max(1, Math.round((libre.score / JETSTREAM_CIBLE) * 10) / 10);
+  console.log(`Score non ralenti : ${libre.score} pts en ${libre.dureeMin} min → taux de ralentissement ${rate}`);
+  console.log('Passe de vérification ralentie (peut prendre plusieurs minutes)…');
+  const lent = await scoreJetStream(rate);
+  console.log(`Score ralenti ×${rate} : ${lent.score} pts en ${lent.dureeMin} min`);
+  let note = '';
+  if (lent.score < JETSTREAM_MIN || lent.score > JETSTREAM_MAX) {
+    const nouveau = Math.max(1, Math.round((rate * (JETSTREAM_CIBLE / lent.score)) * 10) / 10);
+    note = `score hors ${JETSTREAM_MIN}–${JETSTREAM_MAX} : taux ajusté ${rate} → ${nouveau} (non revérifié)`;
+    rate = nouveau;
+    console.log(`Hors fourchette : taux ajusté à ${rate} (proportionnel, non revérifié).`);
+  }
+  const cal = { rate, scoreUnthrottled: libre.score, scoreThrottled: lent.score, dureeMinUnthrottled: libre.dureeMin,
+    dureeMinThrottled: lent.dureeMin, cible: JETSTREAM_CIBLE, date: new Date().toISOString(),
+    cpuModel: cpus()[0]?.model ?? 'inconnu', note: note || undefined };
+  writeFileSync(CALIBRE, JSON.stringify(cal, null, 2));
+  console.log(`Écrit ${CALIBRE}\n` + JSON.stringify(cal, null, 2));
+  process.exit(0);
+}
+
+// ─── Mesure ────────────────────────────────────────────────────────────────
+if (!existsSync(CALIBRE)) {
+  console.error('Pas de calibration CPU : lancer d\'abord `node tools/perf/telephone.mjs --calibrer`.');
+  process.exit(1);
+}
+const cal = JSON.parse(readFileSync(CALIBRE, 'utf8'));
+const CPU = cal.rate;
+console.log(`Taux CPU simulé : ×${CPU} (calibré le ${cal.date}, PC : ${cal.cpuModel})`);
+
+const INSTRUMENT = `(() => {
+  window.__mes = { frames: [], gpu: [], longtasks: 0 };
+  let last = performance.now();
+  const acc = { calls: 0, tris: 0, px: 0 };
+  const loop = (t) => { const d = t - last; last = t; window.__mes.frames.push(d);
+    window.__mes.gpu.push({ calls: acc.calls, tris: acc.tris, px: acc.px });
+    acc.calls = 0; acc.tris = 0; acc.px = 0; requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 50) window.__mes.longtasks++; }).observe({ type: 'longtask', buffered: false }); } catch {}
+  // Compteurs GPU : renderer.render est enrobé. autoReset = false + reset au début de CHAQUE render(),
+  // ce qui conserve le comportement « info repart de 0 à chaque render() » attendu par le jeu
+  // (src/core/ctx.ts lit info.render.calls juste après un render), tout en comptant chaque passe
+  // (vues scindées, ombres, post-traitement compris).
+  window.__mes.gpuOK = false; window.__mes.liens = 0; window.__mes.liensT = [];
+  try {
+    const r = window.ctx.three.renderer;
+    r.info.autoReset = false;
+    const v = { width: 0, height: 0, set(w, h) { this.width = w; this.height = h; return this; }, floor() { return this; } };
+    const orig = r.render.bind(r);
+    r.render = (s, c) => {
+      r.info.reset();
+      const rt = r.getRenderTarget();
+      const out = orig(s, c);
+      acc.calls += r.info.render.calls; acc.tris += r.info.render.triangles;
+      if (rt) acc.px += (rt.width || 0) * (rt.height || 0);
+      else { r.getDrawingBufferSize(v); acc.px += v.width * v.height; }
+      return out;
+    };
+    window.__mes.gpuOK = true;
+    const gl = r.getContext(); const link = gl.linkProgram.bind(gl);
+    gl.linkProgram = (p) => { window.__mes.liens++; if (window.__mes.t0) window.__mes.liensT.push(+((performance.now() - window.__mes.t0) / 1000).toFixed(1)); return link(p); };
+  } catch {}
+})()`;
+
+const browser = await chromium.launch({ args: LAUNCH_ARGS });
+const context = await browser.newContext(MOTOG24);
+const page = await context.newPage();
+const console_ = { erreurs: 0, avertissements: 0, exceptionsPage: 0, exemples: [] };
+let compter = false;
+const note = (k, txt) => { if (!compter) return; console_[k]++; if (console_.exemples.length < 12) console_.exemples.push(`${k}: ${txt.slice(0, 200)}`); };
+page.on('console', (m) => { if (m.type() === 'error') note('erreurs', m.text()); else if (m.type() === 'warning') note('avertissements', m.text()); });
+page.on('pageerror', (e) => note('exceptionsPage', String(e)));
+
+const server = await serveurPreview();
+const cdp = await context.newCDPSession(page);
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+const tGoto = Date.now();
+await page.goto(URL, { waitUntil: 'load', timeout: 180000 });
+await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.state, null, { timeout: 180000 });
+await page.evaluate(INSTRUMENT);
+const gpuOK = await page.evaluate(() => window.__mes.gpuOK);
+if (!gpuOK) console.error('ATTENTION : window.ctx.three.renderer introuvable, compteurs GPU désactivés.');
+await page.evaluate(() => {
+  window.__bot?.simHuman?.(true, 7);
+  window.gameHooks.setSeed(7);
+  window.gameHooks.startMatch({ vsAI: true, difficulty: 'medium', map: 'archipel' });
+});
+await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
+const premierCombatMs = Date.now() - tGoto;
+
+await page.evaluate(() => { window.__mes.frames = []; window.__mes.gpu = []; window.__mes.longtasks = 0;
+  window.__mes.t0 = performance.now(); window.__mes.liens = 0; window.__mes.liensT = []; });
+compter = true;
+await dort(SECS * 1000);
+compter = false;
+const mes = await page.evaluate(() => ({ frames: window.__mes.frames.slice(1), gpu: window.__mes.gpu, longtasks: window.__mes.longtasks,
+  liens: window.__mes.liens, liensT: window.__mes.liensT, phase: window.ctx.state.phase,
+  textures: window.ctx.three?.renderer?.info?.memory?.textures ?? null,
+  geometries: window.ctx.three?.renderer?.info?.memory?.geometries ?? null,
+  pixelRatio: window.ctx.three?.renderer?.getPixelRatio?.() ?? null,
+  buffer: (() => { const v = { width: 0, height: 0, set(w, h) { this.width = w; this.height = h; return this; }, floor() { return this; } };
+    try { window.ctx.three.renderer.getDrawingBufferSize(v); } catch {} return v; })() }));
+await browser.close();
+server?.kill();
+
+const tri = mes.frames.filter((d) => d > 0 && d < 5000).sort((a, b) => a - b);
+const n1 = Math.max(1, Math.floor(tri.length * 0.01));
+const moy = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const p95 = (a) => a.length ? a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * 0.95))] : 0;
+const gpuF = mes.gpu.filter((g) => g.calls > 0 || g.tris > 0 || g.px > 0);
+// Programmes liés plus de 2 s après le début du combat.
+const liensApres2s = mes.liensT.filter((t) => t > 2).length;
+
+const r = {
+  label: LABEL, url: URL, cpu: CPU, calibration: cal, secs: SECS, phaseFin: mes.phase, images: tri.length,
+  fpsMoyen: +(1000 / moy(tri)).toFixed(1),
+  fps1pctBas: +(1000 / moy(tri.slice(-n1))).toFixed(1),
+  pireImageMs: +tri[tri.length - 1].toFixed(1),
+  tachesSup50ms: mes.longtasks,
+  premierCombatMs,
+  gpu: {
+    mesure: gpuOK, imagesComptees: gpuF.length,
+    appelsP95: p95(gpuF.map((g) => g.calls)), appelsMax: Math.max(0, ...gpuF.map((g) => g.calls)),
+    trianglesP95: p95(gpuF.map((g) => g.tris)), trianglesMax: Math.max(0, ...gpuF.map((g) => g.tris)),
+    pixelsP95: p95(gpuF.map((g) => g.px)), pixelsMax: Math.max(0, ...gpuF.map((g) => g.px)),
+    liensApres2s, liensT: mes.liensT.slice(0, 30),
+    textures: mes.textures, geometries: mes.geometries,
+    pixelRatio: mes.pixelRatio, buffer: { w: mes.buffer.width, h: mes.buffer.height },
+  },
+  console: console_,
+};
+writeFileSync(join(DIR, `${LABEL}-${Date.now()}.json`), JSON.stringify(r, null, 2));
+
+// Tableau verdict.
+const lignes = [
+  ['i/s moyen', r.fpsMoyen, `>= ${BUDGET.fpsMoyen}`, r.fpsMoyen >= BUDGET.fpsMoyen],
+  ['i/s 1 % bas', r.fps1pctBas, `>= ${BUDGET.fps1pctBas}`, r.fps1pctBas >= BUDGET.fps1pctBas],
+  ['pire image', `${r.pireImageMs} ms`, `<= ${BUDGET.pireImageMs} ms`, r.pireImageMs <= BUDGET.pireImageMs],
+  ['taches > 50 ms', r.tachesSup50ms, `<= ${BUDGET.tachesSup50ms}`, r.tachesSup50ms <= BUDGET.tachesSup50ms],
+  ['1er combat', `${premierCombatMs} ms`, `<= ${BUDGET.premierCombatMs} ms`, premierCombatMs <= BUDGET.premierCombatMs],
+  ['appels dessin p95', r.gpu.appelsP95, `<= ${BUDGET.appelsP95}`, gpuOK && r.gpu.appelsP95 <= BUDGET.appelsP95],
+  ['triangles p95', r.gpu.trianglesP95, `<= ${BUDGET.trianglesP95}`, gpuOK && r.gpu.trianglesP95 <= BUDGET.trianglesP95],
+  ['pixels p95', `${(r.gpu.pixelsP95 / 1e6).toFixed(2)} Mpx`, `<= ${(BUDGET.pixelsP95 / 1e6).toFixed(2)} Mpx`, gpuOK && r.gpu.pixelsP95 <= BUDGET.pixelsP95],
+  ['shaders liés après 2 s', liensApres2s, `= 0`, gpuOK && liensApres2s === 0],
+  ['erreurs console', console_.erreurs + console_.exceptionsPage, `= 0`, console_.erreurs + console_.exceptionsPage === 0],
+];
+console.log('\n┌─────────────────────────┬──────────────┬──────────────┬────────┐');
+for (const [m, v, b, ok] of lignes) console.log(`│ ${m.padEnd(23)} │ ${String(v).padEnd(12)} │ ${String(b).padEnd(12)} │ ${ok ? 'OK    ' : 'ÉCHEC '} │`);
+console.log('└─────────────────────────┴──────────────┴──────────────┴────────┘');
+console.log(`GPU : buffer ${mes.buffer.width}x${mes.buffer.height} (ratio ${mes.pixelRatio}), textures ${mes.textures}, géométries ${mes.geometries}, max : ${r.gpu.appelsMax} appels / ${r.gpu.trianglesMax} tris / ${(r.gpu.pixelsMax / 1e6).toFixed(2)} Mpx`);
+const echecs = lignes.filter((l) => !l[3]).length;
+console.log(echecs === 0 ? 'VERDICT : PASSE' : `VERDICT : ÉCHEC (${echecs} critères)`);
+process.exit(echecs === 0 ? 0 : 1);

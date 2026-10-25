@@ -15,6 +15,7 @@
     "anim": "node tools/anim/anim-eval.mjs",
     "dashboard": "node tools/dashboard/server.mjs",
     "perf": "node tools/perf/bench.mjs",
+    "perf:telephone": "node tools/perf/telephone.mjs",
     "scan-bench": "node tools/scan-bench/run.mjs",
     "demo": "vite build && vite preview --port 4173 --strictPort",
     "demo:chrome": "node tools/perf/chrome-nvidia.mjs",
