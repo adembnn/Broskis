@@ -5,7 +5,8 @@
 - 2026-10-25 · Toutes les fonctionnalités d'IA sont retirées du jeu (scan d'objet, visage, animateur, voix en direct). Une alternative sans IA reste à choisir. Plus d'agent Gemini pour coder : Claude Code et Devin seulement.
 - 2026-10-25 · Le jeu n'est pas fini : le finir fait partie du chantier, au même rang que le portage mobile.
 - 2026-10-25 · Environ 30 objets 3D, à créer nous-mêmes. Aucune pub ni achat intégré pendant le test Voodoo. Qui publie sur le Play Store (nous ou Voodoo) : pas encore décidé. Promesse « photographie tes objets » : tranchée pendant le brainstorm.
-- 2026-10-25 · Conseil de Voodoo : faire des niveaux de difficulté (progression). Le bot a déjà 4 niveaux (`src/gameplay/ai/bot.ts`), aucune progression de niveaux n'existe encore.
+- 2026-10-25 · Conseil de Voodoo : faire des niveaux de difficulté (progression). Le bot a déjà 4 niveaux (`src/gameplay/ai/bot.ts`), aucune progression de niveaux n'existe encore. Adem : « niveaux » = un parcours de niveaux qui s'enchaînent, et il faut un brainstorm de plus pour le rendre vraiment addictif. Références : les jeux qui marchent dans la catégorie de Broskis (pas de préférence personnelle).
+- 2026-10-25 · Objectif qualité : un jeu parfait. Tout défaut qui empêche de publier sur le store mobile est noté et corrigé.
 - Rapports de recherche du portage : `reports/R1` à `R5`.
 
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
