@@ -58,3 +58,4 @@ reports/planches-monde/img/
 
 # Generated pipeline outputs (never committed)
 out/
+__pycache__/
