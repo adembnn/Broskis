@@ -8,6 +8,7 @@ import { installFlights } from './flight';
 import { installHands } from './hand';
 import { installShields } from './shield';
 import { prepareWeaponModel } from './visual';
+import { quandTexturePrete } from '../sticker';
 
 export function installWeapons(ctx: Ctx): void {
   const blast = installBlast(ctx);
@@ -32,23 +33,14 @@ export function installWeapons(ctx: Ctx): void {
 }
 
 /**
- * Stickers 3D des armes de la banque (celles que donnent les caisses), préparés un par un hors combat : dans les
- * menus et pendant le compte à rebours. Une préparation commencée se finit ; pendant le combat, on attend la fin.
+ * Stickers 3D des armes de la banque (celles que donnent les caisses), préparés un par un dès le chargement. Le
+ * calcul tourne dans le worker du sticker (lot saccades2) : le fil principal n'assemble que quelques millisecondes
+ * par arme, donc plus besoin d'attendre la fin du combat ; toute la banque est prête avant la 1re caisse même si
+ * le match part dès le chargement.
  */
 async function prepareBank(ctx: Ctx): Promise<void> {
   await presetsReady;
-  const idle = () => new Promise<void>((res) => {
-    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => res(), { timeout: 300 });
-    else setTimeout(res, 50);
-  });
-  const horsCombat = () => new Promise<void>((res) => {
-    if (ctx.state.phase !== 'fight') { res(); return; }
-    const off = ctx.bus.on('phase:change', ({ to }) => { if (to !== 'fight') { off(); res(); } });
-  });
-  for (const w of [...PRESET_WEAPONS]) {
-    await horsCombat();
-    await idle();
-    if (ctx.state.phase === 'fight') { await horsCombat(); await idle(); }
-    await prepareWeaponModel(w);
-  }
+  // Texture de chaque sticker envoyée au GPU dès son assemblage (sinon à son 1er affichage, en plein combat).
+  quandTexturePrete((t) => ctx.three.renderer.initTexture(t));
+  for (const w of [...PRESET_WEAPONS]) await prepareWeaponModel(w);
 }
