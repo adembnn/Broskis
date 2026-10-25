@@ -1,0 +1,58 @@
+/* HUD A3 revu : boutons = images découpées, aucun libellé, joystick en anneau translucide. */
+
+/* Joystick : anneau encre ~35 %, fond blanc ~12 %, pouce opaque (inchangé). */
+.joy { position: absolute; width: calc(124 * var(--u)); height: calc(124 * var(--u)); border-radius: 50%;
+  background: rgba(255, 255, 255, .12); border: calc(4 * var(--u)) solid rgba(43, 29, 20, .35); }
+.joy i { position: absolute; left: 50%; top: 50%; width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%;
+  transform: translate(calc(-50% + 14 * var(--u)), calc(-50% - 8 * var(--u)));
+  background: #F0E9DC; border: calc(3 * var(--u)) solid var(--encre); box-shadow: 0 calc(3 * var(--u)) 0 var(--encre); }
+
+/* Grappe du pouce droit : les boutons sont des images détourées, pas des disques. */
+.grappe { position: absolute; right: var(--bord); bottom: var(--bord); width: 0; height: 0; }
+.grappe > * { position: absolute; }
+.cbtn { position: absolute; width: var(--s); height: var(--s); display: grid; place-items: center; }
+.cbtn img { width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: drop-shadow(0 calc(3 * var(--u)) 0 rgba(43, 29, 20, .45)); }
+/* FIRE en grand (+10 % sur l'ancien 92 u) */
+.cbtn.tir { --s: calc(101 * var(--u)); right: calc(6 * var(--u)); bottom: calc(6 * var(--u)); }
+/* JUMP et BLOCK en arc autour de FIRE (places A3) */
+.cbtn.saut { --s: calc(66 * var(--u)); right: calc(113 * var(--u)); bottom: calc(19 * var(--u)); }
+.cbtn.parade { --s: calc(60 * var(--u)); right: calc(22 * var(--u)); bottom: calc(112 * var(--u)); }
+body.parade-imminente .cbtn.parade { transform: scale(1.35); }
+/* BRO : charge = bro-charge + anneau de remplissage ; prêt = bro-pret +15 % et halo jaune. */
+.cbtn.bro { --s: calc(62 * var(--u)); right: calc(113 * var(--u)); bottom: calc(96 * var(--u)); }
+.cbtn.bro .anneau { position: absolute; inset: calc(-4 * var(--u)); border-radius: 50%;
+  background: conic-gradient(var(--alerte) calc(var(--b) * 1turn), rgba(43, 29, 20, .3) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6 * var(--u)), #000 calc(100% - 5 * var(--u))); }
+body.bro-plein .cbtn.bro { --s: calc(71 * var(--u)); }
+body.bro-plein .cbtn.bro .anneau { display: none; }
+body.bro-plein .cbtn.bro::before { content: ""; position: absolute; inset: calc(-14 * var(--u)); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(247, 195, 37, .75), rgba(247, 195, 37, 0) 70%); z-index: -1; }
+
+/* Liste d'armes : l'objet dessiné + son nom. En main = première, plus grande, bandeau rouge. */
+.armes { position: absolute; right: var(--bord); top: var(--bord); display: flex; flex-direction: column; align-items: flex-end; gap: calc(6 * var(--u)); }
+/* La .ligne est la zone de toucher (>= 48 px) ; la pastille dessinée est sur ::before, ~30 % plus petite. */
+.ligne { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: calc(6 * var(--u));
+  height: calc(55 * var(--u)); padding: 0 calc(11 * var(--u)) 0 calc(6 * var(--u)); }
+.ligne::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  height: calc(38 * var(--u)); border-radius: 999px;
+  background: var(--papier); border: calc(2 * var(--u)) solid var(--encre);
+  box-shadow: 0 0 0 calc(1.5 * var(--u)) var(--vinyle), 0 0 0 calc(3 * var(--u)) var(--encre), 0 calc(2.5 * var(--u)) 0 calc(3 * var(--u)) var(--encre); }
+.ligne > * { position: relative; z-index: 1; }
+.ligne .nom { font-size: calc(11 * var(--u)); color: var(--encre); white-space: nowrap; }
+.ligne .obj, .ligne .cadre { width: calc(30 * var(--u)); height: calc(30 * var(--u)); flex: none; display: block; }
+.ligne .cadre { position: relative; border-radius: 50%; }
+.ligne .cadre .obj { width: 100%; height: 100%; }
+/* Rechargement : anneau sombre autour de l'image de l'objet. */
+.ligne .recharge { position: absolute; inset: calc(-3 * var(--u)); border-radius: 50%;
+  background: conic-gradient(rgba(43, 29, 20, .7) calc(var(--cd) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4 * var(--u)), #000 calc(100% - 3 * var(--u)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4 * var(--u)), #000 calc(100% - 3 * var(--u))); }
+.ligne.choisie { transform: translateX(calc(-9 * var(--u))); }
+.ligne.choisie::before { height: calc(46 * var(--u)); background: var(--p1); }
+.ligne.choisie .nom { font-size: calc(13 * var(--u)); color: var(--vinyle); -webkit-text-stroke: calc(2.5 * var(--u)) var(--encre); paint-order: stroke fill; }
+.ligne.choisie .obj { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+
+.trans {}
+.transitoire {}

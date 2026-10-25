@@ -1,0 +1,158 @@
+{
+  "A-1-affiche": {
+    "input_tokens": 312,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 312
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5800
+  },
+  "A-3-boss": {
+    "input_tokens": 283,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 283
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5771
+  },
+  "A-4-nigel": {
+    "input_tokens": 278,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 278
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5766
+  },
+  "A-2-arene": {
+    "input_tokens": 292,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 292
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5780
+  },
+  "B-2-arene": {
+    "input_tokens": 289,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 289
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5777
+  },
+  "B-1-affiche": {
+    "input_tokens": 310,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 310
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5798
+  },
+  "B-3-boss": {
+    "input_tokens": 278,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 278
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5766
+  },
+  "B-4-nigel": {
+    "input_tokens": 260,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 260
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5748
+  },
+  "C-1-affiche": {
+    "input_tokens": 294,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 294
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5782
+  },
+  "C-2-arene": {
+    "input_tokens": 271,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 271
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5759
+  },
+  "C-3-boss": {
+    "input_tokens": 282,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 282
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5770
+  },
+  "C-4-nigel": {
+    "input_tokens": 260,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 260
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5748
+  }
+}

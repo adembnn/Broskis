@@ -6,6 +6,14 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { PISTES } from './pistes.mjs';
 
+// Remplace chaque icône dessinée à la main par l'icône générée correspondante
+// (reports/boutons-hud/img/monnaies/<nom>.png), sans rien changer d'autre.
+const GENEREES = path.join(process.cwd(), 'reports/boutons-hud/img/monnaies');
+for (const p of PISTES) {
+  const f = path.join(GENEREES, `${p.nom.toLowerCase()}.png`);
+  if (fs.existsSync(f)) p.svg = `<image href="${pathToFileURL(f).href}" x="0" y="0" width="40" height="40"/>`;
+}
+
 const DOSSIER = path.join(process.cwd(), 'reports/maquettes-monnaie');
 const ACCUEIL = path.join(process.cwd(), 'reports/maquettes-accueil/A.html');
 const IMG = '../maquettes-accueil/img/';

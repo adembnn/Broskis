@@ -1,0 +1,80 @@
+{
+  "c-tampons": {
+    "input_tokens": 483,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 483
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5971
+  },
+  "b-capsules": {
+    "input_tokens": 479,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 479
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5967
+  },
+  "a-objets": {
+    "input_tokens": 491,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 491
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5979
+  },
+  "d-arcade": {
+    "input_tokens": 477,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 477
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5965
+  },
+  "e-stickers": {
+    "input_tokens": 482,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 482
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5970
+  },
+  "monnaies": {
+    "input_tokens": 551,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 551
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 6039
+  }
+}

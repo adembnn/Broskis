@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BROSKIS · HUD A3 revu · styles de boutons</title>
+<link rel="stylesheet" href="../maquettes-hud/commun.css">
+<link rel="stylesheet" href="../maquettes-hud/situations.css">
+<link rel="stylesheet" href="maquette.css">
+</head>
+<body class="">
+<div class="scene bande"></div>
+<div class="hud">
+  <div class="tete" data-bloc="haut"><div class="qui"><div class="portrait"><img src="../maquettes-hud/assets/p1.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div><div class="chrono titre">1:42</div><div class="bots"><div class="qui bot cible"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div><div class="qui bot"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div><div class="qui bot"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie perdue"></span></div></div></div></div>
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord><span class="pct contour" style="--c:#F6BA26">58<small>%</small></span></div>
+  <div class="bulle titre" data-bloc="bulle bot 1" data-hors-bord style="left:451px;top:124px"><span class="pct contour">47<small>%</small></span></div>
+  <div class="bulle titre secouee" data-bloc="bulle bot 2" data-hors-bord style="left:523px;top:140px"><span class="pct contour" style="--c:#EA792A">112<small>%</small></span></div>
+  <div class="saut-pct transitoire" data-bloc="+9" style="left:556px;top:98px">+9</div>
+  <div class="paf transitoire" style="left:490px;top:163px"><svg viewBox="0 0 40 40"><path d="M20 1l4 11 11-5-5 11 9 5-11 3 3 12-9-8-7 10-1-12-12 1 8-9-8-8 12 0z" fill="#F7C325" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 13l2 5 5-1-3 4 3 4-5-1-2 5-2-5-5 1z" fill="#F0E9DC"/></svg></div>
+  <div class="bulle titre visee" data-bloc="bulle bot 3" data-hors-bord style="left:125px;top:188px"><span class="pct contour">18<small>%</small></span></div>
+  <div class="vise" data-bloc="cible" data-hors-bord style="left:125px;top:148px"><svg viewBox="0 0 30 26"><path d="M3 3h24L15 23z" fill="currentColor" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="10" r="3" fill="#2B1D14"/></svg></div>
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+  <div class="armes">
+    <div class="ligne tap choisie" data-bloc="arme 1"><img class="obj" data-obj="canard" alt=""><span class="nom titre">RUBBER DUCK</span></div>
+    <div class="ligne tap" data-bloc="arme 2"><span class="cadre"><img class="obj" data-obj="poele" alt=""><span class="recharge" style="--cd:0.4"></span></span><span class="nom titre">PAN OF STEEL</span></div>
+    <div class="ligne tap" data-bloc="arme 3"><span class="cadre"><img class="obj" data-obj="banane" alt=""></span><span class="nom titre">BOOMERNANA</span></div>
+  </div>
+  <div class="grappe">
+    <div class="cbtn tir trans tap" data-bloc="TIR"><img data-obj="fire" alt=""></div>
+    <div class="cbtn saut trans tap" data-bloc="SAUT"><img data-obj="jump" alt=""></div>
+    <div class="cbtn parade trans tap" data-bloc="PARADE"><img data-obj="block" alt=""></div>
+    <div class="cbtn bro trans tap" data-bloc="BRO" style="--b:0.6"><span class="anneau"></span><img data-obj="bro" alt=""></div>
+  </div>
+</div>
+<script>
+// Style (a..e) et état (repos | pret) passés en paramètres d'URL.
+const q = new URLSearchParams(location.search);
+const S = q.get('s') || 'a';
+const PRET = q.get('e') === 'pret';
+if (PRET) document.body.classList.add('bro-plein');
+for (const img of document.querySelectorAll('img[data-obj]')) {
+  const o = img.dataset.obj;
+  const nom = { fire: 'fire', jump: 'jump', block: 'block', canard: 'canard', poele: 'poele', banane: 'banane', bro: PRET ? 'bro-pret' : 'bro-charge' }[o];
+  img.src = `img/${S}/${nom}.png`;
+}
+</script>
+</body>
+</html>
