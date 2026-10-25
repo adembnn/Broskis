@@ -37,6 +37,4 @@ export const TOUCH_LAYOUT = {
   parryRingFrom: 1.6,
   /** Marge après l'impact prévu avant d'éteindre l'alerte de parade (ms). */
   parryAlertTailMs: 220,
-  /** Vibrations (ms) : appui d'un bouton, parade parfaite (deux coups). */
-  vibrate: { press: 8, perfect: [18, 40, 18] as number[] },
 };
