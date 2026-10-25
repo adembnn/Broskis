@@ -1,5 +1,9 @@
 # Harnais Voodoo-Hack — AI Gaming Hack (Paris)
 
+## Décisions post-hackathon (priment sur tout le reste de ce fichier)
+- 2026-10-25 · Hackathon gagné. Objectif : porter BROSKIS sur mobile et le publier sur le Play Store.
+- 2026-10-25 · Toutes les fonctionnalités d'IA sont retirées du jeu (scan d'objet, visage, animateur, voix en direct). Une alternative sans IA reste à choisir. Plus d'agent Gemini pour coder : Claude Code et Devin seulement.
+
 ## Le jeu : BROSKIS (plan complet : `plan/README.md`, lots : `plan/lots/`, suivi : `plan/SUIVI.md`)
 - Concept en une phrase : « Snap any real object: it becomes your weapon. » Duels 3D cartoon en temps réel à 2 sur le même PC, écran scindé (P1 gauche, P2 droite), sur des maps qui s'effondrent (façon Smash), commentés par un animateur de ring IA. Référence depuis le pivot de 15h25 : `plan/PIVOT-TEMPS-REEL.md`.
 - Boucle de jeu (10 s) : on court autour de l'adversaire (visée verrouillée) → on tire ou charge une de ses 3 armes-objets dès qu'elle est rechargée → on bloque ou on pare (moins de 150 ms avant l'impact) quand l'anneau se referme → impact, décor qui réagit, réplique vocale de l'animateur.
