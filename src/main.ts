@@ -7,7 +7,6 @@ import { installPreload } from './core/preload';
 import { installQualite } from './core/quality';
 import { install as installGameplay } from './gameplay';
 import { install as installMapEvents } from './gameplay/map-events';
-import { install as installIa } from './ia';
 import { install as installScene } from './scene';
 import { install as installMaps } from './scene/maps';
 import { install as installUi } from './ui';
@@ -20,7 +19,6 @@ const MODULES: [string, Install][] = [
   ['maps', installMaps],
   ['map-events', installMapEvents],
   ['gameplay', installGameplay],
-  ['ia', installIa],
   ['audio', installAudio],
   ['ui', installUi],
   ['haptics', (c) => import('./core/haptics').then((m) => m.installHaptics(c))], // R12 : vibrations sur téléphone

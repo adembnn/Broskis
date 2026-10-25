@@ -2,7 +2,7 @@
 // modules ont besoin (corps Rapier, vol d'éjection, blocage, minuteries du match). Une seule partie active à
 // la fois : singleton de module.
 import type * as RAPIER from '@dimforge/rapier3d-compat';
-import type { Ctx, PlayerId, Vec3, Weapon } from '../core/types';
+import type { Ctx, PlayerId, Vec3 } from '../core/types';
 
 export interface PlayerRuntime {
   body: RAPIER.RigidBody | null;
@@ -64,10 +64,8 @@ export interface GameplayRuntime {
   sdApplied: boolean;
   /** Murs de bouclier posés (retirés au bout de RT.shieldLifeS, et à la revanche). */
   shieldBodies: { body: RAPIER.RigidBody; until: number }[];
-  /** Caisse Snap : prochaine annonce (temps de combat). */
+  /** Caisse bonus : prochaine annonce (temps de combat). */
   nextCrateAt: number;
-  /** Arme bonus en cours de préparation (scan en cache) pour la caisse posée. */
-  crateWeapon: Weapon | null;
   /** Flaques glissantes laissées par les objets liquides (jusqu'à `until`, temps de jeu). */
   puddles: { pos: Vec3; radius: number; until: number }[];
 }
@@ -112,7 +110,6 @@ function makeRuntime(): GameplayRuntime {
     sdApplied: false,
     shieldBodies: [],
     nextCrateAt: 0,
-    crateWeapon: null,
     puddles: [],
   };
 }

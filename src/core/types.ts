@@ -39,9 +39,8 @@ export const STAT_NAMES: Record<Category, readonly [string, string, string]> = {
 
 export interface WeaponLines { intro: string; hit: string; miss: string; parried: string }
 
-/** Physique RÉELLE de l'objet scanné (demande d'Adem, 15h50 : « une chaise n'est pas une canette »). Gemini l'estime
- *  à partir de la photo, le code la borne et en déduit le comportement (dégâts, recul, vitesse, portée, recharge,
- *  rebond, visuel). L'IA interprète, le code arbitre. */
+/** Physique RÉELLE de l'objet (demande d'Adem, 15h50 : « une chaise n'est pas une canette »). Le catalogue la fixe,
+ *  le code en déduit le comportement (dégâts, recul, vitesse, portée, recharge, rebond, visuel). */
 export type Material = 'metal' | 'wood' | 'plastic' | 'glass' | 'ceramic' | 'fabric' | 'paper' | 'rubber' | 'food' | 'stone';
 export type ObjectShape = 'long' | 'flat' | 'round' | 'box' | 'irregular';
 export interface WeaponPhysics {
@@ -75,14 +74,14 @@ export interface Weapon {
   /** PNG détouré (data URL ou chemin public) une fois le sticker prêt. */
   stickerUrl?: string;
   lines: WeaponLines;
-  source: 'preset' | 'scan' | 'cache';
+  source: 'preset';
   /** Tours de recharge restants (0 = prête). */
   cooldown: number;
-  /** Physique réelle de l'objet (scan Gemini, bornée par le code). Absente sur les vieilles armes : valeurs par défaut de la catégorie. */
+  /** Physique réelle de l'objet. Absente : valeurs par défaut de la catégorie. */
   physics?: WeaponPhysics;
 }
 
-/** `faceUrl` : tête de face ; `backUrl` : la même tête vue de dos (lot LFACE, planche découpée par src/ia/fighter). */
+/** `faceUrl` : tête de face ; `backUrl` : la même tête vue de dos (lot LFACE ; aucun perso du catalogue n'en porte). */
 export interface FighterLook { primary: string; secondary: string; hair?: string; accessory?: Accessory; faceUrl?: string; backUrl?: string }
 
 export interface FighterDef {
@@ -215,24 +214,14 @@ export interface GameHooks {
   fire(power: number): void;
   parry(offsetMs?: number): void;
   grabCrate(): void;
-  scan(objectKey: string): void;
-  /** Pont de test headless (lot LSCAN-OBJ) : photo (URL/chemin) -> arme, en passant par le VRAI pipeline
-   * réseau (scan-object + sticker), pas par la clé locale de `scan`. Utile aux agents qui veulent vérifier
-   * le parcours complet photo -> carte d'arme sans piloter la webcam. */
-  scanObjectFromUrl?(url: string, opts?: { category?: Category; player?: PlayerId }): Promise<Weapon>;
   skipCamera(): void;
   debugColliders?(on: boolean): void;
   forcerVictoire(player?: PlayerId): void;
   setSeed(n: number): void;
-  action(text: string): void;
   /** Temps réel : simule une touche (enfoncée / relâchée) d'un joueur, comme le clavier ou la manette. */
   input?(player: PlayerId, action: InputAction, down: boolean): void;
   animCamera?(player: PlayerId, shot: 'side' | 'front' | 'threeQuarter'): void;
   animPlay?(player: PlayerId, action: 'idle' | 'walk' | 'run' | 'jump' | 'throw' | 'blaster' | 'shield' | 'hitFront' | 'hitBack' | 'ko' | 'teeter' | 'parry'): void;
-  /** Lot LSCAN-PERSO : pont de test headless vers le pipeline photo -> combattant (src/ia/fighter). Charge
-   *  l'image à `url` (data URL ou chemin servi, ex. /tmp-test/face.png), la fait scanner par Gemini, et pose
-   *  le résultat dans state.players[player].fighter — prêt pour un hooks.startMatch() qui suit. */
-  scanFighterFromUrl?(url: string, player: PlayerId): void;
 }
 
 export interface AnimSample {

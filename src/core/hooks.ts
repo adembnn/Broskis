@@ -33,7 +33,6 @@ export function createHooks(bus: Bus, getState: () => GameState, rng: Rng): Game
     fire: () => notReady('fire'),
     parry: () => notReady('parry'),
     grabCrate: () => notReady('grabCrate'),
-    scan: () => notReady('scan'),
     skipCamera: () => notReady('skipCamera'),
     forcerVictoire(player = 0) {
       const state = getState();
@@ -42,7 +41,6 @@ export function createHooks(bus: Bus, getState: () => GameState, rng: Rng): Game
       bus.emit('match:end', { winner: player });
     },
     setSeed(n) { rng.setSeed(n); getState().seed = n; },
-    action(text) { hooks.scan(text); },
     animCamera: () => notReady('animCamera'),
     animPlay: () => notReady('animPlay'),
   };

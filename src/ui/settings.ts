@@ -117,7 +117,7 @@ export function installSettingsKey(ctx: Ctx, container: HTMLElement): void {
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'Escape' || open || e.repeat) return;
     if (PRE_MATCH.has(ctx.state.phase)) return;
-    if (container.querySelector('.b-overlay, .b-menu')) return; // SNAP TIME!, écran de fin… déjà ouverts
+    if (container.querySelector('.b-overlay, .b-menu')) return; // réglages, écran de fin… déjà ouverts
     e.preventDefault();
     void openSettings(ctx, container);
   });

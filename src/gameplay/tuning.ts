@@ -1,6 +1,6 @@
 // Toutes les valeurs de GAMEPLAY réglables (dégâts, portées, fenêtres, tempos).
 // Aucune valeur VISUELLE ici (couleurs, durées d'effet écran) : ça va dans src/art/tokens.js.
-// Palettes d'armes ci-dessous = données d'arme (comme le stub src/ia), pas de la direction artistique.
+// Palettes d'armes ci-dessous = données d'arme (comme le catalogue), pas de la direction artistique.
 import type { Category, FighterDef, Trait, Weapon } from '../core/types';
 
 // ---------- Temps réel (plan/PIVOT-TEMPS-REEL.md, lot RTCORE) : ces valeurs priment sur celles « Tour » ----------
@@ -263,10 +263,9 @@ export const TRAIT_TUNING = {
   loud: { slowmoFactor: 0.6, slowmoMs: 220 },
 } satisfies Record<Trait, Record<string, number>>;
 
-// ---------- Caisse Snap ----------
+// ---------- Caisse bonus ----------
 export const CRATE_INTERVAL_TURNS: readonly [number, number] = [2, 3];
 export const CRATE_ARENA_HALF_SIZE = 8;
-export const SNAP_TIME_S = 10;
 
 // ---------- Bascule caméra au tir — cadrage Adem du 26/09 ----------
 // Au lâcher d'un projectile qui menace le défenseur (blaster/grenade/throwable, pas shield) : la caméra

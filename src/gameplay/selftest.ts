@@ -1,7 +1,7 @@
 // Match temps réel joué uniquement par `window.gameHooks` (`input` = même chemin que le clavier/la manette),
 // lançable dans le navigateur : `await window.__selftest()`. Ne throw jamais : les erreurs sont collectées.
 // Vérifie : compte à rebours → combat, déplacement, saut, tir (rafale), recharge, blocage (parry:result),
-// caisse Snap, éjection forcée → stock:lost → respawn, fin forcée.
+// caisse bonus, éjection forcée → stock:lost → respawn, fin forcée.
 import type { Ctx, FighterDef, InputAction, PlayerId, Weapon } from '../core/types';
 import { getRuntime } from './runtime';
 import { defaultArsenal } from './tuning';
@@ -111,11 +111,11 @@ async function runSelftest(ctx: Ctx): Promise<SelftestResult> {
     ctx.hooks.input?.(1, 'parry', false);
     step(`P2 bloque la grenade → parry:result, P2 ${pctBlock} % → ${ctx.state.players[1].pct} %`);
 
-    // Caisse Snap : ramassée sous les pieds, l'arme choisie est remplacée.
+    // Caisse bonus : ramassée sous les pieds, l'arme choisie est remplacée.
     const before = ctx.state.players[0].weapons[ctx.state.players[0].selected].id;
     ctx.hooks.grabCrate();
     await waitUntil(() => ctx.state.players[0].weapons[ctx.state.players[0].selected].id !== before, 3000);
-    step('caisse Snap ramassée → arme bonus en place');
+    step('caisse bonus ramassée → arme bonus en place');
 
     // Éjection forcée de P2 → stock:lost → respawn.
     const stocksBefore = ctx.state.players[1].stocks;

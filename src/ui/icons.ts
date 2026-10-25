@@ -64,12 +64,6 @@ const MAP_PATHS: Record<MapId, string> = {
     '<path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.4"/>',
 };
 
-/** Appareil photo trait encre (tuile « Snap a real object », « Snap yourself »). */
-export const CAMERA_SVG =
-  '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a4 4 0 0 1 4-4h6l3-5h10l3 5h6a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="currentColor" stroke="var(--b-encre)" stroke-width="3" stroke-linejoin="round"/>' +
-  '<circle cx="24" cy="26" r="8.5" fill="var(--b-vinyle)" stroke="var(--b-encre)" stroke-width="3"/><circle cx="24" cy="26" r="3.5" fill="var(--b-encre)"/>' +
-  '<rect x="34" y="17" width="5" height="3" rx="1" fill="var(--b-encre)"/></svg>';
-
 export function mapIconSvg(id: MapId): string {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none">${MAP_PATHS[id]}</svg>`;
 }

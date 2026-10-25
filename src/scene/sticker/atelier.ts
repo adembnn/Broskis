@@ -156,7 +156,7 @@ export function chromaKey(img: CanvasImageSource & { width: number; height: numb
 const BANDE_DESPILL = 3;
 
 /**
- * Lot LBENCH : sur un objet sombre, le contour noir mélangé au magenta donne un liseré violet foncé (juge Gemini sur
+ * Lot LBENCH : sur un objet sombre, le contour noir mélangé au magenta donne un liseré violet foncé (vu en revue sur
  * le mocassin d'Adem) que le despill doux ci-dessus laisse passer. Sur une bande de BANDE_DESPILL px le long du
  * fond retiré, on retire TOUT l'excès de magenta (rouge et bleu ramenés au vert) ; l'intérieur de l'objet ne
  * change pas. Bande obtenue par dilatation séparable du fond (deux passes 1D).
@@ -299,7 +299,7 @@ function keepLargestComponentAndFillHoles(canvas: Toile): number[][] {
   }
   // Fond non atteint depuis le bord = trou intérieur. Lot LBENCH : seuls les PETITS trous (bruit JPEG) sont
   // bouchés ; un grand trou (entre les pieds d'un tabouret, dans le cadre d'un pendule, dans un bracelet) reste
-  // ouvert, sinon l'extrusion en fait un bloc plein (juge Gemini sur les objets d'Adem).
+  // ouvert, sinon l'extrusion en fait un bloc plein (vu en revue sur les objets d'Adem).
   const holes: number[][] = [];
   const seen = new Uint8Array(n);
   const minHole = Math.max(HOLE_MIN_PX, bestSize * HOLE_MIN_FRAC);

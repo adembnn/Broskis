@@ -1,11 +1,9 @@
 // Visuel 2D d'une arme dans toute l'interface (arsenal, présentation, barre d'armes, fin de match) : le sticker
-// Nano Banana détouré dans le navigateur (fond magenta #FF00FF retiré, bords rognés), jamais une forme générique.
-// Arme scannée dont le sticker n'est pas encore arrivé : petite forge, puis fondu dès que `scan:result` ramène
-// `stickerUrl`. Aucun sticker possible (échec, objet de cache sans image) : étiquette au nom de l'objet.
-import type { Ctx, Weapon } from '../core/types';
-import { PRESET_WEAPONS } from '../ia/presets';
+// du catalogue détouré dans le navigateur (fond magenta #FF00FF retiré, bords rognés), jamais une forme générique.
+// Aucun sticker possible (image absente ou illisible) : étiquette au nom de l'objet.
+import type { Weapon } from '../core/types';
+import { ARMES } from '../gameplay/catalogue';
 import { el } from './dom';
-import { mountForge } from './forge';
 
 /** Côté le plus long du sticker détouré (px) : assez net pour la carte de présentation en 1080p. */
 const MAX_SIDE = 420;
@@ -13,15 +11,8 @@ const MAX_SIDE = 420;
 const KEY_TOL = 0.4;
 /** Une rangée/colonne avec moins de pixels opaques est une poussière JPEG, pas l'objet. */
 const MIN_OPAQUE = 3;
-/** Au-delà, un sticker attendu est déclaré perdu (le service met ~15 s, délai max côté client 25 s). */
-const PENDING_GIVE_UP_MS = 32000;
 
 const detoured = new Map<string, Promise<string | null>>();
-/** Sticker arrivé en cours de route (scan:result), par id d'arme d'origine. */
-const arrived = new Map<string, string>();
-/** Scans dont le sticker a échoué (scan:progress sticker-failed), par id d'arme d'origine. */
-const failed = new Set<string>();
-let ctxRef: Ctx | null = null;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -127,27 +118,19 @@ function sameObject(a: string, b: string): boolean {
   return true;
 }
 
-/** URL du sticker d'une arme : le sien, celui arrivé en route, ou celui de la vraie arme prédéfinie équivalente. */
+/** URL du sticker d'une arme : le sien, ou celui de l'arme équivalente du catalogue. */
 export function stickerSource(w: Weapon): string | undefined {
   if (w.stickerUrl) return w.stickerUrl;
-  for (const [id, url] of arrived) if (sameOrigin(w.id, id)) return url;
-  const byId = PRESET_WEAPONS.find((p) => p.stickerUrl && sameOrigin(w.id, p.id));
+  const byId = ARMES.find((p) => p.stickerUrl && sameOrigin(w.id, p.id));
   if (byId) return byId.stickerUrl;
-  return PRESET_WEAPONS.find((p) => p.stickerUrl && sameObject(p.object, w.object))?.stickerUrl;
-}
-
-function isPending(w: Weapon): boolean {
-  if (w.source !== 'scan') return false;
-  for (const id of failed) if (sameOrigin(w.id, id)) return false;
-  return true;
+  return ARMES.find((p) => p.stickerUrl && sameObject(p.object, w.object))?.stickerUrl;
 }
 
 function showLabel(box: HTMLElement, w: Weapon): void {
-  box.classList.remove('is-forging');
   box.replaceChildren(el('span', 'wsticker-label', w.object));
 }
 
-function showImage(box: HTMLElement, src: string, w: Weapon, fadeIn: boolean): void {
+function showImage(box: HTMLElement, src: string, w: Weapon): void {
   void detourSticker(src).then((url) => {
     if (!url) {
       showLabel(box, w);
@@ -157,73 +140,20 @@ function showImage(box: HTMLElement, src: string, w: Weapon, fadeIn: boolean): v
     img.alt = w.name;
     img.draggable = false;
     img.src = url;
-    box.classList.remove('is-forging');
-    if (fadeIn) box.classList.add('forged');
     box.replaceChildren(img);
   });
 }
 
-/**
- * Pastille-sticker d'une arme, à poser n'importe où (taille donnée par le CSS du parent via `.wsticker`).
- * Se met à jour seule quand un sticker attendu arrive (fondu « sorti de la forge »).
- */
+/** Pastille-sticker d'une arme, à poser n'importe où (taille donnée par le CSS du parent via `.wsticker`). */
 export function weaponSticker(w: Weapon, cls = ''): HTMLDivElement {
   const box = el('div', `wsticker ${cls}`.trim());
   const src = stickerSource(w);
-  if (src) {
-    showImage(box, src, w, false);
-    return box;
-  }
-  if (!isPending(w) || !ctxRef) {
-    showLabel(box, w);
-    return box;
-  }
-  box.classList.add('is-forging');
-  box.append(mountForge('').root);
-  const bus = ctxRef.bus;
-  const offs: (() => void)[] = [];
-  const stop = () => {
-    for (const off of offs) off();
-    window.clearTimeout(giveUp);
-  };
-  offs.push(
-    bus.on('scan:result', ({ weapon }) => {
-      if (!weapon.stickerUrl || !sameOrigin(w.id, weapon.id)) return;
-      stop();
-      w.stickerUrl = weapon.stickerUrl;
-      showImage(box, weapon.stickerUrl, w, true);
-    }),
-    bus.on('scan:progress', ({ step, weaponId }) => {
-      if (step !== 'sticker-failed' || !weaponId || !sameOrigin(w.id, weaponId)) return;
-      stop();
-      showLabel(box, w);
-    }),
-  );
-  const giveUp = window.setTimeout(() => {
-    stop();
-    if (!stickerSource(w)) showLabel(box, w);
-  }, PENDING_GIVE_UP_MS);
+  if (src) showImage(box, src, w);
+  else showLabel(box, w);
   return box;
 }
 
-/** À appeler une fois (install de l'UI) : suit les stickers qui arrivent en route et les recopie sur les
- *  armes déjà clonées dans l'état du match (sinon la scène 3D ne les verrait jamais). */
-export function installStickers(ctx: Ctx): void {
-  ctxRef = ctx;
-  ctx.bus.on('scan:progress', ({ step, weaponId }) => {
-    if (step === 'sticker-failed' && weaponId) failed.add(weaponId);
-  });
-  ctx.bus.on('scan:result', ({ weapon }) => {
-    if (!weapon.stickerUrl) return;
-    arrived.set(weapon.id, weapon.stickerUrl);
-    void detourSticker(weapon.stickerUrl);
-    for (const p of ctx.state.players) {
-      for (const w of p.weapons) if (!w.stickerUrl && sameOrigin(w.id, weapon.id)) w.stickerUrl = weapon.stickerUrl;
-    }
-  });
-}
-
-/** Détoure d'avance les stickers des armes prédéfinies (écran d'arsenal instantané). */
-export function preloadPresetStickers(): void {
-  for (const p of PRESET_WEAPONS) if (p.stickerUrl) void detourSticker(p.stickerUrl);
+/** Détoure d'avance les stickers des armes du catalogue (écran d'arsenal instantané). */
+export function preloadArmesStickers(): void {
+  for (const p of ARMES) if (p.stickerUrl) void detourSticker(p.stickerUrl);
 }

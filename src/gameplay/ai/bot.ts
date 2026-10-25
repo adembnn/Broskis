@@ -2,7 +2,7 @@
 // (`gameHooks.input`, comme un clavier). Machine à états : récupération (bord, chute) > défense (bloquer,
 // parer, esquiver les tirs vus après son temps de réaction) > attaque (arme adaptée à la distance, charge)
 // > placement (portée idéale, pas chassés, côté centre de l'adversaire, loin du bord). La posture vient de
-// Gemini (strategist.ts, toutes les 8 s) : elle règle les priorités, jamais le moment d'un geste.
+// la règle locale de postures.ts (toutes les 6 s) : elle règle les priorités, jamais le moment d'un geste.
 import type { Ctx, InputAction, PlayerId, Vec3 } from '../../core/types';
 import { createRng, type Rng } from '../../core/rng';
 import { getArena } from '../arena';
@@ -44,7 +44,7 @@ export class RealtimeBot {
   readonly foe: PlayerId;
   level: BotLevel;
   stance: Stance;
-  /** Arme conseillée par Gemini (index), null = libre. */
+  /** Arme imposée (index), null = libre. */
   preferred: number | null = null;
   stats: BotStats = { shots: 0, blocks: 0, perfects: 0, dodges: 0, threatsSeen: 0, hitsDealt: 0, hitsTaken: 0 };
 
@@ -112,7 +112,7 @@ export class RealtimeBot {
     return this.ctx.state.vsAI;
   }
 
-  /** Posture et arme conseillées (stratège Gemini). */
+  /** Posture et arme imposées (postures.ts, tests). */
   setPlan(stance: Stance, preferred: number | null): void {
     this.stance = stance;
     this.preferred = preferred;
@@ -296,7 +296,7 @@ export class RealtimeBot {
     else if (this.noLosSince < 0) this.noLosSince = now;
     const blind = this.noLosSince >= 0 && now - this.noLosSince > 0.6; // couvert entre nous : on le contourne
 
-    // 3) Arme : adaptée à la distance (et au conseil de Gemini), jamais changée en pleine charge.
+    // 3) Arme : adaptée à la distance (ou à l'arme imposée), jamais changée en pleine charge.
     const pick = this.chooseWeapon(d, los, rtFoe.charging);
     if (!this.charging && pick !== me.selected) this.taps.add(WEAPON_KEYS[pick]);
     const weapon = me.weapons[me.selected];
@@ -349,7 +349,7 @@ export class RealtimeBot {
     const crate = st.crate;
     const foeOff = foe.onLedge || (!rtFoe.grounded && overVoid(ctx, foe.pos));
     if (crate && flatDist(me.pos, crate.pos) + 1 < flatDist(foe.pos, crate.pos) && flatDist(me.pos, crate.pos) < 16) {
-      target = crate.pos; // caisse Snap plus proche de nous que de lui : on la prend
+      target = crate.pos; // caisse bonus plus proche de nous que de lui : on la prend
     } else if (this.stance === 'edgeguard' && foeOff) {
       target = [foe.pos[0] + foeToCenter[0] * 4.5, me.pos[1], foe.pos[2] + foeToCenter[1] * 4.5];
     } else {

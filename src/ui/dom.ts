@@ -25,14 +25,6 @@ export function button(text: string, cls = 'b-btn', onClick?: () => void): HTMLB
   return b;
 }
 
-/** Overlay modal PENDANT le match (voile assombri sur la scène 3D) : SNAP TIME! uniquement. */
-export function overlay(cardCls = ''): { root: HTMLDivElement; card: HTMLDivElement } {
-  const root = el('div', 'b-overlay');
-  const card = el('div', `b-panel b-card ${cardCls}`.trim());
-  root.append(card);
-  return { root, card };
-}
-
 /** Écran de menu (titre, perso, arsenal, présentation, map, fin) : fond carton plein écran, pas de voile. */
 export function menuScreen(cardCls = ''): { root: HTMLDivElement; card: HTMLDivElement } {
   const root = el('div', 'b-menu');

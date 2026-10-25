@@ -1,10 +1,10 @@
 // Carte d'arme façon Wacky Packages (règle 5 du DA), 5:7, bord vinyle 12 px : bandeau catégorie (icône + mot) +
-// numéro, le sticker de l'arme sur une trame de points couleur claire du joueur (+ la vraie photo webcam en niveaux
-// de gris, agrafée, pour les armes scannées), bandeau de nom couleur du joueur, 3 rangées de 6 pastilles, tampon.
+// numéro, le sticker de l'arme sur une trame de points couleur claire du joueur, bandeau de nom couleur du joueur,
+// 3 rangées de 6 pastilles, tampon.
 // Présentation : arrive dos kraft, se retourne (durees.glisse), les pastilles se remplissent une à une (durees.pastille).
 import { durees } from '../art/tokens.js';
-import { CATEGORIES, STAT_NAMES } from '../core/types';
-import type { Category, PlayerId, Weapon } from '../core/types';
+import { STAT_NAMES } from '../core/types';
+import type { PlayerId, Weapon } from '../core/types';
 import { el } from './dom';
 import { categoryIconSvg } from './icons';
 import { weaponSticker } from './sticker2d';
@@ -13,10 +13,6 @@ import { LOCAL_TOKENS } from './theme';
 export interface WeaponCardOptions {
   player?: PlayerId;
   cardNumber?: number;
-  /** Photo réellement capturée (webcam/import), en couleur : le CSS l'affiche en niveaux de gris. */
-  photoUrl?: string;
-  /** Pastilles de catégorie ; le clic sur une autre catégorie relance un scan (armes scannées seulement). */
-  onCategoryChange?: (cat: Category) => void;
   /** Présentation façon carte à collectionner : arrive dos kraft puis se retourne. */
   reveal?: boolean;
 }
@@ -55,17 +51,9 @@ function buildFront(weapon: Weapon, opts: WeaponCardOptions): HTMLDivElement {
   catLabel.style.setProperty('--accent', LOCAL_TOKENS.category[weapon.category]);
   band.append(catLabel, el('span', 'wc-number', `#${String(opts.cardNumber ?? 1).padStart(2, '0')}`));
 
-  // Le vrai visuel de l'arme (sticker détouré, ou forge tant qu'il n'est pas arrivé) — jamais un pictogramme.
+  // Le vrai visuel de l'arme (sticker détouré), jamais un pictogramme.
   const illustration = el('div', 'wc-illustration');
   illustration.append(weaponSticker(weapon, 'wc-sticker'));
-  if (opts.photoUrl) {
-    const photoWrap = el('div', 'wc-photo-wrap');
-    const img = el('img', 'wc-photo');
-    img.src = opts.photoUrl;
-    img.alt = weapon.object;
-    photoWrap.append(img, el('span', 'wc-staple'), el('span', 'wc-staple b'));
-    illustration.append(photoWrap);
-  }
 
   const nameBand = el('div', 'wc-band-name', weapon.name);
   const objectLine = el('p', 'weapon-object', `From: ${weapon.object}`);
@@ -81,17 +69,6 @@ function buildFront(weapon: Weapon, opts: WeaponCardOptions): HTMLDivElement {
   if (physics) front.append(physics);
   front.append(pips, stamp);
 
-  if (opts.onCategoryChange) {
-    const pillsRow = el('div', 'category-pills');
-    for (const cat of CATEGORIES) {
-      const pill = el('button', `cat-pill${cat === weapon.category ? ' active' : ''}`, cat);
-      pill.type = 'button';
-      pill.disabled = cat === weapon.category;
-      pill.addEventListener('click', () => opts.onCategoryChange!(cat));
-      pillsRow.append(pill);
-    }
-    front.append(pillsRow);
-  }
   front.append(el('p', 'weapon-why', `"${weapon.why}"`));
   return front;
 }
