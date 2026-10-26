@@ -775,8 +775,27 @@ async function buildVisuals(ctx: Ctx, map: LoadedMap) {
   if (map.def.id === 'archipel') await buildCatapult(map);
   else if (map.def.id === 'galion') buildSea(map);
   else if (map.def.id === 'cuisine') buildSponge(map);
-  else if (map.def.id === 'gym') buildGymBridgeVisual(map);
+  else if (map.def.id === 'gym') addGymPropColliders(ctx, map);
   void ctx;
+}
+
+// Gymnase (fiche #13) : la salle vient d'un GLB ; chaque nœud phys_/break_/move_ reçoit un collider
+// fixe à sa bounding box (milestone A — les corps dynamiques arrivent au milestone B).
+function addGymPropColliders(ctx: Ctx, map: LoadedMap) {
+  const arena = map.group.getObjectByName('arena');
+  if (!arena) return;
+  const R = ctx.physics.RAPIER;
+  const box = new THREE.Box3(); const c = new THREE.Vector3(); const s = new THREE.Vector3();
+  arena.traverse((o) => {
+    if (!/^(phys|break|move)_/.test(o.name)) return;
+    box.setFromObject(o);
+    if (box.isEmpty()) return;
+    box.getCenter(c); box.getSize(s);
+    const body = makeBody(ctx, [c.x, c.y, c.z]);
+    const col = ctx.physics.world.createCollider(
+      R.ColliderDesc.cuboid(Math.max(0.05, s.x / 2), Math.max(0.05, s.y / 2), Math.max(0.05, s.z / 2)).setFriction(0.8), body);
+    map.groundColliders.add(col.handle);
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -915,43 +934,6 @@ function buildSponge(map: LoadedMap) {
 }
 
 
-// ---------------------------------------------------------------------------
-// Gymnase : le gradin-pont (visuel). Planche de bois + rive rayée à l'avant + gyrophare orange.
-// ---------------------------------------------------------------------------
-function buildGymBridgeVisual(map: LoadedMap) {
-  const br = map.def.gymBridge;
-  if (!br || !map.bridge) return;
-  const mp = map.mapPalette;
-  const root = new THREE.Group();
-  root.name = 'gym-bridge';
-  const deck = new THREE.Mesh(
-    new THREE.BoxGeometry(br.width, 0.3, br.depth),
-    flatMat(mp.accent, map.backGrade, 0.8).clone(),
-  );
-  applySurface(deck, { detail: 'bois' });
-  deck.castShadow = deck.receiveShadow = true;
-  root.add(deck);
-  // Rive rayée jaune/noir sur le bord qui avance (+z = vers le ring)
-  const stripe = hazardRect(0, br.depth / 2 - 0.3, br.width, 0.6, 0.17);
-  (stripe.material as THREE.MeshBasicMaterial).opacity = 0.85;
-  root.add(stripe);
-  // Gyrophare orange au coin de la rive (éteint hors alerte)
-  const lampMat = new THREE.MeshBasicMaterial({ color: mp.lumiere });
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), lampMat);
-  lamp.position.set(-br.width / 2 + 0.4, 0.35, br.depth / 2 - 0.3);
-  root.add(lamp);
-  const beam = new THREE.PointLight(mp.lumiere, 0, 9, 1.5);
-  beam.position.copy(lamp.position);
-  root.add(beam);
-  root.position.set(0, br.y - 0.15, br.fromZ);
-  map.group.add(root);
-  map.bridge.root = root;
-  map.bridge.lamp = beam;
-}
-
-// ---------------------------------------------------------------------------
-// Zones d'alerte (préavis d'un tour complet) : fusionnées en une géométrie, elles clignotent.
-// ---------------------------------------------------------------------------
 function setHazard(map: LoadedMap, mesh: THREE.Mesh | null) {
   if (map.hazard) { map.hazard.removeFromParent(); map.hazard.geometry.dispose(); }
   map.hazard = mesh;
