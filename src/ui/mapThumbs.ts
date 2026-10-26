@@ -85,7 +85,28 @@ function cuisine(): string {
     pawns(146, 110, 196, 106);
 }
 
-const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine };
+function gym(): string {
+  const m = maps.gym;
+  const { sol, matiere, accent, fond } = m.palette;
+  return sky('sky-gym', m.ciel) +
+    // gradins au fond
+    `<g><rect x="0" y="18" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    `<rect x="0" y="34" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    `<rect x="0" y="50" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    // fans en carton éparse
+    `<g fill="${fond}" opacity=".8"><rect x="30" y="20" width="10" height="12"/><rect x="90" y="36" width="10" height="12"/><rect x="180" y="20" width="10" height="12"/><rect x="250" y="36" width="10" height="12"/><rect x="230" y="50" width="10" height="14"/><rect x="60" y="50" width="10" height="14"/></g></g>` +
+    // parquet
+    `<path d="M0 96h320v84H0z" fill="${sol}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<path d="M20 96v84M300 96v84" stroke="${VINYL}" stroke-width="3" opacity=".7"/>` +
+    // vide sanitaire (hachures) + ring carré sur palettes
+    `<rect x="96" y="100" width="128" height="64" fill="${fond}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<rect x="110" y="106" width="100" height="52" fill="${matiere}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M100 104l8 6M216 104l-8 6M100 158l8-6M216 158l-8-6" stroke="${VINYL}" stroke-width="2"/>` +
+    `<g fill="${INK}"><rect x="108" y="103" width="5" height="12"/><rect x="207" y="103" width="5" height="12"/><rect x="108" y="149" width="5" height="12"/><rect x="207" y="149" width="5" height="12"/></g>` +
+    pawns(146, 140, 182, 132);
+}
+
+const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine, gym };
 
 export function mapThumbSvg(id: MapId): string {
   return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]()}</svg>`;

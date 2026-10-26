@@ -53,11 +53,23 @@ export interface CuisineTokens {
   cafe: { couleur: string; opacite: number; rayon: number; epaisseur: number };
 }
 
-const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens };
+export interface GymTokens {
+  palette: MapPalette & { joueur: string; adversaire: string; vinyle: string };
+  ciel: { haut: string; horizon: string; bas: string };
+  panorama?: { image: string; rotation: number; intensite: number; repetitions: number; horizon: number; haut: string; bas: string; chroma: number; brume: number };
+  brouillard: { couleur: string; debut: number; fin: number };
+  hemi: { ciel: string; sol: string; intensite: number };
+  principale: MapLightSpot;
+  pratique: { couleur: string; intensite: number; portee: number; decroissance: number; vacillement: number };
+  decor: MapDecorGrade;
+}
+
+const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; gym: GymTokens };
 
 export function archipelTokens(): ArchipelTokens { return mapsToken.archipel; }
 export function galionTokens(): GalionTokens { return mapsToken.galion; }
 export function cuisineTokens(): CuisineTokens { return mapsToken.cuisine; }
+export function gymTokens(): GymTokens { return mapsToken.gym; }
 
 // ---------------------------------------------------------------------------
 // Lot LMAP3 : revêtements et variations (valeurs VISUELLES du plateau, propres à ce lot ; le ciel, le

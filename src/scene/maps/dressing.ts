@@ -91,5 +91,5 @@ export function dressing(id: MapId): BackdropSpec[] {
   if (id === 'archipel') return archipel();
   if (id === 'galion') return galion();
   if (id === 'cuisine') return cuisine();
-  return [];
+  return []; // gym : tout le décor est dans gym.ts (gradins, fans, murs)
 }

@@ -18,11 +18,12 @@ import { excludeFromOcclusion } from '../registry';
 import { buildArchipelDef } from './archipel';
 import { buildCuisineDef } from './cuisine';
 import { buildGalionDef } from './galion';
+import { buildGymDef } from './gym';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
 import { instantiate } from './loader';
 import { flatMat, hazardMaterial, hazardRect, worldStripeUVs, type Grade } from './materials';
-import { archipelTokens, cuisineTokens, galionTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
+import { archipelTokens, cuisineTokens, galionTokens, gymTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
 import { applySurface } from './surfaces';
 import type {
   BackdropSpec, ColliderSpec, GroundPiece, MapDef, OneWaySpec, PropBuild, PropKind, PropSpec, VisualPart,
@@ -113,12 +114,14 @@ let ctxRef: Ctx | null = null;
 function tokensFor(mapId: MapId) {
   if (mapId === 'galion') return galionTokens();
   if (mapId === 'cuisine') return cuisineTokens();
+  if (mapId === 'gym') return gymTokens();
   return archipelTokens();
 }
 
 function pickBuilder(mapId: MapId): () => MapDef {
   if (mapId === 'galion') return buildGalionDef;
   if (mapId === 'cuisine') return buildCuisineDef;
+  if (mapId === 'gym') return buildGymDef;
   return buildArchipelDef;
 }
 

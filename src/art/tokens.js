@@ -176,4 +176,23 @@ export const maps = {
     decor: { saturation: 0.55, teinte: '#F2ECE4' },
     cafe: { couleur: ENCRE, opacite: 0.35, rayon: 5.5, epaisseur: 0.6 }, // auréole de tasse = cercle central du ring
   },
+  gym: { // gymnase loué demi-tarif : néons blafards, parquet verni, gradins kraft (#13, planche O1)
+    palette: {
+      fond: '#3B3430',      // murs de brique sombre et vide sanitaire
+      sol: '#C99A62',       // parquet verni
+      matiere: '#8A918F',   // poteaux, tables pliantes, structure des gradins
+      accent: '#C49A6C',    // gradins en bois et fans en carton de Nigel (kraft)
+      lumiere: '#F7C325',   // gyrophare orange des éléments vivants (alerte)
+      joueur: '#E0452B',    // poteaux rouges (coin joueur)
+      adversaire: '#2F7DE1',// poteaux bleus
+      vinyle: '#F0E9DC',    // lignes du terrain, panneau, marges des décalcomanies
+    },
+    ciel: { haut: '#2A2522', horizon: '#3B3430', bas: '#1E1A17' }, // plafond de verrières éteintes
+    brouillard: { couleur: '#4A4038', debut: 40, fin: 150 },
+    hemi: { ciel: '#C8CDD2', sol: '#6B5640', intensite: 0.75 },
+    // tube néon au-dessus du ring : le ring est l'endroit le plus éclairé de la salle
+    principale: { type: 'spot', couleur: '#FFF4DE', intensite: 1.7, position: [0, 16, 4], angle: 0.55, penombre: 0.3, decroissance: 0 },
+    pratique: { couleur: '#F7C325', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.3 }, // gyrophare, à 0 tant que rien ne bouge
+    decor: { saturation: 0.5, teinte: '#EFE7DA' },
+  },
 };

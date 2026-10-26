@@ -1,5 +1,6 @@
 // État central du jeu + window.gameState (instantané JSON lu par les agents de test et capture.mjs).
-import type { GameState, PlayerId, PlayerState } from './types';
+import type { GameState, MapId, PlayerId, PlayerState } from './types';
+import { MAPS } from './types';
 
 export const MOVE_BUDGET = 6;
 export const JUMP_COST = 1.5;
@@ -32,7 +33,7 @@ export function createState(seed: number, demo: boolean): GameState {
     turn: 0,
     active: 0,
     players: [createPlayer(0), createPlayer(1)],
-    mapId: 'archipel',
+    mapId: (() => { const m = new URLSearchParams(location.search).get('map'); return (MAPS as readonly string[]).includes(m ?? '') ? (m as MapId) : 'archipel'; })(),
     seed,
     suddenDeath: false,
     timerLeft: 180,
