@@ -1,0 +1,52 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+await page.goto('http://localhost:5212', { waitUntil: 'load', timeout: 20000 });
+await page.waitForFunction(() => window.gameHooks?.startMatch, null, { timeout: 15000 });
+await page.evaluate(async () => {
+  const { ARMES } = await import('/src/gameplay/catalogue/armes.ts');
+  const ids = ['preset-frying-pan', 'preset-stapler', 'preset-rubber-duck'];
+  const mk = (p) => ids.map((id, i) => ({ ...ARMES.find((w) => w.id === id), id: `${id}-p${p}-${i}` }));
+  window.gameHooks.startMatch({ weapons: [mk(0), mk(1)], vsAI: true, difficulty: 'easy', seed: 7 });
+});
+await page.waitForFunction(() => window.gameState?.phase === 'fight', null, { timeout: 15000 });
+let side = false;
+const cam = () => page.evaluate((sd) => {
+  const ctx = window.ctx, T = ctx.three;
+  if (ctx._fc) ctx.loop.removeSystem ? ctx.loop.removeSystem(ctx._fc) : null;
+  ctx._fc = () => {
+    const me = ctx.state.players[0].pos, foe = ctx.state.players[1].pos;
+    const dx = foe[0]-me[0], dz = foe[2]-me[2], l = Math.hypot(dx,dz) || 1;
+    const fx = dx/l, fz = dz/l, rx = -fz, rz = fx;
+    const p = sd ? { x: me[0]+rx*3.6, z: me[2]+rz*3.6 } : { x: me[0]+fx*3.8, z: me[2]+fz*3.8 };
+    T.cameras[0].position.set(p.x, me[1] + 1.0, p.z);
+    T.cameras[0].lookAt(me[0], me[1] + 0.85, me[2]);
+  };
+  ctx.loop.addSystem('fc'+sd, ctx._fc, 900);
+}, side);
+const shot = (n) => page.screenshot({ path: `reports/weapon-in-hand/${n}.png` });
+await page.evaluate(() => window.gameHooks.pickWeapon(1));
+await page.waitForTimeout(1600);
+await cam(); await page.waitForTimeout(250); await shot('f-stapler-idle');
+side = true; await cam(); await page.waitForTimeout(250); await shot('f-stapler-side');
+await page.evaluate(() => window.gameHooks.input(0, 'fire', true));
+await page.waitForTimeout(430); await shot('f-stapler-shoot');
+await page.evaluate(() => window.gameHooks.input(0, 'fire', false));
+await page.waitForTimeout(900);
+// pan
+await page.evaluate(() => window.gameHooks.pickWeapon(0));
+await page.waitForTimeout(1400);
+side = false; await cam();
+await page.evaluate(() => window.gameHooks.input(0, 'parry', true));
+await page.waitForTimeout(650); await shot('f-pan-guard-front');
+side = true; await cam(); await page.waitForTimeout(250); await shot('f-pan-guard-side');
+await page.evaluate(() => window.gameHooks.input(0, 'parry', false));
+await page.evaluate(() => window.gameHooks.input(0, 'fire', true));
+await page.waitForTimeout(480);
+side = false; await cam(); await page.waitForTimeout(200); await shot('f-pan-bash');
+await page.evaluate(() => window.gameHooks.input(0, 'fire', false));
+await page.waitForTimeout(900);
+await page.evaluate(() => window.gameHooks.pickWeapon(2));
+await page.waitForTimeout(1400); await shot('f-duck-idle');
+await browser.close();
+console.log('done');

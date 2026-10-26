@@ -10,6 +10,45 @@ import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
 import { defaultGrip, gripOf, gripOffset, nodeGripNormalized, type V3 } from './grip';
+import { loadGltf } from '../gltf-cache';
+import { rendu } from '../../art/tokens.js';
+import { addOutline, createToonMaterial } from '../../../reference/bagarre-de-taverne/toon-kit.js';
+
+// TRIAL ONLY (commit à part, à jeter avant merge) : la poêle charge le vrai glb optimisé
+// (nœud `grip`, fiche #30) au lieu du sticker. Look maison : toon + contour d'encre.
+const TRIAL_GLB: Record<string, string> = {
+  '/assets/armes/frying-pan.jpg': '/assets/pipeline-3d/frying-pan-v2-512.glb',
+  '/assets/armes/stapler.jpg': '/assets/pipeline-3d/stapler-v2-512.glb',
+  '/assets/armes/rubber-duck.jpg': '/assets/pipeline-3d/rubber-duck-512.glb',
+};
+
+function toonify(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || mesh.name === 'grip' || mesh.userData.isOutline) return;
+    const src = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+    const tex = (src as THREE.MeshStandardMaterial)?.map ?? null;
+    if (tex) tex.colorSpace = THREE.SRGBColorSpace;
+    mesh.material = createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
+    addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
+  });
+}
+
+// Cache « prêt » du TRIAL : une fois un glb chargé+toonifié, les nouveaux exemplaires (projectile en vol, mur)
+// se clonent immédiatement — plus de silhouette octogone le temps du chargement.
+const trialCache = new Map<string, Promise<THREE.Group>>();
+const trialReady = new Map<string, THREE.Group>();
+function trialTemplate(glb: string): Promise<THREE.Group> {
+  let p = trialCache.get(glb);
+  if (!p) {
+    p = loadGltf(glb).then((g) => { const c = g.scene.clone(true); toonify(c); trialReady.set(glb, c); return c; });
+    trialCache.set(glb, p);
+    p.catch(() => { if (trialCache.get(glb) === p) trialCache.delete(glb); });
+  }
+  return p;
+}
+
+for (const g of Object.values(TRIAL_GLB)) void trialTemplate(g); // TRIAL : précharge dès le chargement du module
 
 const templates = new Map<string, Promise<THREE.Group>>();
 
@@ -33,6 +72,8 @@ function template(url: string, weapon: Weapon): Promise<THREE.Group> {
  */
 export function prepareWeaponModel(weapon: Weapon): Promise<void> {
   if (!weapon.stickerUrl) return Promise.resolve();
+  const trialGlb = TRIAL_GLB[weapon.stickerUrl];
+  if (trialGlb) return trialTemplate(trialGlb).then(() => undefined, () => undefined);
   return template(weapon.stickerUrl, weapon).then(() => undefined, () => undefined);
 }
 
@@ -122,11 +163,28 @@ export class WeaponModel {
   constructor(weapon: Weapon) {
     this.weapon = weapon;
     this.root.name = `arme-${weapon.id}`;
+    const trialEarly = weapon.stickerUrl ? TRIAL_GLB[weapon.stickerUrl] : undefined;
     const fallback = makeFallbackSticker(weapon.category, weapon.palette);
+    if (trialEarly) fallback.visible = false; // TRIAL : pas d'octogone de repli, le glb arrive à sa place
     if (weapon.category === 'shield') fallback.rotation.x = Math.PI / 2; // disque debout, face à +Z comme un sticker
     this.setModel(normalize(fallback, weapon));
     const url = weapon.stickerUrl;
-    if (url) {
+    const trialGlb = url ? TRIAL_GLB[url] : undefined;
+    if (trialGlb) {
+      const ready = trialReady.get(trialGlb);
+      if (ready) {
+        this.setModel(normalize(ready.clone(true), weapon));
+      } else {
+        const t0 = performance.now();
+        trialTemplate(trialGlb)
+          .then((tpl) => {
+            if (this.disposed) return;
+            this.setModel(normalize(tpl.clone(true), weapon));
+            console.info(`[trial pan] chargé en ${(performance.now() - t0).toFixed(0)} ms, grip=${JSON.stringify(this.grip)}`);
+          })
+          .catch((e) => console.warn('[weapons] trial glb', e));
+      }
+    } else if (url) {
       template(url, weapon)
         .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
         .catch((e) => console.warn('[weapons] sticker', e));
