@@ -272,14 +272,16 @@ function setupB() {
 function setupC() {
   armes(IMG === 1 ? [] : IMG === 2 ? ['poele'] : ['poele', 'canard']);
   // mime : le « ! » au-dessus de SA tête, l'arc de charge part de SON corps, la poussière à SES pieds
+  // (le larbin se tient centre-haut, x≈52 %, tête ≈ y 12 %, pieds ≈ y 42 % du cadre)
+  const TETE = { x: 505, y: 140 }, CORPS = { x: 440, y: 175 }, PIEDS = { x: 460, y: 225 };
   const mime = () => {
-    over.append(exclAt(BOT.x - 20, BOT.y - 85));
-    over.append(el('bras-leve mimique', SVGS.courbe, `left:${BOT.x - 85}px;top:${BOT.y - 60}px`));
+    over.append(exclAt(TETE.x - 20, TETE.y - 62));
+    over.append(el('bras-leve mimique', SVGS.courbe, `left:${CORPS.x - 80}px;top:${CORPS.y - 55}px`));
   };
   if (IMG === 1) {
     // il recule et te montre le chemin : grande flèche au sol + pouce sur le stick
     over.append(flecheAt(J.x + 40, J.y + 60, -22, 90));
-    over.append(exclAt(BOT.x - 20, BOT.y - 85));
+    over.append(exclAt(TETE.x - 20, TETE.y - 62));
     over.append(pouceAt(JOY.x + 40, JOY.y + 50, -15));
   }
   if (IMG === 2) {
@@ -287,7 +289,7 @@ function setupC() {
     slowmo();
     mime();
     over.append(auSol('poele', J.x + 55, J.y + 60));
-    over.append(el('lecon fleche', SVGS.courbe, `left:${BOT.x - 160}px;top:${BOT.y + 40}px;width:70px;transform:scaleX(-1) rotate(-40deg)`));
+    over.append(el('lecon fleche', SVGS.courbe, `left:${CORPS.x + 30}px;top:${PIEDS.y - 20}px;width:70px;transform:scaleX(-1) rotate(-40deg)`));
     over.append(pouceAt(TIR.x + 30, TIR.y + 55, -15));
     charge(0.62);
     glow('.cbtn.tir');
@@ -303,10 +305,10 @@ function setupC() {
   if (IMG === 4) {
     // il piétine le sol qui cède : poussière sous lui, fissures qui courent vers toi
     mime();
-    over.append(el('pouf', SVGS.pouf, `left:${BOT.x - 35}px;top:${BOT.y + 68}px`));
-    over.append(el('pouf', SVGS.pouf, `left:${BOT.x + 10}px;top:${BOT.y + 75}px;width:50px`));
+    over.append(el('pouf', SVGS.pouf, `left:${PIEDS.x - 30}px;top:${PIEDS.y}px`));
+    over.append(el('pouf', SVGS.pouf, `left:${PIEDS.x + 20}px;top:${PIEDS.y + 5}px;width:50px`));
     over.append(fissureAt(J.x - 60, J.y + 55));
-    over.append(fissureAt(BOT.x - 80, BOT.y + 75));
+    over.append(fissureAt(PIEDS.x - 60, PIEDS.y + 10));
     over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
     over.append(doubleFleche(J.x + 10, J.y - 95));
     glow('.cbtn.saut');
