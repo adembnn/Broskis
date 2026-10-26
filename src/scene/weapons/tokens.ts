@@ -3,8 +3,23 @@
 // (même principe que ../localTokens.ts).
 export const WEAPON_FX = {
   // Objet en main pendant la charge (sa taille est la taille réelle, voir `physique`).
-  // cote / coteMin (lot LE2E) : décalage à droite de la main = taille × cote + coteMin (m), hors de la silhouette.
-  main: { tremble: 0.035, lueur: 0.3, pop: 160, cote: 0.45, coteMin: 0.15 },
+  main: { tremble: 0.035, lueur: 0.3, pop: 160 },
+  // Point de préhension par catégorie (fiche #30), en unités du modèle normalisé (plus grande dim = 1,
+  // centré ; +y en haut, face du sticker vers +z). La main attrape ce point, pas le centre de l'objet.
+  grip: {
+    blaster: [0, -0.3, -0.15], // crosse en bas à l'arrière du corps
+    shield: [0, -0.45, 0],     // bord inférieur du disque : la poêle se tient par sa poignée
+    grenade: [0, 0, 0],        // le poing enveloppe le corps (ventre du canard)
+    throwable: [0, -0.25, 0],  // tenu par le bas (pied du gnome, manche)
+  } as const,
+  // Rotation de tenue pour les vrais modèles 3D (fiche #30 : un modèle avec nœud `grip` n'est PAS billboardé,
+  // il suit la main). Euler [x, y, z] rad appliqué au quaternion monde de la main ; les stickers gardent HOLD_ROT.
+  glbHold: {
+    shield: [-0.7, 0.5, 0],   // poêle : intérieur incliné vers l'avant/haut, manche dans le poing
+    blaster: [0, 0, 0],
+    grenade: [0, 0, 0],
+    throwable: [0, 0, 0],
+  } as const,
   // Physique réelle → rendu : taille lisible bornée (m), tours/s ≈ tours / √masse, bornés.
   // Taille en jeu (DA « vinyle gonflé » §4) : base + pente × log10(L / ref), bornée ; les petits objets sont exagérés,
   // l'ordre des tailles est gardé (roi 0,68 m, tasse 0,74 m, chaise 1,12 m).

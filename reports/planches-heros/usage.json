@@ -1,0 +1,119 @@
+{
+  "A-1-fiche": {
+    "input_tokens": 376,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 376
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5864
+  },
+  "A-3-combat": {
+    "input_tokens": 364,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 364
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5852
+  },
+  "A-2-tenues": {
+    "input_tokens": 380,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 380
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5868
+  },
+  "B-2-tenues": {
+    "input_tokens": 377,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 377
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5865
+  },
+  "B-3-combat": {
+    "input_tokens": 358,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 358
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5846
+  },
+  "B-1-fiche": {
+    "input_tokens": 362,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 362
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5850
+  },
+  "C-1-fiche": {
+    "input_tokens": 364,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 364
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5852
+  },
+  "C-2-tenues": {
+    "input_tokens": 376,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 376
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5864
+  },
+  "C-3-combat": {
+    "input_tokens": 370,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 370
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5858
+  }
+}
