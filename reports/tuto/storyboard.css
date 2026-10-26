@@ -1,0 +1,110 @@
+/* Storyboard #19 : tutoriel sans texte dans le premier combat — 3 directions, 6 temps.
+   Socle = maquette e1 (stickers) en « objet seul », sans bouton BRO (fiche #3).
+   Couleurs et typos : jetons de commun.css, aucune couleur libre. */
+
+/* ---------- Didascalie (hors cadre de capture, jamais dans la planche) ---------- */
+.didasc { position: fixed; right: 8px; bottom: 6px; z-index: 50; font: 800 11px var(--texte);
+  color: var(--encre); background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: 2px 8px; opacity: .85; }
+body.capture .didasc { display: none; }
+
+/* ---------- Éléments pédagogiques (aucun mot) ---------- */
+.lecon { position: absolute; z-index: 8; pointer-events: none; }
+
+/* Pouce dessiné : main kraft à contour d'encre + marge vinyle */
+.pouce { position: absolute; z-index: 9; width: calc(58 * var(--u)); transform: rotate(var(--r, -12deg));
+  filter: drop-shadow(calc(2.5 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); }
+.pouce svg { width: 100%; display: block; }
+
+/* Flèche de geste : alerte, contour d'encre */
+.fleche { position: absolute; z-index: 9; width: calc(64 * var(--u)); transform: rotate(var(--r, 0deg)); }
+.fleche svg { width: 100%; display: block; filter: drop-shadow(calc(1.5 * var(--u)) calc(2 * var(--u)) 0 var(--encre)); }
+
+/* Lueur autour du bouton enseigné */
+.lumi { position: absolute; z-index: 7; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(247, 195, 37, .8), rgba(247, 195, 37, 0) 72%); }
+.cbtn.lumiere::before { content: ""; position: absolute; inset: calc(-16 * var(--u)); border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(247, 195, 37, .85), rgba(247, 195, 37, 0) 70%); }
+
+/* Bouton qui « apparaît » (variante A) : pop sticker */
+.cbtn.apparait { animation: pop 500ms var(--claque) both; }
+@keyframes pop { from { transform: scale(0) rotate(18deg); } to { transform: scale(1) rotate(var(--r)); } }
+
+/* Slow-motion : décor désaturé + vignette + lignes de vitesse */
+body.ralenti .scene { filter: saturate(.35) brightness(.82) contrast(1.05); }
+.vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 42%, rgba(43, 29, 20, .55) 100%); }
+.speedlines { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .5;
+  background: repeating-conic-gradient(from 0deg at 50% 55%, rgba(240, 233, 220, .8) 0deg .7deg, transparent .7deg 11deg);
+  -webkit-mask: radial-gradient(ellipse at 50% 55%, transparent 26%, #000 62%); mask: radial-gradient(ellipse at 50% 55%, transparent 26%, #000 62%); }
+
+/* Projectile entrant */
+.tir-entrant { position: absolute; z-index: 7; width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: 50%;
+  background: var(--encre); box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle); }
+.trainee { position: absolute; z-index: 6; height: calc(7 * var(--u)); border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--alerte)); transform-origin: 100% 50%; }
+
+/* Sol qui cède : fissure d'encre + morceaux qui se décalent */
+.fissure { position: absolute; z-index: 5; width: calc(190 * var(--u)); }
+.fissure svg { width: 100%; display: block; }
+
+/* Icône de ramassage au-dessus de TIR (fiche #4 : l'icône s'allume, un appui prend) */
+.ramasse { position: absolute; z-index: 8; width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%;
+  background: var(--alerte); border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), calc(2.5 * var(--u)) calc(3 * var(--u)) 0 calc(3 * var(--u)) var(--encre);
+  display: grid; place-items: center; }
+.ramasse img { width: 74%; height: 74%; object-fit: contain; }
+.ramasse::before { content: ""; position: absolute; inset: calc(-9 * var(--u)); border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(247, 195, 37, .85), transparent 70%); }
+
+/* Arme au sol (K.O. / larguée) : sticker posé */
+.au-sol { position: absolute; z-index: 5; width: calc(52 * var(--u)); transform: rotate(-8deg);
+  filter: drop-shadow(calc(2 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); }
+.au-sol img { width: 100%; display: block; }
+
+/* Badge « ! » sticker au-dessus du mime (symbole, pas du texte) */
+.excl { position: absolute; z-index: 8; width: calc(46 * var(--u)); transform: rotate(6deg);
+  filter: drop-shadow(calc(2.5 * var(--u)) calc(3 * var(--u)) 0 var(--encre)); }
+.excl svg { width: 100%; display: block; }
+
+/* Zoom « bousculade » : vignette circulaire collée à TIR quand un bot te touche sans arme prête */
+.zoom-shove { position: absolute; z-index: 9; width: calc(120 * var(--u)); height: calc(120 * var(--u)); border-radius: 50%;
+  border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), calc(3 * var(--u)) calc(4 * var(--u)) 0 calc(3 * var(--u)) var(--encre);
+  background: var(--carton); overflow: hidden; }
+.zoom-shove svg { width: 100%; height: 100%; display: block; }
+.lien-zoom { position: absolute; z-index: 8; height: calc(5 * var(--u)); background: var(--encre); transform-origin: 0 50%; }
+
+/* ---------- Variante B : les fans en carton de Nigel ---------- */
+.tribune { position: absolute; left: 0; right: 0; top: calc(96 * var(--u)); z-index: 4; display: flex; justify-content: center;
+  gap: calc(26 * var(--u)); pointer-events: none; }
+.fan { position: relative; width: calc(52 * var(--u)); }
+.fan svg { width: 100%; display: block; filter: drop-shadow(calc(1.5 * var(--u)) calc(2 * var(--u)) 0 rgba(43, 29, 20, .4)); }
+/* pancarte imprimée levée : bâton + carte kraft bordée d'encre, marge vinyle */
+.fan .pancarte { position: absolute; left: 50%; bottom: 78%; transform: translateX(-50%) rotate(var(--pr, -6deg)); }
+.fan .pancarte .baton { width: calc(5 * var(--u)); height: calc(34 * var(--u)); margin: 0 auto; background: var(--matiere, #6A5A50); border: calc(1.5 * var(--u)) solid var(--encre); }
+.fan .pancarte .carte { width: calc(56 * var(--u)); height: calc(56 * var(--u)); background: var(--papier);
+  border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(3 * var(--u)) var(--vinyle), 0 0 0 calc(4.5 * var(--u)) var(--encre), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(4.5 * var(--u)) var(--encre);
+  border-radius: calc(10 * var(--u)); display: grid; place-items: center; }
+.fan .pancarte .carte img { width: 76%; height: 76%; object-fit: contain; }
+.fan .pancarte .carte svg { width: 76%; height: 76%; }
+.fan.leve .pancarte { animation: hiss 600ms var(--claque) both; }
+@keyframes hiss { from { transform: translateX(-50%) translateY(30%) rotate(14deg); } to { transform: translateX(-50%) rotate(var(--pr, -6deg)); } }
+/* écho : le bouton HUD correspondant pulse */
+.cbtn.pulse::after { content: ""; position: absolute; inset: calc(-10 * var(--u)); border-radius: 50%; border: calc(4 * var(--u)) solid var(--alerte); animation: pulse 900ms ease-out infinite; }
+@keyframes pulse { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+/* ---------- Variante C : le combat arrangé (mime) ---------- */
+/* Grande flèche courbe de charge télégraphiée au-dessus du bonhomme de bagarre */
+.mimique { position: absolute; z-index: 8; }
+.bras-leve { position: absolute; z-index: 8; width: calc(90 * var(--u)); }
+.bras-leve svg { width: 100%; display: block; filter: drop-shadow(calc(2 * var(--u)) calc(2.5 * var(--u)) 0 var(--encre)); }
+
+/* ---------- Divers ---------- */
+.ko-etoiles { position: absolute; z-index: 8; width: calc(80 * var(--u)); }
+.ko-etoiles svg { width: 100%; display: block; }
+.arrivee { position: absolute; z-index: 7; }
+.groupe-bots { position: absolute; z-index: 6; display: flex; gap: calc(14 * var(--u)); }
+.groupe-bots .mini-bot { width: calc(46 * var(--u)); height: calc(60 * var(--u)); border-radius: 50% 50% 46% 46%;
+  background: var(--p2-clair); border: var(--trait) solid var(--encre); box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--vinyle), calc(3 * var(--u)) calc(3 * var(--u)) 0 calc(3 * var(--u)) var(--encre);
+  transform: rotate(var(--r)); }
+.zone-danger-sol { position: absolute; z-index: 5; border-radius: 8px;
+  background: repeating-linear-gradient(45deg, var(--alerte) 0 calc(10 * var(--u)), var(--encre) calc(10 * var(--u)) calc(20 * var(--u)));
+  opacity: .85; border: var(--trait) solid var(--encre); }

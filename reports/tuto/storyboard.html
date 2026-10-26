@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BROSKIS · Storyboard tuto sans texte (#19)</title>
+<link rel="stylesheet" href="../maquettes-hud/commun.css">
+<link rel="stylesheet" href="../maquettes-hud/situations.css">
+<link rel="stylesheet" href="../boutons-hud/maquette-e.css">
+<link rel="stylesheet" href="../boutons-hud/maquette-e1-final.css">
+<link rel="stylesheet" href="storyboard.css">
+</head>
+<!-- Paramètres : ?planche=A|B|C & image=1..6
+     Cadre 915 × 412 @2x (comme outil-capturer-e1-final). Zéro texte à l'écran : les gestes se
+     montrent avec pouce dessiné, flèches, lueurs, slow-mo, pancartes des fans en carton (B),
+     mime télégraphié du larbin payé pour perdre (C). Pas de bouton BRO (fiche #3). -->
+<body class="e1 stk noms-0 fixe capture">
+<div class="scene"></div>
+<div id="over"></div>   <!-- couche entre décor et HUD : fissures, armes au sol, fans, mime -->
+<div class="hud">
+  <div class="tete" data-bloc="haut">
+    <div class="qui" style="--r:-3deg"><div class="portrait"><img src="../maquettes-hud/assets/p1.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>
+    <div class="chrono titre" style="--r:2deg">1:42</div>
+    <div class="bots"></div>
+  </div>
+
+  <div class="bulle j1 titre" data-bloc="bulle P1" data-hors-bord style="--r:-3deg"><span class="pct contour">14<small>%</small></span></div>
+  <div class="bulle titre" data-bloc="bulle bot" data-hors-bord style="left:805px;top:110px;--r:3deg"><span class="pct contour">23<small>%</small></span></div>
+
+  <div class="joy trans" data-bloc="joystick"><i></i></div>
+
+  <div class="armes"></div>
+
+  <div class="grappe">
+    <div class="cbtn tir trans tap" data-bloc="TIR" style="--r:-3deg"><img data-obj="fire" alt=""></div>
+    <div class="cbtn saut trans tap" data-bloc="SAUT" style="--r:4deg"><img data-obj="jump" alt=""></div>
+    <div class="cbtn parade trans tap" data-bloc="PARADE" style="--r:-2deg"><img data-obj="block" alt=""></div>
+  </div>
+</div>
+<div class="didasc" id="didasc"></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const PL = (q.get('planche') || 'A').toUpperCase();
+const IMG = +(q.get('image') || 1);
+const $ = (s) => document.querySelector(s);
+const hud = $('.hud'), over = $('#over');
+const BEATS = ['bouger', 'tirer et charger', 'parer', 'sauter', 'ramasser', 'la bande arrive'];
+$('#didasc').textContent = `${PL} · ${IMG}/6 · ${BEATS[IMG - 1]}`;
+
+// ---------- petites fabriques ----------
+const el = (cls, html, style = '') => {
+  const d = document.createElement('div');
+  d.className = cls; d.style.cssText = style;
+  if (html) d.innerHTML = html;
+  return d;
+};
+const E = '#2B1D14', V = '#F0E9DC', A = '#F7C325', K = '#C49A6C', P = '#F3E3C3';
+
+const SVGS = {
+  // pouce : index tendu vers le bas (à tourner)
+  pouce: `<svg viewBox="0 0 60 72"><g fill="${P}" stroke="${V}" stroke-width="14" stroke-linejoin="round"><rect x="22" y="4" width="18" height="40" rx="9"/><rect x="12" y="32" width="38" height="26" rx="13"/></g><g fill="${P}" stroke="${E}" stroke-width="4" stroke-linejoin="round"><rect x="22" y="4" width="18" height="40" rx="9"/><rect x="12" y="32" width="38" height="26" rx="13"/></g><rect x="22" y="4" width="18" height="16" rx="8" fill="${A}" opacity=".55"/></svg>`,
+  // flèche droite simple
+  fleche: `<svg viewBox="0 0 70 40"><path d="M6 20 H48" stroke="${E}" stroke-width="12" stroke-linecap="round"/><path d="M6 20 H48" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M42 6 L64 20 L42 34 Z" fill="${A}" stroke="${E}" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  // double flèche vers le haut (double saut)
+  fleche2: `<svg viewBox="0 0 40 70"><path d="M20 64 V36 M20 30 V10" stroke="${E}" stroke-width="12" stroke-linecap="round"/><path d="M20 64 V36 M20 30 V10" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M8 18 L20 4 L32 18 Z M8 44 L20 30 L32 44 Z" fill="${A}" stroke="${E}" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  // flèche courbe de charge (mime qui arme son coup)
+  courbe: `<svg viewBox="0 0 90 70"><path d="M80 60 Q60 8 18 18" stroke="${E}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 60 Q60 8 18 18" stroke="${A}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M26 6 L6 22 L30 34 Z" fill="${A}" stroke="${E}" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  // badge « ! » sticker (symbole)
+  excl: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="${A}" stroke="${V}" stroke-width="9"/><circle cx="24" cy="24" r="21" fill="none" stroke="${E}" stroke-width="3"/><rect x="20" y="9" width="8" height="20" rx="4" fill="${E}"/><circle cx="24" cy="37" r="4.5" fill="${E}"/></svg>`,
+  // fan en carton (silhouette plate, découpe vinyle, ficelle d'encre)
+  fan: `<svg viewBox="0 0 52 74"><g fill="${K}" stroke="${V}" stroke-width="8" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${K}" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${E}"><circle cx="22" cy="14" r="1.8"/><circle cx="30" cy="14" r="1.8"/><path d="M21 20 q5 4 10 0" fill="none" stroke="${E}" stroke-width="2" stroke-linecap="round"/></g><path d="M13 44 L39 44 M14 54 L38 54" stroke="${E}" stroke-width="1.4" opacity=".35"/></svg>`,
+  // poing (bousculade)
+  poing: `<svg viewBox="0 0 60 60"><g fill="${P}" stroke="${V}" stroke-width="12"><rect x="10" y="10" width="40" height="34" rx="14"/><rect x="14" y="40" width="24" height="14" rx="7"/></g><g fill="${P}" stroke="${E}" stroke-width="3.5"><rect x="10" y="10" width="40" height="34" rx="14"/><rect x="14" y="40" width="24" height="14" rx="7"/></g><path d="M18 18 v12 M27 16 v14 M36 16 v14 M45 18 v12" stroke="${E}" stroke-width="3" stroke-linecap="round"/></svg>`,
+  // joystick (pancarte « bouger »)
+  joyicon: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="${E}" stroke-width="5" opacity=".5"/><circle cx="30" cy="30" r="25" fill="none" stroke="${V}" stroke-width="2.5" opacity=".9"/><circle cx="30" cy="30" r="11" fill="${P}" stroke="${E}" stroke-width="3.5"/><path d="M30 30 L30 12" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M24 14 L30 6 L36 14 Z" fill="${A}" stroke="${E}" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  // sol fissuré
+  fissure: `<svg viewBox="0 0 190 60"><path d="M6 40 L48 30 L70 38 L110 26 L140 34 L184 28" fill="none" stroke="${E}" stroke-width="7" stroke-linejoin="round"/><path d="M48 30 L44 14 M110 26 L116 8 M140 34 L156 48 M70 38 L64 52" stroke="${E}" stroke-width="5" stroke-linecap="round"/></svg>`,
+  // étoiles de K.O.
+  etoiles: `<svg viewBox="0 0 80 40"><g stroke="${E}" stroke-width="3" stroke-linejoin="round" fill="${A}"><path d="M14 8 l3 8 9-4-4 9 7 4-9 2 2 10-7-7-6 8-1-10-10 1 7-7-7-7 10 0z"/><path d="M56 4 l2 6 7-3-3 7 5 3-7 2 2 7-6-5-4 6-1-8-7 1 5-6-5-5 8 0z"/></g></svg>`,
+};
+
+const img = (n, dir = 'e') => `../boutons-hud/img/${dir}/${n}.png`;
+const pouceAt = (x, y, r = -20) => el('lecon pouce', SVGS.pouce, `left:${x}px;top:${y}px;--r:${r}deg`);
+const flecheAt = (x, y, r = 0, w = 64) => el('lecon fleche', SVGS.fleche, `left:${x}px;top:${y}px;width:${w}px;--r:${r}deg`);
+const doubleFleche = (x, y) => el('lecon fleche', SVGS.fleche2, `left:${x}px;top:${y}px;width:44px`);
+const exclAt = (x, y) => el('lecon excl', SVGS.excl, `left:${x}px;top:${y}px`);
+const slowmo = () => { document.body.classList.add('ralenti'); over.append(el('vignette')); over.append(el('speedlines')); };
+const glow = (sel) => $(sel).classList.add('lumiere');
+const fissureAt = (x, y) => el('fissure', SVGS.fissure, `left:${x}px;top:${y}px`);
+const auSol = (obj, x, y, w = 52) => el('au-sol', `<img src="${img(obj, 'e-armes')}">`, `left:${x}px;top:${y}px;width:${w}px`);
+const tirEntrant = (x, y, angle) => {
+  over.append(el('tir-entrant', '', `left:${x}px;top:${y}px`));
+  over.append(el('trainee', '', `left:${x - 110}px;top:${y + 8}px;width:110px;transform:rotate(${angle}deg)`));
+};
+const fan = (signe, leve = false, pr = -6) => {
+  const f = el(`fan${leve ? ' leve' : ''}`, SVGS.fan, `--pr:${pr}deg`);
+  const pc = document.createElement('div');
+  pc.className = 'pancarte';
+  pc.innerHTML = `<div class="carte">${signe}</div><div class="baton"></div>`;
+  if (leve) f.append(pc);
+  return f;
+};
+const tribune = (fans) => { const t = el('tribune'); fans.forEach((f) => t.append(f)); over.append(t); };
+// pancarte contenant soit un svg nommé, soit une image e/*
+const carteIcon = (n) => `<img src="${img(n)}">`;
+const ramasse = (x, y, obj) => el('ramasse', `<img src="${img(obj, 'e-armes')}">`, `left:${x}px;top:${y}px`);
+
+// ---------- HUD par temps ----------
+// armes : nb de lignes d'objets (objets seuls, en main cerclée de rouge)
+function armes(liste) {
+  const a = $('.armes'); a.innerHTML = '';
+  liste.forEach((o, i) => {
+    const l = document.createElement('div');
+    l.className = 'ligne tap' + (i === 0 ? ' choisie' : '');
+    l.style.setProperty('--r', `${i % 2 ? 3 : -2}deg`);
+    l.innerHTML = `<span class="peau"><span class="etiq"></span><span class="objet" data-obj="${o}"></span><span class="nom titre"></span></span>`;
+    a.append(l);
+  });
+  for (const o of document.querySelectorAll('.objet[data-obj]')) {
+    const src = img(o.dataset.obj, 'e-armes');
+    o.innerHTML = `<img class="obj" src="${src}" alt=""><span class="rabat"><img src="${src}" alt=""></span><span class="recharge"></span>`;
+  }
+}
+function bots(n) {
+  const b = $('.bots'); b.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    b.insertAdjacentHTML('beforeend', `<div class="qui bot${i === 0 ? ' cible' : ''}" style="--r:${(i % 2 ? 3 : -2)}deg"><div class="portrait bot"><img src="../maquettes-hud/assets/p2.png" alt=""></div><div class="vies"><span class="vie"></span><span class="vie"></span></div></div>`);
+  }
+}
+function feu(fist = false) {
+  const t = $('.cbtn.tir');
+  t.innerHTML = fist ? `<svg viewBox="0 0 60 60" style="width:78%">${SVGS.poing.replace('<svg viewBox="0 0 60 60">', '')}</svg>` : `<img data-obj="fire" src="${img('fire')}">`;
+}
+function charge(k) {
+  const t = $('.cbtn.tir');
+  const c = document.createElement('span');
+  c.className = 'charge';
+  c.style.setProperty('--k', k);
+  t.append(c);
+}
+
+// ---------- config des 6 temps ----------
+const sceneImg = { 1: 'fond-boss', 2: 'fond-boss', 3: 'fond-boss', 4: 'fond-boss', 5: 'fond-ko', 6: 'fond-bande' };
+$('.scene').classList.add('bande');
+$('.scene').style.backgroundImage = `url(../maquettes-hud/${sceneImg[IMG]}.png)`;
+$('.scene').style.backgroundSize = 'cover';
+$('.scene').style.backgroundPosition = 'center';
+bots(IMG === 6 ? 3 : 1);
+if (IMG === 6) $('[data-bloc="bulle bot"]').style.display = 'none';
+
+// positions repères (915 × 412)
+const JOY = { x: 58, y: 258 }, TIR = { x: 784, y: 281 }, SAUT = { x: 712, y: 303 }, PARADE = { x: 809, y: 216 };
+const J = { x: 685, y: 300 }, BOT = { x: 815, y: 155 }, KO = { x: 800, y: 350 };
+
+function setup() {
+  if (PL === 'A') setupA(); else if (PL === 'B') setupB(); else setupC();
+  // TIR = bousculade tant qu'aucune arme n'est prête : poing dans le bouton aux temps sans arme
+  feu(IMG === 1 || (IMG === 2 && PL === 'A'));
+}
+
+// ===== A : les boutons apparaissent au moment du besoin =====
+function setupA() {
+  const hide = ['.cbtn.tir', '.cbtn.saut', '.cbtn.parade'];
+  const show = { 2: '.cbtn.tir', 3: '.cbtn.parade', 4: '.cbtn.saut' }[IMG];
+  hide.forEach((s) => { if (s !== show) $(s).style.display = 'none'; });
+  if (show) $(show).classList.add('apparait', 'lumiere');
+  if (IMG === 1) {
+    armes([]);
+    over.append(pouceAt(JOY.x + 40, JOY.y + 50, -15));
+    over.append(flecheAt(JOY.x + 95, JOY.y + 55, -18));
+  }
+  if (IMG === 2) {
+    armes(['poele']);
+    over.append(auSol('poele', J.x + 60, J.y + 55));
+    over.append(flecheAt(J.x + 35, J.y + 65, -30, 46));
+    over.append(pouceAt(TIR.x + 45, TIR.y + 40, -15));
+    charge(0.62);
+    tirEntrant(BOT.x - 120, BOT.y + 60, 0);       // votre tir part vers le bot
+    over.children[over.children.length - 2].style.left = (BOT.x - 140) + 'px';
+  }
+  if (IMG === 3) {
+    armes(['poele']);
+    slowmo();
+    tirEntrant(J.x - 60, J.y - 30, 12);
+    document.body.classList.add('parade-imminente');
+    over.append(pouceAt(PARADE.x - 55, PARADE.y - 20, -40));
+  }
+  if (IMG === 4) {
+    armes(['poele']);
+    over.append(fissureAt(J.x - 60, J.y + 55));
+    over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
+    over.append(doubleFleche(J.x + 10, J.y - 95));
+    over.append(pouceAt(SAUT.x + 30, SAUT.y - 50, -30));
+  }
+  if (IMG === 5) {
+    armes(['poele', 'canard']);
+    over.append(auSol('canard', J.x + 40, J.y + 60));
+    over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
+    over.append(pouceAt(TIR.x + 45, TIR.y - 90, -15));
+    over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
+    feu(true);
+  }
+  if (IMG === 6) {
+    armes(['poele', 'canard']);
+    over.append(exclAt(180, 200));
+    over.append(exclAt(870, 120));
+    over.append(exclAt(880, 240));
+    over.append(flecheAt(230, 255, -25, 46));
+  }
+}
+
+// ===== B : les pancartes des fans en carton de Nigel =====
+function setupB() {
+  armes(IMG === 1 ? [] : IMG === 2 ? ['poele'] : ['poele', 'canard']);
+  const calme = () => fan('', false, 0);
+  if (IMG === 1) {
+    tribune([calme(), fan(SVGS.joyicon, true), calme(), calme()]);
+    over.append(el('lumi', '', `left:${JOY.x - 5}px;top:${JOY.y - 5}px;width:134px;height:134px`));
+  }
+  if (IMG === 2) {
+    tribune([calme(), calme(), fan(carteIcon('fire'), true, 4), calme()]);
+    $('.cbtn.tir').classList.add('pulse');
+    over.append(auSol('poele', J.x + 60, J.y + 55));
+    charge(0.62);
+  }
+  if (IMG === 3) {
+    slowmo();
+    tirEntrant(J.x - 60, J.y - 30, 12);
+    tribune([calme(), fan(carteIcon('block'), true, -4), calme()]);
+    document.body.classList.add('parade-imminente');
+    $('.cbtn.parade').classList.add('pulse');
+  }
+  if (IMG === 4) {
+    tribune([calme(), calme(), fan(carteIcon('jump'), true, 5), calme()]);
+    $('.cbtn.saut').classList.add('pulse');
+    over.append(fissureAt(J.x - 60, J.y + 55));
+    over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
+  }
+  if (IMG === 5) {
+    tribune([fan(`<img src="${img('canard', 'e-armes')}">`, true, -5), calme(), calme()]);
+    over.append(auSol('canard', J.x + 40, J.y + 60));
+    over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
+    over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
+    feu(true);
+    $('.cbtn.tir').classList.add('pulse');
+  }
+  if (IMG === 6) {
+    tribune([calme(), calme(), fan(SVGS.excl, true), calme()]);
+    over.append(exclAt(180, 200)); over.append(exclAt(870, 120)); over.append(exclAt(880, 240));
+  }
+}
+
+// ===== C : le combat arrangé (le larbin mime tout) =====
+function setupC() {
+  armes(IMG === 1 ? [] : IMG === 2 ? ['poele'] : ['poele', 'canard']);
+  const mime = (x, y) => over.append(el('bras-leve mimique', SVGS.courbe, `left:${x}px;top:${y}px`));
+  const M = { x: BOT.x - 105, y: BOT.y - 55 };   // à gauche du bot, loin de la liste d'armes
+  if (IMG === 1) {
+    // il recule et te montre le chemin : grande flèche au sol + pouce sur le stick
+    over.append(flecheAt(J.x + 40, J.y + 60, -22, 90));
+    over.append(exclAt(M.x + 20, M.y + 10));
+    over.append(pouceAt(JOY.x + 40, JOY.y + 50, -15));
+  }
+  if (IMG === 2) {
+    // il jette son arme à tes pieds, exagéré
+    slowmo();
+    mime(M.x, M.y);
+    over.append(auSol('poele', J.x + 55, J.y + 60));
+    over.append(flecheAt(BOT.x - 90, BOT.y + 60, 155, 70));
+    over.append(pouceAt(TIR.x + 45, TIR.y + 40, -15));
+    charge(0.62);
+    glow('.cbtn.tir');
+  }
+  if (IMG === 3) {
+    slowmo();
+    mime(M.x, M.y);
+    over.append(exclAt(BOT.x - 15, BOT.y - 75));
+    tirEntrant(J.x - 60, J.y - 30, 12);
+    document.body.classList.add('parade-imminente');
+    glow('.cbtn.parade');
+    over.append(pouceAt(PARADE.x - 55, PARADE.y - 20, -40));
+  }
+  if (IMG === 4) {
+    // il piétine le sol qui cède, et saute lui-même la première
+    mime(M.x, M.y);
+    over.append(fissureAt(J.x - 60, J.y + 55));
+    over.append(fissureAt(BOT.x - 80, BOT.y + 75));
+    over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
+    over.append(doubleFleche(BOT.x, BOT.y - 120));
+    over.append(doubleFleche(J.x + 10, J.y - 95));
+    glow('.cbtn.saut');
+  }
+  if (IMG === 5) {
+    mime(KO.x - 70, KO.y - 120);
+    over.append(auSol('canard', J.x + 40, J.y + 60));
+    over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
+    over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
+    over.append(pouceAt(TIR.x + 45, TIR.y - 90, -15));
+    feu(true);
+  }
+  if (IMG === 6) {
+    over.append(exclAt(180, 200)); over.append(exclAt(870, 120)); over.append(exclAt(880, 240));
+    over.append(flecheAt(230, 255, -25, 46));
+  }
+}
+setup();
+// Icônes des boutons saut/parade (le tir est géré par feu())
+$('.cbtn.saut img').src = img('jump');
+$('.cbtn.parade img').src = img('block');
+</script>
+</body>
+</html>
