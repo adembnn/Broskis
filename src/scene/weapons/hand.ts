@@ -10,6 +10,7 @@ import { registry } from '../registry';
 import { excludeFromOcclusion } from '../registry';
 import { WEAPON_FX } from './tokens';
 import { lookOf } from './physics';
+import { tipLength } from './grip';
 import { releaseWeaponModel, takeWeaponModel, type WeaponModel } from './visual';
 
 interface Held {
@@ -145,7 +146,7 @@ export function installHands(ctx: Ctx) {
       return _p.clone();
     }
     const out = h.model.root.position.clone();
-    if (muzzle) out.addScaledVector(h.aim, h.size * 0.6);
+    if (muzzle) out.addScaledVector(h.aim, h.size * tipLength(h.model.grip)); // bout du canon depuis le grip
     return out;
   }
 
@@ -195,9 +196,7 @@ export function installHands(ctx: Ctx) {
       h.aim.set(them[0] - me[0], 0, them[2] - me[2]);
       if (h.aim.lengthSq() < 1e-6) h.aim.set(1, 0, 0);
       h.aim.normalize();
-      // Un gros objet (chaise) ne rentre pas dans le corps : il déborde devant et sur le côté de la main droite.
-      // Lot LE2E : nettement à droite (hors de la silhouette et de la grosse tête, vus de la caméra d'épaule).
-      _p.addScaledVector(h.aim, h.size * 0.2).addScaledVector(_o.crossVectors(h.aim, UP).normalize(), h.size * WEAPON_FX.main.cote + WEAPON_FX.main.coteMin);
+      // Fiche #30 : l'objet est TENU — son point de préhension (grip) reste dans la main, plus de décalage latéral.
       h.pop = Math.min(1, h.pop + real * 1000 / WEAPON_FX.main.pop);
       const pop = h.pop < 1 ? 1 + 0.25 * Math.sin(h.pop * Math.PI) : 1;
       // Charge : tremble et luit. Temps réel : `charge` (0..1) dans l'état du joueur ; sinon charge du tour.

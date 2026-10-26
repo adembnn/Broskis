@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
+import { defaultGrip, gripOf, gripOffset, nodeGripNormalized, type V3 } from './grip';
 
 const templates = new Map<string, Promise<THREE.Group>>();
 
@@ -66,17 +67,25 @@ export function releaseWeaponModel(m: WeaponModel): void {
   if (list.length < POOL_MAX && !m.disposed) list.push(m); else m.dispose();
 }
 
-/** Ramène un objet à une plus grande dimension de 1, centré. */
-function normalize(obj: THREE.Object3D): THREE.Object3D {
+/** Ramène un objet à une plus grande dimension de 1, avec son point de préhension à l'origine (fiche #30). */
+function normalize(obj: THREE.Object3D, weapon: Weapon): THREE.Object3D {
   obj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(obj);
   const size = box.getSize(new THREE.Vector3());
   const k = 1 / Math.max(size.x, size.y, size.z, 1e-3);
   const wrap = new THREE.Group();
   const center = box.getCenter(new THREE.Vector3());
-  obj.position.sub(center);
+  // Grip : nœud `grip` du glb s'il existe, sinon défaut de catégorie (unités normalisées).
+  const node = obj.getObjectByName('grip');
+  const nodePos = node
+    ? nodeGripNormalized(node.getWorldPosition(new THREE.Vector3()).toArray() as V3, center.toArray() as V3, k)
+    : undefined;
+  const g = gripOf(weapon.category, nodePos);
+  const off = gripOffset(g, center.toArray() as V3, k);
+  obj.position.sub(new THREE.Vector3(off[0], off[1], off[2]));
   wrap.add(obj);
   wrap.scale.setScalar(k);
+  wrap.userData.grip = g;
   return wrap;
 }
 
@@ -99,6 +108,8 @@ export class WeaponModel {
   private model: THREE.Object3D | null = null;
   /** Dimensions de l'objet à l'échelle 1 (la plus grande vaut 1) : sert au mur-bouclier. */
   readonly size = new THREE.Vector3(1, 1, 1);
+  /** Point de préhension en unités normalisées : le root est placé là (fiche #30). */
+  grip: V3 = [0, 0, 0];
   private materials: THREE.Material[] = [];
   private glowColor = new THREE.Color();
   private glowK = 0;
@@ -110,11 +121,11 @@ export class WeaponModel {
     this.root.name = `arme-${weapon.id}`;
     const fallback = makeFallbackSticker(weapon.category, weapon.palette);
     if (weapon.category === 'shield') fallback.rotation.x = Math.PI / 2; // disque debout, face à +Z comme un sticker
-    this.setModel(normalize(fallback));
+    this.setModel(normalize(fallback, weapon));
     const url = weapon.stickerUrl;
     if (url) {
       template(url, weapon)
-        .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true))); })
+        .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
         .catch((e) => console.warn('[weapons] sticker', e));
     }
   }
@@ -125,6 +136,7 @@ export class WeaponModel {
     this.model = obj;
     obj.updateMatrixWorld(true);
     new THREE.Box3().setFromObject(obj).getSize(this.size);
+    this.grip = (obj.userData.grip as V3 | undefined) ?? defaultGrip(this.weapon.category);
     this.materials = ownMaterials(obj);
     this.root.add(obj);
     this.applyGlow();
