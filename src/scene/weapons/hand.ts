@@ -12,6 +12,7 @@ import { WEAPON_FX } from './tokens';
 import { lookOf } from './physics';
 import { tipLength } from './grip';
 import { releaseWeaponModel, takeWeaponModel, type WeaponModel } from './visual';
+import { squashScale } from './spring';
 
 interface Held {
   model: WeaponModel | null;
@@ -121,6 +122,7 @@ export function installHands(ctx: Ctx) {
     h.size = lookOf(w).size;
     root.add(h.model.root);
     h.pop = 0;
+    h.model.spring.kick(WEAPON_FX.spring.pop);
   }
 
   /** Lancé ou posé, l'objet a quitté la main : elle reste vide tant que l'arme recharge (temps réel). */
@@ -139,8 +141,19 @@ export function installHands(ctx: Ctx) {
     held[player].power = getRuntime()?.players?.[player]?.charging ? power : 0;
   });
   ctx.bus.on('fire', ({ player, dir }) => {
-    held[player].power = 0;
-    held[player].aim.set(dir[0], dir[1], dir[2]).normalize();
+    const h = held[player];
+    h.power = 0;
+    h.aim.set(dir[0], dir[1], dir[2]).normalize();
+    h.model?.spring.kick(WEAPON_FX.spring.tir); // recul cartoon : l'objet en main s'écrase un instant
+    h.model?.playClip('fire');
+  });
+  // Choc encaissé en garde : le bouclier s'écrase (squash), son clip `squeeze` si le glb en a un.
+  ctx.bus.on('block', ({ player }) => {
+    held[player].model?.spring.kick(WEAPON_FX.spring.parade);
+    held[player].model?.playClip('impact');
+  });
+  ctx.bus.on('weapon:pick', ({ player }) => {
+    held[player].model?.spring.kick(WEAPON_FX.spring.pop);
   });
 
   function handPos(p: PlayerId, muzzle: boolean): THREE.Vector3 | null {
@@ -191,7 +204,7 @@ export function installHands(ctx: Ctx) {
       const alive = !rt?.dead && !!fighter && fighter.visible && fighter.scale.x > 0.2;
       const ok = alive && handFrame(p, _p, _q, m.weapon.category);
       const stowed = thrownAway(p);
-      if (h.stowed && !stowed) h.pop = 0; // l'arme est rechargée : l'objet revient dans la main
+      if (h.stowed && !stowed) { h.pop = 0; m.spring.kick(WEAPON_FX.spring.pop); } // rechargée : l'objet revient en main
       h.stowed = stowed;
       m.root.visible = ok && !stowed;
       if (!m.root.visible) continue;
@@ -251,7 +264,9 @@ export function installHands(ctx: Ctx) {
       }
       m.root.position.copy(_p);
       m.root.quaternion.copy(_q);
-      m.root.scale.setScalar(h.size * pop * (1 + 0.12 * k));
+      const sq = squashScale(m.spring.step(real, WEAPON_FX.spring.raideur, WEAPON_FX.spring.amorti));
+      m.updateMixer(real);
+      m.root.scale.set(h.size * pop * (1 + 0.12 * k) * sq[0], h.size * pop * (1 + 0.12 * k) * sq[1], h.size * pop * (1 + 0.12 * k) * sq[2]);
       // Éclair de bouche : 70 ms.
       h.flashT += real;
       const fu = h.flashT / 0.07;

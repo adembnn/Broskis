@@ -9,8 +9,11 @@ import * as THREE from 'three';
 import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
+import { SquashSpring } from './spring';
+import { WEAPON_FX } from './tokens';
 import { defaultGrip, gripOf, gripOffset, nodeGripNormalized, type V3 } from './grip';
 import { loadGltf } from '../gltf-cache';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { rendu } from '../../art/tokens.js';
 import { addOutline, createToonMaterial } from '../../../reference/bagarre-de-taverne/toon-kit.js';
 
@@ -29,16 +32,29 @@ function toonifyGlb(root: THREE.Object3D): void {
   });
 }
 
-const glbTemplates = new Map<string, Promise<THREE.Group>>();
-const glbReady = new Map<string, THREE.Group>();
-function glbTemplate(glb: string): Promise<THREE.Group> {
+interface GlbTemplate { root: THREE.Group; animations: THREE.AnimationClip[] }
+const glbTemplates = new Map<string, Promise<GlbTemplate>>();
+const glbReady = new Map<string, GlbTemplate>();
+function glbTemplate(glb: string): Promise<GlbTemplate> {
   let p = glbTemplates.get(glb);
   if (!p) {
-    p = loadGltf(glb).then((g) => { const c = g.scene.clone(true); toonifyGlb(c); glbReady.set(glb, c); return c; });
+    p = loadGltf(glb).then((g) => {
+      const c = g.scene.clone(true) as THREE.Group;
+      toonifyGlb(c);
+      const tpl = { root: c, animations: g.animations ?? [] };
+      glbReady.set(glb, tpl);
+      return tpl;
+    });
     glbTemplates.set(glb, p);
     p.catch(() => { if (glbTemplates.get(glb) === p) glbTemplates.delete(glb); });
   }
   return p;
+}
+/** Clone un gabarit glb : SkeletonUtils si le modèle est skinné (clips valides), clone simple sinon. */
+function cloneGlb(tpl: GlbTemplate): THREE.Object3D {
+  let skinned = false;
+  tpl.root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinned = true; });
+  return (skinned ? SkeletonUtils.clone(tpl.root) : tpl.root.clone(true)) as THREE.Object3D;
 }
 
 const templates = new Map<string, Promise<THREE.Group>>();
@@ -147,6 +163,11 @@ export class WeaponModel {
   private materials: THREE.Material[] = [];
   private glowColor = new THREE.Color();
   private glowK = 0;
+  /** Clips glb (`model3d` animé) : mixer de l'instance, actions par nom de clip. */
+  mixer: THREE.AnimationMixer | null = null;
+  private actions = new Map<string, THREE.AnimationAction>();
+  /** Ressort squash-and-stretch de l'instance (fiche #33). */
+  readonly spring = new SquashSpring();
   disposed = false;
   weapon: Weapon;
 
@@ -161,11 +182,18 @@ export class WeaponModel {
     const url = weapon.stickerUrl;
     if (glb) {
       const ready = glbReady.get(glb);
-      if (ready) {
-        this.setModel(normalize(ready.clone(true), weapon));
-      } else {
+      const apply = (t: GlbTemplate) => {
+        const obj = cloneGlb(t);
+        this.setModel(normalize(obj, weapon));
+        if (t.animations.length) {
+          this.mixer = new THREE.AnimationMixer(obj);
+          for (const c of t.animations) this.actions.set(c.name, this.mixer.clipAction(c));
+        }
+      };
+      if (ready) apply(ready);
+      else {
         glbTemplate(glb)
-          .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
+          .then((t) => { if (!this.disposed) apply(t); })
           .catch((e) => console.warn('[weapons] glb', e));
       }
     } else if (url) {
@@ -195,6 +223,21 @@ export class WeaponModel {
     this.applyGlow();
   }
 
+  /** Joue un clip glb nommé par déclencheur (`WEAPON_FX.clipsGlb`), une fois, à vitesse 1. */
+  playClip(trigger: keyof typeof WEAPON_FX.clipsGlb): void {
+    const name = WEAPON_FX.clipsGlb[trigger];
+    const action = name ? this.actions.get(name) : undefined;
+    if (!action || !this.mixer) return;
+    action.reset().setLoop(THREE.LoopOnce, 1).setEffectiveTimeScale(1).setEffectiveWeight(1);
+    action.clampWhenFinished = true;
+    action.play();
+  }
+
+  /** Avance le mixer des clips glb (main, vol). */
+  updateMixer(dt: number): void {
+    this.mixer?.update(dt);
+  }
+
   private applyGlow(): void {
     for (const m of this.materials) {
       const e = (m as THREE.MeshStandardMaterial).emissive;
@@ -218,6 +261,8 @@ export class WeaponModel {
   }
 
   dispose(): void {
+    if (this.mixer) { this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.mixer.getRoot()); this.mixer = null; }
+    this.actions.clear();
     this.disposed = true;
     this.root.removeFromParent();
     for (const m of this.materials) m.dispose();

@@ -36,6 +36,10 @@ export const WEAPON_FX = {
     grenade: { pos: [0, 0, 0], rot: [0, 0, 0] },
     throwable: { pos: [0, 0, 0], rot: [0, 0, 0] },
   } as const,
+  // Squash-and-stretch (fiche #33) : ressort amorti sur l'échelle, volume conservé. Amplitude par déclencheur.
+  spring: { raideur: 140, amorti: 11, tir: 5, parade: 3.5, impact: 7, pop: 3 } as const,
+  // Clips d'animation glb (nœud/morph) : nom de déclencheur → nom de clip dans le glb.
+  clipsGlb: { fire: 'fire', impact: 'squeeze' } as const,
   // Fiche #31 : main de préhension par catégorie — le bouclier vit dans la main GAUCHE (clips
   // Melee_Block* lèvent le bras gauche, donc la garde soulève la poêle toute seule).
   hand: { shield: 'l', blaster: 'r', grenade: 'r', throwable: 'r' } as const,
