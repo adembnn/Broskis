@@ -25,9 +25,19 @@ body.capture .didasc { display: none; }
 .cbtn.lumiere::before { content: ""; position: absolute; inset: calc(-16 * var(--u)); border-radius: 50%; z-index: -1;
   background: radial-gradient(closest-side, rgba(247, 195, 37, .85), rgba(247, 195, 37, 0) 70%); }
 
-/* Bouton qui « apparaît » (variante A) : pop sticker */
-.cbtn.apparait { animation: pop 500ms var(--claque) both; }
-@keyframes pop { from { transform: scale(0) rotate(18deg); } to { transform: scale(1) rotate(var(--r)); } }
+/* Bouton qui « apparaît » (variante A) : pop sticker + éclat de lignes */
+/* Bouton qui « apparaît » (variante A) : pop figé en fin d'overshoot (capture fixe) */
+.cbtn.apparait { transform: scale(1.14) rotate(var(--r)); }
+.cbtn.apparait > img { filter: drop-shadow(calc(5 * var(--u)) calc(6 * var(--u)) 0 var(--encre)); }
+.cbtn .burst { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 2.1); height: calc(var(--s) * 2.1);
+  transform: translate(-50%, -50%); z-index: -1; pointer-events: none; }
+.cbtn .burst svg { width: 100%; height: 100%; display: block; }
+.pulse-ramasse::after { content: ""; position: absolute; inset: calc(-11 * var(--u)); border-radius: 50%;
+  border: calc(4 * var(--u)) solid var(--alerte); }
+
+/* Souffle de poussière (mime qui piétine) */
+.pouf { position: absolute; z-index: 8; width: calc(70 * var(--u)); }
+.pouf svg { width: 100%; display: block; filter: drop-shadow(calc(1.5 * var(--u)) calc(2 * var(--u)) 0 rgba(43,29,20,.4)); }
 
 /* Slow-motion : décor désaturé + vignette + lignes de vitesse */
 body.ralenti .scene { filter: saturate(.35) brightness(.82) contrast(1.05); }
@@ -73,8 +83,12 @@ body.ralenti .scene { filter: saturate(.35) brightness(.82) contrast(1.05); }
 .lien-zoom { position: absolute; z-index: 8; height: calc(5 * var(--u)); background: var(--encre); transform-origin: 0 50%; }
 
 /* ---------- Variante B : les fans en carton de Nigel ---------- */
-.tribune { position: absolute; left: 0; right: 0; top: calc(96 * var(--u)); z-index: 4; display: flex; justify-content: center;
-  gap: calc(26 * var(--u)); pointer-events: none; }
+.tribune { position: absolute; left: calc(30 * var(--u)); right: calc(30 * var(--u)); top: calc(120 * var(--u)); z-index: 4;
+  display: flex; justify-content: space-between; pointer-events: none; }
+.banc { display: flex; gap: calc(12 * var(--u)); align-items: flex-end; }
+/* banc de droite : à demi hors-cadre, comme des gradins derrière l'arène */
+.banc:last-child { transform: translateX(calc(26 * var(--u))); }
+.fan { flex: none; }
 .fan { position: relative; width: calc(52 * var(--u)); }
 .fan svg { width: 100%; display: block; filter: drop-shadow(calc(1.5 * var(--u)) calc(2 * var(--u)) 0 rgba(43, 29, 20, .4)); }
 /* pancarte imprimée levée : bâton + carte kraft bordée d'encre, marge vinyle */
@@ -85,7 +99,7 @@ body.ralenti .scene { filter: saturate(.35) brightness(.82) contrast(1.05); }
   border-radius: calc(10 * var(--u)); display: grid; place-items: center; }
 .fan .pancarte .carte img { width: 76%; height: 76%; object-fit: contain; }
 .fan .pancarte .carte svg { width: 76%; height: 76%; }
-.fan.leve .pancarte { animation: hiss 600ms var(--claque) both; }
+.fan.leve .pancarte { transform: translateX(-50%) translateY(-8%) rotate(var(--pr, -6deg)); }
 @keyframes hiss { from { transform: translateX(-50%) translateY(30%) rotate(14deg); } to { transform: translateX(-50%) rotate(var(--pr, -6deg)); } }
 /* écho : le bouton HUD correspondant pulse */
 .cbtn.pulse::after { content: ""; position: absolute; inset: calc(-10 * var(--u)); border-radius: 50%; border: calc(4 * var(--u)) solid var(--alerte); animation: pulse 900ms ease-out infinite; }

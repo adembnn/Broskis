@@ -34,32 +34,31 @@ try {
   const lilita = readFileSync(join(DIR, '../../public/fonts/lilita-one-latin.woff2')).toString('base64');
   const nunito = readFileSync(join(DIR, '../../public/fonts/nunito-latin.woff2')).toString('base64');
 
-  async function planche(planches) {
+  async function planche(planches, W = 2000, fw = 630) {
     const nom = planches.length === 3 ? 'planche-ABC.png' : `planche-${planches[0]}.png`;
-    const lignes = planches.map((p) => `<div class="l"><div class="g"><h2>${IDEES[p][0]}</h2><p>${IDEES[p][1]}</p></div>
-      ${BEATS.map((b, i) => `<div class="z"><span>${b}</span><img src="data:image/png;base64,${b64(`${p}-${i + 1}.png`)}"></div>`).join('')}</div>`);
-    const k = (2400 - 48 - 96 - 330) / (6 * 915);
-    const page = await browser.newPage({ viewport: { width: 2400, height: 400 }, deviceScaleFactor: 1 });
+    const blocs = planches.map((p) => `<section><h2>${IDEES[p][0]}</h2><p>${IDEES[p][1]}</p>
+      <div class="g">${BEATS.map((b, i) => `<div class="z"><span>${b}</span><img src="data:image/png;base64,${b64(`${p}-${i + 1}.png`)}"></div>`).join('')}</div></section>`);
+    const page = await browser.newPage({ viewport: { width: W, height: 400 }, deviceScaleFactor: 1 });
     await page.setContent(`<!doctype html><style>
     @font-face{font-family:"Lilita One";src:url(data:font/woff2;base64,${lilita})}
     @font-face{font-family:"Nunito";src:url(data:font/woff2;base64,${nunito});font-weight:200 1000}
     *{box-sizing:border-box;margin:0}
-    body{width:2400px;background:#C49A6C;padding:24px 24px 8px;font-family:"Lilita One",sans-serif;color:#2B1D14}
-    .l{display:flex;gap:16px;margin-bottom:18px}
-    .g{width:330px;display:flex;flex-direction:column;gap:12px}
-    .g h2{font-size:52px;font-weight:400;line-height:1}
-    .g p{font:800 21px/1.35 Nunito,sans-serif}
-    .z{position:relative;width:${915 * k}px}
+    body{width:${W}px;background:#C49A6C;padding:28px 28px 10px;font-family:"Lilita One",sans-serif;color:#2B1D14}
+    section{margin-bottom:26px}
+    h2{font-size:44px;font-weight:400;line-height:1}
+    p{font:800 ${W > 1800 ? 18 : 15}px/1.3 Nunito,sans-serif;max-width:${W - 60}px;margin:8px 0 14px}
+    .g{display:grid;grid-template-columns:repeat(3,${fw}px);gap:14px}
+    .z{position:relative;width:${fw}px}
     .z img{width:100%;display:block;border:4px solid #2B1D14;border-radius:8px}
-    .z span{position:absolute;left:8px;top:8px;z-index:1;background:#2B1D14;color:#F0E9DC;font-size:24px;padding:5px 12px 4px;border-radius:6px}
-    </style>${lignes.join('')}`);
+    .z span{position:absolute;left:8px;top:8px;z-index:1;background:#2B1D14;color:#F0E9DC;font-size:${W > 1800 ? 22 : 17}px;padding:5px 12px 4px;border-radius:6px}
+    </style>${blocs.join('')}`);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(DIR, nom), fullPage: true });
     console.log('planche', nom);
     await page.close();
   }
-  for (const p of PLANCHES) await planche([p]);
-  await planche(PLANCHES);
+  for (const p of PLANCHES) await planche([p]);          // cadres ~630 px
+  await planche(PLANCHES, 1400, 430);                    // cadres ~430 px
 } finally {
   await browser.close();
 }

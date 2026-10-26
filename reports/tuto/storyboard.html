@@ -68,14 +68,18 @@ const SVGS = {
   courbe: `<svg viewBox="0 0 90 70"><path d="M80 60 Q60 8 18 18" stroke="${E}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 60 Q60 8 18 18" stroke="${A}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M26 6 L6 22 L30 34 Z" fill="${A}" stroke="${E}" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
   // badge « ! » sticker (symbole)
   excl: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="${A}" stroke="${V}" stroke-width="9"/><circle cx="24" cy="24" r="21" fill="none" stroke="${E}" stroke-width="3"/><rect x="20" y="9" width="8" height="20" rx="4" fill="${E}"/><circle cx="24" cy="37" r="4.5" fill="${E}"/></svg>`,
-  // fan en carton (silhouette plate, découpe vinyle, ficelle d'encre)
-  fan: `<svg viewBox="0 0 52 74"><g fill="${K}" stroke="${V}" stroke-width="8" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${K}" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${E}"><circle cx="22" cy="14" r="1.8"/><circle cx="30" cy="14" r="1.8"/><path d="M21 20 q5 4 10 0" fill="none" stroke="${E}" stroke-width="2" stroke-linecap="round"/></g><path d="M13 44 L39 44 M14 54 L38 54" stroke="${E}" stroke-width="1.4" opacity=".35"/></svg>`,
+  // fan en carton imprimé par Nigel : silhouette plate à trépied, visage en trame de demi-teinte
+  fan: `<svg viewBox="0 0 52 84"><rect x="22" y="68" width="8" height="14" fill="${K}" stroke="${E}" stroke-width="2"/><path d="M16 82 L36 82 L26 70 Z" fill="${K}" stroke="${E}" stroke-width="2" stroke-linejoin="round"/><g fill="${K}" stroke="${V}" stroke-width="8" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${K}" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"><circle cx="26" cy="16" r="11"/><path d="M10 70 L15 34 Q26 27 37 34 L42 70 Z"/></g><g fill="${E}"><circle cx="21.5" cy="13.5" r="1.6"/><circle cx="26" cy="12.5" r="1.6"/><circle cx="30.5" cy="13.5" r="1.6"/><circle cx="22.5" cy="18" r="1.4"/><circle cx="27" cy="18.5" r="1.4"/><circle cx="31.5" cy="18" r="1.4"/><path d="M21 22.5 q5 3.5 10 0" fill="none" stroke="${E}" stroke-width="2" stroke-linecap="round"/></g><path d="M13 44 L39 44 M14 54 L38 54 M15 63 L37 63" stroke="${E}" stroke-width="1.4" opacity=".4" stroke-dasharray="2 3"/></svg>`,
   // poing (bousculade)
   poing: `<svg viewBox="0 0 60 60"><g fill="${P}" stroke="${V}" stroke-width="12"><rect x="10" y="10" width="40" height="34" rx="14"/><rect x="14" y="40" width="24" height="14" rx="7"/></g><g fill="${P}" stroke="${E}" stroke-width="3.5"><rect x="10" y="10" width="40" height="34" rx="14"/><rect x="14" y="40" width="24" height="14" rx="7"/></g><path d="M18 18 v12 M27 16 v14 M36 16 v14 M45 18 v12" stroke="${E}" stroke-width="3" stroke-linecap="round"/></svg>`,
   // joystick (pancarte « bouger »)
   joyicon: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="${E}" stroke-width="5" opacity=".5"/><circle cx="30" cy="30" r="25" fill="none" stroke="${V}" stroke-width="2.5" opacity=".9"/><circle cx="30" cy="30" r="11" fill="${P}" stroke="${E}" stroke-width="3.5"/><path d="M30 30 L30 12" stroke="${A}" stroke-width="6" stroke-linecap="round"/><path d="M24 14 L30 6 L36 14 Z" fill="${A}" stroke="${E}" stroke-width="2" stroke-linejoin="round"/></svg>`,
   // sol fissuré
   fissure: `<svg viewBox="0 0 190 60"><path d="M6 40 L48 30 L70 38 L110 26 L140 34 L184 28" fill="none" stroke="${E}" stroke-width="7" stroke-linejoin="round"/><path d="M48 30 L44 14 M110 26 L116 8 M140 34 L156 48 M70 38 L64 52" stroke="${E}" stroke-width="5" stroke-linecap="round"/></svg>`,
+  // éclat de lignes (bouton qui apparaît)
+  burst: `<svg viewBox="0 0 120 120"><g stroke="${E}" stroke-width="9" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map((a) => `<line x1="60" y1="60" x2="${60 + 56 * Math.cos(a * Math.PI / 180)}" y2="${60 + 56 * Math.sin(a * Math.PI / 180)}"/>`).join('')}</g><g stroke="${A}" stroke-width="4.5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map((a) => `<line x1="60" y1="60" x2="${60 + 56 * Math.cos(a * Math.PI / 180)}" y2="${60 + 56 * Math.sin(a * Math.PI / 180)}"/>`).join('')}</g></svg>`,
+  // souffle de poussière (piétinement)
+  pouf: `<svg viewBox="0 0 70 40"><g fill="${P}" stroke="${E}" stroke-width="3"><circle cx="18" cy="26" r="10"/><circle cx="38" cy="20" r="13"/><circle cx="56" cy="28" r="8"/></g></svg>`,
   // étoiles de K.O.
   etoiles: `<svg viewBox="0 0 80 40"><g stroke="${E}" stroke-width="3" stroke-linejoin="round" fill="${A}"><path d="M14 8 l3 8 9-4-4 9 7 4-9 2 2 10-7-7-6 8-1-10-10 1 7-7-7-7 10 0z"/><path d="M56 4 l2 6 7-3-3 7 5 3-7 2 2 7-6-5-4 6-1-8-7 1 5-6-5-5 8 0z"/></g></svg>`,
 };
@@ -101,7 +105,14 @@ const fan = (signe, leve = false, pr = -6) => {
   if (leve) f.append(pc);
   return f;
 };
-const tribune = (fans) => { const t = el('tribune'); fans.forEach((f) => t.append(f)); over.append(t); };
+// deux bancs de fans aux bords de l'arène : jamais sur les combattants
+const tribune = (gauche, droite) => {
+  const t = el('tribune');
+  const g = el('banc'), d = el('banc');
+  g.className = 'banc'; d.className = 'banc';
+  gauche.forEach((f) => g.append(f)); droite.forEach((f) => d.append(f));
+  t.append(g, d); over.append(t);
+};
 // pancarte contenant soit un svg nommé, soit une image e/*
 const carteIcon = (n) => `<img src="${img(n)}">`;
 const ramasse = (x, y, obj) => el('ramasse', `<img src="${img(obj, 'e-armes')}">`, `left:${x}px;top:${y}px`);
@@ -154,17 +165,22 @@ const JOY = { x: 58, y: 258 }, TIR = { x: 784, y: 281 }, SAUT = { x: 712, y: 303
 const J = { x: 685, y: 300 }, BOT = { x: 815, y: 155 }, KO = { x: 800, y: 350 };
 
 function setup() {
+  // TIR = poing (bousculade) tant qu'aucune arme n'est prête : temps 1 et avant le ramassage
+  // (avant setupX : feu() réécrit le bouton et effacerait charge/éclat ajoutés après)
+  feu(IMG === 1 || IMG === 5);
   if (PL === 'A') setupA(); else if (PL === 'B') setupB(); else setupC();
-  // TIR = bousculade tant qu'aucune arme n'est prête : poing dans le bouton aux temps sans arme
-  feu(IMG === 1 || (IMG === 2 && PL === 'A'));
 }
 
-// ===== A : les boutons apparaissent au moment du besoin =====
+// ===== A : les boutons apparaissent au moment du besoin (cumulatif) =====
 function setupA() {
-  const hide = ['.cbtn.tir', '.cbtn.saut', '.cbtn.parade'];
-  const show = { 2: '.cbtn.tir', 3: '.cbtn.parade', 4: '.cbtn.saut' }[IMG];
-  hide.forEach((s) => { if (s !== show) $(s).style.display = 'none'; });
-  if (show) $(show).classList.add('apparait', 'lumiere');
+  // boutons présents par temps : 1 aucun, 2 TIR, 3 +PARADE, 4 +SAUT, 5-6 tout + icône ramassage
+  const visibles = { 1: [], 2: ['tir'], 3: ['tir', 'parade'], 4: ['tir', 'parade', 'saut'], 5: ['tir', 'parade', 'saut'], 6: ['tir', 'parade', 'saut'] }[IMG];
+  const nouveau = { 2: 'tir', 3: 'parade', 4: 'saut' }[IMG];
+  ['tir', 'parade', 'saut'].forEach((n) => {
+    const b = $(`.cbtn.${n}`);
+    if (!visibles.includes(n)) b.style.display = 'none';
+    else if (n === nouveau) { b.classList.add('apparait', 'lumiere'); b.insertAdjacentHTML('afterbegin', `<span class="burst">${SVGS.burst}</span>`); }
+  });
   if (IMG === 1) {
     armes([]);
     over.append(pouceAt(JOY.x + 40, JOY.y + 50, -15));
@@ -174,29 +190,30 @@ function setupA() {
     armes(['poele']);
     over.append(auSol('poele', J.x + 60, J.y + 55));
     over.append(flecheAt(J.x + 35, J.y + 65, -30, 46));
-    over.append(pouceAt(TIR.x + 45, TIR.y + 40, -15));
+    over.append(pouceAt(TIR.x + 30, TIR.y + 55, -15));
     charge(0.62);
     tirEntrant(BOT.x - 120, BOT.y + 60, 0);       // votre tir part vers le bot
-    over.children[over.children.length - 2].style.left = (BOT.x - 140) + 'px';
   }
   if (IMG === 3) {
     armes(['poele']);
     slowmo();
     tirEntrant(J.x - 60, J.y - 30, 12);
     document.body.classList.add('parade-imminente');
-    over.append(pouceAt(PARADE.x - 55, PARADE.y - 20, -40));
+    over.append(pouceAt(PARADE.x - 45, PARADE.y - 25, -40));
   }
   if (IMG === 4) {
     armes(['poele']);
     over.append(fissureAt(J.x - 60, J.y + 55));
     over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
     over.append(doubleFleche(J.x + 10, J.y - 95));
-    over.append(pouceAt(SAUT.x + 30, SAUT.y - 50, -30));
+    over.append(pouceAt(SAUT.x + 15, SAUT.y - 45, -30));
   }
   if (IMG === 5) {
     armes(['poele', 'canard']);
     over.append(auSol('canard', J.x + 40, J.y + 60));
-    over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
+    const r = ramasse(TIR.x + 30, TIR.y - 55, 'canard');
+    r.classList.add('apparait', 'pulse-ramasse');
+    over.append(r);
     over.append(pouceAt(TIR.x + 45, TIR.y - 90, -15));
     over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
     feu(true);
@@ -215,11 +232,11 @@ function setupB() {
   armes(IMG === 1 ? [] : IMG === 2 ? ['poele'] : ['poele', 'canard']);
   const calme = () => fan('', false, 0);
   if (IMG === 1) {
-    tribune([calme(), fan(SVGS.joyicon, true), calme(), calme()]);
+    tribune([calme(), fan(SVGS.joyicon, true), calme()], [calme(), calme()]);
     over.append(el('lumi', '', `left:${JOY.x - 5}px;top:${JOY.y - 5}px;width:134px;height:134px`));
   }
   if (IMG === 2) {
-    tribune([calme(), calme(), fan(carteIcon('fire'), true, 4), calme()]);
+    tribune([calme(), fan(carteIcon('fire'), true, 4)], [calme(), calme()]);
     $('.cbtn.tir').classList.add('pulse');
     over.append(auSol('poele', J.x + 60, J.y + 55));
     charge(0.62);
@@ -227,18 +244,18 @@ function setupB() {
   if (IMG === 3) {
     slowmo();
     tirEntrant(J.x - 60, J.y - 30, 12);
-    tribune([calme(), fan(carteIcon('block'), true, -4), calme()]);
+    tribune([calme(), fan(carteIcon('block'), true, -4)], [calme(), calme()]);
     document.body.classList.add('parade-imminente');
     $('.cbtn.parade').classList.add('pulse');
   }
   if (IMG === 4) {
-    tribune([calme(), calme(), fan(carteIcon('jump'), true, 5), calme()]);
+    tribune([calme(), calme()], [fan(carteIcon('jump'), true, 5), calme()]);
     $('.cbtn.saut').classList.add('pulse');
     over.append(fissureAt(J.x - 60, J.y + 55));
     over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
   }
   if (IMG === 5) {
-    tribune([fan(`<img src="${img('canard', 'e-armes')}">`, true, -5), calme(), calme()]);
+    tribune([fan(`<img src="${img('canard', 'e-armes')}">`, true, -5), calme()], [calme(), calme()]);
     over.append(auSol('canard', J.x + 40, J.y + 60));
     over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
     over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
@@ -246,7 +263,7 @@ function setupB() {
     $('.cbtn.tir').classList.add('pulse');
   }
   if (IMG === 6) {
-    tribune([calme(), calme(), fan(SVGS.excl, true), calme()]);
+    tribune([calme(), fan(SVGS.excl, true)], [calme(), calme()]);
     over.append(exclAt(180, 200)); over.append(exclAt(870, 120)); over.append(exclAt(880, 240));
   }
 }
@@ -254,48 +271,55 @@ function setupB() {
 // ===== C : le combat arrangé (le larbin mime tout) =====
 function setupC() {
   armes(IMG === 1 ? [] : IMG === 2 ? ['poele'] : ['poele', 'canard']);
-  const mime = (x, y) => over.append(el('bras-leve mimique', SVGS.courbe, `left:${x}px;top:${y}px`));
-  const M = { x: BOT.x - 105, y: BOT.y - 55 };   // à gauche du bot, loin de la liste d'armes
+  // mime : le « ! » au-dessus de SA tête, l'arc de charge part de SON corps, la poussière à SES pieds
+  const mime = () => {
+    over.append(exclAt(BOT.x - 20, BOT.y - 85));
+    over.append(el('bras-leve mimique', SVGS.courbe, `left:${BOT.x - 85}px;top:${BOT.y - 60}px`));
+  };
   if (IMG === 1) {
     // il recule et te montre le chemin : grande flèche au sol + pouce sur le stick
     over.append(flecheAt(J.x + 40, J.y + 60, -22, 90));
-    over.append(exclAt(M.x + 20, M.y + 10));
+    over.append(exclAt(BOT.x - 20, BOT.y - 85));
     over.append(pouceAt(JOY.x + 40, JOY.y + 50, -15));
   }
   if (IMG === 2) {
     // il jette son arme à tes pieds, exagéré
     slowmo();
-    mime(M.x, M.y);
+    mime();
     over.append(auSol('poele', J.x + 55, J.y + 60));
-    over.append(flecheAt(BOT.x - 90, BOT.y + 60, 155, 70));
-    over.append(pouceAt(TIR.x + 45, TIR.y + 40, -15));
+    over.append(el('lecon fleche', SVGS.courbe, `left:${BOT.x - 160}px;top:${BOT.y + 40}px;width:70px;transform:scaleX(-1) rotate(-40deg)`));
+    over.append(pouceAt(TIR.x + 30, TIR.y + 55, -15));
     charge(0.62);
     glow('.cbtn.tir');
   }
   if (IMG === 3) {
     slowmo();
-    mime(M.x, M.y);
-    over.append(exclAt(BOT.x - 15, BOT.y - 75));
+    mime();
     tirEntrant(J.x - 60, J.y - 30, 12);
     document.body.classList.add('parade-imminente');
     glow('.cbtn.parade');
-    over.append(pouceAt(PARADE.x - 55, PARADE.y - 20, -40));
+    over.append(pouceAt(PARADE.x - 45, PARADE.y - 25, -40));
   }
   if (IMG === 4) {
-    // il piétine le sol qui cède, et saute lui-même la première
-    mime(M.x, M.y);
+    // il piétine le sol qui cède : poussière sous lui, fissures qui courent vers toi
+    mime();
+    over.append(el('pouf', SVGS.pouf, `left:${BOT.x - 35}px;top:${BOT.y + 68}px`));
+    over.append(el('pouf', SVGS.pouf, `left:${BOT.x + 10}px;top:${BOT.y + 75}px;width:50px`));
     over.append(fissureAt(J.x - 60, J.y + 55));
     over.append(fissureAt(BOT.x - 80, BOT.y + 75));
     over.append(el('zone-danger-sol', '', `left:${J.x - 80}px;top:${J.y + 48}px;width:170px;height:26px;transform:rotate(-4deg)`));
-    over.append(doubleFleche(BOT.x, BOT.y - 120));
     over.append(doubleFleche(J.x + 10, J.y - 95));
     glow('.cbtn.saut');
+    over.append(pouceAt(SAUT.x + 15, SAUT.y - 45, -30));
   }
   if (IMG === 5) {
-    mime(KO.x - 70, KO.y - 120);
-    over.append(auSol('canard', J.x + 40, J.y + 60));
-    over.append(ramasse(TIR.x + 30, TIR.y - 55, 'canard'));
+    // K.O. : son arme rebondit à tes pieds (arc de chute), icône de ramassage allumée
     over.append(el('ko-etoiles', SVGS.etoiles, `left:${KO.x}px;top:${KO.y - 60}px`));
+    over.append(auSol('canard', J.x + 45, J.y + 70));
+    over.append(el('lecon fleche', SVGS.courbe, `left:${KO.x - 130}px;top:${KO.y - 70}px;width:64px;transform:scaleX(-1) rotate(-25deg)`));
+    const r2 = ramasse(TIR.x + 30, TIR.y - 55, 'canard');
+    r2.classList.add('pulse-ramasse');
+    over.append(r2);
     over.append(pouceAt(TIR.x + 45, TIR.y - 90, -15));
     feu(true);
   }
