@@ -40,6 +40,19 @@ _Avoid_: map, journey, level select
 A group of 3 bots fought at the same time, able to hurt each other.
 _Avoid_: band, wave, squad
 
+**Bot type**:
+The fixed behaviour of a gang bot: Charger, Shooter or Heavy. Read from the weapon it holds, oversized, plus its body proportions; the costume comes from the venue.
+_Avoid_: class, archetype, family
+
+**Charger**:
+Fast, light bot that telegraphs then dashes in a straight line it cannot steer; holds a throwable.
+
+**Shooter**:
+Fragile bot that keeps its distance and shows a red aim line before each shot; holds a blaster.
+
+**Heavy**:
+Slow, heavy bot that holds a shield and stands between the player and the Shooter.
+
 **Boss**:
 A dedicated entity with its own attacks and phases, fought alone at the end of a chapter.
 _Avoid_: elite bot, big bot
