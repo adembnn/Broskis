@@ -30,8 +30,13 @@ export interface ViewsDrawer {
   separator(): void;
 }
 
+// Téléphone/tablette : dessiner à la densité de l'écran (plafond pixelRatioTactile), sinon l'image est rendue en
+// définition CSS puis étirée ~2.8x (flou constaté sur A55, fiche #29). Desktop : inchangé (pixelRatioMax, LPERF).
+export const tactile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
 function pixelRatioFor(mode: ViewMode): number {
-  return mode === 'split' ? RTVIEW.ratioPixelsScinde : Math.min(window.devicePixelRatio, rendu.pixelRatioMax);
+  if (mode === 'split') return RTVIEW.ratioPixelsScinde;
+  return Math.min(window.devicePixelRatio, tactile ? rendu.pixelRatioTactile : rendu.pixelRatioMax);
 }
 
 /** Erreur levée quand la 3D (WebGL2) est indisponible : main.ts affiche alors un message joueur clair. */

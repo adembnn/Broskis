@@ -9,7 +9,7 @@ import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { rendu, maps } from '../../art/tokens.js';
-import { getViewsDrawer, type ViewsDrawer } from '../../core/ctx';
+import { getViewsDrawer, tactile, type ViewsDrawer } from '../../core/ctx';
 import type { Ctx, MapId } from '../../core/types';
 
 export interface PostFx {
@@ -89,8 +89,11 @@ export function installPostFx(ctx: Ctx): PostFx {
 
   const target = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType });
   const composer = new EffectComposer(renderer, target);
-  // Lot LPERF : définition CSS fixe (sinon +56 % de pixels au 1er redimensionnement, sans rien gagner à l'œil).
-  composer.setPixelRatio(1);
+  // Ratio de la cible interne : 1 sur desktop (LPERF : définition CSS, sinon +56 % de pixels pour rien), densité
+  // d'écran plafonnée à rendu.pixelRatioTactile sur tactile (fiche #29 — l'image était étirée ~2.8x). Suit le
+  // renderer quand le système de qualité baisse le ratio : 'resize' réapplique ci-dessous.
+  const ratioComposer = () => Math.min(renderer.getPixelRatio(), tactile ? rendu.pixelRatioTactile : 1);
+  composer.setPixelRatio(ratioComposer());
   composer.addPass(new ViewsPass(drawer));
 
   const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), rendu.bloom.force, rendu.bloom.rayon, rendu.bloom.seuil);
@@ -103,6 +106,7 @@ export function installPostFx(ctx: Ctx): PostFx {
 
   const resizeCbs: (() => void)[] = [];
   function resize(): void {
+    composer.setPixelRatio(ratioComposer()); // le système de qualité a pu baisser le ratio
     composer.setSize(window.innerWidth, window.innerHeight);
     for (const cb of resizeCbs) cb();
   }

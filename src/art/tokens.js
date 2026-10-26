@@ -24,6 +24,7 @@ export const rendu = {
   environnement: 0.3,  // RoomEnvironment : n'agit que sur Standard/Lambert/Phong, jamais sur le toon
   bloom: { force: 0.4, rayon: 0.3, seuil: 0.85 }, // seuls émissifs et VFX additifs le franchissent
   pixelRatioMax: 1.5,
+  pixelRatioTactile: 2, // écran tactile : min(devicePixelRatio, cette valeur) — A55 = 2.8125 → 2 (net sans laisser le GPU de secours exploser)
   paliers: { heros: 3, decor: 2, plancher: 0.35 }, // rampe toon ; le palier sombre garde la teinte
   contour: {
     encre: ENCRE,
