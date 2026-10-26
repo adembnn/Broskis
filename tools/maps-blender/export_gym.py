@@ -13,7 +13,9 @@ from mathutils import Vector
 
 HERE = os.path.dirname(__file__)
 SRC = os.path.join(HERE, 'gym.blend')
-DST = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'assets', 'arenas', 'gym.glb'))
+import sys
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+DST = argv[0] if argv else os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'assets', 'arenas', 'gym.glb'))
 TRI_BUDGET = 60000
 
 # ---------------------------------------------------------------- open scene
@@ -163,8 +165,10 @@ for o in static_objs:
 
 # decimate fans (they dominate the tri budget): every fan part gets collapse 0.35
 for o in static_objs:
-    if o.name.startswith('fan') and len(o.data.polygons) > 40:
-        d = o.modifiers.new('dec', 'DECIMATE'); d.ratio = 0.35
+    np_ = len(o.data.polygons)
+    ratio = 0.35 if o.name.startswith('fan') else (0.5 if np_ > 400 else (0.7 if np_ > 200 else None))
+    if ratio:
+        d = o.modifiers.new('dec', 'DECIMATE'); d.ratio = ratio
         try:
             bpy.context.view_layer.objects.active = o
             bpy.ops.object.modifier_apply(modifier=d.name)
