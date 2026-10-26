@@ -22,7 +22,7 @@ export type PropKind =
 
 export type PropBuild =
   | { kind: 'model'; url: string; node?: string; hide?: string[]; surface?: SurfaceSpec; /** false : pas de grade (pleine couleur) */ graded?: boolean }
-  | { kind: 'procedural'; shape: 'toaster' | 'rollingPin' | 'rock' | 'slab' | 'deck' | 'shipDeck' | 'hull' | 'giantFallback'; color?: string; size?: Vec3; surface?: SurfaceSpec };
+  | { kind: 'procedural'; shape: 'toaster' | 'rollingPin' | 'rock' | 'slab' | 'deck' | 'shipDeck' | 'hull' | 'giantFallback' | 'rope' | 'post' | 'fan' | 'fanUp' | 'hoop' | 'chair' | 'brick' | 'lamp' | 'scoreboard'; color?: string; size?: Vec3; surface?: SurfaceSpec };
 
 /** Dimensions en unités LOCALES de l'asset, multipliées par `scale` du PropSpec. StaticCollider : unités monde. */
 export type ColliderSpec =

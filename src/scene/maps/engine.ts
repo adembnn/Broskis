@@ -227,6 +227,77 @@ function outlineSlab(outline: [number, number][], thickness: number, color: stri
   return new THREE.Mesh(geo, mat);
 }
 
+/** Palettes étendues des maps (gym ajoute vinyle/adversaire) sans casser le type MapPalette commun. */
+function mpMatiereFallback(mp: MapPalette, key: string): string {
+  return (mp as unknown as Record<string, string>)[key] ?? mp.matiere;
+}
+
+// ---------------------------------------------------------------------------
+// Textures peintes du gymnase (CanvasTexture dessinées une fois — esprit imprimerie de Nigel).
+// ---------------------------------------------------------------------------
+let fanTex: [THREE.CanvasTexture, THREE.CanvasTexture] | null = null;
+function fanTexture(armUp: boolean): THREE.CanvasTexture {
+  if (!fanTex) {
+    const make = (up: boolean) => {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 192;
+      const x = c.getContext('2d')!;
+      x.clearRect(0, 0, 128, 192);
+      x.fillStyle = '#F3E3C3'; x.fillRect(0, 0, 128, 192); // marge vinyle
+      x.fillStyle = '#2B1D14'; x.fillRect(8, 8, 112, 176);  // contour encre
+      x.fillStyle = '#C49A6C'; x.fillRect(12, 12, 104, 168); // corps kraft
+      x.fillStyle = '#E8C489'; x.beginPath(); x.arc(64, 62, 34, 0, 7); x.fill(); // visage
+      x.fillStyle = '#2B1D14';
+      for (let dy = 0; dy < 8; dy++) for (let dx = 0; dx < 8; dx++) // demi-teinte
+        if ((dx + dy) % 2 === 0) { x.beginPath(); x.arc(34 + dx * 9, 32 + dy * 8, 2.2, 0, 7); x.fill(); }
+      x.fillRect(52, 58, 8, 5); x.fillRect(70, 58, 8, 5);   // yeux
+      x.fillRect(50, 74, 28, 4);                              // sourire
+      x.fillStyle = '#2B1D14';
+      if (up) { x.fillRect(14, 30, 14, 8); x.fillRect(100, 30, 14, 8); } // bras levés
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    fanTex = [make(false), make(true)];
+  }
+  return fanTex[armUp ? 1 : 0];
+}
+
+let brickTex: THREE.CanvasTexture | null = null;
+function brickTexture(): THREE.CanvasTexture {
+  if (!brickTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#7A4A34'; x.fillRect(0, 0, 128, 128);   // joint chaud
+    x.fillStyle = '#9C6248';
+    for (let r = 0; r < 4; r++) for (let i = -1; i < 3; i++) {
+      const off = (r % 2) * 21;
+      x.fillRect(i * 42 + off + 2, r * 32 + 2, 38, 28);     // brique rouge-brun
+    }
+    brickTex = new THREE.CanvasTexture(c);
+    brickTex.colorSpace = THREE.SRGBColorSpace;
+    brickTex.wrapS = brickTex.wrapT = THREE.RepeatWrapping;
+    brickTex.repeat.set(6, 2);
+  }
+  return brickTex;
+}
+
+let scoreTex: THREE.CanvasTexture | null = null;
+function scoreTexture(): THREE.CanvasTexture {
+  if (!scoreTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 48;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#1E1A17'; x.fillRect(0, 0, 128, 48);
+    x.fillStyle = '#F7C325'; x.font = 'bold 30px monospace'; x.textAlign = 'center';
+    x.fillText('0  0', 64, 36); // chiffres seuls, pas de marque
+    scoreTex = new THREE.CanvasTexture(c);
+    scoreTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return scoreTex;
+}
+
 function buildProcedural(build: Extract<PropBuild, { kind: 'procedural' }>, mp: MapPalette, grade: Grade): THREE.Object3D {
   const g = new THREE.Group();
   const size = build.size ?? [1, 1, 1];
@@ -342,6 +413,77 @@ function buildProcedural(build: Extract<PropBuild, { kind: 'procedural' }>, mp: 
       (m.material as THREE.MeshStandardMaterial).flatShading = false;
       applySurface(m, { detail: 'bois', space: 'local' });
       g.add(m);
+      break;
+    }
+    case 'rope': { // gymnase : corde ronde horizontale le long de X (size = [longueur, 0, diamètre])
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(size[2] / 2, size[2] / 2, size[0], 8).rotateZ(Math.PI / 2),
+        flatMat(build.color ?? mpMatiereFallback(mp, "vinyle"), grade, 0.55).clone());
+      g.add(m);
+      break;
+    }
+    case 'post': { // gymnase : poteau acier + coussin de coin (color = couleur du coussin)
+      const steel = flatMat(mp.matiere, grade, 0.4).clone();
+      const pad = flatMat(build.color ?? mp.matiere, grade, 0.8).clone();
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.7, 10), steel);
+      pole.position.y = 1.35;
+      const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.55, 0.24), pad);
+      cushion.position.y = 1.1;
+      g.add(pole, cushion);
+      break;
+    }
+    case 'fan': case 'fanUp': { // gymnase : fan en carton de Nigel (plan vertical, CanvasTexture imprimée)
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.0), new THREE.MeshBasicMaterial({ map: fanTexture(build.shape === 'fanUp'), transparent: true, side: THREE.DoubleSide }));
+      m.position.y = 0.5;
+      g.add(m);
+      break;
+    }
+    case 'hoop': { // gymnase : panier complet (panneau blanc + carré rouge + cercle orange + filet + bras)
+      const bb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.05, 0.05), flatMat(mpMatiereFallback(mp, "vinyle"), grade, 0.6).clone());
+      const sq = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, 0.02), flatMat(mp.accent, grade, 0.6).clone());
+      sq.position.set(0, -0.18, 0.04);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 14).rotateX(Math.PI / 2), flatMat('#E0452B', grade, 0.5).clone());
+      rim.position.set(0, -0.3, 0.35);
+      const net = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.4, 7, 1, true), flatMat(mpMatiereFallback(mp, "vinyle"), grade, 0.9).clone());
+      net.position.set(0, -0.52, 0.35);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.9), flatMat(mp.matiere, grade, 0.5).clone());
+      arm.position.set(0, 0.3, -0.4);
+      g.add(bb, sq, rim, net, arm);
+      break;
+    }
+    case 'chair': { // gymnase : chaise pliante (pieds acier fins + assise/dossier colorés)
+      const steel = flatMat(mp.matiere, grade, 0.35).clone();
+      const seat = flatMat(build.color ?? mp.accent, grade, 0.75).clone();
+      for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]] as const) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.45, 6), steel);
+        leg.position.set(dx, 0.22, dz);
+        g.add(leg);
+      }
+      const s = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.05, 0.42), seat);
+      s.position.y = 0.46;
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.5, 0.05), seat);
+      back.position.set(0, 0.75, -0.2);
+      g.add(s, back);
+      break;
+    }
+    case 'brick': { // gymnase : mur de briques chaudes (CanvasTexture répétée)
+      const m = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]),
+        new THREE.MeshStandardMaterial({ map: brickTexture(), roughness: 0.95 }));
+      m.position.y = -size[1] / 2;
+      g.add(m);
+      break;
+    }
+    case 'lamp': { // gymnase : suspension + disque émissif
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 6), flatMat(mp.matiere, grade, 0.5).clone());
+      stem.position.y = 0.7;
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 0.16, 12), new THREE.MeshBasicMaterial({ color: mp.lumiere }));
+      g.add(stem, disc);
+      break;
+    }
+    case 'scoreboard': { // gymnase : marqueur suspendu, chiffres seuls
+      const box = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.5, 0.3), flatMat(mp.fond, grade, 0.8).clone());
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.15), new THREE.MeshBasicMaterial({ map: scoreTexture() }));
+      face.position.z = 0.16;
+      g.add(box, face);
       break;
     }
     case 'giantFallback': {
@@ -982,8 +1124,8 @@ function handleWarn(ctx: Ctx, map: LoadedMap, kind: string) {
     map.bridge.state = 'warn';
     map.bridge.t0 = ctx.loop.realTime;
     (map.bridge.lamp as THREE.PointLight).intensity = 4;
-    // La bande que le pont va couvrir clignote sur le vide sanitaire.
-    setHazard(map, hazardRect(0, (br.fromZ + br.toZ) / 2, br.width, Math.abs(br.toZ - br.fromZ), 0.06));
+    // Seule la bande du vide sanitaire entre les gradins et le tablier clignote (jamais le matelas).
+    setHazard(map, hazardRect(0, -4.55, br.width, 1.9, 0.06));
   } else if (kind === 'suddendeath-drop') {
     spawnDropShadow(ctx, map);
   }
@@ -1293,9 +1435,9 @@ function tick(ctx: Ctx, dt: number) {
       b.state = 'retract';
       b.t0 = t;
     }
-    // Gyrophare : allumé pendant l'alerte et la manœuvre, éteint au repos.
-    const lampOn = b.state !== 'idle';
-    (b.lamp as THREE.PointLight).intensity = lampOn ? 2.5 + 1.5 * Math.sin(t * 9) : 0;
+    // Gyrophare : allumé pendant l'alerte et la manœuvre, éteint au repos (null tant que les visuels
+    // ne sont pas encore construits, ex. juste après un nouveau match).
+    if (b.lamp) (b.lamp as THREE.PointLight).intensity = b.state !== 'idle' ? 2.5 + 1.5 * Math.sin(t * 9) : 0;
   }
 
   if (map.def.id === 'galion') {

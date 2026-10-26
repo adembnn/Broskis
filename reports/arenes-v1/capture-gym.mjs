@@ -63,8 +63,40 @@ log(`pont: cycle complet, z verrou=${zHold}; P1 porté z ${zP1avant} -> ${zP1apr
 const bb2 = await p.evaluate(() => window.__gymProp('backboard'));
 log(`panneau encore là: ${JSON.stringify(bb2)}`);
 
-// --- Test 4 : perso porté par le pont (posé sur la lame en extension) — vérification passive
-// (la poussée a été vue au tick ; on vérifie qu'aucun perso n'est resté coincé) ---
+// --- Test 4 : porté, pas écrasé — P1 poussé sur la lame avant extension ---
+await p.evaluate(() => { window.__fast = 15; window.__gymWarn(); });
+await p.evaluate(async () => {
+  const h = window.gameHooks;
+  // pousse P1 vers le sud du pit (trajectoire du pont) avec un effet physique
+  window.__mapFx({ kind: 'push', player: 0, vel: [0, 0, -4] });
+  await new Promise((r) => setTimeout(r, 400));
+});
+await p.evaluate(() => window.__gymGo());
+await p.waitForFunction(() => window.__gymBridge?.()?.state === 'hold', null, { timeout: 60000 });
+const carried = await p.evaluate(() => ({ y: window.gameState.players[0].pos[1], stocks: window.gameState.players[0].stocks }));
+log(`porté: y=${carried.y.toFixed(2)} (attendu ~0.9 sur le pont), stocks=${carried.stocks}`);
+await p.evaluate(() => { window.__fast = 1; });
+await p.screenshot({ path: join(DIR, 'captures', 'gym-7-porte.png') });
+
+// --- Test 5 : K.O. par chute dans le vide sanitaire ---
+const stocks0 = await p.evaluate(() => window.gameState.players[1].stocks);
+// P2 est sur le ring : on le pousse juste au-dessus du vide sanitaire nord puis 'drop' (chemin réel
+// d'une éjection Smash : survol du vide -> chute jusqu'à voidY -> perte de stock)
+await p.evaluate(async () => {
+  window.__mapFx({ kind: 'push', player: 1, vel: [0, 4, -6] });
+  await new Promise((r) => setTimeout(r, 900));
+  window.__mapFx({ kind: 'drop', player: 1 });
+});
+await p.waitForTimeout(8000);
+const ko = await p.evaluate(() => ({ stocks: window.gameState.players[1].stocks, y: window.gameState.players[1].pos[1], pct: window.gameState.players[1].pct }));
+log(`K.O. pit: stocks ${stocks0} -> ${ko.stocks}, y=${ko.y.toFixed(1)}`);
+
+// --- Test 6 : nouveau match -> tout restauré (panneau, chaise, pont) ---
+await p.evaluate(() => window.gameHooks.startMatch({ map: 'gym', vsAI: true, seed: 7 }));
+await p.waitForFunction(() => window.gameState?.phase === 'fight', { timeout: 15000 });
+const reset = await p.evaluate(() => ({ bb: window.__gymProp('backboard'), ch: window.__gymProp('chair_f1'), br: window.__gymBridge()?.state }));
+log(`reset: panneau=${JSON.stringify(reset.bb)} chaise_dead=${reset.ch.dead} pont=${reset.br}`);
+
 const st = await p.evaluate(() => window.gameState.players.map((pl) => pl.pos));
 log(`positions finales: ${JSON.stringify(st)}`);
 

@@ -75,40 +75,41 @@ function sol(): GroundPiece[] {
 // ---------------------------------------------------------------------------
 function ringProps(): PropSpec[] {
   const out: PropSpec[] = [];
-  const colors = [TK.joueur, TK.adversaire, TK.adversaire, TK.joueur];
-  [[-RING, -RING], [RING, -RING], [RING, RING], [-RING, RING]].forEach(([x, z], i) => {
+  // Coussins : rouge coin P1 (-x,-z vers la caméra), bleu coin opposé, neutre ailleurs
+  const colors = [TK.joueur, TK.adversaire, TK.matiere, TK.matiere];
+  [[-RING, -RING], [RING, RING], [RING, -RING], [-RING, RING]].forEach(([x, z], i) => {
     out.push({
       id: `post_${i}`, kind: 'decor', pos: [x, TOP, z],
-      build: { kind: 'procedural', shape: 'slab', size: [0.22, TUNING.postH * 2, 0.22], color: colors[i] },
+      build: { kind: 'procedural', shape: 'post', color: colors[i] },
       collider: { type: 'cylinder', radius: TUNING.postR, halfHeight: TUNING.postH, offset: [0, TUNING.postH, 0] },
     });
   });
-  // Panneau de basket cassable suspendu au-dessus du bord -x du ring (debris -> couverture dans le ring)
+  // Panier cassable suspendu au-dessus du bord -x du ring (debris -> couverture dans le ring)
   out.push({
-    id: 'backboard', kind: 'knockable', pos: [-RING + 0.35, 3.6, 0], yaw: Math.PI / 2,
-    build: { kind: 'procedural', shape: 'slab', size: [1.6, 1.05, 0.12], color: TK.vinyle },
-    collider: { type: 'box', hx: 0.8, hy: 0.53, hz: 0.06, offset: [0, -0.55, 0] },
-    triggerRadius: 1.6, impulse: 2.5,
+    id: 'backboard', kind: 'knockable', pos: [-RING + 0.9, 3.6, 0], yaw: Math.PI / 2,
+    build: { kind: 'procedural', shape: 'hoop' },
+    collider: { type: 'box', hx: 0.9, hy: 0.55, hz: 0.3, offset: [0, -0.1, 0] },
+    triggerRadius: 1.7, impulse: 1.2,
   });
   return out;
 }
 
-// Cordes + poteaux + jupe (visuels)
+// Cordes rondes (0,45 / 0,80 / 1,15 m au-dessus du matelas) + jupe imprimée.
 function ringDressing(): GroundPiece[] {
   const g: GroundPiece[] = [];
-  for (const y of [TOP + 0.5, TOP + 0.85, TOP + 1.2]) {
+  [TOP + 0.45, TOP + 0.8, TOP + 1.15].forEach((y, i) => {
+    const color = i === 0 ? TK.matiere : TK.joueur; // corde du bas plus sombre
     for (const [axis, off] of [['x', -RING], ['x', RING], ['z', -RING], ['z', RING]] as const) {
       g.push({
         id: `rope_${axis}_${off}_${y}`, pos: axis === 'x' ? [0, y, off] : [off, y, 0],
         yaw: axis === 'x' ? 0 : Math.PI / 2,
-        build: { kind: 'procedural', shape: 'slab', size: [RING * 2, 0.045, 0.045], color: TK.joueur },
+        build: { kind: 'procedural', shape: 'rope', size: [RING * 2, 0, 0.07], color },
         collider: null, castShadow: false,
       });
     }
-  }
-  // Bras qui tient le panneau cassable au-dessus du ring (visuel)
+  });
+  // Bras qui tient le panier cassable (visuel)
   g.push({ id: 'bb_arm', pos: [-RING + 0.35, 4.2, 0], build: slab([0.12, 1.1, 0.12], TK.matiere), collider: null });
-  g.push({ id: 'bb_rim', pos: [-RING + 0.35, 2.95, 0], yaw: Math.PI / 2, build: slab([0.5, 0.06, 0.5], TK.joueur), collider: null });
   return g;
 }
 
@@ -119,11 +120,11 @@ function ringDressing(): GroundPiece[] {
 function murs(): GroundPiece[] {
   const W = TUNING.wallDist, H = TUNING.wallH;
   const g: GroundPiece[] = [
-    { id: 'wall_n', pos: [0, H / 2, -W], build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(FY + 1, H / 2, 0.25) },
-    { id: 'wall_e', pos: [W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(0.25, H / 2, FY + 1) },
-    { id: 'wall_w', pos: [-W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(0.25, H / 2, FY + 1) },
+    { id: 'wall_n', pos: [0, H, -W], build: { kind: 'procedural', shape: 'brick', size: [FY * 2 + 2, H, 0.5] }, collider: boxC(FY + 1, H / 2, 0.25, -H / 2) },
+    { id: 'wall_e', pos: [W, H, 0], yaw: Math.PI / 2, build: { kind: 'procedural', shape: 'brick', size: [FY * 2 + 2, H, 0.5] }, collider: boxC(0.25, H / 2, FY + 1, -H / 2) },
+    { id: 'wall_w', pos: [-W, H, 0], yaw: Math.PI / 2, build: { kind: 'procedural', shape: 'brick', size: [FY * 2 + 2, H, 0.5] }, collider: boxC(0.25, H / 2, FY + 1, -H / 2) },
     { id: 'wall_s', pos: [0, 0.7, W], build: slab([FY * 2 + 2, 1.4, 0.5], TK.fond), collider: boxC(FY + 1, 0.7, 0.25) },
-    { id: 'scoreboard', pos: [0, H - 0.8, -W + 0.4], build: slab([3.4, 1.5, 0.35], TK.fond), collider: null },
+    { id: 'scoreboard', pos: [0, H - 0.8, -W + 0.4], build: { kind: 'procedural', shape: 'scoreboard' }, collider: null },
   ];
   // Fenêtres hautes (verre bleu de nuit) sur les 3 murs hauts
   for (const sx of [-1, 1]) for (let i = -2; i <= 2; i++) {
@@ -132,33 +133,40 @@ function murs(): GroundPiece[] {
   for (let i = -2; i <= 2; i++) {
     g.push({ id: `winn_${i}`, pos: [i * 5, H - 1.4, -W + 0.28], build: slab([3.2, 1.5, 0.08], TK.lumiere), collider: null, castShadow: false });
   }
-  // Lampes de gym suspendues (dalles claires au bout d'une tige sombre)
+  // Lampes de gym suspendues (tige + disque émissif) sous la charpente
   for (const [x, z] of [[-8, 4], [8, 4], [-8, -6], [8, -6]] as const) {
-    g.push({ id: `lamp_${x}_${z}`, pos: [x, H - 2.2, z], build: slab([0.5, 0.18, 0.5], TK.vinyle), collider: null, castShadow: false });
-    g.push({ id: `lampst_${x}_${z}`, pos: [x, H - 1.4, z], build: slab([0.06, 1.6, 0.06], TK.matiere), collider: null });
+    g.push({ id: `lamp_${x}_${z}`, pos: [x, H - 1.2, z], build: { kind: 'procedural', shape: 'lamp' }, collider: null, castShadow: false });
   }
-  // Gradins télescopiques au fond (moitié dépliés)
-  for (let r = 0; r < 3; r++) {
-    g.push({ id: `bleacher_${r}`, pos: [0, 0.7 + r * 0.8, TUNING.bleacherZ - 1.4 - r * 1.2], build: slab([16, 0.35, 2.2], TK.accent), collider: boxC(8, 0.18, 1.1, -0.17) });
+  // Gradins télescopiques : 5 rangées (contremarches plus sombres + garde-corps aux extrémités)
+  for (let r = 0; r < 5; r++) {
+    const z = TUNING.bleacherZ - 0.8 - r * 0.8, y = 0.45 * r + 0.45;
+    g.push({ id: `bleacher_${r}`, pos: [0, y, z], build: slab([16, 0.18, 0.8], TK.accent), collider: boxC(8, 0.09, 0.4, -0.09) });
+    g.push({ id: `bleacher_r${r}`, pos: [0, y - 0.25, z - 0.38], build: slab([16, 0.5, 0.08], TK.matiere), collider: null });
+  }
+  for (const sx of [-1, 1]) {
+    g.push({ id: `rail_${sx}`, pos: [sx * 8.1, 1.4, TUNING.bleacherZ - 2.4], build: slab([0.08, 0.9, 4.2], TK.matiere), collider: null });
   }
   return g;
 }
 
-// Fans en carton de Nigel : corps + tête (découpes plates kraft à marge vinyle), gradins clairsemés.
+// Fans en carton de Nigel (plans imprimés, certains bras levés) + quelques vrais spectateurs KayKit.
 function fans(): BackdropSpec[] {
-  const bodies: BackdropSpec['items'] = [], heads: BackdropSpec['items'] = [];
-  const rows = [[TUNING.bleacherZ - 1.4, 0.9], [TUNING.bleacherZ - 2.6, 1.7], [TUNING.bleacherZ - 3.8, 2.5]] as const;
+  const fansA: BackdropSpec['items'] = [], fansB: BackdropSpec['items'] = [];
   let s = 17;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  for (const [z, y] of rows) for (let i = 0; i < 6; i++) {
-    if (rnd() < 0.3) continue;
-    const x = -7 + rnd() * 14, yaw = (rnd() - 0.5) * 0.3;
-    bodies.push({ pos: [x, y, z] as Vec3, yaw, scale: [0.8, 1, 1] });
-    heads.push({ pos: [x, y + 0.62, z + 0.02] as Vec3, yaw, scale: [0.55, 0.55, 1] });
+  const rows = [1, 2, 3, 4];
+  for (const r of rows) for (let i = 0; i < 4; i++) {
+    if (rnd() < 0.35) continue;
+    const x = -7 + rnd() * 14, z = TUNING.bleacherZ - 0.8 - r * 0.8, y = 0.45 * r + 0.45 + 0.09;
+    (rnd() < 0.4 ? fansB : fansA).push({ pos: [x, y, z] as Vec3, yaw: (rnd() - 0.5) * 0.3 });
   }
   return [
-    { build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.7, 0.08], color: TK.accent }, items: bodies },
-    { build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.55, 0.08], color: TK.vinyle }, items: heads },
+    { build: { kind: 'procedural', shape: 'fan' }, items: fansA },
+    { build: { kind: 'procedural', shape: 'fanUp' }, items: fansB },
+    // 3 vrais spectateurs (persos KayKit, statiques, gradés)
+    { build: { kind: 'model', url: '/assets/characters/skeleton_warrior.glb' }, items: [{ pos: [-5.5, 1.35, TUNING.bleacherZ - 2.4] as Vec3, scale: 0.55 }] },
+    { build: { kind: 'model', url: '/assets/characters/skeleton_mage.glb' }, items: [{ pos: [4.2, 0.9, TUNING.bleacherZ - 1.6] as Vec3, scale: 0.55 }] },
+    { build: { kind: 'model', url: '/assets/characters/rogue_hooded.glb' }, items: [{ pos: [1.5, 1.8, TUNING.bleacherZ - 3.2] as Vec3, scale: 0.55 }] },
   ];
 }
 
@@ -168,8 +176,7 @@ function paniers(): GroundPiece[] {
   for (const sx of [1, -1] as const) {
     const x = sx * (TUNING.wallDist - 1.1);
     out.push(
-      { id: `backboard_${sx}`, pos: [x, 3.6, 0], yaw: sx * Math.PI / 2, build: slab([1.6, 1.05, 0.1], TK.vinyle), collider: boxC(0.05, 0.5, 0.8) },
-      { id: `rim_${sx}`, pos: [x - sx * 0.45, 3.05, 0], build: slab([0.55, 0.06, 0.55], TK.joueur), collider: null },
+      { id: `hoop_${sx}`, pos: [x, 3.6, 0], yaw: sx > 0 ? -Math.PI / 2 : Math.PI / 2, build: { kind: 'procedural', shape: 'hoop' }, collider: boxC(0.1, 0.6, 0.9) },
     );
   }
   return out;
@@ -179,7 +186,7 @@ function mobilier(): PropSpec[] {
   const tableZ = 7.2;
   const chaise = (id: string, x: number, z: number, yaw: number, knockable: boolean): PropSpec => ({
     id, kind: knockable ? 'knockable' : 'decor', pos: [x, 0, z], yaw,
-    build: { kind: 'procedural', shape: 'slab', size: [0.5, 0.9, 0.45], color: TK.matiere },
+    build: { kind: 'procedural', shape: 'chair' },
     collider: { type: 'box', hx: 0.25, hy: 0.45, hz: 0.22, offset: [0, 0.45, 0] },
     triggerRadius: 1.2, impulse: 5,
   });
