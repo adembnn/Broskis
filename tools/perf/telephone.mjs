@@ -1,21 +1,24 @@
-// Téléphone simulé (fiche #27) : juge la perf de la v1 sur un téléphone d'entrée de gamme,
-// le moto g24 (MediaTek Helio G85, GPU Mali-G52 MC2, écran 1612x720), SANS téléphone réel,
+// Téléphone simulé (fiche #27) : juge la perf de la v1 sur un téléphone de milieu de gamme,
+// le Samsung Galaxy A55 (Exynos 1480, GPU Xclipse 530, écran 2340x1080), SANS téléphone réel,
 // sans ferme d'appareils ni émulateur Android. Tout tourne dans Playwright Chromium sur ce PC.
 //
 // Ce qui est simulé :
-//   - l'écran exact (921x411 CSS × 1.75 ≈ 1612x720 pixels physiques, tactile, paysage) ;
+//   - l'écran exact (832x384 CSS × 2.8125 ≈ 2340x1080 pixels physiques, tactile, paysage) ;
 //   - le processeur, ralenti via CDP Emulation.setCPUThrottlingRate à un taux CALIBRÉ
-//     (voir --calibrer ci-dessous) pour que ce PC donne le même score JetStream 2 qu'un Helio G85.
+//     (voir --calibrer ci-dessous) pour que ce PC donne le même score JetStream 2 qu'un Exynos 1480.
+//     Si ce PC n'est pas plus rapide que le téléphone, aucun frein n'est appliqué (résultat
+//     pessimiste pour des téléphones plus puissants).
 // Ce qui N'EST PAS simulé : la vitesse du GPU. Chromium dessine avec le GPU du PC (ou SwiftShader),
-// jamais à la vitesse d'un Mali-G52. À la place, on compte la CHARGE GPU par image (appels de dessin,
+// jamais à la vitesse d'un Xclipse 530. À la place, on compte la CHARGE GPU par image (appels de dessin,
 // triangles, pixels, programmes liés, textures) et on la compare à un budget propre à cette classe de
 // GPU : un juge déterministe, pas une simulation d'images par seconde.
 //
 // Calibration CPU : `--calibrer` lance JetStream 2.0 (https://browserbench.org/JetStream2.0/) dans ce
-// même Chromium, non ralenti puis ralenti au taux calculé. Cible : 53 points, moyenne des scores
-// publiés d'appareils à Helio G85 sous Chrome récent (54.9 Lenovo Tab K9, 51.6 Redmi Pad SE —
-// source : Notebookcheck). Le résultat est écrit dans tools/perf/telephone.calibration.json
-// (fichier par-PC, gitignoré) ; la mesure refuse de tourner sans lui.
+// même Chromium, non ralenti puis ralenti au taux calculé. Cible : 103.6 points, score publié du
+// Galaxy A55 (JetStream 2 = 103.576, source : test de lancement mobil.se 2024). Le résultat est écrit
+// dans tools/perf/telephone.calibration.json (fichier par-PC, gitignoré) ; la mesure refuse de
+// tourner sans lui. Le taux est recalculé à chaque mesure (score non ralenti / cible), donc changer
+// de téléphone de référence ne demande pas de recalibrer.
 //
 // Le jeu testé est le BUILD DE PRODUCTION servi par `vite preview` lancé ici-même sur le port 4182
 // (même serveur que tools/perf/saccades.mjs, sauf qu'ici le script le démarre et l'arrête lui-même ;
@@ -41,33 +44,33 @@ const DIR = join(ROOT, 'reports', 'perf', 'telephone');
 const CALIBRE = join(ROOT, 'tools', 'perf', 'telephone.calibration.json');
 mkdirSync(DIR, { recursive: true });
 
-// Profil fixe du moto g24 : écran 1612x720 physique ≈ 921x411 CSS à deviceScaleFactor 1.75.
-const MOTOG24 = {
-  viewport: { width: 921, height: 411 },
-  deviceScaleFactor: 1.75,
+// Profil fixe du Galaxy A55 : écran 2340x1080 physique ≈ 832x384 CSS à deviceScaleFactor 2.8125.
+const GALAXYA55 = {
+  viewport: { width: 832, height: 384 },
+  deviceScaleFactor: 2.8125,
   isMobile: true,
   hasTouch: true,
-  userAgent: 'Mozilla/5.0 (Linux; Android 14; moto g24) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
+  userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
 };
 
-// Score JetStream 2 visé pour un Helio G85 sous Chrome récent : 53 points.
-// Sources publiées (Notebookcheck) : Lenovo Tab K9 54.9, Redmi Pad SE 51.6 → milieu ≈ 53.
-const JETSTREAM_CIBLE = 53;
+// Score JetStream 2 visé pour un Exynos 1480 sous Chrome récent : 103.6 points.
+// Source publiée : Galaxy A55, JetStream 2 = 103.576 (test de lancement mobil.se, 2024).
+const JETSTREAM_CIBLE = 103.6;
 // Fourchette acceptée pour la passe de vérification (±15 % autour de la cible).
-const JETSTREAM_MIN = 45, JETSTREAM_MAX = 61;
+const JETSTREAM_MIN = 88, JETSTREAM_MAX = 119;
 const JETSTREAM_TIMEOUT_MS = 20 * 60 * 1000; // au-delà on arrête plutôt que d'inventer un chiffre.
 
-// Budget (brouillon de la fiche #9 pour le CPU, classe Mali-G52 MC2 pour le GPU).
+// Budget (brouillon de la fiche #9 pour le CPU, classe Xclipse 530 pour le GPU).
 // Chaque limite porte sa raison.
 const BUDGET = {
-  fpsMoyen: 30,             // #9 : jouable sur entrée de gamme, sous les 60 du PC.
+  fpsMoyen: 30,             // #9 : jouable sur milieu de gamme, sous les 60 du PC.
   fps1pctBas: 20,           // #9 : les pires images restent au-dessus du saccadé.
   pireImageMs: 250,         // #9 : aucun gel d'un quart de seconde en combat.
   tachesSup50ms: 5,         // #9 : presque aucune tâche longue par match.
   premierCombatMs: 8000,    // #9 : du chargement de la page au combat jouable en 8 s.
-  appelsP95: 120,           // Mali-G52 : ~22 i/s à GFXBench Manhattan sur G85 ; rester bas en draw calls.
-  trianglesP95: 150000,     // classe Mali-G52 MC2 : budget triangles par image.
-  pixelsP95: 3 * 1612 * 720,// ~3 écrans physiques par image (scène + post-traitement + HUD).
+  appelsP95: 300,           // estimation ×3 du budget Mali-G52 (Manhattan 70 vs 22 i/s), pas mesuré.
+  trianglesP95: 450000,     // estimation ×3 du budget Mali-G52 (Manhattan 70 vs 22 i/s), pas mesuré.
+  pixelsP95: 3 * 2340 * 1080,// ~3 écrans physiques par image (scène + post-traitement + HUD).
   liensApres2s: 0,          // aucun shader compilé en combat : un lien = une saccade garantie.
   erreursConsole: 0,        // zéro erreur console / exception de page.
 };
@@ -92,7 +95,7 @@ async function serveurPreview() {
 
 async function scoreJetStream(rate) {
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
-  const context = await browser.newContext(MOTOG24);
+  const context = await browser.newContext(GALAXYA55);
   const page = await context.newPage();
   if (rate > 1) {
     const cdp = await context.newCDPSession(page);
@@ -111,20 +114,25 @@ async function scoreJetStream(rate) {
 }
 
 if (CALIBRER) {
-  console.log(`JetStream 2.0 non ralenti (cible Helio G85 : ${JETSTREAM_CIBLE} pts)…`);
+  console.log(`JetStream 2.0 non ralenti (cible Galaxy A55 : ${JETSTREAM_CIBLE} pts)…`);
   const libre = await scoreJetStream(1);
   if (!Number.isFinite(libre.score) || libre.score <= 0) { console.error('Score JetStream illisible :', libre.score); process.exit(1); }
-  let rate = Math.max(1, Math.round((libre.score / JETSTREAM_CIBLE) * 10) / 10);
+  const rate = Math.max(1, Math.round((libre.score / JETSTREAM_CIBLE) * 10) / 10);
   console.log(`Score non ralenti : ${libre.score} pts en ${libre.dureeMin} min → taux de ralentissement ${rate}`);
-  console.log('Passe de vérification ralentie (peut prendre plusieurs minutes)…');
-  const lent = await scoreJetStream(rate);
-  console.log(`Score ralenti ×${rate} : ${lent.score} pts en ${lent.dureeMin} min`);
+  let lent = { score: null, dureeMin: null };
   let note = '';
-  if (lent.score < JETSTREAM_MIN || lent.score > JETSTREAM_MAX) {
-    const nouveau = Math.max(1, Math.round((rate * (JETSTREAM_CIBLE / lent.score)) * 10) / 10);
-    note = `score hors ${JETSTREAM_MIN}–${JETSTREAM_MAX} : taux ajusté ${rate} → ${nouveau} (non revérifié)`;
-    rate = nouveau;
-    console.log(`Hors fourchette : taux ajusté à ${rate} (proportionnel, non revérifié).`);
+  if (rate === 1) {
+    note = 'ce PC n\'est pas plus rapide que le téléphone de référence : pas de frein CPU, pas de passe de vérification';
+    console.log('Taux 1 : ce PC n\'est pas plus rapide que le téléphone de référence, pas de frein CPU. Passe de vérification sautée.');
+  } else {
+    console.log('Passe de vérification ralentie (peut prendre plusieurs minutes)…');
+    lent = await scoreJetStream(rate);
+    console.log(`Score ralenti ×${rate} : ${lent.score} pts en ${lent.dureeMin} min`);
+    if (lent.score < JETSTREAM_MIN || lent.score > JETSTREAM_MAX) {
+      const nouveau = Math.max(1, Math.round((rate * (JETSTREAM_CIBLE / lent.score)) * 10) / 10);
+      note = `score hors ${JETSTREAM_MIN}–${JETSTREAM_MAX} : taux ajusté ${rate} → ${nouveau} (non revérifié)`;
+      console.log(`Hors fourchette : taux ajusté à ${nouveau} (proportionnel, non revérifié).`);
+    }
   }
   const cal = { rate, scoreUnthrottled: libre.score, scoreThrottled: lent.score, dureeMinUnthrottled: libre.dureeMin,
     dureeMinThrottled: lent.dureeMin, cible: JETSTREAM_CIBLE, date: new Date().toISOString(),
@@ -140,8 +148,11 @@ if (!existsSync(CALIBRE)) {
   process.exit(1);
 }
 const cal = JSON.parse(readFileSync(CALIBRE, 'utf8'));
-const CPU = cal.rate;
-console.log(`Taux CPU simulé : ×${CPU} (calibré le ${cal.date}, PC : ${cal.cpuModel})`);
+// Taux recalculé à chaque mesure depuis le score non ralenti du PC : changer de téléphone de
+// référence (JETSTREAM_CIBLE) ne demande pas de recalibrer. cal.rate du fichier n'est qu'un repère.
+const CPU = Math.max(1, Math.round((cal.scoreUnthrottled / JETSTREAM_CIBLE) * 10) / 10);
+if (CPU === 1) console.log(`Ce PC n'est pas plus rapide que le téléphone de référence (score ${cal.scoreUnthrottled} vs cible ${JETSTREAM_CIBLE}) : aucun frein CPU appliqué, résultat pessimiste pour des téléphones plus puissants.`);
+else console.log(`Taux CPU simulé : ×${CPU} (calibré le ${cal.date}, PC : ${cal.cpuModel})`);
 
 const INSTRUMENT = `(() => {
   window.__mes = { frames: [], gpu: [], longtasks: 0 };
@@ -178,7 +189,7 @@ const INSTRUMENT = `(() => {
 })()`;
 
 const browser = await chromium.launch({ args: LAUNCH_ARGS });
-const context = await browser.newContext(MOTOG24);
+const context = await browser.newContext(GALAXYA55);
 const page = await context.newPage();
 const console_ = { erreurs: 0, avertissements: 0, exceptionsPage: 0, exemples: [] };
 let compter = false;
@@ -187,8 +198,10 @@ page.on('console', (m) => { if (m.type() === 'error') note('erreurs', m.text());
 page.on('pageerror', (e) => note('exceptionsPage', String(e)));
 
 const server = await serveurPreview();
-const cdp = await context.newCDPSession(page);
-await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+if (CPU > 1) {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+}
 const tGoto = Date.now();
 await page.goto(URL, { waitUntil: 'load', timeout: 180000 });
 await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.state, null, { timeout: 180000 });
