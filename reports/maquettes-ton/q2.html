@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Lilita One"; src: url(../maquettes-hud/assets/lilita-one-latin.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; src: url(../maquettes-hud/assets/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+:root { --encre: #2B1D14; --vinyle: #F0E9DC; --papier: #F3E3C3; --carton: #C49A6C; --alerte: #F7C325; --p1: #E0452B; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #1a120c; font-family: Nunito, sans-serif; padding: 28px; width: 1500px; }
+.ligne { display: flex; gap: 26px; }
+.col { flex: 1; }
+.tag { font: 400 30px "Lilita One"; color: var(--alerte); margin-bottom: 4px; }
+.sous { color: var(--vinyle); font-size: 17px; font-weight: 700; margin-bottom: 12px; min-height: 46px; }
+.tel { position: relative; width: 100%; aspect-ratio: 915/412; border-radius: 22px; overflow: hidden; border: 6px solid #000;
+  background: url(../maquettes-hud/fond-victoire.png) center/cover; }
+.tel::after { content: ""; position: absolute; inset: 0; background: rgba(20, 12, 6, .45); }
+.titre { position: absolute; z-index: 2; left: 0; right: 0; top: 18%; text-align: center; font: 400 54px "Lilita One"; color: var(--alerte);
+  -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; text-shadow: 0 5px 0 var(--encre); transform: rotate(-3deg); }
+.titre.petit { font-size: 40px; }
+.btn.long { font-size: 18px; padding: 8px 12px; }
+.affiche { position: absolute; z-index: 2; left: 50%; top: 9%; transform: translateX(-50%) rotate(-2.5deg); background: var(--papier);
+  border: 4px solid var(--encre); box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre); padding: 10px 22px 8px; text-align: center; }
+.affiche .h { font: 400 28px "Lilita One"; color: var(--p1); line-height: 1; }
+.affiche .s { font-weight: 900; font-size: 14px; color: var(--encre); letter-spacing: .06em; margin-top: 4px; }
+.btns { position: absolute; z-index: 2; bottom: 9%; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
+.btn { font: 400 24px "Lilita One"; color: var(--encre); background: var(--vinyle); border: 4px solid var(--encre); border-radius: 14px;
+  padding: 8px 22px; box-shadow: 0 5px 0 var(--encre); white-space: nowrap; }
+.btn.go { background: var(--alerte); }
+.fleche { color: var(--alerte); font: 400 20px "Lilita One"; margin-top: 10px; }
+.reco { outline: 5px solid var(--alerte); outline-offset: 6px; }
+</style></head><body>
+<div class="ligne">
+  <div class="col">
+    <div class="tag">A · tout neutre</div>
+    <div class="sous">Le jeu parle comme n'importe quel jeu. Aucune blague à l'écran.</div>
+    <div class="tel">
+      <div class="titre">VICTORY</div>
+      <div class="btns"><div class="btn">HOME</div><div class="btn go">NEXT</div></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="tag">B · Nigel partout</div>
+    <div class="sous">Même les boutons blaguent. Drôle une fois, flou au 10e combat.</div>
+    <div class="tel">
+      <div class="titre petit">GOODNIGHT, MILLBROOK!</div>
+      <div class="btns"><div class="btn long">BACK TO THE VAN</div><div class="btn go long">RUN IT BACK, KID</div></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="tag">C · titres de Nigel, boutons clairs</div>
+    <div class="sous">Le gros texte est une affiche imprimée par Nigel. Les boutons disent juste quoi faire.</div>
+    <div class="tel reco">
+      <div class="affiche"><div class="h">GOODNIGHT, MILLBROOK!</div><div class="s">BOOKED TO LOSE · WON ANYWAY</div></div>
+      <div class="btns"><div class="btn">HOME</div><div class="btn go">NEXT TOWN</div></div>
+    </div>
+    <div class="fleche">▲ ma recommandation</div>
+  </div>
+</div>
+</body></html>
