@@ -6,7 +6,7 @@ const DIR = join(import.meta.dirname, '..');
 const geo = JSON.parse(readFileSync(join(DIR, 'geo.json'), 'utf8'));
 const CAPTIONS = {
   A: 'Chaque type a sa propre silhouette : petit vif penché en avant (Charger), grand fin distant (Shooter), armure massive entre toi et lui (Heavy).',
-  B: 'Même modèle partout : seuls la couleur et le sticker au-dessus de la tête changent. Le sticker pulse au moment du télégraphe.',
+  B: 'Même modèle (chevalier) partout : seuls la couleur de l\'armure et le sticker au-dessus de la tête changent. Le sticker pulse au moment du télégraphe.',
   C: 'Même modèle, pas de couleur : l\'arme du type portée ×2 fait le signe. Elle flashe jaune au moment du télégraphe.',
 };
 const TITRES = { A: 'A · La silhouette', B: 'B · Couleur + sticker', C: 'C · L\'arme est le signe' };

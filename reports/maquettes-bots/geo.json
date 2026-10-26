@@ -39,7 +39,11 @@
     385,
     318
    ]
-  }
+  },
+  "caches": [
+   "plateforme_pierre_S",
+   "rocher_couvert"
+  ]
  },
  "B": {
   "charger": {
@@ -81,7 +85,8 @@
     385,
     318
    ]
-  }
+  },
+  "caches": []
  },
  "C": {
   "charger": {
@@ -123,6 +128,7 @@
     385,
     318
    ]
-  }
+  },
+  "caches": []
  }
 }

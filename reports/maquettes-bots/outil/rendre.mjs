@@ -61,6 +61,8 @@ await page.evaluate(async () => {
   for (const t of ['charger', 'shooter', 'heavy']) {
     const inst = await L.instantiateFighterModel({ model: 'rogue_hooded' }, 1);
     M[`rogue_${t}`] = inst;
+    const instK = await L.instantiateFighterModel({ model: 'knight' }, 1);
+    M[`knight_${t}`] = instK;
   }
   const arme = (id) => {
     const w = ARMES.find((a) => a.id === id);
@@ -166,7 +168,7 @@ for (const VARIANTE of ['A', 'B', 'C']) {
     const c = window.ctx, B = window.__B, T = window.__T;
     const scene = c.three.scene;
     if (window.__bots) { for (const o of window.__bots) o.removeFromParent(); }
-    window.__bots = [];
+    window.__bots = []; window.__caches = [];
     const p1 = c.state.players[0].pos, cam = c.three.camera.position;
     let fx = p1[0] - cam.x, fz = p1[2] - cam.z; const n = Math.hypot(fx, fz); fx /= n; fz /= n;
     const rx = -fz, rz = fx;
@@ -186,14 +188,14 @@ for (const VARIANTE of ['A', 'B', 'C']) {
     const w = window.__W;
     const cfg = {
       A: { charger: { m: 'barbarian', k: 0.9, lean: 0.28 }, shooter: { m: 'mage', kx: 0.85, ky: 1.1 }, heavy: { m: 'knight', k: 1.35, kx: 1.15 } },
-      B: { charger: { m: 'rogue_charger', tinte: '#E8742A' }, shooter: { m: 'rogue_shooter', tinte: '#E0452B' }, heavy: { m: 'rogue_heavy', tinte: '#2F7DE1' } },
+      B: { charger: { m: 'knight_charger', tinte: '#E8742A' }, shooter: { m: 'knight_shooter', tinte: '#E0452B' }, heavy: { m: 'knight_heavy', tinte: '#2F7DE1' } },
       C: { charger: { m: 'rogue_charger' }, shooter: { m: 'rogue_shooter' }, heavy: { m: 'rogue_heavy' } },
     }[VARIANTE];
 
-    // Teinte forte sur le costume SEUL (la peau/les yeux restent) : le nom du mesh décide — tout sauf tête/visage.
+    // Teinte forte : tout sauf peau/yeux/armes — pour le knight, l'armure + le heaume prennent la couleur du type.
     const teinter = (o, hex) => { o.traverse((m) => {
       if (!m.isMesh || !m.material?.color) return;
-      if (/head|face|eye|hair|skull|hand|foot/i.test(m.name)) return;
+      if (/face|eye|hair|skull|hand|foot|sword|knife|shield|crossbow|throwable|badge/i.test(m.name)) return;
       m.material = m.material.clone(); m.material.color.set(hex);
     }); };
     const lueur = (o) => { o.traverse((m) => { if (m.isMesh && m.material && 'emissive' in m.material) { m.material = m.material.clone(); m.material.emissive = new T.Color('#F7C325'); m.material.emissiveIntensity = 1.2; } }); };
@@ -212,7 +214,8 @@ for (const VARIANTE of ['A', 'B', 'C']) {
     for (const type of ['charger', 'shooter', 'heavy']) {
       const cf = cfg[type];
       const o = placer(B.M[cf.m].root, { ...POS[type], lean: cf.lean ?? 0, k: cf.k ?? 1, kx: cf.kx ?? 1, ky: cf.ky ?? 1, tourne: type === 'heavy' ? 20 : 0 });
-      poser(o, type === 'charger' ? 'run' : 'idle', type === 'charger' ? 0.35 : 0.55 + Math.random() * 0.4);
+      poser(o, type === 'charger' ? 'run' : type === 'heavy' ? 'block' : 'idle',
+        type === 'charger' ? 0.35 : type === 'heavy' ? 0.3 : 0.55 + Math.random() * 0.4);
       if (type === 'shooter') { // bras droit braqué sur le joueur (visée)
         const bras = o.getObjectByName('upperarmr') ?? o.getObjectByName('upperarm.r') ?? o.getObjectByName('shoulderr');
         if (bras) bras.rotation.x -= 1.0;
@@ -244,6 +247,27 @@ for (const VARIANTE of ['A', 'B', 'C']) {
         ar.lookAt(dst);
         // lueur lisible, pas cramée
         ar.traverse((m) => { if (m.isMesh && m.material && 'emissive' in m.material) { m.material = m.material.clone(); m.material.emissive = new T.Color('#F7C325'); m.material.emissiveIntensity = 0.35; } });
+      }
+    }
+
+    // Cache le décor qui coupe un bot à la caméra : rayons caméra → torse de chaque bot, on masque le premier
+    // ancêtre « prop » touché (muret gardé pour l'échelle). Le joueur reste, les bots posés sont exclus.
+    const GARDER = /muret|mur|wall|tile|tuile|herbe|plancher|sol|map|decor|scene|catapult|projectile|fighter|sticker|ring|slowmo/i;
+    const PROP = /plate|plat|rocher|tonneau|barrel|boulder|prop|muret|mur|caisse|crate|poteau|rock|stone/i;
+    for (const type of ['charger', 'shooter', 'heavy']) {
+      for (const h of [1.2, 0.5]) {
+        const tete = posMonde(out[type]).clone(); tete.y += h * out[type].scale.y;
+        const dir = tete.clone().sub(cam).normalize();
+        const ray = new T.Raycaster(new T.Vector3(cam.x, cam.y, cam.z), dir, 0.1, tete.distanceTo(cam) - 0.8);
+        for (const hit of ray.intersectObjects(scene.children, true)) {
+          let o = hit.object;
+          let dansBots = false;
+          for (const b of window.__bots) { let p = o; while (p) { if (p === b) { dansBots = true; break; } p = p.parent; } if (dansBots) break; }
+          if (dansBots || GARDER.test(o.name) || !o.visible) continue;
+          while (o.parent && o.parent !== scene && !GARDER.test(o.parent.name) && !/fighter/i.test(o.parent.name)) o = o.parent;
+          if (GARDER.test(o.name) || !o.visible) continue;
+          if (PROP.test(o.name) || o.isMesh || o.isGroup) { o.visible = false; (window.__caches ??= []).push(o.name || o.type); break; }
+        }
       }
     }
 
@@ -283,6 +307,7 @@ for (const VARIANTE of ['A', 'B', 'C']) {
       window.__geo[t] = { tete: pr(new T.Vector3(v.x, v.y + 2.0 * (out[t].scale.y / B.baseScale), v.z)), pieds: pr(v) };
     }
     window.__geo.joueur = { tete: pr(new T.Vector3(p1[0], 1.8, p1[2])), pieds: pr(new T.Vector3(p1[0], 0, p1[2])) };
+    window.__geo.caches = window.__caches ?? [];
   }, { VARIANTE, POS });
   await dort(200);
   writeFileSync(join(DIR, `${VARIANTE}.png`), await page.screenshot());
