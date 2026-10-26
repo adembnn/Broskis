@@ -19,7 +19,7 @@ Sources : décisions dans `CLAUDE.md`, recherches `reports/R1` à `R12`.
 |---|---|---|---|
 | 2.1 | Direction artistique | 🟡 | Monde A (✅, fiche GitHub #2) ; la DA précise suit les fiches ton, héros et arènes |
 | 2.2 | Le monde et son histoire | ✅ | **A · Tuesday Night Territory** (fiche GitHub #2) : cadre et 5 règles du monde ; Nigel organise des soirées officielles **et des combats clandestins**, ring facultatif |
-| 2.3 | Le héros | ⬜ | Un ou plusieurs persos jouables, leur silhouette, leurs habillages |
+| 2.3 | Le héros | ✅ | **Un seul héros, The Local Kid** (fiche GitHub #12, planche `reports/planches-heros/planche-heros.png`) : ado du coin en sweat rouge, masque de catch en papier imprimé chez Nigel ; tenues = merch bricolé de l'imprimerie, qui garde toujours le sweat rouge ou le masque ; fille ou garçon au choix du joueur |
 | 2.4 | Les bandes de bots | ⬜ | 3 archétypes au minimum (charge, tir, lourd), un look par chapitre |
 | 2.5 | Les boss | 🟡 | Entités dédiées avec leurs phases (✅). Leur casting et leur pouvoir unique (⬜). 2 pour le test |
 | 2.6 | Les arènes | ⬜ | Une nouvelle par chapitre, avec sa façon de s'effondrer et ses dangers. 2 pour le test |
