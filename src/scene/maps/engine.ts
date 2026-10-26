@@ -104,6 +104,8 @@ interface LoadedMap {
   spongeBand: { z: number; dir: 1 | -1 } | null;
   sea: THREE.Mesh[];
   pendingDropXZ: [number, number] | null;
+  /** Gymnase : gradin-pont cinématique (danger 'bridge'), son corps, son visuel et sa lampe d'alerte. */
+  bridge: { body: RAPIER.RigidBody; root: THREE.Group; lamp: THREE.Object3D; state: 'idle' | 'warn' | 'extend' | 'hold' | 'retract'; t0: number } | null;
   /** Socles qui rétrécissent quand un anneau tombe (archipel). */
   shrinkers: { obj: THREE.Object3D; spec: NonNullable<GroundPiece['shrinkWithRing']> }[];
 }
@@ -496,6 +498,15 @@ function buildPhysics(ctx: Ctx, map: LoadedMap) {
     map.triggerByCollider.set(collider.handle, spec.id);
     if (spec.kind !== 'launcher') map.groundColliders.add(collider.handle);
   }
+
+  // Gymnase : corps cinématique du gradin-pont (rangé sous les gradins, sort sur 'bridge').
+  const br = def.gymBridge;
+  if (br) {
+    const body = makeBody(ctx, [0, br.y - 0.15, br.fromZ], 0, true);
+    const collider = world.createCollider(R.ColliderDesc.cuboid(br.width / 2, 0.15, br.depth / 2).setFriction(0.9), body);
+    map.groundColliders.add(collider.handle);
+    map.bridge = { body, root: null as unknown as THREE.Group, lamp: null as unknown as THREE.Object3D, state: 'idle', t0: 0 };
+  }
 }
 
 /** Le sol de secours du gameplay (fallback-ground.ts) n'a plus lieu d'être dès qu'une vraie map existe. */
@@ -622,6 +633,7 @@ async function buildVisuals(ctx: Ctx, map: LoadedMap) {
   if (map.def.id === 'archipel') await buildCatapult(map);
   else if (map.def.id === 'galion') buildSea(map);
   else if (map.def.id === 'cuisine') buildSponge(map);
+  else if (map.def.id === 'gym') buildGymBridgeVisual(map);
   void ctx;
 }
 
@@ -760,6 +772,40 @@ function buildSponge(map: LoadedMap) {
   map.sponge = g;
 }
 
+
+// ---------------------------------------------------------------------------
+// Gymnase : le gradin-pont (visuel). Planche de bois + rive rayée à l'avant + gyrophare orange.
+// ---------------------------------------------------------------------------
+function buildGymBridgeVisual(map: LoadedMap) {
+  const br = map.def.gymBridge;
+  if (!br || !map.bridge) return;
+  const mp = map.mapPalette;
+  const root = new THREE.Group();
+  root.name = 'gym-bridge';
+  const deck = new THREE.Mesh(
+    new THREE.BoxGeometry(br.width, 0.3, br.depth),
+    flatMat(mp.accent, map.backGrade, 0.8).clone(),
+  );
+  applySurface(deck, { detail: 'bois' });
+  deck.castShadow = deck.receiveShadow = true;
+  root.add(deck);
+  // Rive rayée jaune/noir sur le bord qui avance (+z = vers le ring)
+  const stripe = hazardRect(0, br.depth / 2 - 0.3, br.width, 0.6, 0.17);
+  (stripe.material as THREE.MeshBasicMaterial).opacity = 0.85;
+  root.add(stripe);
+  // Gyrophare orange au coin de la rive (éteint hors alerte)
+  const lampMat = new THREE.MeshBasicMaterial({ color: mp.lumiere });
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), lampMat);
+  lamp.position.set(-br.width / 2 + 0.4, 0.35, br.depth / 2 - 0.3);
+  root.add(lamp);
+  const beam = new THREE.PointLight(mp.lumiere, 0, 9, 1.5);
+  beam.position.copy(lamp.position);
+  root.add(beam);
+  root.position.set(0, br.y - 0.15, br.fromZ);
+  map.group.add(root);
+  map.bridge.root = root;
+  map.bridge.lamp = beam;
+}
 
 // ---------------------------------------------------------------------------
 // Zones d'alerte (préavis d'un tour complet) : fusionnées en une géométrie, elles clignotent.
@@ -930,6 +976,14 @@ function handleWarn(ctx: Ctx, map: LoadedMap, kind: string) {
     const idx = map.spongeBand ? (map.spongeBand.z === b.zs[0] ? 1 : 0) : 0;
     map.spongeBand = { z: b.zs[idx] ?? 0, dir: idx === 0 ? 1 : -1 };
     setHazard(map, hazardRect(b.centerX, map.spongeBand.z, b.length, b.width));
+  } else if (kind === 'bridge') {
+    const br = map.def.gymBridge;
+    if (!br || !map.bridge) return;
+    map.bridge.state = 'warn';
+    map.bridge.t0 = ctx.loop.realTime;
+    (map.bridge.lamp as THREE.PointLight).intensity = 4;
+    // La bande que le pont va couvrir clignote sur le vide sanitaire.
+    setHazard(map, hazardRect(0, (br.fromZ + br.toZ) / 2, br.width, Math.abs(br.toZ - br.fromZ), 0.06));
   } else if (kind === 'suddendeath-drop') {
     spawnDropShadow(ctx, map);
   }
@@ -939,6 +993,11 @@ function handleEvent(ctx: Ctx, map: LoadedMap, kind: string) {
   if (kind === 'ring') void ringFall(ctx, map);
   else if (kind === 'wave') void waveTilt(ctx, map);
   else if (kind === 'sponge') void spongeSweep(ctx, map);
+  else if (kind === 'bridge' && map.bridge && map.bridge.state === 'warn') {
+    map.bridge.state = 'extend';
+    map.bridge.t0 = ctx.loop.realTime;
+    setHazard(map, null);
+  }
   else if (kind === 'suddendeath-drop' && map.pendingDropXZ) void dropAt(ctx, map, map.pendingDropXZ[0], map.pendingDropXZ[1]);
 }
 
@@ -1114,7 +1173,7 @@ function loadMap(ctx: Ctx, mapId: MapId) {
     backGrade: { saturation: tk.decor.saturation, tint: tk.decor.teinte },
     tileMesh: null, tiles: [], props: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
     platforms: [], transient: [], ringLevel: Math.max(0, ...def.tiles.map((t) => t.ring)), hazard: null, tilt: 0,
-    catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [],
+    catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [], bridge: null,
   };
   current = map;
   buildPhysics(ctx, map);        // 1. synchrone : le vide est ouvert dès le premier tour
@@ -1207,6 +1266,38 @@ function tick(ctx: Ctx, dt: number) {
   updateOneWay(ctx, map);
   updateHazardBlink(ctx, map);
 
+  if (map.def.id === 'gym' && map.bridge) {
+    // Gradin-pont : coulisse cinématique vers le ring, s'y verrouille, puis rentre. Poussée douce sur
+    // quiconque se trouve dans sa trajectoire (jamais de coincement : la poussée est latérale).
+    const br = map.def.gymBridge!;
+    const b = map.bridge;
+    const t = ctx.loop.realTime; // le pont suit l'horloge réelle (comme le clignotant), pas le temps de jeu
+    const zOf = (s: 'extend' | 'retract', k: number) => s === 'extend' ? br.fromZ + (br.toZ - br.fromZ) * k : br.toZ + (br.fromZ - br.toZ) * k;
+    if (b.state === 'extend' || b.state === 'retract') {
+      const dur = b.state === 'extend' ? br.extendS : br.retractS;
+      const k = Math.min(1, (t - b.t0) / dur);
+      const z = zOf(b.state, k);
+      b.body.setNextKinematicTranslation({ x: 0, y: br.y - 0.15, z });
+      b.root.position.z = z;
+      // Poussée : qui est dans la trajectoire de la lame est hissé DESSUS (véloce vers le haut +
+      // déplacement avant) — jamais écrasé, jamais poussé vers le vide.
+      if (b.state === 'extend') {
+        const lead = z + br.depth / 2;
+        for (const p of ctx.state.players) {
+          if (Math.abs(p.pos[0]) > br.width / 2 || p.pos[1] > br.y + 1.4) continue;
+          if (p.pos[2] > z - br.depth / 2 && p.pos[2] < lead + 0.6) effect({ kind: 'push', player: p.id, vel: [0, 3.4, (br.toZ - br.fromZ) / br.extendS] });
+        }
+      }
+      if (k >= 1) { b.state = b.state === 'extend' ? 'hold' : 'idle'; b.t0 = t; }
+    } else if (b.state === 'hold' && t - b.t0 >= br.holdS) {
+      b.state = 'retract';
+      b.t0 = t;
+    }
+    // Gyrophare : allumé pendant l'alerte et la manœuvre, éteint au repos.
+    const lampOn = b.state !== 'idle';
+    (b.lamp as THREE.PointLight).intensity = lampOn ? 2.5 + 1.5 * Math.sin(t * 9) : 0;
+  }
+
   if (map.def.id === 'galion') {
     // Gîte : roulis autour de l'axe long (X), le pont descend côté caméra (+Z).
     map.deckGroup.rotation.x = map.tilt;
@@ -1269,7 +1360,12 @@ export async function install(ctx: Ctx): Promise<void> {
   ctx.bus.on('map:event', ({ kind, mapId }) => { if (current && current.def.id === mapId) handleEvent(ctx, current, kind); });
   ctx.loop.addSystem('maps', (dt) => tick(ctx, dt), 200);
   window.__mapTest = (mapId: MapId) => { void loadMap(ctx, mapId); };
+  window.__gymBridge = () => current?.bridge ? { state: current.bridge.state, z: current.bridge.root?.position.z } : null;
+  window.__gymProp = (id: string) => current?.props.get(id) ? { x: current.props.get(id)!.worldPos.x, y: current.props.get(id)!.worldPos.y, z: current.props.get(id)!.worldPos.z, dead: current.props.get(id)!.dead } : null;
+  window.__gymHit = (id: string) => { const pr = current?.props.get(id); if (pr && ctxRef) triggerProp(ctxRef, current!, pr); };
+  window.__gymWarn = () => { if (ctxRef && current) handleWarn(ctxRef, current, 'bridge'); };
+  window.__gymGo = () => { if (ctxRef && current) handleEvent(ctxRef, current, 'bridge'); };
   window.__mapFx = (e: PlayerEffect) => effect(e); // tests : poussée / chute scriptées
 }
 
-declare global { interface Window { __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void } }
+declare global { interface Window { __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }

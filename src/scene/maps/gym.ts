@@ -1,9 +1,10 @@
 // Millbrook High School Gym (fiche #13, chapitre 1 « soirée officielle ») : un ring de catch bon marché
 // monté sur palettes au milieu d'un gymnase loué. Autour du ring, les planches du parquet ont été
 // arrachées : un vide sanitaire noir (zone de chute PROVISOIRE, en attendant la fiche #32) sépare le
-// ring du reste du sol de gym. Gradins télescopiques contre le mur du fond, fans en carton imprimés
-// par Nigel, table des juges, paniers à chaque bout, marqueur suspendu. Données pures : engine.ts
-// interprète. Les éléments vivants (gradins-pont, panneau cassable) arrivent au lot suivant.
+// ring du reste du sol de gym. Gradins télescopiques au fond (dans le champ de la caméra), fans en
+// carton imprimés par Nigel, table des juges, paniers à chaque bout, marqueur suspendu.
+// Éléments vivants : le gradin-pont (danger 'bridge', ~25 s) et le panneau de basket cassable.
+// Données pures : engine.ts interprète.
 import type { Vec3 } from '../../core/types';
 import type { BackdropSpec, GroundPiece, MapDef, PropSpec } from './types';
 import { gymTokens } from './tokens';
@@ -11,59 +12,66 @@ import { gymTokens } from './tokens';
 const TK = gymTokens().palette;
 
 // ---------------------------------------------------------------------------
-// Réglages de la map (dimensions de l'aire de jeu ET de la zone de chute temporaire).
+// Réglages de la map (dimensions de l'aire de jeu, zone de chute temporaire et éléments vivants).
 // Fiche #32 : retirer PIT et ressouder le sol au ring quand les K.O. se feront aux coups.
 // ---------------------------------------------------------------------------
 const TUNING = {
-  ringHalf: 3.5,        // ring 7 x 7 m, dessus à RING_Y
-  ringY: 0.9,           // ring sur palettes, ~1 m au-dessus du parquet
+  ringHalf: 3.5,        // ring 7 x 7 m, dessus à ringY
+  ringY: 0.9,
   pit: { inner: 3.5, outer: 5.5, visualY: -3.4 },  // vide sanitaire ~2 m (fiche #32 : à retirer)
-  floorHalf: 13,        // parquet jouable jusqu'aux murs (aire ≈ archipel/cuisine)
+  floorHalf: 13,
   wallH: 7.5,
   wallDist: 13.6,
-  bleacherZ: -10.2,     // gradins adossés au mur du fond (z négatif)
-  postH: 1.25, postR: 0.09,
+  bleacherZ: -10.2,
+  bridge: { width: 8, depth: 7.6, y: 0.9, fromZ: -9.2, toZ: -4.0, extendS: 1.4, holdS: 8, retractS: 1.4 },
+  postH: 1.15, postR: 0.1,
   voidY: -6,
 };
-const RING = TUNING.ringHalf, FY = TUNING.floorHalf, P = TUNING.pit;
-const TOP = TUNING.ringY;
+const RING = TUNING.ringHalf, FY = TUNING.floorHalf, P = TUNING.pit, TOP = TUNING.ringY;
+
+function slab(size: Vec3, color?: string) { return { kind: 'procedural' as const, shape: 'slab' as const, size, color }; }
+function boxC(hx: number, hy: number, hz: number, offY = 0) { return { type: 'box' as const, hx, hy, hz, offset: [0, offY, 0] as Vec3 }; }
 
 // ---------------------------------------------------------------------------
-// Sol de gym (parquet verni) : 4 dalles autour du vide sanitaire + ring au milieu.
+// Sol de gym (parquet verni) : 4 bandes autour du vide sanitaire + ring au milieu + bords arrachés.
 // ---------------------------------------------------------------------------
-function slab(size: Vec3, color?: string): { kind: 'procedural'; shape: 'slab'; size: Vec3; color?: string } {
-  return { kind: 'procedural', shape: 'slab', size, color };
-}
-function box(_: Vec3, hx: number, hy: number, hz: number, offY = 0): { type: 'box'; hx: number; hy: number; hz: number; offset?: Vec3 } {
-  return { type: 'box', hx, hy, hz, offset: [0, offY, 0] };
-}
-
-function sol(): { ground: GroundPiece[]; extra: MapDef['extraColliders'] } {
-  const o = P.outer, span = o + (FY - o) / 2, w = FY - o; // bandes de parquet du bord du trou au mur
+function sol(): GroundPiece[] {
+  const o = P.outer, span = o + (FY - o) / 2, w = FY - o;
   const ground: GroundPiece[] = [
-    // 4 bandes de parquet autour du vide sanitaire (nord, sud, est, ouest)
-    { id: 'floor_n', pos: [0, 0, -span], build: slab([FY * 2, 0.4, w], TK.sol), collider: box([0, 0, 0], FY, 0.2, w / 2, -0.2) },
-    { id: 'floor_s', pos: [0, 0, span], build: slab([FY * 2, 0.4, w], TK.sol), collider: box([0, 0, 0], FY, 0.2, w / 2, -0.2) },
-    { id: 'floor_e', pos: [span, 0, 0], build: slab([w, 0.4, o * 2], TK.sol), collider: box([0, 0, 0], w / 2, 0.2, o, -0.2) },
-    { id: 'floor_w', pos: [-span, 0, 0], build: slab([w, 0.4, o * 2], TK.sol), collider: box([0, 0, 0], w / 2, 0.2, o, -0.2) },
-    // Fond noir du vide sanitaire (visuel seul : on n'y atterrit pas, on tombe)
+    { id: 'floor_n', pos: [0, 0, -span], build: slab([FY * 2, 0.4, w], TK.sol), collider: boxC(FY, 0.2, w / 2, -0.2) },
+    { id: 'floor_s', pos: [0, 0, span], build: slab([FY * 2, 0.4, w], TK.sol), collider: boxC(FY, 0.2, w / 2, -0.2) },
+    { id: 'floor_e', pos: [span, 0, 0], build: slab([w, 0.4, o * 2], TK.sol), collider: boxC(w / 2, 0.2, o, -0.2) },
+    { id: 'floor_w', pos: [-span, 0, 0], build: slab([w, 0.4, o * 2], TK.sol), collider: boxC(w / 2, 0.2, o, -0.2) },
     { id: 'pit_void', pos: [0, P.visualY, 0], build: slab([o * 2 + 0.4, 0.2, o * 2 + 0.4], TK.fond), collider: null },
-    // Paroi intérieure du trou (ombre d'encre des planches arrachées, visuelle)
     { id: 'pit_face', pos: [0, P.visualY / 2, 0], build: slab([P.inner * 2, -P.visualY, P.inner * 2], TK.fond), collider: null },
-    // Ring : plateau de palettes + matelas, dessus à ringY
-    { id: 'ring_deck', pos: [0, TOP, 0], build: slab([RING * 2, 0.5, RING * 2], TK.matiere), collider: box([0, 0, 0], RING, 0.25, RING, -0.25) },
-    // Palettes sous le ring (visuel)
-    { id: 'pallets', pos: [0, TOP - 0.5, 0], build: slab([RING * 2 - 0.6, TOP - 0.5, RING * 2 - 0.6], TK.accent), collider: null },
+    // Ring : matelas en toile écrue, bande de bord plus sombre, tablier imprimé kraft, palettes
+    { id: 'ring_deck', pos: [0, TOP, 0], build: slab([RING * 2, 0.5, RING * 2], TK.vinyle), collider: boxC(RING, 0.25, RING, -0.25) },
+    { id: 'ring_edge', pos: [0, TOP + 0.012, 0], build: slab([RING * 2 - 0.25, 0.03, RING * 2 - 0.25], TK.sol), collider: null, castShadow: false },
+    { id: 'ring_mat', pos: [0, TOP + 0.02, 0], build: slab([RING * 2 - 0.75, 0.03, RING * 2 - 0.75], TK.vinyle), collider: null, castShadow: false },
+    { id: 'apron', pos: [0, TOP - 0.36, 0], build: slab([RING * 2 + 0.3, 0.55, RING * 2 + 0.3], TK.accent), collider: null },
+    { id: 'pallets', pos: [0, TOP - 0.55, 0], build: slab([RING * 2 - 0.6, TOP - 0.55, RING * 2 - 0.6], TK.matiere), collider: null },
+    // Marchepied à un coin (coin P1 : -x/+z)
+    { id: 'steps_1', pos: [-RING - 0.55, 0.5, RING - 0.4], build: slab([0.9, 0.25, 0.9], TK.matiere), collider: null },
+    { id: 'steps_2', pos: [-RING - 0.35, 0.25, RING + 0.25], build: slab([0.7, 0.25, 0.7], TK.matiere), collider: null },
   ];
-  // Lignes du terrain peintes sur le parquet (fines dalles, visuelles)
+  // Planches arrachées : bouts de planche en saillie irrégulière sur le bord du trou (visuel)
+  let s = 31;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 28; i++) {
+    const side = i % 4, a = -o + 0.4 + rnd() * (o * 2 - 0.8), len = 0.15 + rnd() * 0.45, wid = 0.18 + rnd() * 0.14;
+    const off = -o - len / 2 + 0.02;
+    const [x, z, sx, sz] = side === 0 ? [a, -off, wid, len] : side === 1 ? [a, off, wid, len] : side === 2 ? [off, a, len, wid] : [-off, a, len, wid];
+    ground.push({ id: `splinter_${i}`, pos: [x, 0.01, z], yaw: (rnd() - 0.5) * 0.35, build: slab([sx, 0.16, sz], TK.sol), collider: null });
+  }
+  // Lignes du terrain
   const line = (x: number, z: number, sx: number, sz: number) => ground.push({ id: `line${ground.length}`, pos: [x, 0.005, z], build: slab([sx, 0.02, sz], TK.vinyle), collider: null });
   line(0, -8.5, FY * 2 - 2, 0.15); line(0, 8.5, FY * 2 - 2, 0.15);
   line(-8.5, 0, 0.15, 17); line(8.5, 0, 0.15, 17);
-  return { ground, extra: [] };
+  return ground;
 }
 
 // ---------------------------------------------------------------------------
-// Ring : 4 poteaux de coin (2 rouges / 2 bleus, colliders) + cordes visuelles.
+// Ring : poteaux rembourrés (couleur par coin) + 3 cordes fines par côté.
 // ---------------------------------------------------------------------------
 function ringProps(): PropSpec[] {
   const out: PropSpec[] = [];
@@ -71,79 +79,102 @@ function ringProps(): PropSpec[] {
   [[-RING, -RING], [RING, -RING], [RING, RING], [-RING, RING]].forEach(([x, z], i) => {
     out.push({
       id: `post_${i}`, kind: 'decor', pos: [x, TOP, z],
-      build: { kind: 'procedural', shape: 'slab', size: [0.18, TUNING.postH * 2, 0.18], color: colors[i] },
+      build: { kind: 'procedural', shape: 'slab', size: [0.22, TUNING.postH * 2, 0.22], color: colors[i] },
       collider: { type: 'cylinder', radius: TUNING.postR, halfHeight: TUNING.postH, offset: [0, TUNING.postH, 0] },
     });
+  });
+  // Panneau de basket cassable suspendu au-dessus du bord -x du ring (debris -> couverture dans le ring)
+  out.push({
+    id: 'backboard', kind: 'knockable', pos: [-RING + 0.35, 3.6, 0], yaw: Math.PI / 2,
+    build: { kind: 'procedural', shape: 'slab', size: [1.6, 1.05, 0.12], color: TK.vinyle },
+    collider: { type: 'box', hx: 0.8, hy: 0.53, hz: 0.06, offset: [0, -0.55, 0] },
+    triggerRadius: 1.6, impulse: 2.5,
   });
   return out;
 }
 
-// Cordes (visuelles, sans collider : les éjectés passent par-dessus)
-function ropes(): GroundPiece[] {
+// Cordes + poteaux + jupe (visuels)
+function ringDressing(): GroundPiece[] {
   const g: GroundPiece[] = [];
-  for (const [y, sag] of [[TOP + 0.55, 0], [TOP + 0.95, 0], [TOP + 1.35, 0]] as const) {
+  for (const y of [TOP + 0.5, TOP + 0.85, TOP + 1.2]) {
     for (const [axis, off] of [['x', -RING], ['x', RING], ['z', -RING], ['z', RING]] as const) {
       g.push({
-        id: `rope_${axis}_${off}_${y}`, pos: axis === 'x' ? [0, y - sag, off] : [off, y - sag, 0],
+        id: `rope_${axis}_${off}_${y}`, pos: axis === 'x' ? [0, y, off] : [off, y, 0],
         yaw: axis === 'x' ? 0 : Math.PI / 2,
-        build: { kind: 'procedural', shape: 'slab', size: [RING * 2, 0.05, 0.05], color: TK.joueur },
-        collider: null,
+        build: { kind: 'procedural', shape: 'slab', size: [RING * 2, 0.045, 0.045], color: TK.joueur },
+        collider: null, castShadow: false,
       });
     }
   }
+  // Bras qui tient le panneau cassable au-dessus du ring (visuel)
+  g.push({ id: 'bb_arm', pos: [-RING + 0.35, 4.2, 0], build: slab([0.12, 1.1, 0.12], TK.matiere), collider: null });
+  g.push({ id: 'bb_rim', pos: [-RING + 0.35, 2.95, 0], yaw: Math.PI / 2, build: slab([0.5, 0.06, 0.5], TK.joueur), collider: null });
   return g;
 }
 
 // ---------------------------------------------------------------------------
-// Murs du gymnase (le mur côté caméra, z+, reste bas : il ne masque jamais le combat) +
-// gradins télescopiques au fond, fans en carton, paniers, table des juges, marqueur.
+// Murs chauds (brique), fenêtres hautes bleues de nuit, lampes suspendues, gradins au fond,
+// paniers des bouts, table des juges, marqueur.
 // ---------------------------------------------------------------------------
 function murs(): GroundPiece[] {
   const W = TUNING.wallDist, H = TUNING.wallH;
-  return [
-    { id: 'wall_n', pos: [0, H / 2, -W], build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: box([0, 0, 0], FY + 1, H / 2, 0.25, 0) },
-    { id: 'wall_e', pos: [W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: box([0, 0, 0], 0.25, H / 2, FY + 1, 0) },
-    { id: 'wall_w', pos: [-W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: box([0, 0, 0], 0.25, H / 2, FY + 1, 0) },
-    { id: 'wall_s', pos: [0, 0.7, W], build: slab([FY * 2 + 2, 1.4, 0.5], TK.fond), collider: box([0, 0, 0], FY + 1, 0.7, 0.25, 0) },
-    // Marqueur suspendu au-dessus du centre du mur du fond (chiffres seuls, pas de marque)
+  const g: GroundPiece[] = [
+    { id: 'wall_n', pos: [0, H / 2, -W], build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(FY + 1, H / 2, 0.25) },
+    { id: 'wall_e', pos: [W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(0.25, H / 2, FY + 1) },
+    { id: 'wall_w', pos: [-W, H / 2, 0], yaw: Math.PI / 2, build: slab([FY * 2 + 2, H, 0.5], TK.fond), collider: boxC(0.25, H / 2, FY + 1) },
+    { id: 'wall_s', pos: [0, 0.7, W], build: slab([FY * 2 + 2, 1.4, 0.5], TK.fond), collider: boxC(FY + 1, 0.7, 0.25) },
     { id: 'scoreboard', pos: [0, H - 0.8, -W + 0.4], build: slab([3.4, 1.5, 0.35], TK.fond), collider: null },
-    // Gradins télescopiques fermés à moitié, adossés au mur du fond (statiques pour l'instant)
-    { id: 'bleacher_1', pos: [0, 0.7, TUNING.bleacherZ - 1.4], build: slab([16, 0.35, 2.2], TK.accent), collider: box([0, 0, 0], 8, 0.18, 1.1, -0.17) },
-    { id: 'bleacher_2', pos: [0, 1.5, TUNING.bleacherZ - 2.6], build: slab([16, 0.35, 2.2], TK.accent), collider: box([0, 0, 0], 8, 0.18, 1.1, -0.17) },
-    { id: 'bleacher_3', pos: [0, 2.3, TUNING.bleacherZ - 3.8], build: slab([16, 0.35, 2.2], TK.accent), collider: box([0, 0, 0], 8, 0.18, 1.1, -0.17) },
   ];
+  // Fenêtres hautes (verre bleu de nuit) sur les 3 murs hauts
+  for (const sx of [-1, 1]) for (let i = -2; i <= 2; i++) {
+    g.push({ id: `win_${sx}_${i}`, pos: [sx * (W - 0.28), H - 1.4, i * 4.5], yaw: sx * Math.PI / 2, build: slab([3.2, 1.5, 0.08], TK.lumiere), collider: null, castShadow: false });
+  }
+  for (let i = -2; i <= 2; i++) {
+    g.push({ id: `winn_${i}`, pos: [i * 5, H - 1.4, -W + 0.28], build: slab([3.2, 1.5, 0.08], TK.lumiere), collider: null, castShadow: false });
+  }
+  // Lampes de gym suspendues (dalles claires au bout d'une tige sombre)
+  for (const [x, z] of [[-8, 4], [8, 4], [-8, -6], [8, -6]] as const) {
+    g.push({ id: `lamp_${x}_${z}`, pos: [x, H - 2.2, z], build: slab([0.5, 0.18, 0.5], TK.vinyle), collider: null, castShadow: false });
+    g.push({ id: `lampst_${x}_${z}`, pos: [x, H - 1.4, z], build: slab([0.06, 1.6, 0.06], TK.matiere), collider: null });
+  }
+  // Gradins télescopiques au fond (moitié dépliés)
+  for (let r = 0; r < 3; r++) {
+    g.push({ id: `bleacher_${r}`, pos: [0, 0.7 + r * 0.8, TUNING.bleacherZ - 1.4 - r * 1.2], build: slab([16, 0.35, 2.2], TK.accent), collider: boxC(8, 0.18, 1.1, -0.17) });
+  }
+  return g;
 }
 
-// Fans en carton imprimés par Nigel : découpes plates (encre + kraft), posées sur les gradins.
+// Fans en carton de Nigel : corps + tête (découpes plates kraft à marge vinyle), gradins clairsemés.
 function fans(): BackdropSpec[] {
-  const spots: [number, number, number][] = [];
+  const bodies: BackdropSpec['items'] = [], heads: BackdropSpec['items'] = [];
   const rows = [[TUNING.bleacherZ - 1.4, 0.9], [TUNING.bleacherZ - 2.6, 1.7], [TUNING.bleacherZ - 3.8, 2.5]] as const;
   let s = 17;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  for (const [z, y] of rows) for (let i = 0; i < 5; i++) {
-    if (rnd() < 0.35) continue; // gradins clairsemés : la tournée est fauchée
-    spots.push([-7 + rnd() * 14, y, z]);
+  for (const [z, y] of rows) for (let i = 0; i < 6; i++) {
+    if (rnd() < 0.3) continue;
+    const x = -7 + rnd() * 14, yaw = (rnd() - 0.5) * 0.3;
+    bodies.push({ pos: [x, y, z] as Vec3, yaw, scale: [0.8, 1, 1] });
+    heads.push({ pos: [x, y + 0.62, z + 0.02] as Vec3, yaw, scale: [0.55, 0.55, 1] });
   }
-  return [{
-    build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.9, 0.08], color: TK.accent },
-    items: spots.map(([x, y, z], i) => ({ pos: [x, y, z] as Vec3, yaw: (i % 5 - 2) * 0.12, scale: [0.8, 1, 1] })),
-  }];
+  return [
+    { build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.7, 0.08], color: TK.accent }, items: bodies },
+    { build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.55, 0.08], color: TK.vinyle }, items: heads },
+  ];
 }
 
-// Paniers de basket à chaque bout (x ±), fixés haut sur les murs est/ouest.
+// Paniers aux extrémités est/ouest (décor ; celui au-dessus du ring est le cassable, cf ringProps).
 function paniers(): GroundPiece[] {
   const out: GroundPiece[] = [];
   for (const sx of [1, -1] as const) {
     const x = sx * (TUNING.wallDist - 1.1);
     out.push(
-      { id: `backboard_${sx}`, pos: [x, 3.6, 0], yaw: sx * Math.PI / 2, build: slab([1.6, 1.05, 0.1], TK.vinyle), collider: box([0, 0, 0], 0.05, 0.5, 0.8, 0) },
-      { id: `rim_${sx}`, pos: [x - sx * 0.45, 3.05, 0], build: { kind: 'procedural', shape: 'slab', size: [0.55, 0.06, 0.55], color: TK.joueur }, collider: null },
+      { id: `backboard_${sx}`, pos: [x, 3.6, 0], yaw: sx * Math.PI / 2, build: slab([1.6, 1.05, 0.1], TK.vinyle), collider: boxC(0.05, 0.5, 0.8) },
+      { id: `rim_${sx}`, pos: [x - sx * 0.45, 3.05, 0], build: slab([0.55, 0.06, 0.55], TK.joueur), collider: null },
     );
   }
   return out;
 }
 
-// Table des juges + chaises pliantes près du tablier (côté caméra, décor et knockables)
 function mobilier(): PropSpec[] {
   const tableZ = 7.2;
   const chaise = (id: string, x: number, z: number, yaw: number, knockable: boolean): PropSpec => ({
@@ -167,7 +198,6 @@ function mobilier(): PropSpec[] {
 }
 
 export function buildGymDef(): MapDef {
-  const { ground } = sol();
   return {
     id: 'gym',
     voidY: TUNING.voidY,
@@ -179,11 +209,12 @@ export function buildGymDef(): MapDef {
     ],
     crateSpots: [[0, TOP + 0.4, 0.5], [-8, 0.4, 6], [8, 0.4, -6]],
     tiles: [],
-    ground: [...ground, ...murs(), ...ropes(), ...paniers()],
+    ground: [...sol(), ...murs(), ...ringDressing(), ...paniers()],
     extraColliders: [],
     platforms: [],
     props: [...ringProps(), ...mobilier()],
     backdrop: [...fans()],
-    periodicEvent: { kind: 'ring', everyTurns: 9999, firstTurn: 9999, leadTurns: 1, maxEvents: 0 },
+    periodicEvent: { kind: 'bridge', everyTurns: 25, firstTurn: 8, leadTurns: 1 },
+    gymBridge: { ...TUNING.bridge },
   };
 }

@@ -95,7 +95,7 @@ export interface BackdropSpec { build: PropBuild; items: { pos: Vec3; yaw?: numb
 
 export interface SpawnSpec { pos: Vec3; yawDeg: number }
 
-export type PeriodicEventKind = 'ring' | 'wave' | 'sponge';
+export type PeriodicEventKind = 'ring' | 'wave' | 'sponge' | 'bridge';
 
 export interface MapDef {
   id: MapId;
@@ -132,4 +132,6 @@ export interface MapDef {
   waveBand?: { center: Vec3; size: [number, number] };
   /** Cuisine : bandes balayées par l'éponge (alternent entre les z donnés). */
   spongeBand?: { centerX: number; length: number; width: number; zs: number[] };
+  /** Gymnase : le gradin-pont coulisse de `fromZ` vers `toZ` (bord du ring), dessus à `y`. */
+  gymBridge?: { width: number; depth: number; y: number; fromZ: number; toZ: number; extendS: number; holdS: number; retractS: number };
 }

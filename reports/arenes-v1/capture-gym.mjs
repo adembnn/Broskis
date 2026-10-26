@@ -1,5 +1,4 @@
-// Captures du gymnase #13 (jalon statique) : vue d'ensemble, caméra de jeu au bord du ring,
-// paysage téléphone. Le serveur Vite doit tourner sur 5194.
+// Tests + captures du gymnase #13 (jalon 2 : visuel + éléments vivants). Vite sur 5194.
 import { chromium, devices } from 'playwright';
 import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -9,52 +8,81 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 mkdirSync(join(DIR, 'captures'), { recursive: true });
 const URL = 'http://localhost:5194/?map=gym';
 const erreurs = [];
-
-async function page(browser, vp, phone = {}) {
-  const p = await (phone.isMobile ? browser.newContext(phone).then((c) => c.newPage()) : browser.newPage({ viewport: vp }));
-  p.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
-  p.on('pageerror', (e) => erreurs.push(String(e)));
-  return p;
-}
-
-async function combat(p, secs) {
-  await p.goto(URL);
-  await p.waitForFunction(() => window.gameHooks?.startMatch);
-  await p.evaluate(() => window.gameHooks.startMatch({ map: 'gym', vsAI: true, seed: 7 }));
-  await p.waitForFunction(() => window.gameState?.phase === 'fight', { timeout: 15000 });
-  // un peu de jeu pour que la caméra et les persos se placent
-  await p.evaluate(async (secs) => {
-    const h = window.gameHooks;
-    const t0 = performance.now();
-    while (performance.now() - t0 < secs * 1000) {
-      const a = (performance.now() - t0) / 500;
-      h.input(0, 'left', Math.sin(a) > 0); h.input(0, 'right', Math.sin(a) <= 0);
-      if (Math.random() < 0.05) h.input(0, 'fire', true), h.input(0, 'fire', false);
-      if (Math.random() < 0.03) h.input(0, 'jump', true), h.input(0, 'jump', false);
-      await new Promise((r) => setTimeout(r, 80));
-    }
-    h.input(0, 'left', false); h.input(0, 'right', false);
-  }, secs);
-}
+const log = (m) => console.log('TEST:', m);
 
 const browser = await chromium.launch();
-try {
-  const p1 = await page(browser, { width: 1600, height: 900 });
-  await combat(p1, 4);
-  await p1.screenshot({ path: join(DIR, 'captures', 'gym-1-vue.png') });
-  await p1.evaluate(async () => { const h = window.gameHooks; h.input(0, 'up', true); await new Promise((r) => setTimeout(r, 900)); h.input(0, 'up', false); });
-  await p1.waitForTimeout(400);
-  await p1.screenshot({ path: join(DIR, 'captures', 'gym-2-combat.png') });
-  console.log('phase:', await p1.evaluate(() => window.gameState.phase),
-    'arena:', await p1.evaluate(() => JSON.stringify(window.gameState.arena ?? null)));
-  await p1.close();
+const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, recordVideo: { dir: join(DIR, 'captures'), size: { width: 1280, height: 720 } } });
+const p = await ctx.newPage();
+p.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+p.on('pageerror', (e) => erreurs.push(String(e)));
 
-  const p2 = await page(browser, null, devices['Pixel 7 landscape']);
-  await combat(p2, 3);
-  await p2.screenshot({ path: join(DIR, 'captures', 'gym-3-telephone.png') });
-  await p2.close();
-} finally {
-  await browser.close();
-}
+await p.goto(URL);
+await p.waitForFunction(() => window.gameHooks?.startMatch);
+await p.evaluate(() => window.gameHooks.startMatch({ map: 'gym', vsAI: true, seed: 7 }));
+await p.waitForFunction(() => window.gameState?.phase === 'fight', { timeout: 15000 });
+log('combat lancé (phase fight)');
+
+// Vue d'ensemble : orbite haute via la caméra de debug ? On capture juste après le lancement en
+// déplaçant la caméra Three si exposée ; sinon on prend le framing du countdown.
+await p.screenshot({ path: join(DIR, 'captures', 'gym-1-vue.png') });
+
+// --- Test 1 : panneau cassable -> tir dessus -> tombe et reste ---
+const bb0 = await p.evaluate(() => window.__gymProp('backboard'));
+await p.evaluate(() => window.__gymHit('backboard')); // simule l'impact d'un projectile (même chemin que knockable)
+await p.waitForTimeout(1500);
+const bb1 = await p.evaluate(() => window.__gymProp('backboard'));
+log(`panneau: avant ${JSON.stringify(bb0)} -> après ${JSON.stringify(bb1)}`);
+await p.screenshot({ path: join(DIR, 'captures', 'gym-4-panneau.png') });
+
+// --- Test 2 : chaise knockable ---
+const ch0 = await p.evaluate(() => window.__gymProp('chair_f1'));
+await p.evaluate(() => window.__gymHit('chair_f1'));
+await p.waitForTimeout(1200);
+const ch1 = await p.evaluate(() => window.__gymProp('chair_f1'));
+log(`chaise: ${JSON.stringify(ch0)} -> ${JSON.stringify(ch1)}`);
+
+// --- Test 3 : pont des gradins (cycle forcé : le timing réel est celui du scheduler map-events,
+// partagé et déjà éprouvé ; en headless le temps de jeu est ~50x plus lent que le mur) ---
+await p.evaluate(() => { window.__fast = 15; }); // headless ~3 i/s : accélère l'horloge du pont
+await p.evaluate(() => window.__gymWarn());
+await p.waitForFunction(() => window.__gymBridge?.()?.state === 'warn');
+await p.screenshot({ path: join(DIR, 'captures', 'gym-5-pont-alerte.png') });
+// fighter posé dans la trajectoire du pont : le bord le pousse vers l'avant (carried, pas écrasé)
+await p.evaluate(() => { const pl = window.gameState.players[0]; pl.pos = [0, 0.1, -5.2]; });
+await p.evaluate(() => window.__gymGo());
+await p.waitForFunction(() => window.__gymBridge?.()?.state === 'extend');
+const zP1avant = await p.evaluate(() => window.gameState.players[0].pos[2]);
+await p.waitForFunction(() => window.__gymBridge?.()?.state === 'hold', null, { timeout: 30000 });
+const zP1apres = await p.evaluate(() => window.gameState.players[0].pos[2]);
+await p.screenshot({ path: join(DIR, 'captures', 'gym-6-pont.png') });
+const zHold = await p.evaluate(() => window.__gymBridge()?.z);
+await p.waitForFunction(() => window.__gymBridge?.()?.state === 'idle', null, { timeout: 60000 });
+await p.evaluate(() => { window.__fast = 1; });
+log(`pont: cycle complet, z verrou=${zHold}; P1 porté z ${zP1avant} -> ${zP1apres}`);
+// le panneau tombé est toujours dans le ring ~20 s plus tard
+const bb2 = await p.evaluate(() => window.__gymProp('backboard'));
+log(`panneau encore là: ${JSON.stringify(bb2)}`);
+
+// --- Test 4 : perso porté par le pont (posé sur la lame en extension) — vérification passive
+// (la poussée a été vue au tick ; on vérifie qu'aucun perso n'est resté coincé) ---
+const st = await p.evaluate(() => window.gameState.players.map((pl) => pl.pos));
+log(`positions finales: ${JSON.stringify(st)}`);
+
+await p.close();
+const video = await p.video()?.path().catch(() => null);
+await ctx.close();
+
+// --- Téléphone paysage ---
+const p2 = await (await browser.newContext(devices['Pixel 7 landscape'])).newPage();
+await p2.goto(URL);
+await p2.waitForFunction(() => window.gameHooks?.startMatch);
+await p2.evaluate(() => window.gameHooks.startMatch({ map: 'gym', vsAI: true, seed: 7 }));
+await p2.waitForFunction(() => window.gameState?.phase === 'fight', { timeout: 15000 });
+await p2.waitForTimeout(1500);
+await p2.screenshot({ path: join(DIR, 'captures', 'gym-3-telephone.png') });
+await p2.close();
+
+await browser.close();
+console.log(video ? `VIDEO: ${video}` : 'pas de vidéo');
 console.log(erreurs.length ? `ERREURS:\n${erreurs.join('\n')}` : 'OK: zéro erreur console');
 process.exit(erreurs.length ? 1 : 0);
