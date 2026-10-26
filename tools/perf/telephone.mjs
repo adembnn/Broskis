@@ -239,11 +239,11 @@ await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.st
 await page.evaluate(INSTRUMENT);
 const gpuOK = await page.evaluate(() => window.__mes.gpuOK);
 if (!gpuOK) console.error('ATTENTION : window.ctx.three.renderer introuvable, compteurs GPU désactivés.');
-await page.evaluate(() => {
+await page.evaluate((map) => {
   window.__bot?.simHuman?.(true, 7);
   window.gameHooks.setSeed(7);
-  window.gameHooks.startMatch({ vsAI: true, difficulty: 'medium', map: 'archipel' });
-});
+  window.gameHooks.startMatch({ vsAI: true, difficulty: 'medium', map });
+}, opt('map', 'archipel'));
 await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
 const premierCombatMs = Date.now() - tGoto;
 // Attendre la fin des compiles de fond du match (2 passes max) : elles portent les mêmes programmes que le rideau
