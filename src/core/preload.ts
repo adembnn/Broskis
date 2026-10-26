@@ -159,7 +159,7 @@ export async function compileScene(ctx: Ctx, timeoutMs = 3000): Promise<void> {
     }
   } finally {
     r.setRenderTarget(previous);
-    for (const e of shown) {
+    for (const e of shown.reverse()) {
       e.o.visible = e.visible;
       if (e.count !== undefined) e.o.count = e.count;
       if (e.draw !== undefined) e.o.geometry.setDrawRange(0, e.draw);
