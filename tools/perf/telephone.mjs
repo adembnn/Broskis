@@ -176,7 +176,10 @@ const INSTRUMENT = `(() => {
     r.render = (s, c) => {
       r.info.reset();
       const rt = r.getRenderTarget();
+      const tR = performance.now();
       const out = orig(s, c);
+      const dR = performance.now() - tR;
+      if (dR > 30 && window.__mes.t0) (window.__mes.rendersLents ??= []).push([+((tR - window.__mes.t0) / 1000).toFixed(1), Math.round(dR)]);
       acc.calls += r.info.render.calls; acc.tris += r.info.render.triangles;
       if (rt) acc.px += (rt.width || 0) * (rt.height || 0);
       else { r.getDrawingBufferSize(v); acc.px += v.width * v.height; }
@@ -186,9 +189,37 @@ const INSTRUMENT = `(() => {
     const gl = r.getContext(); const link = gl.linkProgram.bind(gl);
     gl.linkProgram = (p) => { window.__mes.liens++; if (window.__mes.t0) window.__mes.liensT.push(+((performance.now() - window.__mes.t0) / 1000).toFixed(1)); return link(p); };
   } catch {}
+  // Événements de map (chute d'anneau, catapulte…) datés, pour relier un pic à sa cause.
+  window.__mes.evts = [];
+  try { const emit = window.ctx.bus.emit.bind(window.ctx.bus); window.ctx.bus.emit = (n, p) => {
+    if (window.__mes.t0 && /^(map:|prop:|ko|stock|hit|fx|phase:|slowmo|projectile:|crate:|weapon:|countdown|fire|respawn|match:)/.test(n))
+      window.__mes.evts.push([+((performance.now() - window.__mes.t0) / 1000).toFixed(1), n, p?.kind ?? p?.propId ?? p?.to ?? p?.trait ?? p?.id ?? '']);
+    return emit(n, p); }; } catch {}
+  // Canvas 2D dessinés en combat (textures de mots, décalques) : temps cumulé par appel > 2 ms.
+  window.__mes.c2d = [];
+  try { const g2d = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      const c = g2d.call(this, type, ...rest);
+      if (type === '2d' && c && !c.__timed) { c.__timed = true;
+        for (const m of ['fillText','strokeText','fill','stroke','drawImage','fillRect','arc','ellipse','createRadialGradient','createLinearGradient']) {
+          const f = c[m]; if (typeof f !== 'function') continue;
+          c[m] = (...a) => { const t0 = performance.now(); const r = f.apply(c, a); const d = performance.now() - t0;
+            if (d > 2 && window.__mes.t0) window.__mes.c2d.push([+((t0 - window.__mes.t0) / 1000).toFixed(1), m, +d.toFixed(1)]); return r; };
+        } }
+      return c;
+    }; } catch {}
+  // Images de plus de 150 ms : quand (s) et quels scripts (Long Animation Frames).
+  window.__mes.pics = [];
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 150) window.__mes.pics.push({
+    t: +((e.startTime - (window.__mes.t0 ?? 0)) / 1000).toFixed(1), ms: Math.round(e.duration),
+    scripts: [...(e.scripts ?? [])].sort((a, b) => b.duration - a.duration).slice(0, 3).map((s) => \`\${Math.round(s.duration)}ms \${s.invoker} \${s.sourceFunctionName}@\${(s.sourceURL || '').split('/').pop()}\`) }); })
+    .observe({ type: 'long-animation-frame', buffered: false }); } catch {}
 })()`;
 
-const browser = await chromium.launch({ args: LAUNCH_ARGS });
+// Fenêtre réelle (comme poids.mjs) : en headless, la présentation canvas↔compositeur bloque le thread de temps en
+// temps (images fantômes de 100-300 ms toutes les ~2 s, hors JS, hors render(), sans lien avec le jeu — mesuré :
+// 14 images >100 ms en 30 s headless contre 1 en fenêtré, même match). Le verdict ne mesure que le moteur.
+const browser = await chromium.launch({ headless: false, args: LAUNCH_ARGS });
 const context = await browser.newContext(GALAXYA55);
 const page = await context.newPage();
 const console_ = { erreurs: 0, avertissements: 0, exceptionsPage: 0, exemples: [] };
@@ -215,14 +246,25 @@ await page.evaluate(() => {
 });
 await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
 const premierCombatMs = Date.now() - tGoto;
+// Attendre la fin des compiles de fond du match (2 passes max) : elles portent les mêmes programmes que le rideau
+// de chargement compile dans le vrai parcours UI ; les mesurer serait compter du travail de chargement dans le combat.
+await page.waitForFunction(() => !(window.__shaderWarmPending > 0), null, { timeout: 30000 }).catch(() => console.error('ATTENTION : préchauffe des shaders encore en cours au début de la mesure.'));
 
 await page.evaluate(() => { window.__mes.frames = []; window.__mes.gpu = []; window.__mes.longtasks = 0;
-  window.__mes.t0 = performance.now(); window.__mes.liens = 0; window.__mes.liensT = []; });
+  window.__mes.evts = []; window.__mes.pics = [];
+  window.__mes.t0 = performance.now(); window.__mes.liens = 0; window.__mes.liensT = [];
+  window.__mes.progIds = new Set((window.ctx.three?.renderer?.info?.programs ?? []).map((p) => p.id));
+  window.__mes.progAvant = (window.ctx.three?.renderer?.info?.programs ?? []).map((p) => ({ name: p.name, key: p.cacheKey })); });
 compter = true;
 await dort(SECS * 1000);
 compter = false;
 const mes = await page.evaluate(() => ({ frames: window.__mes.frames.slice(1), gpu: window.__mes.gpu, longtasks: window.__mes.longtasks,
   liens: window.__mes.liens, liensT: window.__mes.liensT, phase: window.ctx.state.phase,
+  evts: window.__mes.evts.slice(0, 60), pics: window.__mes.pics, c2d: window.__mes.c2d.slice(0, 60), rendersLents: window.__mes.rendersLents ?? [],
+  progNouveaux: (window.ctx.three?.renderer?.info?.programs ?? []).filter((p) => !window.__mes.progIds.has(p.id))
+    .map((p) => { const anciens = (window.__mes.progAvant ?? []).filter((a) => a.name === p.name);
+      const diff = anciens.length ? (() => { const a = anciens[0].key.split(','), b = p.cacheKey.split(','); return b.filter((v, i) => v !== a[i]).join('|'); })() : 'matériau nouveau';
+      return { name: p.name, diff: diff.slice(0, 300) }; }),
   textures: window.ctx.three?.renderer?.info?.memory?.textures ?? null,
   geometries: window.ctx.three?.renderer?.info?.memory?.geometries ?? null,
   pixelRatio: window.ctx.three?.renderer?.getPixelRatio?.() ?? null,
@@ -251,7 +293,8 @@ const r = {
     appelsP95: p95(gpuF.map((g) => g.calls)), appelsMax: Math.max(0, ...gpuF.map((g) => g.calls)),
     trianglesP95: p95(gpuF.map((g) => g.tris)), trianglesMax: Math.max(0, ...gpuF.map((g) => g.tris)),
     pixelsP95: p95(gpuF.map((g) => g.px)), pixelsMax: Math.max(0, ...gpuF.map((g) => g.px)),
-    liensApres2s, liensT: mes.liensT.slice(0, 30),
+    liensApres2s, liensT: mes.liensT.slice(0, 30), progNouveaux: mes.progNouveaux,
+    evts: mes.evts, pics150ms: mes.pics, c2d: mes.c2d, rendersLents: mes.rendersLents,
     textures: mes.textures, geometries: mes.geometries,
     pixelRatio: mes.pixelRatio, buffer: { w: mes.buffer.width, h: mes.buffer.height },
   },

@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import type { Ctx } from './types';
 import { whenMapLoaded } from '../scene/maps/engine';
+import { warmOcclusionFades } from '../scene/camera/occlusion';
 import { PHASES_DE_JEU } from './quality';
 import { compileScene } from './preload';
 
@@ -31,6 +32,8 @@ const MAX_MAP_WAIT_MS = 20000;
  * 2 passes par match : à la 1re phase jouable (compte à rebours), puis au début du combat pour ce qui s'est
  * chargé entre-temps (armes en main, stickers). Un shader déjà compilé ne coûte qu'une recherche en cache.
  */
+declare global { interface Window { __shaderWarmPending?: number } }
+
 export function installShaderWarmup(ctx: Ctx): void {
   const passes = new Set<string>();
   ctx.bus.on('match:start', () => { passes.clear(); });
@@ -38,6 +41,9 @@ export function installShaderWarmup(ctx: Ctx): void {
     if (!PHASES_DE_JEU.has(to) || passes.has(to) || passes.size >= 2) return;
     const premierePasse = passes.size === 0;
     passes.add(to);
+    // Les bancs (gameHooks.startMatch, tools/perf/telephone.mjs) attendent ce compteur à 0 avant de mesurer :
+    // les compiles de fond doivent être finies, sinon leurs linkProgram tombent dans la fenêtre mesurée.
+    window.__shaderWarmPending = (window.__shaderWarmPending ?? 0) + 1;
     void (async () => {
       // LPERF3 : la 1re phase jouable arrive souvent AVANT que buildVisuals ait fini (catapulte de l'archipel,
       // décor tardif) — compiler tout de suite manquait ces pièces, qui compilaient leur shader en plein combat
@@ -47,6 +53,8 @@ export function installShaderWarmup(ctx: Ctx): void {
       // attend : la 2e sert à rattraper ce qui s'est chargé depuis (armes, stickers), pas la map.
       if (premierePasse) await Promise.race([whenMapLoaded(), sleep(MAX_MAP_WAIT_MS)]);
       await compileScene(ctx, 4000);
-    })();
+      // Variantes transparentes des fondus d'occlusion (le 1er fondu compilait son clone en plein combat, #28).
+      if (premierePasse) await warmOcclusionFades(ctx.three.scene);
+    })().finally(() => { window.__shaderWarmPending = (window.__shaderWarmPending ?? 1) - 1; });
   });
 }

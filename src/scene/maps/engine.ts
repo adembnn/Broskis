@@ -96,6 +96,9 @@ interface LoadedMap {
   hazard: THREE.Mesh | null;
   tilt: number;
   catapult: { root: THREE.Object3D; turret: THREE.Object3D | null; arm: THREE.Object3D | null } | null;
+  /** Rocher de la catapulte, construit à la charge et gardé caché (latk-*) : le 1er tir le réutilise sans
+   *  reconstruire ni compiler son shader en plein combat (fiche #28). */
+  catapultAmmoObj: THREE.Object3D | null;
   sponge: THREE.Object3D | null;
   spongeBand: { z: number; dir: 1 | -1 } | null;
   sea: THREE.Mesh[];
@@ -636,7 +639,18 @@ async function buildCatapult(map: LoadedMap) {
     turret: root.getObjectByName('catapult_turret_blue') ?? null,
     arm: root.getObjectByName('catapult_arm_blue') ?? null,
   };
-  if (map.def.catapultAmmo) await buildVisual(map.def.catapultAmmo, map, {}, true); // préchargé : le tir part sans attente
+  // Munition préconstruite, gardée cachée dans la map : la préchauffe compile ses shaders (latk-*, voir
+  // core/preload.ts) et le 1er tir la montre telle quelle — avant, elle était jetée puis reconstruite au tir,
+  // et son programme se compilait en plein combat (~240 ms de gel au premier anneau, fiche #28).
+  if (map.def.catapultAmmo) {
+    const ammo = await buildVisual(map.def.catapultAmmo, map, {}, true);
+    applyScale(ammo, 7);
+    ammo.name = 'latk-munition-catapulte';
+    ammo.visible = false;
+    excludeFromOcclusion(ammo);
+    map.group.add(ammo);
+    map.catapultAmmoObj = ammo;
+  }
 }
 
 function aimCatapultAt(map: LoadedMap, target: THREE.Vector3) {
@@ -652,9 +666,14 @@ async function fireCatapult(ctx: Ctx, map: LoadedMap, target: THREE.Vector3): Pr
   const from = c ? c.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 9, 0)) : target.clone().add(new THREE.Vector3(-20, 18, -25));
   const arm = c?.arm;
   if (arm) void ctx.loop.tween(0.25, (k) => { arm.rotation.x = -k * 1.4; }).then(() => ctx.loop.tween(0.8, (k) => { arm.rotation.x = -1.4 * (1 - k); }));
-  const boulder = await buildVisual(map.def.catapultAmmo ?? { kind: 'procedural', shape: 'giantFallback', size: [0.9, 0, 0] }, map, {}, true);
-  applyScale(boulder, map.def.catapultAmmo ? 7 : 1);
-  map.group.add(boulder);
+  let boulder = map.catapultAmmoObj;
+  if (!boulder) {
+    boulder = await buildVisual(map.def.catapultAmmo ?? { kind: 'procedural', shape: 'giantFallback', size: [0.9, 0, 0] }, map, {}, true);
+    applyScale(boulder, map.def.catapultAmmo ? 7 : 1);
+    map.group.add(boulder);
+  }
+  boulder.visible = true;
+  boulder.rotation.set(0, 0, 0);
   const dur = 1.05;
   const peak = 4;
   await ctx.loop.tween(dur, (k) => {
@@ -665,7 +684,8 @@ async function fireCatapult(ctx: Ctx, map: LoadedMap, target: THREE.Vector3): Pr
     );
     boulder.rotation.x += 0.2;
   });
-  boulder.removeFromParent();
+  boulder.visible = false;
+  boulder.position.set(0, 0, 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -1091,7 +1111,7 @@ function loadMap(ctx: Ctx, mapId: MapId) {
     backGrade: { saturation: tk.decor.saturation, tint: tk.decor.teinte },
     tileMesh: null, tiles: [], props: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
     platforms: [], transient: [], ringLevel: Math.max(0, ...def.tiles.map((t) => t.ring)), hazard: null, tilt: 0,
-    catapult: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [],
+    catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [],
   };
   current = map;
   buildPhysics(ctx, map);        // 1. synchrone : le vide est ouvert dès le premier tour

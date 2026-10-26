@@ -9,6 +9,7 @@ import type { Ctx, MapId } from '../../core/types';
 import { durees } from '../../art/tokens.js';
 import { compileScene, nextFrame as frame, pauseRender, preloadMap, setLoadingCurtainUp, waitSceneStable } from '../../core/preload';
 import { whenMapLoaded } from '../../scene/maps/engine';
+import { warmOcclusionFades } from '../../scene/camera/occlusion';
 import { getCurtain } from './curtain';
 
 const STEPS = 3; // match lancé · scène posée · shaders compilés
@@ -66,6 +67,7 @@ export async function coverMatchStart(ctx: Ctx, start: () => void, mapId?: MapId
     mark('scenePosee');
     curtain.setProgress(2, STEPS);
     await compileScene(ctx, MAX_COMPILE_MS);
+    await warmOcclusionFades(ctx.three.scene); // clones de fondu d'occlusion aussi (#28)
     mark('shadersCompiles');
     curtain.setProgress(3, STEPS);
   } catch (e) {

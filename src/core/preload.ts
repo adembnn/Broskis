@@ -16,6 +16,7 @@ import { MAPS } from './types';
 import { instantiateFighterModel } from '../scene/fighters/loader';
 import * as MAP_ASSETS from '../scene/maps/assets';
 import { instantiate as instantiateMapAsset } from '../scene/maps/loader';
+import { warmOcclusionFades } from '../scene/camera/occlusion';
 
 type Status = 'queued' | 'loading' | 'ready' | 'failed';
 interface Job { key: string; priority: number; run: () => Promise<unknown> }
@@ -139,16 +140,18 @@ export async function compileScene(ctx: Ctx, timeoutMs = 3000): Promise<void> {
   // invisibles, et leurs programmes dépendent des lumières/brouillard de la map chargée → sans ça, le 1er impact
   // de chaque match compilait en plein combat (56-97 ms mesurés, critique-perf 17h15).
   const shown: { o: any; visible: boolean; count?: number; draw?: number }[] = [];
-  for (const child of scene.children) {
-    if (!child.name.startsWith('latk-')) continue;
-    child.traverse((o: any) => {
+  // Les nœuds `latk-*` peuvent être cachés n'importe où dans la scène (pools latk-* à la racine, munition de la
+  // catapulte cachée dans map.group) : on parcourt tout le sous-arbre, pas seulement les enfants directs.
+  scene.traverse((root: any) => {
+    if (!root.name?.startsWith('latk-')) return;
+    root.traverse((o: any) => {
       if (!(o.isMesh || o.isSprite || o.isPoints)) return;
       shown.push({ o, visible: o.visible, count: o.isInstancedMesh ? o.count : undefined, draw: o.isPoints ? o.geometry?.drawRange?.count : undefined });
       o.visible = true;
       if (o.isInstancedMesh && o.count === 0) o.count = 1;
       if (o.isPoints && o.geometry?.drawRange?.count === 0) o.geometry.setDrawRange(0, 1);
     });
-  }
+  });
   try {
     for (const target of [offscreen, null]) {
       r.setRenderTarget(target);
@@ -250,6 +253,7 @@ async function rehearse(ctx: Ctx): Promise<void> {
     const resume = pauseRender(ctx);
     try {
       await compileScene(ctx, 4000);
+      await warmOcclusionFades(ctx.three.scene); // idem (#28)
     } finally {
       resume();
     }

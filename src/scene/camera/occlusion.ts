@@ -47,6 +47,33 @@ const crees = new Set<FadeMaterial>();
 
 export function setOcclusionWarmer(fn: Warmer): void { warmer = fn; }
 
+/**
+ * Préchauffe la variante « transparente » de tous les matériaux occultables déjà en place (fiche #28). Sans elle,
+ * le 1er fondu de chaque matériau compilait son clone en plein combat (deux map(arena_kit) liés ~5 s après le
+ * début du match mesuré, ~190 ms d'image). À appeler une fois la map construite (préchauffe des shaders,
+ * rideau de chargement, répétition) : les programmes restent en cache pour les vrais fondus.
+ */
+export async function warmOcclusionFades(scene: THREE.Scene): Promise<void> {
+  if (!warmer) return;
+  // Toujours relire : la liste périodique a pu être constituée sur une scène encore en construction.
+  refreshOccluders(scene);
+  const vus = new Set<string>();
+  const jobs: Promise<unknown>[] = [];
+  for (const mesh of candidates) {
+    const original = mesh.material as FadeMaterial;
+    if (vus.has(original.uuid) || original.transparent || warmed.has(original.uuid) || warming.has(original.uuid)) continue;
+    vus.add(original.uuid);
+    warming.add(original.uuid);
+    const clone = fadeClone(original);
+    crees.add(clone);
+    jobs.push(warmer(mesh, clone)
+      .then(() => { warmed.set(original.uuid, clone); rendre(original, clone); })
+      .catch(() => { crees.delete(clone); })
+      .finally(() => warming.delete(original.uuid)));
+  }
+  await Promise.all(jobs);
+}
+
 /** Clone estompable : garde les retouches de shader des maps (onBeforeCompile, que Material.clone ne copie pas). */
 function fadeClone(original: FadeMaterial): FadeMaterial {
   const clone = original.clone() as FadeMaterial;
