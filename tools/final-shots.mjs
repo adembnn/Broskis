@@ -1,4 +1,4 @@
-// Plan final : variante c (toon + emissiveMap lift + outline), euler glbHold, shot list passe 2.
+// Pass 6 : asset 10:33 (normales corrigées), variante c livrée + diag3-b sans contour.
 import { chromium } from 'playwright';
 const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default'] });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -31,19 +31,26 @@ const OUT = 'reports/pipeline-3d-essai/v2';
 const cam = (v) => page.evaluate((x) => window.__camOff(x), v);
 await cam([1.3, 0.5, 1.3]); await page.waitForTimeout(350);
 await page.screenshot({ path: `${OUT}/pan-v2-close-34.png` });
+// diag3-b : même pose, coques outline masquées
+await page.evaluate(() => {
+  const arme = window.ctx.three.scene.getObjectByName('arme-preset-frying-pan-p0-0');
+  arme.traverse((o) => { if (o.name.endsWith('__outline')) o.visible = false; });
+});
+await page.waitForTimeout(150);
+await page.screenshot({ path: `${OUT}/diag3-b.png` });
+await page.evaluate(() => {
+  const arme = window.ctx.three.scene.getObjectByName('arme-preset-frying-pan-p0-0');
+  arme.traverse((o) => { if (o.name.endsWith('__outline')) o.visible = true; });
+});
 await cam([0, 0.35, 1.9]); await page.waitForTimeout(350);
 await page.screenshot({ path: `${OUT}/pan-v2-close-side.png` });
 await cam(null); await page.waitForTimeout(400);
 await page.screenshot({ path: `${OUT}/pan-v2-idle-gamecam.png` });
 await cam([1.3, 0.5, 1.3]);
-await page.evaluate(() => window.gameHooks.input(0, 'right', true));
-await page.waitForTimeout(400); await page.screenshot({ path: `${OUT}/pan-v2-run.png` });
-await page.evaluate(() => window.gameHooks.input(0, 'right', false));
-await page.waitForTimeout(250);
 await page.evaluate(() => window.gameHooks.input(0, 'fire', true));
-await page.waitForTimeout(600); await page.screenshot({ path: `${OUT}/pan-v2-charge.png` });
+await page.waitForTimeout(500);
 await page.evaluate(() => window.gameHooks.input(0, 'fire', false));
-await page.waitForTimeout(300); await page.screenshot({ path: `${OUT}/pan-v2-throw.png` });
+await page.waitForTimeout(250); await page.screenshot({ path: `${OUT}/pan-v2-throw.png` });
 await page.waitForTimeout(1400);
 await page.evaluate(() => window.gameHooks.input(0, 'parry', true));
 await page.waitForTimeout(350); await page.screenshot({ path: `${OUT}/pan-v2-guard.png` });
