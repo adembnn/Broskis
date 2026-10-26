@@ -1,0 +1,35 @@
+{
+  "frying_pan": {
+    "triangles": 1156,
+    "vertices": 2216,
+    "meshes": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "texturePx": "9x1",
+    "brutKo": 77.7,
+    "optimiseKo": 15.6,
+    "blenderSec": 4.5
+  },
+  "stapler": {
+    "triangles": 476,
+    "vertices": 936,
+    "meshes": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "texturePx": "9x1",
+    "brutKo": 33.6,
+    "optimiseKo": 8.4,
+    "blenderSec": 4.8
+  },
+  "rubber_duck": {
+    "triangles": 436,
+    "vertices": 228,
+    "meshes": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "texturePx": "9x1",
+    "brutKo": 13.2,
+    "optimiseKo": 4.8,
+    "blenderSec": 4.8
+  }
+}

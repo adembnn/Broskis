@@ -55,3 +55,9 @@ reports/boutons-hud/captures/
 reports/boutons-hud/captures-e/
 reports/boutons-hud/img/*.png
 reports/planches-monde/img/
+
+# Pipeline 3D (lot #23) : GLB et rendus générés — `node tools/pipeline-3d/build.mjs` les régénère
+tools/pipeline-3d/out/
+public/assets/armes-3d/
+reports/pipeline-3d/captures/
+__pycache__/
