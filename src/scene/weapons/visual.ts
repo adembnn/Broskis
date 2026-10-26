@@ -20,15 +20,20 @@ const TRIAL_GLB: Record<string, string> = {
   '/assets/armes/frying-pan.jpg': '/assets/pipeline-3d/frying-pan-v2-512.glb',
 };
 
-function toonify(root: THREE.Object3D): void {
+// Variantes de diagnostic (window.__panVariant, pose avant le chargement) :
+// 'a' matériau glTF brut, 'b' toon+map sans contour, 'c' toon+map+contour, 'd' MeshBasicMaterial+map.
+function toonify(root: THREE.Object3D, variant = 'c'): void {
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || mesh.name === 'grip' || mesh.userData.isOutline) return;
+    if (variant === 'a') return;
     const src = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
     const tex = (src as THREE.MeshStandardMaterial)?.map ?? null;
     if (tex) tex.colorSpace = THREE.SRGBColorSpace;
-    mesh.material = createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
-    addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
+    mesh.material = variant === 'd'
+      ? new THREE.MeshBasicMaterial({ map: tex })
+      : createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
+    if (variant === 'c') addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
   });
 }
 
@@ -107,6 +112,7 @@ function normalize(obj: THREE.Object3D, weapon: Weapon): THREE.Object3D {
   wrap.add(obj);
   wrap.scale.setScalar(k);
   wrap.userData.grip = g;
+  wrap.userData.glb = !!node; // vrai modèle 3D : pas de billboard (fiche #30, trial pan-v2)
   return wrap;
 }
 
@@ -131,6 +137,8 @@ export class WeaponModel {
   readonly size = new THREE.Vector3(1, 1, 1);
   /** Point de préhension en unités normalisées : le root est placé là (fiche #30). */
   grip: V3 = [0, 0, 0];
+  /** Vrai si le modèle vient d'un glb avec nœud `grip` : orientation réelle, pas de billboard. */
+  glb = false;
   private materials: THREE.Material[] = [];
   private glowColor = new THREE.Color();
   private glowK = 0;
@@ -151,7 +159,7 @@ export class WeaponModel {
         .then((g) => {
           if (this.disposed) return;
           const clone = g.scene.clone(true);
-          toonify(clone);
+          toonify(clone, (window as { __panVariant?: string }).__panVariant ?? 'c');
           this.setModel(normalize(clone, weapon));
           console.info(`[trial pan-v2] chargé en ${(performance.now() - t0).toFixed(0)} ms, grip=${JSON.stringify(this.grip)}`);
         })
@@ -170,6 +178,7 @@ export class WeaponModel {
     obj.updateMatrixWorld(true);
     new THREE.Box3().setFromObject(obj).getSize(this.size);
     this.grip = (obj.userData.grip as V3 | undefined) ?? defaultGrip(this.weapon.category);
+    this.glb = obj.userData.glb === true;
     this.materials = ownMaterials(obj);
     this.root.add(obj);
     this.applyGlow();

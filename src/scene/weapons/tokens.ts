@@ -12,6 +12,14 @@ export const WEAPON_FX = {
     grenade: [0, 0, 0],        // le poing enveloppe le corps (ventre du canard)
     throwable: [0, -0.25, 0],  // tenu par le bas (pied du gnome, manche)
   } as const,
+  // Rotation de tenue pour les vrais modèles 3D (glb avec nœud `grip`, fiche #30 / trial pan-v2), en euler
+  // [x, y, z] rad appliquée après le quaternion monde de la main. Les stickers gardent HOLD_ROT.
+  glbHold: {
+    shield: [-0.7, 0.5, 0], // poêle : intérieur incliné vers l'avant/haut, manche dans le poing (captures euler-*)
+    blaster: [0, 0, 0],
+    grenade: [0, 0, 0],
+    throwable: [0, 0, 0],
+  } as const,
   // Physique réelle → rendu : taille lisible bornée (m), tours/s ≈ tours / √masse, bornés.
   // Taille en jeu (DA « vinyle gonflé » §4) : base + pente × log10(L / ref), bornée ; les petits objets sont exagérés,
   // l'ordre des tailles est gardé (roi 0,68 m, tasse 0,74 m, chaise 1,12 m).

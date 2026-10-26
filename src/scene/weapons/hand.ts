@@ -36,6 +36,8 @@ const _o = new THREE.Vector3();
 const _m = new THREE.Matrix4();
 const _c = new THREE.Color();
 const UP = new THREE.Vector3(0, 1, 0);
+const _qHold = new THREE.Quaternion();
+const _eHold = new THREE.Euler();
 // Orientation de l'objet dans la main (reprise de l'ancien affichage validé du lot LA, fighters/index.ts).
 const HOLD_ROT = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, -Math.PI / 2));
 const HOLD_OFFSET = new THREE.Vector3(0, 0.06, 0.08);
@@ -191,6 +193,16 @@ export function installHands(ctx: Ctx) {
       h.stowed = stowed;
       m.root.visible = ok && !stowed;
       if (!m.root.visible) continue;
+      // Trial pan-v2 : un vrai glb (nœud `grip`) n'est PAS un billboard — il suit la main avec sa rotation
+      // de tenue par catégorie (token glbHold), au lieu de HOLD_ROT pensé pour les stickers.
+      if (m.glb) {
+        const slot = registry.handSlots[p];
+        if (slot?.parent) {
+          slot.getWorldQuaternion(_q);
+          const e = (window as { __glbEuler?: number[] }).__glbEuler ?? WEAPON_FX.glbHold[w?.category ?? 'shield'] ?? [0, 0, 0];
+          _q.multiply(_qHold.setFromEuler(_eHold.set(e[0], e[1], e[2])));
+        }
+      }
       // Visée verrouillée : le canon regarde l'adversaire.
       const me = ctx.state.players[p].pos, them = ctx.state.players[p === 0 ? 1 : 0].pos;
       h.aim.set(them[0] - me[0], 0, them[2] - me[2]);
@@ -244,7 +256,7 @@ export function installHands(ctx: Ctx) {
   ctx.three.onBeforeView((view) => {
     for (const p of [0, 1] as const) {
       const m = held[p].model;
-      if (!m || !m.root.visible) continue;
+      if (!m || !m.root.visible || m.glb) continue; // les vrais glb gardent leur orientation de tenue
       view.camera.getWorldPosition(_cam);
       _cam.y = m.root.position.y;
       m.root.lookAt(_cam);
