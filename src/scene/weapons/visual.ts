@@ -33,13 +33,7 @@ function toonify(root: THREE.Object3D, variant = 'c'): void {
     mesh.material = variant === 'd'
       ? new THREE.MeshBasicMaterial({ map: tex })
       : createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
-    // Le grade ACES + vignette écrase les gris moyens, et la rampe toon met la face ombrée à ~0 :
-    // emissiveMap relève le plancher (albedo × 0.55), l'asset n'est pas retouché. Override : __panEmissive.
-    const m = mesh.material as THREE.MeshToonMaterial;
-    if (m.emissive && tex) {
-      m.emissive.setScalar((window as { __panEmissive?: number }).__panEmissive ?? 0.55);
-      m.emissiveMap = tex;
-    }
+
     if (variant === 'c') addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
   });
 }
