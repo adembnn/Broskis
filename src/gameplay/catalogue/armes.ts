@@ -14,6 +14,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'bouncy',
     palette: ['#FFCC00', '#FF6600'],
     stickerUrl: '/assets/armes/rubber-duck.jpg',
+    model3d: '/assets/armes3d/rubber-duck-512.glb',
     physics: { massKg: 0.05, sizeM: [0.08, 0.07, 0.09], material: 'rubber', shape: 'irregular', bounciness: 0.5, fragile: false, liquid: false },
     lines: {
       intro: 'In this corner the yellow fowl of doom forged to negotiate with deep sea monsters!',
@@ -34,6 +35,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'loud',
     palette: ['#0B0C10', '#1F2833'],
     stickerUrl: '/assets/armes/frying-pan.jpg',
+    model3d: '/assets/armes3d/frying-pan-v2-512.glb',
     physics: { massKg: 1.1, sizeM: [0.06, 0.28, 0.46], material: 'metal', shape: 'flat', bounciness: 0.05, fragile: false, liquid: true },
     lines: {
       intro: 'Weighing in at five pounds, the undisputed champion of ping pong paddles has arrived!',
@@ -134,6 +136,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'sticky',
     palette: ['#CC0000', '#111111'],
     stickerUrl: '/assets/armes/stapler.jpg',
+    model3d: '/assets/armes3d/stapler-v2-512.glb',
     physics: { massKg: 0.35, sizeM: [0.06, 0.04, 0.16], material: 'metal', shape: 'box', bounciness: 0.1, fragile: false, liquid: false },
     lines: {
       intro: 'Behold the metal mouth designed to stitch your torn wrestling trunks right on the stage!',

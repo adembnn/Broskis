@@ -10,6 +10,36 @@ import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
 import { defaultGrip, gripOf, gripOffset, nodeGripNormalized, type V3 } from './grip';
+import { loadGltf } from '../gltf-cache';
+import { rendu } from '../../art/tokens.js';
+import { addOutline, createToonMaterial } from '../../../reference/bagarre-de-taverne/toon-kit.js';
+
+// Modèle 3D optimisé (`Weapon.model3d`, noeud `grip`, fiches #30/#31) : toon + contour d'encre maison, même look
+// que les persos. Le gabarit toonifié est préchargé à l'init ; chaque exemplaire (main, vol, mur) se clone
+// immédiatement depuis le gabarit prêt — jamais de silhouette de secours pour ces armes.
+function toonifyGlb(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || mesh.name === 'grip' || mesh.userData.isOutline) return;
+    const src = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+    const tex = (src as THREE.MeshStandardMaterial)?.map ?? null;
+    if (tex) tex.colorSpace = THREE.SRGBColorSpace;
+    mesh.material = createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
+    addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
+  });
+}
+
+const glbTemplates = new Map<string, Promise<THREE.Group>>();
+const glbReady = new Map<string, THREE.Group>();
+function glbTemplate(glb: string): Promise<THREE.Group> {
+  let p = glbTemplates.get(glb);
+  if (!p) {
+    p = loadGltf(glb).then((g) => { const c = g.scene.clone(true); toonifyGlb(c); glbReady.set(glb, c); return c; });
+    glbTemplates.set(glb, p);
+    p.catch(() => { if (glbTemplates.get(glb) === p) glbTemplates.delete(glb); });
+  }
+  return p;
+}
 
 const templates = new Map<string, Promise<THREE.Group>>();
 
@@ -32,6 +62,7 @@ function template(url: string, weapon: Weapon): Promise<THREE.Group> {
  * mesuré au lot effets, processeur ralenti 4 fois). Le résultat reste en cache pour toute la session.
  */
 export function prepareWeaponModel(weapon: Weapon): Promise<void> {
+  if (weapon.model3d) return glbTemplate(weapon.model3d).then(() => undefined, () => undefined);
   if (!weapon.stickerUrl) return Promise.resolve();
   return template(weapon.stickerUrl, weapon).then(() => undefined, () => undefined);
 }
@@ -124,9 +155,20 @@ export class WeaponModel {
     this.root.name = `arme-${weapon.id}`;
     const fallback = makeFallbackSticker(weapon.category, weapon.palette);
     if (weapon.category === 'shield') fallback.rotation.x = Math.PI / 2; // disque debout, face à +Z comme un sticker
+    if (weapon.model3d) fallback.visible = false; // vrai 3D : pas de silhouette de secours, le glb arrive à sa place
     this.setModel(normalize(fallback, weapon));
+    const glb = weapon.model3d;
     const url = weapon.stickerUrl;
-    if (url) {
+    if (glb) {
+      const ready = glbReady.get(glb);
+      if (ready) {
+        this.setModel(normalize(ready.clone(true), weapon));
+      } else {
+        glbTemplate(glb)
+          .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
+          .catch((e) => console.warn('[weapons] glb', e));
+      }
+    } else if (url) {
       template(url, weapon)
         .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
         .catch((e) => console.warn('[weapons] sticker', e));

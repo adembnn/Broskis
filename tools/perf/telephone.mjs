@@ -40,6 +40,9 @@ const PORT = 4182;
 const URL = opt('url', `http://localhost:${PORT}/`);
 const SECS = +opt('secs', '60');
 const LABEL = opt('label', 'mesure');
+// Arsenal du match mesuré : --weapons id1,id2,id3 ajoute `?weapons=...` à l'URL testée (lu par defaultArsenal
+// dans tuning.ts). Défaut : arsenal par défaut inchangé.
+const WEAPONS = opt('weapons', '').split(',').map((s) => s.trim()).filter(Boolean);
 const DIR = join(ROOT, 'reports', 'perf', 'telephone');
 const CALIBRE = join(ROOT, 'tools', 'perf', 'telephone.calibration.json');
 mkdirSync(DIR, { recursive: true });
@@ -234,7 +237,7 @@ if (CPU > 1) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 }
 const tGoto = Date.now();
-await page.goto(URL, { waitUntil: 'load', timeout: 180000 });
+await page.goto(WEAPONS.length ? `${URL}?weapons=${WEAPONS.join(',')}` : URL, { waitUntil: 'load', timeout: 180000 });
 await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.state, null, { timeout: 180000 });
 await page.evaluate(INSTRUMENT);
 const gpuOK = await page.evaluate(() => window.__mes.gpuOK);
