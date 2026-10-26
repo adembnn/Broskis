@@ -18,8 +18,13 @@ TRI_BUDGET = 60000
 
 # ---------------------------------------------------------------- open scene
 bpy.ops.wm.open_mainfile(filepath=SRC)
-if 'Gym' in bpy.data.scenes:
-    bpy.context.window.scene = bpy.data.scenes['Gym']
+# Ne garder QUE la scène Gym : les autres scènes (Stapler/Scene) fuiraient dans l'export.
+for s in list(bpy.data.scenes):
+    if s.name != 'Gym':
+        for o in list(s.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        bpy.data.scenes.remove(s)
+bpy.context.window.scene = bpy.data.scenes['Gym']
 scene = bpy.context.scene
 
 # ---------------------------------------------------------------- helpers
@@ -191,7 +196,17 @@ print('DRAW CALLS static:', len(merged), 'dyn:', len(out_dyn))
 print('STEP7')
 # ---------------------------------------------------------------- export
 os.makedirs(os.path.dirname(DST), exist_ok=True)
-bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.select_all(action='DESELECT')
+for o in scene.objects:
+    o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=DST, export_format='GLB', export_extras=True,
-                        export_yup=True, export_apply=True)
+                        export_yup=True, export_apply=True, use_selection=True)
 print('EXPORTED', DST, os.path.getsize(DST) // 1024, 'KiB')
+
+rep = os.path.join(HERE, 'out', 'export-report.txt')
+with open(rep, 'w') as f:
+    f.write(f'tris total: {total2}\n')
+    st = sum(tris_of(o) for o in merged); f.write(f'static_world tris: {st}, meshes: {len(merged)}\n')
+    dyn = sum(tris_of(o) for o in out_dyn); f.write(f'phys/break/move tris: {dyn}, objects: {len(out_dyn)}\n')
+    f.write(f'glb: {os.path.getsize(DST)//1024} KiB\n')
+print('REPORT', rep)
