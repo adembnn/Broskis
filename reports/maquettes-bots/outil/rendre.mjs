@@ -42,21 +42,25 @@ await page.evaluate(async () => {
     throw new Error('module three introuvable');
   }
   window.__T = T;
-  // Le bot existant est caché ; on garde son échelle pour caler les modèles chargés.
+  // Tous les combattants du jeu sont cachés SAUF le joueur (fighter-p0) : aucun bot parasite dans les rendus.
   let bot = null;
-  scene.traverse((o) => { if (o.name === 'fighter-p1') bot = o; });
-  if (bot) bot.visible = false;
+  scene.traverse((o) => {
+    if (o.name?.startsWith('fighter-')) {
+      if (!o.name.endsWith('-p0')) o.visible = false;
+      else bot = o;
+    }
+  });
   const baseScale = bot ? bot.scale.x : 1;
 
   const M = {};
   for (const m of ['barbarian', 'mage', 'knight']) {
     const inst = await L.instantiateFighterModel({ model: m }, 1);
-    M[m] = inst.root;
+    M[m] = inst;
   }
   // Une instance par bot (instantiateFighterModel clone le squelette à chaque appel).
   for (const t of ['charger', 'shooter', 'heavy']) {
     const inst = await L.instantiateFighterModel({ model: 'rogue_hooded' }, 1);
-    M[`rogue_${t}`] = inst.root;
+    M[`rogue_${t}`] = inst;
   }
   const arme = (id) => {
     const w = ARMES.find((a) => a.id === id);
@@ -151,9 +155,9 @@ await page.evaluate(async () => {
 });
 
 const POS = {
-  shooter: { a: 11, r: 2.2 },
-  heavy: { a: 6, r: 1.1 },
-  charger: { a: 4.2, r: -2.4 },
+  shooter: { a: 10, r: 5 },
+  heavy: { a: 6.5, r: 1.5 },
+  charger: { a: 3.9, r: -3.9 },
 };
 
 const geo = {};
@@ -186,19 +190,61 @@ for (const VARIANTE of ['A', 'B', 'C']) {
       C: { charger: { m: 'rogue_charger' }, shooter: { m: 'rogue_shooter' }, heavy: { m: 'rogue_heavy' } },
     }[VARIANTE];
 
-    // Teinte forte (la texture multiplie la couleur dans le shader : le modèle est sombre, multiply le rendrait
-    // illisible — on pose la couleur directement, la texture garde son relief).
-    const teinter = (o, hex) => { o.traverse((m) => { if (m.isMesh && m.material?.color) { m.material = m.material.clone(); m.material.color.set(hex); } }); };
+    // Teinte forte sur le costume SEUL (la peau/les yeux restent) : le nom du mesh décide — tout sauf tête/visage.
+    const teinter = (o, hex) => { o.traverse((m) => {
+      if (!m.isMesh || !m.material?.color) return;
+      if (/head|face|eye|hair|skull|hand|foot/i.test(m.name)) return;
+      m.material = m.material.clone(); m.material.color.set(hex);
+    }); };
     const lueur = (o) => { o.traverse((m) => { if (m.isMesh && m.material && 'emissive' in m.material) { m.material = m.material.clone(); m.material.emissive = new T.Color('#F7C325'); m.material.emissiveIntensity = 1.2; } }); };
+
+    const poser = (o, clipNom, t) => {
+      const inst = Object.values(B.M).find((i) => i.root === o);
+      const clip = inst?.animations?.find((cl) => new RegExp(clipNom, 'i').test(cl.name));
+      if (!clip) return;
+      const mx = new T.AnimationMixer(o);
+      mx.clipAction(clip).play();
+      mx.update(t);
+      mx.stopAllAction(); mx.uncacheRoot(o);
+    };
 
     const out = {};
     for (const type of ['charger', 'shooter', 'heavy']) {
       const cf = cfg[type];
-      const o = placer(B.M[cf.m], { ...POS[type], lean: cf.lean ?? 0, k: cf.k ?? 1, kx: cf.kx ?? 1, ky: cf.ky ?? 1, tourne: type === 'heavy' ? 20 : 0 });
+      const o = placer(B.M[cf.m].root, { ...POS[type], lean: cf.lean ?? 0, k: cf.k ?? 1, kx: cf.kx ?? 1, ky: cf.ky ?? 1, tourne: type === 'heavy' ? 20 : 0 });
+      poser(o, type === 'charger' ? 'run' : 'idle', type === 'charger' ? 0.35 : 0.55 + Math.random() * 0.4);
+      if (type === 'shooter') { // bras droit braqué sur le joueur (visée)
+        const bras = o.getObjectByName('upperarmr') ?? o.getObjectByName('upperarm.r') ?? o.getObjectByName('shoulderr');
+        if (bras) bras.rotation.x -= 1.0;
+      }
       if (cf.tinte) teinter(o, cf.tinte);
       const ar = B.attache(o, w[type], { k: VARIANTE === 'C' ? 2 : 1, haut: type === 'charger', devant: type === 'heavy' || (VARIANTE === 'A' && type === 'heavy') });
-      if (VARIANTE === 'C') lueur(ar);
+      out[type + 'Arme'] = ar;
       out[type] = o;
+    }
+
+    // Variante C : l'arme est le signe — ×2.5, face caméra, tenue là où elle se lit, lueur discrète.
+    if (VARIANTE === 'C') {
+      const posesArme = {
+        charger: { pos: [0.25, 2.05, 0.1], cible: 'camera' },      // au-dessus de la tête, prête à lancer
+        shooter: { pos: [0.35, 1.15, 0.4], cible: 'joueur' },      // braquée sur le joueur
+        heavy: { pos: [0, 1.0, 0.45], cible: 'camera' },           // devant le torse comme un bouclier
+      };
+      for (const type of ['charger', 'shooter', 'heavy']) {
+        const ar = out[type + 'Arme'];
+        ar.removeFromParent();
+        const o = out[type];
+        o.add(ar);
+        const { pos, cible } = posesArme[type];
+        ar.position.set(pos[0] / o.scale.x, pos[1] / o.scale.y, pos[2] / o.scale.z);
+        ar.scale.setScalar(2.5 / o.scale.x);
+        o.updateMatrixWorld(true);
+        const wp = ar.getWorldPosition(new T.Vector3());
+        const dst = cible === 'joueur' ? new T.Vector3(p1[0], 1.1, p1[2]) : new T.Vector3(cam.x, cam.y, cam.z);
+        ar.lookAt(dst);
+        // lueur lisible, pas cramée
+        ar.traverse((m) => { if (m.isMesh && m.material && 'emissive' in m.material) { m.material = m.material.clone(); m.material.emissive = new T.Color('#F7C325'); m.material.emissiveIntensity = 0.35; } });
+      }
     }
 
     // Télécopies : chevrons du Charger vers le joueur + ligne de visée du Shooter + anneau du Heavy.
@@ -220,9 +266,9 @@ for (const VARIANTE of ['A', 'B', 'C']) {
 
     if (VARIANTE === 'B') {
       for (const type of ['charger', 'shooter', 'heavy']) {
-        const sp = B.spriteCanvas(B.stickerCv(type), 0.85);
+        const sp = B.spriteCanvas(B.stickerCv(type), 0.9);
         const tete = posMonde(out[type]);
-        sp.position.set(tete.x, tete.y + 2.1 * out[type].scale.y, tete.z);
+        sp.position.set(tete.x, tete.y + 2.3, tete.z);
         scene.add(sp); window.__bots.push(sp);
       }
     }
