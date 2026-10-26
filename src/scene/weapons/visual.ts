@@ -10,6 +10,27 @@ import type { Weapon } from '../../core/types';
 import { makeFallbackSticker, makeSticker } from '../sticker';
 import { lookOf } from './physics';
 import { defaultGrip, gripOf, gripOffset, nodeGripNormalized, type V3 } from './grip';
+import { loadGltf } from '../gltf-cache';
+import { rendu } from '../../art/tokens.js';
+import { addOutline, createToonMaterial } from '../../../reference/bagarre-de-taverne/toon-kit.js';
+
+// TRIAL pan-v2 (temporaire, cette branche uniquement) : la poêle charge le vrai glb optimisé
+// (avec son nœud `grip`, fiche #30) au lieu du sticker. Look maison : toon + contour d'encre.
+const TRIAL_GLB: Record<string, string> = {
+  '/assets/armes/frying-pan.jpg': '/assets/pipeline-3d/frying-pan-v2-512.glb',
+};
+
+function toonify(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || mesh.name === 'grip' || mesh.userData.isOutline) return;
+    const src = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+    const tex = (src as THREE.MeshStandardMaterial)?.map ?? null;
+    if (tex) tex.colorSpace = THREE.SRGBColorSpace;
+    mesh.material = createToonMaterial('#ffffff', { map: tex, steps: rendu.paliers.heros });
+    addOutline(mesh, rendu.contour.epaisseur.prop, rendu.contour.encre);
+  });
+}
 
 const templates = new Map<string, Promise<THREE.Group>>();
 
@@ -123,7 +144,19 @@ export class WeaponModel {
     if (weapon.category === 'shield') fallback.rotation.x = Math.PI / 2; // disque debout, face à +Z comme un sticker
     this.setModel(normalize(fallback, weapon));
     const url = weapon.stickerUrl;
-    if (url) {
+    const trialGlb = url ? TRIAL_GLB[url] : undefined;
+    if (trialGlb) {
+      const t0 = performance.now();
+      loadGltf(trialGlb)
+        .then((g) => {
+          if (this.disposed) return;
+          const clone = g.scene.clone(true);
+          toonify(clone);
+          this.setModel(normalize(clone, weapon));
+          console.info(`[trial pan-v2] chargé en ${(performance.now() - t0).toFixed(0)} ms, grip=${JSON.stringify(this.grip)}`);
+        })
+        .catch((e) => console.warn('[weapons] trial glb', e));
+    } else if (url) {
       template(url, weapon)
         .then((t) => { if (!this.disposed) this.setModel(normalize(t.clone(true), weapon)); })
         .catch((e) => console.warn('[weapons] sticker', e));
