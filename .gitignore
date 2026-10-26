@@ -64,3 +64,4 @@ reports/arenes-v1/captures/
 tools/maps-blender/out/
 tools/maps-blender/packs/
 tools/maps-blender/out/
+__pycache__/
