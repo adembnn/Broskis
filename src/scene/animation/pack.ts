@@ -10,7 +10,7 @@ import { loadGltf } from '../gltf-cache';
 
 const DIR = '/assets/packs/animations/Rig_Medium_';
 
-type PackFile = 'General' | 'CombatRanged' | 'CombatMelee' | 'MovementBasic' | 'MovementAdvanced' | 'Simulation';
+type PackFile = 'General' | 'CombatRanged' | 'CombatMelee' | 'MovementBasic' | 'MovementAdvanced' | 'Simulation' | 'Tools';
 
 /** Nom interne → [fichier, clip du pack]. */
 export const PACK_CLIPS: Record<string, [PackFile, string]> = {
@@ -26,6 +26,16 @@ export const PACK_CLIPS: Record<string, [PackFile, string]> = {
   guardHold: ['CombatMelee', 'Melee_Blocking'],
   guardHit: ['CombatMelee', 'Melee_Block_Hit'],
   guardCounter: ['CombatMelee', 'Melee_Block_Attack'],
+  // Candidats pour lever le poing gauche devant le buste en garde (fiche #31) :
+  blockHit2: ['CombatMelee', 'Melee_Block_Hit'],
+  melee2hIdle: ['CombatMelee', 'Melee_2H_Idle'],
+  holdA: ['Tools', 'Holding_A'],
+  holdB: ['Tools', 'Holding_B'],
+  holdC: ['Tools', 'Holding_C'],
+  magicRaise: ['CombatRanged', 'Ranged_Magic_Raise'],
+  bowAim: ['CombatRanged', 'Ranged_Bow_Aiming_Idle'],
+  useItem: ['General', 'Use_Item'],
+  interact: ['General', 'Interact'],
   // KO (fin de match) et réapparition ; les coups reçus (Hit_A, Hit_B) sont déjà dans chaque perso
   deathB: ['General', 'Death_B'],
   spawnAir: ['General', 'Spawn_Air'],

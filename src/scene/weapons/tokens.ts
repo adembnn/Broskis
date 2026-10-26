@@ -12,13 +12,42 @@ export const WEAPON_FX = {
     grenade: [0, 0, 0],        // le poing enveloppe le corps (ventre du canard)
     throwable: [0, -0.25, 0],  // tenu par le bas (pied du gnome, manche)
   } as const,
-  // Rotation de tenue pour les vrais modèles 3D (fiche #30 : un modèle avec nœud `grip` n'est PAS billboardé,
-  // il suit la main). Euler [x, y, z] rad appliqué au quaternion monde de la main ; les stickers gardent HOLD_ROT.
-  glbHold: {
-    shield: [-0.7, 0.5, 0],   // poêle : intérieur incliné vers l'avant/haut, manche dans le poing
-    blaster: [0, 0, 0],
-    grenade: [0, 0, 0],
-    throwable: [0, 0, 0],
+  // Pose locale dans l'espace du handslot (fiche #31) : convention KayKit — main droite : manche au
+  // poing, long axe vers +Y ; main gauche : bouclier à +Z du poing, face vers +Z. `pos` en unités
+  // d'espace slot, `rot` Euler [x, y, z] rad. Le point `grip` du modèle se pose sur l'origine du slot.
+  slotPose: {
+    shield: { pos: [0, 0, 0], rot: [0, 0, 0] },       // poêle : comme Round_Shield, face intérieure vers +Z
+    blaster: { pos: [0, 0, 0], rot: [0, 0, 0] },      // (remplacée par la règle `aim` ci-dessous)
+    grenade: { pos: [0, 0, 0], rot: [0, -1.57, 1.57] }, // canard : debout sur le poing (ventre en bas), bec vers l'avant
+    throwable: { pos: [0, 0, 0], rot: [0, 0, 0] },
+  } as const,
+  // Règles d'orientation déterministes en repère monde (le grip reste dans la main) :
+  // 'aim' : +X modèle (canon) = visée horizontale vers la cible, +Y = haut monde ; 'aimFace' : +Z modèle
+  // (normale de la face, intérieur du bol) = visée, +Y = haut monde — le bouclier se dresse devant le buste.
+  orient: {
+    blaster: 'aim',
+    shieldGuard: 'aimFace',
+  } as const,
+  // Position du grip dans le repère du slot pendant la garde (m) : le poing est devant le buste avec le clip
+  // `bowAim` ; un léger décalage centre le bol sur le buste — la poignée reste dans le poing.
+  slotPoseGuard: {
+    shield: { pos: [0, 0, 0], rot: [0, 0, 0] },
+    blaster: { pos: [0, 0, 0], rot: [0, 0, 0] },
+    grenade: { pos: [0, 0, 0], rot: [0, 0, 0] },
+    throwable: { pos: [0, 0, 0], rot: [0, 0, 0] },
+  } as const,
+  // Fiche #31 : main de préhension par catégorie — le bouclier vit dans la main GAUCHE (clips
+  // Melee_Block* lèvent le bras gauche, donc la garde soulève la poêle toute seule).
+  hand: { shield: 'l', blaster: 'r', grenade: 'r', throwable: 'r' } as const,
+  // Fiche #31 : catégories « tenues » — l'objet reste en main pendant l'action (pas d'objet détaché à l'écran).
+  // shield : le mur-bouclier visuel n'est plus créé (collider/timings/dégâts inchangés, combat.ts).
+  tenu: { shield: true, blaster: true, grenade: false, throwable: false } as const,
+  // Clips d'action par catégorie (haut du corps). fire : nom de clip du pack (pack.ts).
+  clips: {
+    shield: { fire: 'guardCounter', guard: 'bowAim' },   // garde : poing gauche levé devant le buste (Ranged_Bow_Aiming_Idle)
+    blaster: { fire: 'shoot1h', guard: 'guardHold' },
+    grenade: { fire: 'throwP', guard: 'guardHold' },
+    throwable: { fire: 'throwP', guard: 'guardHold' },
   } as const,
   // Physique réelle → rendu : taille lisible bornée (m), tours/s ≈ tours / √masse, bornés.
   // Taille en jeu (DA « vinyle gonflé » §4) : base + pente × log10(L / ref), bornée ; les petits objets sont exagérés,
