@@ -124,6 +124,51 @@ try {
   if (charge <= 0) erreurs.push('le vrai appui FIRE n\'a pas chargé');
   if (shots < 1) erreurs.push('le vrai lâcher FIRE n\'a pas tiré');
 
+  // ---- Tap-to-lock réel (CDP) + comportement STICKY vs OVERRIDABLE ----------
+  async function cdpTap(x, y) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 9 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  for (const mode of ['OVERRIDABLE', 'STICKY']) {
+    await proto(`window.proto.setVariant('A')`);
+    await proto(`window.proto.state.tapMode = '${mode}'`);
+    await page.waitForTimeout(300);
+    // Choisir un bot vivant non-cible dont le point écran est hors des boutons.
+    const pick = await page.evaluate(() => {
+      const s = window.proto.state;
+      for (const b of s.bots) {
+        if (b.name === s.target?.name || !b.alive) continue;
+        const p = window.proto.botScreen(b.name);
+        if (p && p[0] > 40 && p[0] < 830 && p[1] > 60 && p[1] < 330) return { name: b.name, p };
+      }
+      return null;
+    });
+    if (pick) {
+      await cdpTap(Math.round(pick.p[0]), Math.round(pick.p[1]));
+      await page.waitForTimeout(300);
+      const locked = await proto('window.proto.state.target?.name');
+      console.log(`  TAP ${mode}: touché ${pick.name} → verrouillé ${locked}`);
+      if (locked !== pick.name) erreurs.push(`tap ${mode} : visé ${pick.name}, verrouillé ${locked}`);
+    } else console.log(`  TAP ${mode}: aucun bot à l'écran dans une zone tappable (scénario sauté)`);
+
+    // STICKY : courir vers un AUTRE bot ne doit PAS basculer ; OVERRIDABLE : ça bascule.
+    const s0 = await getState();
+    const other = s0.bots.find((b) => b.alive && b.name !== s0.target);
+    for (let i = 0; i < 8 && other; i++) {
+      const s = await getState();
+      const g = s.bots.find((b) => b.name === other.name);
+      if (!g?.alive) break;
+      await stickWorld(g.x - s.player[0], g.z - s.player[2]);
+      await page.waitForTimeout(190);
+    }
+    await proto('window.proto.stick(0, 0)');
+    await page.waitForTimeout(300);
+    const s1 = await getState();
+    const expected = mode === 'STICKY' ? s0.target : other?.name;
+    console.log(`  ${mode}: course vers ${other?.name} → verrouillé ${s1.target} (attendu ${expected})`);
+    if (s1.target !== expected) erreurs.push(`${mode} : attendu ${expected}, obtenu ${s1.target}`);
+  }
+
   // ---- Variantes : scénarios dirigés (strafe / run-toward) puis jeu scripté --
   for (const v of ['A', 'B']) {
     await proto(`window.proto.setVariant('${v}')`);
