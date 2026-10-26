@@ -18,13 +18,13 @@ p.on('pageerror', (e) => erreurs.push(String(e)));
 
 await p.goto(URL);
 await p.waitForFunction(() => window.gameHooks?.startMatch);
+// Vue d'ensemble AVANT le combat : la caméra du titre/compte à rebours donne le plan large
 await p.evaluate(() => window.gameHooks.startMatch({ map: 'gym', vsAI: true, seed: 7 }));
+await p.waitForFunction(() => window.gameState?.phase === 'countdown' || window.gameState?.phase === 'fight', { timeout: 15000 });
+await p.waitForTimeout(600);
+await p.screenshot({ path: join(DIR, 'captures', 'gym-1-vue.png') });
 await p.waitForFunction(() => window.gameState?.phase === 'fight', { timeout: 15000 });
 log('combat lancé (phase fight)');
-
-// Vue d'ensemble : orbite haute via la caméra de debug ? On capture juste après le lancement en
-// déplaçant la caméra Three si exposée ; sinon on prend le framing du countdown.
-await p.screenshot({ path: join(DIR, 'captures', 'gym-1-vue.png') });
 
 // --- Test 1 : panneau cassable -> tir dessus -> tombe et reste ---
 const bb0 = await p.evaluate(() => window.__gymProp('backboard'));
@@ -80,14 +80,14 @@ await p.screenshot({ path: join(DIR, 'captures', 'gym-7-porte.png') });
 
 // --- Test 5 : K.O. par chute dans le vide sanitaire ---
 const stocks0 = await p.evaluate(() => window.gameState.players[1].stocks);
-// P2 est sur le ring : on le pousse juste au-dessus du vide sanitaire nord puis 'drop' (chemin réel
-// d'une éjection Smash : survol du vide -> chute jusqu'à voidY -> perte de stock)
-await p.evaluate(async () => {
-  window.__mapFx({ kind: 'push', player: 1, vel: [0, 4, -6] });
-  await new Promise((r) => setTimeout(r, 900));
-  window.__mapFx({ kind: 'drop', player: 1 });
-});
-await p.waitForTimeout(8000);
+// P2 est poussé au-dessus du vide sanitaire nord ; dès qu'il survole le trou on applique 'drop'
+// (chemin réel d'une éjection : survol du vide -> chute jusqu'à voidY -> perte de stock)
+await p.evaluate(() => window.__mapFx({ kind: 'push', player: 1, vel: [0, 0, -4.5] })); // glissade hors du tablier dans le trou
+await p.waitForTimeout(1200);
+await p.evaluate(() => window.__mapFx({ kind: 'drop', player: 1 }));
+await p.waitForTimeout(6000);
+await p.waitForFunction(() => window.gameState.players[1].pos[1] < -4 || window.gameState.players[1].stocks < 2, null, { timeout: 15000 }).catch(() => null);
+await p.waitForTimeout(3000);
 const ko = await p.evaluate(() => ({ stocks: window.gameState.players[1].stocks, y: window.gameState.players[1].pos[1], pct: window.gameState.players[1].pct }));
 log(`K.O. pit: stocks ${stocks0} -> ${ko.stocks}, y=${ko.y.toFixed(1)}`);
 

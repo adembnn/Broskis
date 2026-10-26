@@ -1124,8 +1124,8 @@ function handleWarn(ctx: Ctx, map: LoadedMap, kind: string) {
     map.bridge.state = 'warn';
     map.bridge.t0 = ctx.loop.realTime;
     (map.bridge.lamp as THREE.PointLight).intensity = 4;
-    // Seule la bande du vide sanitaire entre les gradins et le tablier clignote (jamais le matelas).
-    setHazard(map, hazardRect(0, -4.55, br.width, 1.9, 0.06));
+    // Seule la bande du vide sanitaire clignote, à l'intérieur du trou (sous le niveau du parquet).
+    setHazard(map, hazardRect(0, -4.55, br.width, 1.9, -0.35));
   } else if (kind === 'suddendeath-drop') {
     spawnDropShadow(ctx, map);
   }

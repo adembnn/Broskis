@@ -84,12 +84,12 @@ function ringProps(): PropSpec[] {
       collider: { type: 'cylinder', radius: TUNING.postR, halfHeight: TUNING.postH, offset: [0, TUNING.postH, 0] },
     });
   });
-  // Panier cassable suspendu au-dessus du bord -x du ring (debris -> couverture dans le ring)
+  // Panier cassable suspendu à la charpente au-dessus du bord -x du ring (debris -> couverture)
   out.push({
-    id: 'backboard', kind: 'knockable', pos: [-RING + 0.9, 3.6, 0], yaw: Math.PI / 2,
+    id: 'backboard', kind: 'knockable', pos: [-RING + 0.9, 4.3, 0],
     build: { kind: 'procedural', shape: 'hoop' },
-    collider: { type: 'box', hx: 0.9, hy: 0.55, hz: 0.3, offset: [0, -0.1, 0] },
-    triggerRadius: 1.7, impulse: 1.2,
+    collider: { type: 'box', hx: 0.9, hy: 0.55, hz: 0.3, offset: [0, 0, 0] },
+    triggerRadius: 1.7, impulse: 0.3, // chute quasi verticale : le débris reste dans le ring
   });
   return out;
 }
@@ -108,8 +108,9 @@ function ringDressing(): GroundPiece[] {
       });
     }
   });
-  // Bras qui tient le panier cassable (visuel)
-  g.push({ id: 'bb_arm', pos: [-RING + 0.35, 4.2, 0], build: slab([0.12, 1.1, 0.12], TK.matiere), collider: null });
+  // Charpente au-dessus du ring d'où pend le panier cassable (poutre + tige, hors de portée des coups)
+  g.push({ id: 'bb_truss', pos: [0, 5.6, 0], build: slab([RING * 2 + 2, 0.25, 0.25], TK.matiere), collider: null });
+  g.push({ id: 'bb_stem', pos: [-RING + 0.9, 5.0, 0], build: slab([0.08, 0.9, 0.08], TK.matiere), collider: null });
   return g;
 }
 
@@ -158,15 +159,11 @@ function fans(): BackdropSpec[] {
   for (const r of rows) for (let i = 0; i < 4; i++) {
     if (rnd() < 0.35) continue;
     const x = -7 + rnd() * 14, z = TUNING.bleacherZ - 0.8 - r * 0.8, y = 0.45 * r + 0.45 + 0.09;
-    (rnd() < 0.4 ? fansB : fansA).push({ pos: [x, y, z] as Vec3, yaw: (rnd() - 0.5) * 0.3 });
+    (rnd() < 0.4 ? fansB : fansA).push({ pos: [x, y, z] as Vec3, yaw: (rnd() - 0.5) * 0.3, scale: 1.35 });
   }
   return [
     { build: { kind: 'procedural', shape: 'fan' }, items: fansA },
     { build: { kind: 'procedural', shape: 'fanUp' }, items: fansB },
-    // 3 vrais spectateurs (persos KayKit, statiques, gradés)
-    { build: { kind: 'model', url: '/assets/characters/skeleton_warrior.glb' }, items: [{ pos: [-5.5, 1.35, TUNING.bleacherZ - 2.4] as Vec3, scale: 0.55 }] },
-    { build: { kind: 'model', url: '/assets/characters/skeleton_mage.glb' }, items: [{ pos: [4.2, 0.9, TUNING.bleacherZ - 1.6] as Vec3, scale: 0.55 }] },
-    { build: { kind: 'model', url: '/assets/characters/rogue_hooded.glb' }, items: [{ pos: [1.5, 1.8, TUNING.bleacherZ - 3.2] as Vec3, scale: 0.55 }] },
   ];
 }
 
