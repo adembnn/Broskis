@@ -16,9 +16,10 @@ import { animMetricsImpl } from '../animation/metrics';
 import { loadPack, packData } from '../animation/pack';
 import { LOCAL_TOKENS } from '../localTokens';
 import { angleDelta, angleLerp, easeInOutCubic, expFollow } from '../mathUtils';
-import { setFighterObject, setHandSlot } from '../registry';
+import { setFighterObject, setHandSlot, setHandSlotL } from '../registry';
 import { applyFighterLook } from '../fighter-custom';
 import { installOwnHeadFade } from './ownHead';
+import { WEAPON_FX } from '../weapons/tokens';
 import { applyVinylRank, buildFighterRig, defaultFighter, disposeFighterRig, type FighterRig } from './rig';
 
 export interface FighterSystem {
@@ -52,8 +53,8 @@ function opponentOf(player: PlayerId): PlayerId {
   return player === 0 ? 1 : 0;
 }
 
-/** Clip d'attaque (haut du corps) par catégorie. */
-const ATTACK_CLIP = { grenade: 'throwP', throwable: 'throwP', shield: 'slam', blaster: 'aim1h' } as const;
+/** Clip d'attaque (haut du corps) par catégorie : table dans WEAPON_FX.clips (fiche #31). */
+const ATTACK_CLIP = WEAPON_FX.clips;
 
 /** Durée (s) de la remontée au bord et du salto du double saut. */
 const CLIMB_S = 0.34;
@@ -148,6 +149,7 @@ export function installFighters(ctx: Ctx): FighterSystem {
     ctx.three.scene.add(rig.container);
     setFighterObject(player, rig.container);
     setHandSlot(player, rig.handSlotR);
+    setHandSlotL(player, rig.handSlotL);
   }
 
   async function respawnAll(): Promise<void> {
@@ -253,7 +255,7 @@ export function installFighters(ctx: Ctx): FighterSystem {
       a.playUpper(a.pick('aim1h', 'cast'), { loop: true, fade: 0.12 });
       return;
     }
-    const clip = ATTACK_CLIP[weapon.category];
+    const clip = ATTACK_CLIP[weapon.category].fire;
     const keys = a.keys(clip);
     if (keys && a.has(clip)) a.playUpper(clip, { holdAt: keys.windup, fade: 0.16 });
   }
@@ -262,7 +264,8 @@ export function installFighters(ctx: Ctx): FighterSystem {
     const a = rig.animator;
     rig.body.upper = 'guard';
     // Garde levée tout de suite : fondu de 40 ms vers la pose tenue (< 50 ms exigés).
-    a.playUpper(a.pick('guardHold', 'block'), { loop: true, fade: ANIM.fondu.garde });
+    const cat = rig.body.cat ?? 'shield';
+    a.playUpper(a.pick(ATTACK_CLIP[cat].guard, 'guardHold', 'block'), { loop: true, fade: ANIM.fondu.garde });
   }
 
   ctx.bus.on('fire', ({ player, weapon }) => {
@@ -271,13 +274,13 @@ export function installFighters(ctx: Ctx): FighterSystem {
     const a = rig.animator;
     rig.body.upper = 'attack';
     rig.body.cat = weapon.category;
+    const clip = ATTACK_CLIP[weapon.category].fire;
     if (weapon.category === 'blaster') {
-      // Bras tendu vers l'adversaire pendant toute la rafale ; le recul arrive à chaque projectile.
-      if (a.upperName !== 'aim1h') a.playUpper(a.pick('aim1h', 'cast'), { loop: true, fade: ANIM.fondu.action });
+      // Bras braqué vers l'adversaire pendant toute la rafale ; le recul arrive à chaque projectile.
+      if (a.upperName !== clip) a.playUpper(a.pick(clip, 'cast'), { loop: true, fade: ANIM.fondu.action });
       rig.body.burstUntil = performance.now() + 450 + ANIM.tir.tenueApres * 1000;
       return;
     }
-    const clip = ATTACK_CLIP[weapon.category];
     const keys = a.keys(clip);
     const done = () => endAttack(rig);
     if (!keys || !a.has(clip)) {

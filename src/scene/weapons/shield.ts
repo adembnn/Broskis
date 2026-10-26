@@ -36,6 +36,9 @@ export function installShields(ctx: Ctx, blast: BlastFx) {
   const walls: Wall[] = [];
 
   function place(player: PlayerId, weapon: Weapon, pos: Vec3): void {
+    // Fiche #31 : une catégorie « tenue » garde son objet en main — pas de mur géant détaché.
+    // Le collider/timings/dégâts restent dans combat.ts (placeShield).
+    if (WEAPON_FX.tenu[weapon.category]) return;
     const width = lerp(SHIELD_WIDTH_MIN, SHIELD_WIDTH_MAX, weapon.stats.b);
     const height = lerp(SHIELD_HEIGHT_MIN, SHIELD_HEIGHT_MAX, weapon.stats.a);
     const me = ctx.state.players[player].pos;
