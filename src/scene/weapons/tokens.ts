@@ -21,6 +21,18 @@ export const WEAPON_FX = {
     grenade: { pos: [0, 0, 0], rot: [0, -1.57, 1.57] }, // canard : debout sur le poing (ventre en bas), bec vers l'avant
     throwable: { pos: [0, 0, 0], rot: [0, 0, 0] },
   } as const,
+  // Surcouche par modèle (`Weapon.model3d`) quand la pose de catégorie ne convient pas : priorité à `slotPose`,
+  // puis la rotation `rotFix` s'applique APRÈS les règles `orient` (aim/aimFace) pour retourner un modèle.
+  poseByModel: {
+    // smartphone : debout dans le poing, écran vers l'avant (la pose grenade du canard le couchait à plat).
+    '/assets/armes3d/smartphone-512.glb': { pos: [0, 0, 0], rot: [0, -1.57, 0] },
+  } as Record<string, { pos: readonly [number, number, number]; rot: readonly [number, number, number] }>,
+  rotFix: {
+    // clé = chemin `model3d` → Euler [x,y,z] rad appliqué après la base `aim`/`aimFace`.
+  } as Record<string, readonly [number, number, number]>,
+  // Taille d'affichage forcée (m) quand la taille physique avale le combattant : clé = chemin `model3d`.
+  sizeByModel: {
+  } as Record<string, number>,
   // Règles d'orientation déterministes en repère monde (le grip reste dans la main) :
   // 'aim' : +X modèle (canon) = visée horizontale vers la cible, +Y = haut monde ; 'aimFace' : +Z modèle
   // (normale de la face, intérieur du bol) = visée, +Y = haut monde — le bouclier se dresse devant le buste.

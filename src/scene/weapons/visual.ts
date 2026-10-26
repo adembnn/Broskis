@@ -77,6 +77,28 @@ function template(url: string, weapon: Weapon): Promise<THREE.Group> {
  * calcul sur mobile). Sans ça, le 1er objet tombé d'une caisse faisait ce calcul en plein combat (gel de 770 ms
  * mesuré au lot effets, processeur ralenti 4 fois). Le résultat reste en cache pour toute la session.
  */
+/** Tous les gabarits glb en chargement (pour le préchauffe des shaders au début du combat). */
+const glbPending = () => [...glbTemplates.values()];
+
+/**
+ * Préchauffe les programmes toon/contour des vrais modèles 3D pendant le rideau (fiches #23/#34, LPERF3) :
+ * compileAsync saute les objets invisibles et le 1er clone affiché en combat compilait son programme en pleine
+ * mesure (le compteur `shaders liés après 2 s` le relevait). On clone chaque gabarit prêt en scène, visible,
+ * le temps de la compile, puis on le retire. Retourne la fonction qui retire les clones.
+ */
+export async function warmWeaponModels(scene: THREE.Object3D, timeoutMs = 3000): Promise<() => void> {
+  const bornes = Promise.race([Promise.allSettled(glbPending()), new Promise((r) => setTimeout(r, timeoutMs))]);
+  await bornes;
+  const clones: THREE.Object3D[] = [];
+  for (const tpl of glbReady.values()) {
+    const c = cloneGlb(tpl);
+    c.position.set(0, -500, 0); // hors champ, jamais à l'écran
+    scene.add(c);
+    clones.push(c);
+  }
+  return () => { for (const c of clones) c.removeFromParent(); };
+}
+
 export function prepareWeaponModel(weapon: Weapon): Promise<void> {
   if (weapon.model3d) return glbTemplate(weapon.model3d).then(() => undefined, () => undefined);
   if (!weapon.stickerUrl) return Promise.resolve();

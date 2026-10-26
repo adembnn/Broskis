@@ -10,6 +10,7 @@ import { whenMapLoaded } from '../scene/maps/engine';
 import { warmOcclusionFades } from '../scene/camera/occlusion';
 import { PHASES_DE_JEU } from './quality';
 import { compileScene } from './preload';
+import { warmWeaponModels } from '../scene/weapons/visual';
 
 /**
  * Texture 1×1 à poser dès la création sur les matériaux qui recevront une image plus tard (décalques, mots,
@@ -52,7 +53,9 @@ export function installShaderWarmup(ctx: Ctx): void {
       // brut) où figer l'image perturbait la mesure automatique de qualité (quality.ts). Seule la 1re passe
       // attend : la 2e sert à rattraper ce qui s'est chargé depuis (armes, stickers), pas la map.
       if (premierePasse) await Promise.race([whenMapLoaded(), sleep(MAX_MAP_WAIT_MS)]);
+      const retirer = await warmWeaponModels(ctx.three.scene, premierePasse ? 3000 : 800);
       await compileScene(ctx, 4000);
+      retirer();
       // Variantes transparentes des fondus d'occlusion (le 1er fondu compilait son clone en plein combat, #28).
       if (premierePasse) await warmOcclusionFades(ctx.three.scene);
     })().finally(() => { window.__shaderWarmPending = (window.__shaderWarmPending ?? 1) - 1; });

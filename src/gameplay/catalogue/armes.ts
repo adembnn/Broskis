@@ -56,6 +56,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'split',
     palette: ['#C48A45', '#F5E5C0'],
     stickerUrl: '/assets/armes/baguette.jpg',
+    model3d: '/assets/armes3d/baguette-512.glb',
     physics: { massKg: 0.25, sizeM: [0.06, 0.07, 0.65], material: 'food', shape: 'long', bounciness: 0.05, fragile: false, liquid: false },
     lines: {
       intro: 'In this corner holding what appears to be a carb-loaded shotgun from a Parisian bakery!',
@@ -76,6 +77,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'explosive',
     palette: ['#000000', '#100000'],
     stickerUrl: '/assets/armes/smartphone.jpg',
+    model3d: '/assets/armes3d/smartphone-512.glb',
     physics: { massKg: 0.2, sizeM: [0.15, 0.075, 0.03], material: 'glass', shape: 'flat', bounciness: 0.1, fragile: true, liquid: false },
     lines: {
       intro: 'In this corner, a tiny glowing rectangle people stare at instead of fighting!',
@@ -96,6 +98,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'slippery',
     palette: ['#FFE135', '#4B2E0B'],
     stickerUrl: '/assets/armes/banana.jpg',
+    model3d: '/assets/armes3d/banana-512.glb',
     physics: { massKg: 0.15, sizeM: [0.04, 0.04, 0.2], material: 'food', shape: 'long', bounciness: 0.1, fragile: false, liquid: false },
     lines: {
       intro: 'He is throwing his yellow telephone! Who is he trying to call, the ambulance?',
@@ -116,6 +119,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'slippery',
     palette: ['#111111', '#D3D3D3'],
     stickerUrl: '/assets/armes/office-chair.jpg',
+    model3d: '/assets/armes3d/office-chair-512.glb',
     physics: { massKg: 13, sizeM: [1.1, 0.65, 0.65], material: 'plastic', shape: 'irregular', bounciness: 0.05, fragile: false, liquid: false },
     lines: {
       intro: 'Weighing in at thirty pounds, it is the undisputed champion of indoor racing chariots!',
@@ -157,6 +161,7 @@ export const ARMES: readonly Weapon[] = [
     trait: 'heavy',
     palette: ['#FF0000', '#0000FF'],
     stickerUrl: '/assets/armes/garden-gnome.jpg',
+    model3d: '/assets/armes3d/gnome-512.glb',
     physics: { massKg: 1.5, sizeM: [0.3, 0.14, 0.12], material: 'ceramic', shape: 'irregular', bounciness: 0, fragile: true, liquid: false },
     lines: {
       intro: 'In the red corner, a tiny bearded Santa who forgot his reindeer and chose violence!',

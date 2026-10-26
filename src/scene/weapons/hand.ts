@@ -119,7 +119,7 @@ export function installHands(ctx: Ctx) {
     h.weaponId = w?.id ?? '';
     if (!w) return;
     h.model = takeWeaponModel(w);
-    h.size = lookOf(w).size;
+    h.size = (w.model3d && WEAPON_FX.sizeByModel[w.model3d]) || lookOf(w).size;
     root.add(h.model.root);
     h.pop = 0;
     h.model.spring.kick(WEAPON_FX.spring.pop);
@@ -238,8 +238,11 @@ export function installHands(ctx: Ctx) {
             _p.add(_o);
             _m.makeBasis(_o.crossVectors(UP, h.aim).normalize(), UP, h.aim);
             _q.setFromRotationMatrix(_m);
-          } else {
-            const pose = WEAPON_FX.slotPose[cat];
+          }
+          const fix = WEAPON_FX.rotFix[m.weapon.model3d ?? ''];
+          if ((rule === 'aim' || rule === 'aimFace') && fix) _q.multiply(_qHold.setFromEuler(_eHold.set(fix[0], fix[1], fix[2])));
+          if (rule !== 'aim' && rule !== 'aimFace') {
+            const pose = WEAPON_FX.poseByModel[m.weapon.model3d ?? ''] ?? WEAPON_FX.slotPose[cat];
             _o.set(pose.pos[0], pose.pos[1], pose.pos[2]).multiply(_s).applyQuaternion(_q);
             _p.add(_o);
             _q.multiply(_qHold.setFromEuler(_eHold.set(pose.rot[0], pose.rot[1], pose.rot[2])));
