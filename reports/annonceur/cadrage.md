@@ -103,3 +103,9 @@ Décor : on choisit la voix, ce qu'on voit à l'écran, et on autorise la dépen
 7. **Voix hors-champ de Gary** (10 répliques, le gars des lumières, 2ᵉ voix générée) : a) non, Nigel seul **(reco)** · b) oui, en bonus après le reste. *Défaut : a.*
 
 Après ta réponse : décision dans la fiche #20 (en anglais), ligne dans « Décisions post-hackathon » de `CLAUDE.md`, ligne dans la carte #1.
+
+## Réponses d'Adem (27 oct., partielles)
+- Q3 : les crédits Gradium couvrent l'usage commercial (confirmé par Adem).
+- Q5 : **les 133 répliques d'un coup** (boss provisoires compris, réécrits si #16 change les boss).
+- Q6 : **les 192 anciens grognements sont supprimés** (« on va tout refaire ») : fichiers et entrées du manifeste retirés ; `barks.ts` reste intact et joue le silence quand il ne trouve pas de réplique. Le cri de taunt des bots (`taunt-bubble.ts`) est donc muet jusqu'à la fiche voix du héros et des bots.
+- Q4 et Q7 : mal compris, reformulés ; Q1 et Q2 : en attente. Aucune génération avant le choix de la voix et le feu vert sur l'audition.
