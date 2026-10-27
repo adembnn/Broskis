@@ -1,128 +1,128 @@
 {
  "idle": {
   "pinch": 0.0,
-  "stretch": 0.630659767141009,
+  "stretch": 0.46086675291073737,
   "inter": 0,
   "frame": 19,
-  "score": 78.0
+  "score": 57.0
  },
  "run": {
   "pinch": 1.9404915912031047,
-  "stretch": 1.4553686934023284,
+  "stretch": 1.1966364812419146,
   "inter": 0,
-  "frame": 10,
-  "score": 420.0
+  "frame": 19,
+  "score": 388.0
  },
  "throw": {
   "pinch": 0.0,
-  "stretch": 0.6225743855109961,
+  "stretch": 0.45278137128072443,
   "inter": 0,
   "frame": 33,
-  "score": 77.0
+  "score": 56.0
  },
  "hit": {
   "pinch": 0.0,
-  "stretch": 0.6144890038809833,
+  "stretch": 0.45278137128072443,
   "inter": 0,
   "frame": 16,
-  "score": 76.0
+  "score": 56.0
  },
  "death": {
   "pinch": 0.0,
-  "stretch": 1.511966364812419,
+  "stretch": 1.2532341526520052,
   "inter": 0,
   "frame": 5,
-  "score": 187.0
+  "score": 155.0
  },
  "cheer": {
   "pinch": 0.0,
-  "stretch": 0.6225743855109961,
+  "stretch": 0.45278137128072443,
   "inter": 0,
   "frame": 40,
-  "score": 77.0
+  "score": 56.0
  },
  "jump": {
   "pinch": 0.0,
-  "stretch": 0.6872574385510996,
+  "stretch": 0.42852522639068563,
   "inter": 0,
   "frame": 21,
-  "score": 85.0
+  "score": 53.0
  },
  "Melee_Unarmed_Attack_Punch_A": {
   "pinch": 0.0,
-  "stretch": 1.3826002587322122,
+  "stretch": 1.2208926261319535,
   "inter": 6,
   "frame": 14,
-  "score": 172.2
+  "score": 152.2
  },
  "Melee_Unarmed_Attack_Kick": {
   "pinch": 0.0,
-  "stretch": 1.4634540750323417,
+  "stretch": 1.1966364812419146,
   "inter": 0,
   "frame": 11,
-  "score": 181.0
+  "score": 148.0
  },
  "Melee_2H_Attack_Spin": {
   "pinch": 0.0,
-  "stretch": 1.0268434670116429,
+  "stretch": 0.8166235446313066,
   "inter": 0,
   "frame": 29,
-  "score": 127.0
+  "score": 101.0
  },
  "Melee_1H_Attack_Chop": {
   "pinch": 0.0,
-  "stretch": 0.8813065976714101,
+  "stretch": 0.646830530401035,
   "inter": 0,
   "frame": 13,
-  "score": 109.0
+  "score": 80.0
  },
  "Melee_Block_Hit": {
   "pinch": 0.0,
-  "stretch": 0.30724450194049163,
+  "stretch": 0.17787839586028462,
   "inter": 0,
   "frame": 26,
-  "score": 38.0
+  "score": 22.0
  },
  "Death_B": {
   "pinch": 0.0,
-  "stretch": 1.9324062095730918,
+  "stretch": 1.665588615782665,
   "inter": 0,
   "frame": 47,
-  "score": 239.0
+  "score": 206.0
  },
  "Hit_B": {
   "pinch": 0.0,
-  "stretch": 1.1804657179818887,
+  "stretch": 0.9136481241914619,
   "inter": 11,
   "frame": 5,
-  "score": 148.2
+  "score": 115.2
  },
  "Dodge_Left": {
   "pinch": 0.0,
-  "stretch": 0.630659767141009,
+  "stretch": 0.45278137128072443,
   "inter": 0,
-  "frame": 10,
-  "score": 78.0
+  "frame": 0,
+  "score": 56.0
  },
  "Crouching": {
   "pinch": 0.0,
-  "stretch": 2.2396507115135833,
+  "stretch": 2.021345407503234,
   "inter": 0,
   "frame": 19,
-  "score": 277.0
+  "score": 250.0
  },
  "Throw": {
   "pinch": 0.0,
-  "stretch": 0.7761966364812419,
+  "stretch": 0.646830530401035,
   "inter": 4,
   "frame": 8,
-  "score": 96.8
+  "score": 80.8
  },
  "Interact": {
   "pinch": 0.0,
-  "stretch": 0.7115135834411385,
+  "stretch": 0.48512289780077616,
   "inter": 0,
   "frame": 16,
-  "score": 88.0
+  "score": 60.0
  }
 }

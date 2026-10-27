@@ -35,9 +35,16 @@ R = math.radians
 LIN = mk.lib.hex_to_lin
 
 # couleur du grade (compensation du rendu du jeu) : réglée sur captures moteur (voir README-model, « Compensation »)
-GRADE = dict(hue=float(opt("--hue", "4")), sat=float(opt("--sat", "1.12")), boost=float(opt("--boost", "0.85")))
+GRADE = dict(hue=float(opt("--hue", "4")), sat=float(opt("--sat", "1.12")), boost=float(opt("--boost", "0.85")),
+             enc=float(opt("--enc", "1.0")), lift=float(opt("--lift", "0.0")))
 
 if STAGE == "regrade":
+    if "--variant" in ARGV:        # essai de couleurs : PNG à part, sans toucher au .blend (voir glb-swap-texture.mjs)
+        import shutil
+        png = tb.recompose("rhonda", WORK, GRADE)
+        print("[regrade] variante", png, GRADE, flush=True)
+        sys.stdout.flush()
+        os._exit(0)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(WORK, "rhonda_model.blend"))
     png = tb.recompose("rhonda", OUT, GRADE)
     for im in bpy.data.images:
@@ -585,6 +592,35 @@ it = new_item("p2shades", "headband", {"head": 1.0})
 D.torus(HC + Vector((0, 0.02, 0.10)), (0, 0.21, 1), 0.198, 0.036, JER, segs=30, sides=8, item=it, squash=(1.03, 1.0))
 print("[detail] phase 2", kit.det_tris(), flush=True)
 
+# Défaut de Geo._since (signalé) : les biseaux bmesh réutilisent les cases libérées par des suppressions antérieures, donc
+# des sommets créés par un biseau peuvent apparaître AVANT n0 et ne jamais recevoir leur pièce/matière (item 0 = un autre
+# objet : poids moyennés avec le protège-poignet, pointes étirées en animation). Correction : vote majoritaire par
+# composante connexe (une composante = une primitive, toujours d'une seule pièce).
+from collections import Counter
+D.bm.verts.ensure_lookup_table()
+_seen = set()
+_fixed = 0
+for v0 in D.bm.verts:
+    if v0.index in _seen:
+        continue
+    comp, stack = [], [v0]
+    _seen.add(v0.index)
+    while stack:
+        v = stack.pop()
+        comp.append(v)
+        for e in v.link_edges:
+            w = e.other_vert(v)
+            if w.index not in _seen:
+                _seen.add(w.index)
+                stack.append(w)
+    votes = Counter((round(v[D.itm]), round(v[D.reg])) for v in comp)
+    (it_m, reg_m), _ = votes.most_common(1)[0]
+    ref = next(v for v in comp if (round(v[D.itm]), round(v[D.reg])) == (it_m, reg_m))
+    for v in comp:
+        if round(v[D.itm]) != it_m or round(v[D.reg]) != reg_m:
+            v[D.itm], v[D.reg], v[PC], v[D.swa], v[D.alo] = ref[D.itm], ref[D.reg], ref[PC], ref[D.swa], ref[D.alo]
+            _fixed += 1
+print(f"[detail] sommets réattribués à leur pièce (biseaux) : {_fixed}", flush=True)
 # pcol : la valeur par défaut d'un calque couleur est (1,1,1,1) = « peint en blanc » ; on remet à zéro tout ce qui n'a
 # pas été peint, et le corps (H, L) reçoit un pcol nul (sinon l'attribut absent se lit alpha = 1, couleur noire)
 for v in D.bm.verts:
