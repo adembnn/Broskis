@@ -10,7 +10,7 @@ import { getArena } from './arena';
 import { checkCratePickup } from './crate';
 import { setTeeter, stepFalls } from './launch';
 import { inFight } from './phases';
-import { getRuntime, otherPlayer } from './runtime';
+import { getRuntime, isDazed, otherPlayer } from './runtime';
 import { AIR_ACCEL, AIR_DRAG, AIR_JUMP_VELOCITY, COYOTE_S, JUMP_VELOCITY, RT, TRAIT_TUNING, WALKOFF_MAX_SPEED } from './tuning';
 
 type ForwardFn = (player: PlayerId) => Vec3 | null | undefined;
@@ -39,7 +39,7 @@ function onPuddle(ctx: Ctx, pos: Vec3): boolean {
 /** Le joueur peut-il bouger/sauter ? (en combat, ni éjecté, ni mort ; accroché : seulement remonter). */
 function canMove(ctx: Ctx, player: PlayerId): boolean {
   const rt = getRuntime().players[player];
-  return inFight(ctx) && !rt.dead && !rt.launch;
+  return inFight(ctx) && !rt.dead && !rt.launch && !isDazed(ctx, player);
 }
 
 /** Remontée du bord (saut ou poussée vers le plateau) : `ledge:climb`. */

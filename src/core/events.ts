@@ -48,6 +48,7 @@ export interface EventMap {
   'fighter:portrait': { fighterId: string; faceUrl: string; backUrl?: string };
   'ringout': { player: PlayerId };
   /** Règles v2 (LSMASH) : perte d'une vie, point de sortie de l'arène et côté (bas = chute, haut = éjection vers le ciel). */
+  'daze': { player: PlayerId; on: boolean };
   'stock:lost': { player: PlayerId; stocksLeft: number; exitPos: Vec3; side: 'side' | 'top' | 'bottom' };
   'respawn': { player: PlayerId; pos: Vec3 };
   'ledge:grab': { player: PlayerId; pos: Vec3 };

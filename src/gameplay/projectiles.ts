@@ -13,6 +13,7 @@ import type { ShotMods } from './formulas';
 import { inFight } from './phases';
 import { physicsFeel } from './physics-feel';
 import { getRuntime, otherPlayer } from './runtime';
+import { applyDaze } from './damage';
 import { isInvulnerable } from './stocks';
 import { CHARACTER_HALF_HEIGHT, CHARACTER_RADIUS, GRENADE_RADIUS_MAX, GRENADE_RADIUS_MIN, RT, SHOT_ORIGIN_HEIGHT, TRAIT_TUNING } from './tuning';
 import { lerp } from './trajectory';
@@ -148,6 +149,7 @@ function hitPlayer(ctx: Ctx, p: Projectile, target: PlayerId, at: Vec3): 'hit' |
       // PARADE PARFAITE : renvoyé droit sur le tireur, un peu plus vite, au ralenti.
       ctx.bus.emit('parry:result', { player: target, grade: 'perfect', deltaMs: Math.round(sinceBlock) });
       ctx.bus.emit('slowmo', RT.parrySlowmo);
+      applyDaze(ctx, p.owner); // sonnage : le tireur dont le coup est renvoyé est étourdi
       const dir: Vec3 = [shooterPos[0] - at[0], shooterPos[1] + 1 - at[1], shooterPos[2] - at[2]];
       const dl = Math.hypot(dir[0], dir[1], dir[2]) || 1;
       const sp = Math.max(RT.speed.throwable, Math.hypot(p.vel[0], p.vel[1], p.vel[2])) * RT.reflectSpeedMult;

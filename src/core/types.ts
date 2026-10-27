@@ -116,6 +116,8 @@ export interface PlayerState {
   pct: number;
   stocks: number;
   onLedge: boolean;
+  /** Étourdi (sonnage, fiche #32) : lu par le HUD. */
+  dazed: boolean;
   /** Temps réel (lot RTCORE) : recharge restante de chaque arme (s, 0 = prête), charge du tir maintenu (0..1),
    * blocage maintenu, orientation (rad, autour de y ; 0 = vers +z). */
   cooldowns: number[];

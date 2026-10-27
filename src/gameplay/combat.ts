@@ -12,7 +12,7 @@ import type { ShotMods } from './formulas';
 import { inFight } from './phases';
 import { physicsFeel } from './physics-feel';
 import { aimOrigin, spawnProjectile } from './projectiles';
-import { getRuntime, otherPlayer } from './runtime';
+import { getRuntime, isDazed, otherPlayer } from './runtime';
 import { BRO_SMASH, RT, SHIELD_HEIGHT_MAX, SHIELD_HEIGHT_MIN, SHIELD_PLACE_DISTANCE, SHIELD_THICKNESS, SHIELD_WIDTH_MAX, SHIELD_WIDTH_MIN } from './tuning';
 import { lerp } from './trajectory';
 import { yawQuaternion } from './vec3';
@@ -21,7 +21,7 @@ const WEAPON_KEYS = ['weapon1', 'weapon2', 'weapon3'] as const;
 
 function canAct(ctx: Ctx, player: PlayerId): boolean {
   const rt = getRuntime().players[player];
-  return inFight(ctx) && !rt.dead && !rt.launch && !rt.ledge;
+  return inFight(ctx) && !rt.dead && !rt.launch && !rt.ledge && !isDazed(ctx, player);
 }
 
 /** Charge (0..1) d'un tir maintenu depuis `heldS` secondes. */

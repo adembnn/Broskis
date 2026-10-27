@@ -64,7 +64,11 @@ function createPlate(player: PlayerId) {
   const broLabel = el('span', 'bro-label', 'BRO');
   bro.append(broFill, broLabel);
   const block = el('span', 'plate-block', 'BLOCK');
-  body.append(name, pct, stocks);
+  const hpBar = el('div', 'plate-hp');
+  const hpFill = el('i');
+  const dazeTag = el('span', 'daze-tag', 'DAZED');
+  hpBar.append(hpFill, dazeTag);
+  body.append(name, hpBar, stocks);
   root.append(portrait, body, bro, block);
 
   let lastPct = -1;
@@ -83,6 +87,11 @@ function createPlate(player: PlayerId) {
         name.textContent = f?.name ?? `Player ${player + 1}`;
         portrait.replaceChildren(fighterPortrait(f, player));
       }
+      const hpRatio = Math.max(0, Math.min(1, (ps.hp ?? 0) / (f?.hpMax ?? 100)));
+      hpFill.style.width = `${hpRatio * 100}%`;
+      hpBar.classList.toggle('mid', hpRatio <= 0.55 && hpRatio > 0.28);
+      hpBar.classList.toggle('low', hpRatio <= 0.28);
+      hpBar.classList.toggle('dazed', !!ps.dazed);
       const p = Math.max(0, Math.round(ps.pct ?? 0));
       if (p !== lastPct) {
         if (lastPct >= 0 && p > lastPct) replay(pct, 'hit');

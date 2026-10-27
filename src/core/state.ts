@@ -19,6 +19,7 @@ export function createPlayer(id: PlayerId): PlayerState {
     pct: 0,
     stocks: 2,
     onLedge: false,
+    dazed: false,
     cooldowns: [0, 0, 0],
     charge: 0,
     blocking: false,

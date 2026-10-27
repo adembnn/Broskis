@@ -50,6 +50,13 @@ export interface PlayerRuntime {
   wasGrounded: boolean;
   /** Descente à travers une plateforme traversable jusqu'à ce temps de jeu (« bas + saut »). */
   dropUntil: number;
+  /** Étourdi jusqu'à ce temps de jeu (règle de K.O., fiche #32) : ni actions ni déplacements, dégâts ×2. */
+  dazedUntil: number;
+}
+
+/** Étourdi (sonnage) à cet instant ? */
+export function isDazed(ctx: Ctx, player: PlayerId): boolean {
+  return ctx.loop.time < getRuntime().players[player].dazedUntil;
 }
 
 export type CancelFn = () => void;
@@ -99,6 +106,7 @@ function makePlayerRuntime(): PlayerRuntime {
     lastGroundedAt: 0,
     wasGrounded: true,
     dropUntil: 0,
+    dazedUntil: 0,
   };
 }
 

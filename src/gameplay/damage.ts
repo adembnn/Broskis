@@ -6,8 +6,8 @@ import { damagePct, launchSpeed, launchVector, NO_MODS, type ShotMods } from './
 import { predictLaunch, startLaunch, stepLaunches } from './launch';
 import { physicsFeel } from './physics-feel';
 import { getRuntime } from './runtime';
-import { isInvulnerable } from './stocks';
-import { CRIT_CHANCE_V2, CRIT_MULT_V2, TRAIT_TUNING } from './tuning';
+import { isInvulnerable, knockOut } from './stocks';
+import { CRIT_CHANCE_V2, CRIT_MULT_V2, KO_RULE, TRAIT_TUNING } from './tuning';
 import { normalizeXZ, sub } from './vec3';
 
 /** Dégâts (%) d'un coup, sans hasard (pour la prévisualisation et l'IA). */
@@ -35,6 +35,18 @@ export interface ApplyHitOptions {
   mods?: Partial<ShotMods>;
 }
 
+/** Sonnage (fiche #32) : étourdi `seconds` s, sans défense, dégâts ×2. Annule la charge et le blocage en cours. */
+export function applyDaze(ctx: Ctx, player: PlayerId, seconds: number = KO_RULE.dazeS): void {
+  const rt = getRuntime().players[player];
+  const ps = ctx.state.players[player];
+  if (rt.dead || !ps.alive || ctx.state.winner != null) return;
+  rt.dazedUntil = Math.max(rt.dazedUntil, ctx.loop.time + seconds);
+  rt.charging = false;
+  ps.charge = 0;
+  if (ps.blocking) { ps.blocking = false; ctx.bus.emit('block', { player, on: false }); }
+  if (!ps.dazed) { ps.dazed = true; ctx.bus.emit('daze', { player, on: true }); }
+}
+
 /** Applique un coup déjà décidé (jamais appelé quand une parade parfaite a tout annulé : voir projectiles.ts). */
 export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
   const target = ctx.state.players[opts.target];
@@ -43,8 +55,14 @@ export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
   const crit = ctx.rng() < CRIT_CHANCE_V2;
   const mods: ShotMods = { ...NO_MODS, ...opts.mods, crit, mult: opts.damageMultiplier ?? 1 };
   const power = ctx.state.players[opts.attacker].fighter?.power ?? 5;
-  const damage = damagePct(opts.weapon, power, mods, CRIT_MULT_V2);
-  target.pct = Math.min(999, target.pct + damage);
+  const trt = getRuntime().players[opts.target];
+  const wasDazed = ctx.loop.time < trt.dazedUntil;
+  const damage = Math.round(damagePct(opts.weapon, power, mods, CRIT_MULT_V2) * (wasDazed ? KO_RULE.dazeDamageMult : 1));
+  // Règle de K.O. (fiche #32) : la barre de vie décide ; le % n'en est plus que le miroir (il règle le recul).
+  const hpMax = target.fighter?.hpMax ?? 100;
+  target.hp = Math.max(0, target.hp - damage);
+  target.pct = Math.round((1 - target.hp / hpMax) * 100);
+  const knockedOut = target.hp <= 0;
 
   const speed = launchSpeed(opts.weapon, target.pct, mods, target.fighter?.hpMax ?? 100);
   // Direction : loin de l'origine du coup ; explosion pile sous les pieds → loin du tireur.
@@ -53,7 +71,8 @@ export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
   const dir = normalizeXZ(raw);
   const launch = launchVector(dir, speed);
   const outcome = predictLaunch(ctx, target.pos, launch);
-  const willKo = outcome.kind === 'ko';
+  const willKo = knockedOut;
+  void outcome;
 
   if (opts.weapon.trait === 'healing') {
     const attacker = ctx.state.players[opts.attacker];
@@ -74,7 +93,10 @@ export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
     damage, knockback: launch, crit, pos: opts.impactPos,
     pct: target.pct, launch, willKo, mass: feel.massKg, material: feel.material, size: [...feel.sizeM],
   });
+  if (knockedOut) { knockOut(ctx, opts.target); return; }
   if (speed > 0.5) startLaunch(ctx, opts.target, launch, opts.attacker);
+  // Sonnage sur événement : tir chargé à fond, ou cible touchée en pleine attaque (charge en cours).
+  if ((opts.mods?.charge ?? 0) >= KO_RULE.fullChargeDaze || trt.charging) applyDaze(ctx, opts.target);
 }
 
 /** Splash générique (grenade, ou tout coup avec le trait `explosive`) : dégâts à qui est dans le rayon,
@@ -94,4 +116,10 @@ export function applySplash(ctx: Ctx, opts: Omit<ApplyHitOptions, 'target'> & { 
 /** Système à appeler chaque frame : fait voler les éjectés (launch.ts). */
 export function installDamageSystems(ctx: Ctx): void {
   ctx.loop.addSystem('gameplay-launch', (dt) => stepLaunches(ctx, dt), 60); // avant la physique (100)
+  ctx.loop.addSystem('gameplay-daze', () => {
+    for (const p of [0, 1] as const) {
+      const ps = ctx.state.players[p];
+      if (ps.dazed && ctx.loop.time >= getRuntime().players[p].dazedUntil) { ps.dazed = false; ctx.bus.emit('daze', { player: p, on: false }); }
+    }
+  }, 61);
 }

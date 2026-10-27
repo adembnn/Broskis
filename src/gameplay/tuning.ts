@@ -185,6 +185,18 @@ export const LEDGE_CLIMB_COST = 2;
 /** Mort subite : les deux joueurs passent à ce %. */
 export const SUDDEN_DEATH_PCT = 150;
 
+// ---------- Règle de K.O. (fiche #32, prototype) : barre de vie + sonnage sur événement ----------
+export const KO_RULE = {
+  /** Étourdi : durée (s) et multiplicateur de dégâts subis. */
+  dazeS: 2,
+  dazeDamageMult: 2,
+  /** Tir chargé au moins à ce niveau (0..1) : étourdit la cible. */
+  fullChargeDaze: 0.95,
+  /** Piège du décor (chute hors de la map) : dégâts en points de vie (jamais K.O.) et étourdissement au retour (s). */
+  trapDamage: 8,
+  trapStunS: 1,
+} as const;
+
 // ---------- Visée / charge ----------
 export const AIM_CHARGE_MS = 1200;
 /** Charge maintenue au maximum au-delà de ce temps : le tir part tout seul (jamais de blocage). */
