@@ -40,24 +40,31 @@ def float_cart(name, loc, yaw, variant):
     return A.build(name, loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=45, collider='box', bevel=0, outline=OL)
 
 def gully(loc, yaw):
-    """G : mouette gonflable GULLY, 3,5 x 2,5 x 1,8 m, se degonfle (break_)."""
+    """G : mouette gonflable GULLY, 3,5 x 2,5 x 1,8 m, se degonfle (break_). Elle regarde vers -x (le joueur)."""
     A = Acc()
-    A.sphere((1.05, 0.72, 0.66), (0.1, 0, 0.86), 'vinyl', seg=18, rings=12)                     # corps
-    A.sphere((0.75, 0.55, 0.3), (0.2, 0, 1.2), 'vinyl_grey', seg=14, rings=8)                     # dos gris
-    A.sphere((0.52, 0.22, 0.2), (1.2, 0, 1.0), 'vinyl_grey', rot=(0, -0.35, 0), seg=10, rings=6)   # queue
+    A.sphere((1.05, 0.72, 0.66), (0.15, 0, 0.86), 'vinyl', seg=18, rings=12)                     # corps
+    A.sphere((0.8, 0.55, 0.3), (0.25, 0, 1.2), 'vinyl_grey', seg=14, rings=8)                     # dos gris
+    A.sphere((0.55, 0.26, 0.2), (1.3, 0, 1.05), 'vinyl_grey', rot=(0, -0.4, 0), seg=10, rings=6)   # queue
+    A.sphere((0.42, 0.2, 0.14), (1.45, 0, 1.28), 'vinyl_grey', rot=(0, -0.7, 0), seg=10, rings=6)
     for s in (-1, 1):
-        A.sphere((0.55, 0.12, 0.42), (0.05, s * 0.92, 1.0), 'vinyl_grey', rot=(s * 0.25, 0, s * 0.18), seg=12, rings=8)   # ailes
-        A.sphere((0.2, 0.11, 0.2), (-0.45, s * 1.14, 0.82), 'rubber', seg=8, rings=6)
-        A.tube((0.0, s * 0.3, 0.35), (-0.05, s * 0.3, 0.05), 0.11, 'orange', seg=8)           # pattes
-        A.cyl(0.26, 0.26, 0.05, (-0.1, s * 0.3, 0.03), 'orange', seg=12)
-    A.tube((-0.7, 0, 1.2), (-1.0, 0, 1.55), 0.27, 'vinyl', seg=10, r2=0.22)                     # cou
-    A.sphere((0.36, 0.34, 0.34), (-1.05, 0, 1.55), 'vinyl', seg=14, rings=9)                      # tete
-    A.cone(0.14, 0.62, (-1.62, 0, 1.5), 'orange', rot=(0, -PI / 2, 0), seg=10)                   # bec
+        A.sphere((0.5, 0.11, 0.36), (0.1, s * 0.9, 1.0), 'vinyl_grey', rot=(s * 0.35, 0, s * 0.25), seg=12, rings=8)   # ailes
+        A.sphere((0.16, 0.1, 0.18), (-0.2, s * 1.08, 0.8), 'rubber', seg=8, rings=6)                                   # bout d'aile noir
+        A.tube((0.0, s * 0.3, 0.4), (-0.05, s * 0.3, 0.05), 0.12, 'orange', seg=8)           # pattes
+        A.box((0.42, 0.34, 0.05), (-0.18, s * 0.3, 0.03), 'orange')                          # palmes
+    A.tube((-0.65, 0, 1.15), (-1.05, 0, 1.6), 0.3, 'vinyl', seg=10, r2=0.25)                    # cou
+    A.sphere((0.46, 0.44, 0.44), (-1.12, 0, 1.58), 'vinyl', seg=14, rings=9)                      # tete
+    A.cone(0.18, 0.78, (-1.78, 0, 1.5), 'orange', rot=(0, -PI / 2, 0), seg=10, r2=0.05)         # bec
+    A.box((0.34, 0.1, 0.06), (-1.78, 0, 1.4), 'orange'); A.box((0.05, 0.05, 0.05), (-2.04, 0, 1.46), 'red')
     for s in (-1, 1):
-        A.sphere(0.1, (-1.32, s * 0.19, 1.63), 'white', seg=8, rings=6); A.sphere(0.055, (-1.4, s * 0.2, 1.63), 'rubber', seg=6, rings=4)
+        A.sphere(0.13, (-1.42, s * 0.22, 1.68), 'white', seg=8, rings=6); A.sphere(0.07, (-1.54, s * 0.23, 1.68), 'rubber', seg=6, rings=4)
+        A.box((0.2, 0.05, 0.05), (-1.42, s * 0.24, 1.84), 'rubber', rot=(s * 0.4, 0, 0))             # sourcils
     A.cyl(0.055, 0.055, 0.1, (0.45, 0.0, 1.5), 'red', seg=8)                                        # valve de gonflage
+    # pompe a pied de Nigel reliee a la valve (histoire : il l'a gonflee lui-meme)
+    A.polytube([V(0.45, 0, 1.55), V(0.9, 0.5, 1.8), V(1.6, 1.0, 0.9), V(1.9, 1.1, 0.08)], 0.016, 'rubber', sides=5)
+    A.box((0.34, 0.18, 0.05), (1.9, 1.1, 0.025), 'red'); A.tube((1.9, 1.1, 0.05), (1.9, 1.1, 0.62), 0.035, 'steel', seg=6); A.tube((1.78, 1.1, 0.68), (2.02, 1.1, 0.68), 0.02, 'steel', seg=5)
     o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.02)
-    D = Acc(); D.decal('gull_tag', (0.1, -0.74, 0.8), 0.78, 0.27, (0, -1, 0), double=False)
+    D = Acc(); D.decal('gull_tag', (0.15, -0.74, 0.8), 0.78, 0.27, (0, -1, 0), double=False)
+    D.decal('gull_tag', (0.15, 0.74, 0.8), 0.78, 0.27, (0, 1, 0), double=False)
     D.build('GULLY_tag', coll='Decals', parent=o)
     return o
 
@@ -353,7 +360,7 @@ def build_fence():
     D.decal('sign_norunning', (13.5, 10.93, 1.3), 0.9, 1.22, (0, -1, 0), double=False)
     D.decal('sign_deepend', (17.43, 0.0, 1.35), 1.4, 0.51, (-1, 0, 0))
     D.decal('poster_kid', (-9.0, 10.93, 1.15), 0.75, 1.03, (0, -1, 0))
-    D.decal('poster_nigel', (1.0, -10.92, 1.1), 0.95, 1.37, (0, 1, 0), up=(0.04, 0, 1))
+    D.decal('poster_nigel', (3.4, -10.92, 1.15), 0.95, 1.37, (0, 1, 0), up=(0.04, 0, 1))
     # serviettes qui sechent sur la lisse du fond sud
     for x, c in ((-5.5, 'fabric'), (-4.9, 'fabric_red'), (-12.5, 'fabric_red')):
         S.box((0.5, 0.025, 0.8), (x, 10.9, 1.62), c, rot=(0, 0, 0.0))
@@ -402,7 +409,7 @@ def build_dressing():
     # --- accessoires physiques et scriptes du plan
     float_cart('K1_cart', G(-6, -0.6, 3.5), 0.15, 'floats')
     float_cart('K2_cart', G(-6, -0.6, -3.5), -0.25, 'boards')
-    gully(G(5, -1.2, 0), PI)
+    gully(G(5, -1.2, 0), 0.0)
     lifeguard_chair(G(0, 0, 9.5), PI / 2 * 0 + PI)
     diving_board(G(14.6, 0, -4), 0.0)
     robot(G(7.5, -1.2, -4.5), 0.4)
@@ -417,7 +424,8 @@ def build_dressing():
     for i, (x, z, y) in enumerate(((-7, -9.4, 2.9), (-5.8, -9.7, 3.3), (-4.6, -9.5, 3.0))): lawn_chair(f'chair{i}', G(x, 0, z), y)
     trash_bin('bin1', G(-14.8, 0, -8.8)); trash_bin('bin2', G(-13.9, 0, -9.3))
     wetfloor_sign(G(-3.4, 0, -8.6), 0.4)
-    lane_reel(G(15.2, 0, 8.6 - 3.0), 1.0)
+    lane_reel(G(15.2, 0, 5.6), 1.0)
+    shower(G(16.2, 0, -1.0), 0.0); bench(G(-10, 0, -10.3), PI); bench(G(-1.5, 0, -10.3), PI); tarp_pile(G(16.2, 0, 9.5), 0.3)
     for i, (x, z, a) in enumerate(((-9, 7.5, 0.0), (9, 7.5, 0.0), (0, -7.5, PI))):
         pass
     pool_ladder(G(-9, -0.03, 7.5), 0.0)             # nord : le bassin est du cote +y Blender
@@ -529,6 +537,29 @@ def build_bunting():
     bunting(A, V(-11.0, -11.9, 2.4), V(11.0, -11.9, 2.4), 0.9, 40)
     bunting(A, V(-3.4, -8.9, 3.1), V(2.0, -11.0, 2.2), 0.4, 12)
     A.build('bunting', coll='Static', kind='static', outline=0.0)
+
+
+def shower(loc, yaw):
+    """Douche de plage obligatoire (fermee) : mat inox, pomme, bouton, plaque de sol."""
+    A = Acc(); A.box((0.7, 0.7, 0.03), (0, 0, 0.015), 'concrete_b')
+    A.tube((0, 0, 0.03), (0, 0, 2.3), 0.04, 'steel', seg=8); A.tube((0, 0, 2.3), (0.3, 0, 2.3), 0.03, 'steel', seg=6)
+    A.cyl(0.13, 0.05, 0.1, (0.3, 0, 2.24), 'steel', seg=10); A.cyl(0.05, 0.05, 0.05, (0.04, -0.05, 1.3), 'red', rot=(PI / 2, 0, 0), seg=8)
+    A.box((0.3, 0.02, 0.2), (0, -0.08, 1.7), 'cardboard')                    # carton « HS » colle par Gary
+    return A.build('beach_shower', loc=loc, yaw=yaw, coll='Static', kind='static', bevel=0, outline=OL)
+
+def bench(loc, yaw):
+    A = Acc(); A.box((1.8, 0.4, 0.06), (0, 0, 0.45), 'wood'); A.box((1.8, 0.06, 0.4), (0, 0.18, 0.7), 'wood')
+    for sx in (-1, 1): A.box((0.06, 0.4, 0.45), (sx * 0.8, 0, 0.225), 'steel')
+    return A.build('bench', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=25, collider='box', bevel=0, outline=OL)
+
+def tarp_pile(loc, yaw):
+    """Chaises de piscine empilees sous une bache rayee (le mobilier de l'ete, range pour l'hiver)."""
+    A = Acc(); rng = random.Random(3)
+    A.box((1.3, 0.9, 0.7), (0, 0, 0.35), 'fabric', rot=(0, 0, 0.1)); A.box((1.0, 0.7, 0.5), (0.1, 0, 0.9), 'fabric_red', rot=(0, 0, -0.2))
+    A.sphere((0.4, 0.3, 0.2), (-0.3, 0.1, 1.2), 'fabric', seg=8, rings=5)
+    for sx in (-0.5, 0.5): A.tube((sx, -0.5, 0.05), (sx, 0.5, 0.05), 0.012, 'white', seg=4)
+    A.tube((-0.7, -0.45, 0.6), (0.7, -0.45, 0.2), 0.012, 'white', seg=4)
+    return A.build('tarp_pile', loc=loc, yaw=yaw, coll='Static', kind='static', bevel=0.02, outline=OL, bseg=1)
 
 def build_all():
     build_stands(); build_fence(); build_snack(); build_dressing(); build_backdrop(); build_leaves_and_decals(); build_bunting()

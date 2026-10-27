@@ -1,13 +1,13 @@
-MESURES piscine passe 1
-triangles (apres modificateurs, contours inclus, sans les mannequins) : 60644  (budget R-C : 80 000)
-objets de scene : 57 ; par type : {'static': 25, 'phys': 25, 'break': 1, 'move': 2}
+MESURES piscine passe 2
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 62150  (budget R-C : 80 000)
+objets de scene : 61 ; par type : {'static': 27, 'phys': 27, 'break': 1, 'move': 2}
 materiaux utilises (8) : M_decals, M_glow_cyan, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_terrain
   dont textures (images 1024) : ['M_decals', 'M_props', 'M_terrain']
 textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
-objets physiques nommes (phys/break/move) : break_GULLY, move_diving_board_S, move_robot_R, phys_K1_cart, phys_K2_cart, phys_bin1, phys_bin2, phys_buoy_post, phys_cable_ramp, phys_chair0, phys_chair1, phys_chair2, phys_chlorine, phys_chlorine2, phys_cone0, phys_cone1, phys_cone2, phys_cone3, phys_cone4, phys_cone5, phys_cooler, phys_easel, phys_lane_reel, phys_lifeguard_chair_L, phys_mop_bucket, phys_nigel_table, phys_pa_nigel, phys_wetfloor_sign
+objets physiques nommes (phys/break/move) : break_GULLY, move_diving_board_S, move_robot_R, phys_K1_cart, phys_K2_cart, phys_bench, phys_bench.001, phys_bin1, phys_bin2, phys_buoy_post, phys_cable_ramp, phys_chair0, phys_chair1, phys_chair2, phys_chlorine, phys_chlorine2, phys_cone0, phys_cone1, phys_cone2, phys_cone3, phys_cone4, phys_cone5, phys_cooler, phys_easel, phys_lane_reel, phys_lifeguard_chair_L, phys_mop_bucket, phys_nigel_table, phys_pa_nigel, phys_wetfloor_sign
 plus gros objets (triangles) :
   static_fans_real 4392
-  break_GULLY 3740
+  break_GULLY 4100
   static_coping 3608
   static_backdrop 3168
   static_pool_fittings 3136

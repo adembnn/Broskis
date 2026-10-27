@@ -119,10 +119,10 @@ def build_terrain():
     for y in (-6, -3, 0, 3, 6):
         xs_l = steps(-10.5, 10.5, 1.0)
         for xa, xb in zip(xs_l[:-1], xs_l[1:]):
-            za, zb = floor_y(xa) + .012, floor_y(xb) + .012
+            za, zb = floor_y(xa) + .02, floor_y(xb) + .02
             A.tilequad([Vector((xa, y - .125, za)), Vector((xb, y - .125, zb)), Vector((xb, y + .125, zb)), Vector((xa, y + .125, za))], 'navy', xb - xa, 0.25)
         for xe in (-10.5, 10.5):   # barre en T au bout de la ligne
-            zz = floor_y(xe) + .012
+            zz = floor_y(xe) + .02
             A.tilequad([Vector((xe - .125, y - .5, zz)), Vector((xe + .125, y - .5, zz)), Vector((xe + .125, y + .5, zz)), Vector((xe - .125, y + .5, zz))], 'navy', 0.25, 1.0)
     A.build('terrain', coll='Terrain', kind='static', smooth=False)
 
@@ -155,15 +155,15 @@ def light(name, kind, loc, energy, color, target=None, size=None, spot=None, ble
 
 def build_lights():
     w = bpy.data.worlds.get('World') or bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#1B2748'); bg.inputs[1].default_value = 1.0
+    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#22305A'); bg.inputs[1].default_value = 1.0
     # lune : lumiere froide, rasante (cle froide faible, la cle chaude vient des projecteurs de chantier)
-    s = light('moon', 'SUN', (0, 0, 20), 0.55, (0.62, 0.72, 1.0), size=6)
+    s = light('moon', 'SUN', (0, 0, 20), 0.7, (0.62, 0.72, 1.0), size=6)
     s.rotation_euler = (math.radians(55), math.radians(8), math.radians(-35))
     # projecteurs de chantier loues par Nigel (chauds) : deux mats aux coins, visent le bassin
     for nm, loc in (('flood_A', G(-15.5, 4.3, -9.8) + Vector((0.6, 0, 0))), ('flood_B', G(15.5, 4.3, 9.8) - Vector((0.6, 0, 0)))):
-        light(nm, 'SPOT', loc, 38000, (1.0, 0.74, 0.42), target=G(0, -0.9, 0), size=0.8, spot=80, blend=0.8)
+        light(nm, 'SPOT', loc, 21000, (1.0, 0.74, 0.42), target=G(0, -0.9, 0), size=0.8, spot=80, blend=0.8)
     light('flood_C', 'SPOT', G(-18.3, 3.6, 0.0), 6000, (1.0, 0.72, 0.4), target=G(-8, -0.5, 0), size=0.5, spot=90, blend=0.9)   # lampe du snack
-    light('fill', 'AREA', (0, 0, 14), 500, (0.55, 0.7, 1.0), target=(0, 0, 0), size=30)
+    light('fill', 'AREA', (0, 0, 14), 330, (0.55, 0.7, 1.0), target=(0, 0, 0), size=30)
     # contre-jour cyan des projecteurs encastres du bassin
     for nm, loc in (('pool_W', G(-12.2, -0.35, 0)), ('pool_E', G(12.2, -0.6, 0)), ('pool_N', G(0, -0.8, 7.2)), ('pool_S', G(0, -0.8, -7.2))):
         light(nm, 'SPOT', loc, 260, (0.55, 0.95, 1.0), target=G(0, -1.0, 0), size=1.2, spot=130, blend=1.0)
@@ -206,7 +206,7 @@ def setup_render(W, H, samples=48):
     sc.render.engine = 'BLENDER_EEVEE'
     sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'; sc.render.film_transparent = False
-    sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0.0
+    sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.35
     try:
         sc.eevee.taa_render_samples = samples
         sc.eevee.use_raytracing = False
@@ -222,7 +222,7 @@ def sky_and_moon():
     for i in range(160):
         az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.18, 1.2); r = 150
         p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
-        sz = rng.uniform(0.18, 0.5)
+        sz = rng.uniform(0.5, 1.1)
         A.poly([p + Vector((-sz, 0, -sz)), p + Vector((sz, 0, -sz)), p + Vector((sz, 0, sz)), p + Vector((-sz, 0, sz))], 'glow_white', double=True)
     A.sphere(5.0, Vector((-60, -110, 90)), 'glow_white', seg=16, rings=10)
     A.build('sky', coll='Static', kind='static', smooth=False)
@@ -242,7 +242,7 @@ def main():
     tris, per = stats()
     fy = floor_y
     shots = [   # nom, joueur, adversaire (x, y, z) jeu ; le y des pieds suit le profil du bassin
-        ('combat1_longueur', (-9, fy(-9), 0), (9, fy(9), 0)),
+        ('combat1_longueur', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)),
         ('combat2_mouette', (0.5, fy(0.5), -4.5), (5.5, fy(5.5), -1.5)),
         ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)),
     ]
@@ -256,15 +256,15 @@ def main():
     # plan de la bande : joueur, Charger, Heavy, Shooter aux points du plan R-H
     bot2.hide_render = bot3.hide_render = False
     place(hero, (-9, fy(-9), 0), (9, 0)); place(bot, (9, -1.2, -5), (-9, 0)); place(bot2, (11, -1.2, 3), (-9, 0)); place(bot3, (15, 0, 5), (-9, 0))
-    wide = make_cam('cam_wide', G(-27, 15, 21), G(2, -1.0, 0), 1600, 900, 42)
+    wide = make_cam('cam_wide', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40)
     render(wide, os.path.join(OUT, f'p{PASS}_affiche.png'), 1600, 900)
     if not FAST:
-        top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi)
+        top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 30
         render(top, os.path.join(OUT, f'p{PASS}_dessus.png'), 1600, 900)
         for h in (hero, bot, bot2, bot3): h.hide_render = True
         close = [('gros_plan_mouette', G(1.2, 1.1, 3.4), G(5, -0.1, 0.0), 40),
                  ('gros_plan_chariot', G(-3.6, 0.9, 6.2), G(-6, 0.1, 3.5), 40),
-                 ('gros_plan_panneau_nigel', G(-0.6, 1.5, 7.6), G(-1.3, 1.35, 10.9), 40)]
+                 ('gros_plan_panneau_nigel', G(5.4, 1.45, 7.2), G(3.2, 1.2, 10.92), 36)]
         for nm, loc, look, fov in close:
             render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'p{PASS}_{nm}.png'), 1600, 900)
     write_measures(tris, per)

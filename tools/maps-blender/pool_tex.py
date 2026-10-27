@@ -128,8 +128,8 @@ def concrete_cell(n, rng, kind):
     col = col * (1 + 0.04 * (warm - 0.5)[..., None] * np.array([1, 0.2, -1]))
     col -= speckle(n, rng, 0.10, 0.07)[..., None]
     col += speckle(n, rng, 0.05, 0.03)[..., None]
-    stain = smooth(fbm(n, 4, 5, rng), 0.55, 0.78)
-    col = mix(col, col * 0.7, stain * 0.7)
+    stain = smooth(fbm(n, 4, 5, rng), 0.6, 0.8)
+    col = mix(col, col * 0.8, stain * 0.5)
     # ponçage : stries tres douces
     col *= (0.985 + 0.03 * fbm(n, 2, 2, rng, aniso=(8, 1)))[..., None]
     if kind == 'c':
