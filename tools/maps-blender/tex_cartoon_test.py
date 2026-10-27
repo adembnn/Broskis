@@ -97,7 +97,7 @@ def lerp3(a, b, t):
 # ================================================================== teintes (rapport R-J : <= 4 familles de teinte, pas de violet comme famille)
 # familles : creme/jaune (sol, accents chauds), turquoise (couloirs, murs du bassin), rose (margelle, plage), bleu nuit (fond, ciel).
 # Voies d'acteurs reservees (essai valide par Adem) : heros orange vermillon #CF4A0A, bots bleus, boss encre + or : le decor n'y entre pas.
-H = dict(cream='#F3E6BC', cream2='#EBDCAA', teal='#2FB5B0', tealL='#7ED6CF', tealD='#146F6D', pink='#F4B6D2', rose='#EE7FAA', hot='#FF6FA5',
+H = dict(cream='#F6E4B0', cream2='#EEDBA2', teal='#2FB5B0', tealL='#7ED6CF', tealD='#146F6D', pink='#F29BC3', rose='#EE7FAA', hot='#FF6FA5',
          yellow='#FFC93C', yellowL='#FFD166', navy='#2B2F7F', navyD='#1E2A78', plum='#8E2A55', white='#FFFFFF', hatch='#FFC400')
 INK = hexc('#1B1735')           # encre de R-J (jamais du noir)
 ZONES = {'near': (0.5, (0.78, 0.74, 0.76)), 'floor': (0.45, (0.90, 0.88, 0.84)), 'far': (0.22, (0.82, 0.80, 0.92))}
@@ -164,12 +164,12 @@ def slab_cell(S, kind, rng, tab='tile', n=CELL):
         c.img = c.img * (1 - m[..., None]) + pill_ * m[..., None]
         face = m
     elif S == 'B':
-        c.fill(INK); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 22)); c.paint(face, base)
+        inkc = base * (0.5 if not con else 0.4) + INK * (0.5 if not con else 0.6); c.fill(inkc); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 22)); c.paint(face, base)
         bv = 16 if not con else 12
         inner = cov(sd_rbox(xx, yy, j + bv * 0.7, j + bv * 0.7, n - j - bv, n - j - bv, 12)); ring = face * (1 - inner); tl = cov(((xx + yy) - n) * 0.707)
         c.paint(ring * tl, hi); c.paint(ring * (1 - tl), sh)
     else:
-        c.fill(_c(H['cream'])); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 8)); c.paint(face, base)
+        c.fill(_c('#D8C688') if tab == 'tile' else base * 0.72); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 8)); c.paint(face, base)
     inner_m = cov(sd_rbox(xx, yy, 40, 40, n - 40, n - 40, 20))
     jit = lambda: rng.uniform(-12, 12)
     if kind == 'a':
@@ -189,13 +189,14 @@ def strip_img(S, kind, rng, n=CELL):
     c = Cv(n); y0, y1 = 3.6, 65.8; cy = (y0 + y1) / 2; hi, base, sh = tones(H['tealL']); nav = H['navy']
     if S == 'A':
         c.fill(base); c.vgrad(hi * 0.5 + base * 0.5, base * 0.85 + sh * 0.15, y0, y1)
+        c.paint(cov((31.1 - 4) - np.abs(c.yy - cy), 3.0), _c(nav), 0.85)
         for k in range(4): pill(c, 'A', 10 + 64 * k, cy - 9, 54 + 64 * k, cy + 9, nav)
     elif S == 'B':
         c.fill(base); band = lambda a, b: cov(np.maximum(a - c.yy, c.yy - b))
         c.paint(band(y0 + 36, y1 - 8), sh); c.paint(cov((31.1 - 8) - np.abs(c.yy - cy)), INK)
         for k in range(4): diamond(c, 'B', 32 + 64 * k, cy, 13, nav, ink_w=3.0)
     else:
-        c.fill(base); c.paint(cov((31.1 - 5) - np.abs(c.yy - cy)), sh)
+        c.fill(base); c.paint(cov((31.1 - 5) - np.abs(c.yy - cy)), _c(nav))
         for k in range(4): rect(c, 'C', 12 + 64 * k, cy - 8, 52 + 64 * k, cy + 8, nav, r=2)
     out_ = (c.yy > 66.5)[..., None]; img = np.where(out_, base[None, None, :], c.img)
     return (img if kind == 'h' else img.transpose(1, 0, 2)).astype(np.float32)
@@ -380,25 +381,30 @@ def shutter_cell(S, rng, n=CELL):
     return c.img
 
 # ================================================================== ciel colore (commun a A, B, C)
-def sky_img(W=2048, H_=1024):
-    """Ciel de la « nuit coloree » : violet vif au zenith, bleu, rose au bord ; grosses etoiles a 5 branches et nuages ronds. Equirectangulaire (haut = zenith)."""
-    c = Cv(H_, W); c.img = np.zeros((H_, W, 3), np.float32)
-    stops = [(90, '#1E2A78'), (26, '#1E2A78'), (25.9, '#2B2F7F'), (3.2, '#2B2F7F'), (3.1, '#FF8FA3'), (-90, '#FF8FA3')]   # plat : 2 bleus + bande d'horizon rose, aucun degrade
-    el = (0.5 - (c.yy[:, 0] / H_)) * 180
-    cols = np.zeros((H_, 3), np.float32)
-    for i in range(H_):
-        e = el[i]
+def sky_img(W=4096, H_=2048):
+    """Ciel de la « nuit coloree » : bleu nuit plat, bande d'horizon rose plate (R-J : pas de degrade), etoiles a 5 branches et nuages ronds. Equirectangulaire (haut = zenith).
+    4096 x 2048 : la camera de jeu ne voit que ~40 degres de ciel, une texture plus petite rend les etoiles floues."""
+    img = np.zeros((H_, W, 3), np.float32); k = W / 2048
+    stops = [(90, '#1E2A78'), (26, '#1E2A78'), (25.9, '#2B2F7F'), (3.2, '#2B2F7F'), (3.1, '#FF8FA3'), (-90, '#FF8FA3')]
+    el = (0.5 - (np.arange(H_) + 0.5) / H_) * 180
+    for i_ in range(H_):
+        e = el[i_]
         for (e0, h0), (e1, h1) in zip(stops[:-1], stops[1:]):
-            if e1 <= e <= e0: t = (e0 - e) / (e0 - e1); cols[i] = _c(h0) * (1 - t) + _c(h1) * t; break
-    c.img[:] = cols[:, None, :]
+            if e1 <= e <= e0: t = (e0 - e) / (e0 - e1); img[i_] = _c(h0) * (1 - t) + _c(h1) * t; break
     rng = np.random.default_rng(7)
-    for k in range(34):
-        e = rng.uniform(4.5, 60) if k % 2 else rng.uniform(4.5, 16); y = (0.5 - e / 180) * H_; x = rng.uniform(0, W); R = rng.uniform(5, 11) * (1.0 + 0.4 * (e / 78))
-        c.paint(cov(sd_star(c, x, y, R, R * 0.46)), _c('#FFFFFF' if k % 3 else H['yellowL']))
-    for k in range(9):
-        x = (k + rng.uniform(0, 1)) / 9 * W; y = (0.5 - rng.uniform(3.4, 9) / 180) * H_
-        for (dx, dy, r) in ((0, 0, 26), (36, 6, 20), (-36, 8, 18), (12, -16, 20)): c.paint(cov(np.hypot(c.xx - (x + dx), c.yy - (y + dy)) - r, 2.0), _c('#FFC2CF'), 0.95)
-    return c.img
+    def local(cx, cy, R, fn, col, a=1.0):
+        x0, x1, y0, y1 = int(max(0, cx - R - 3)), int(min(W, cx + R + 3)), int(max(0, cy - R - 3)), int(min(H_, cy + R + 3))
+        if x1 <= x0 or y1 <= y0: return
+        w = type('W', (), {})(); w.yy, w.xx = [q.astype(np.float32) + 0.5 for q in np.mgrid[y0:y1, x0:x1]]
+        m = (cov(fn(w)) * a)[..., None]; img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - m) + _c(col) * m
+    for q in range(26):
+        e = rng.uniform(4.5, 60) if q % 2 else rng.uniform(4.5, 16); y = (0.5 - e / 180) * H_; x = rng.uniform(0, W); R = rng.uniform(5, 11) * k * (1.0 + 0.4 * (e / 78))
+        local(x, y, R, lambda w, x=x, y=y, R=R: sd_star(w, x, y, R, R * 0.46), '#FFFFFF' if q % 3 else H['yellowL'])
+    for q in range(9):
+        x = (q + rng.uniform(0, 1)) / 9 * W; y = (0.5 - rng.uniform(3.4, 9) / 180) * H_
+        for (dx, dy, r) in ((0, 0, 26), (36, 6, 20), (-36, 8, 18), (12, -16, 20)):
+            r = r * k; local(x + dx * k, y + dy * k, r, lambda w, cx=x + dx * k, cy=y + dy * k, r=r: np.hypot(w.xx - cx, w.yy - cy) - r, '#FFC2CF', 0.95)
+    return img
 
 # ================================================================== assemblage des feuilles
 def read_png(path):
@@ -528,7 +534,7 @@ def render_set(ns, S, fast=False, chars=None):
     ns['tinted_char_mat'] = ns['_orig_tcm'] if (chars == 'old') else (lambda objs, tint: char_mat_v2(ns, objs, tint))
     hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
     shooter = character('mage', C['shooter'], 1.6, 'cast', 4); heavy = character('barbarian', C['heavy'], 2.25, 'idle')
-    boss = character('barbarian', C['boss'], 3.0, 'idle') if chars == 'new' else None
+    boss = character('barbarian', C['boss'], 3.3, 'idle') if chars == 'new' else None
     if boss: add_gold(boss)
     allc = [r for r in (hero, charger, shooter, heavy, boss) if r]
     def show(*roots):
@@ -552,7 +558,7 @@ def render_set(ns, S, fast=False, chars=None):
         show(*allc)
         place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (-2.0, fy(-2.0), -2.6), (-9, 0)); place_char(shooter, (3.5, fy(3.5), 4.0), (-9, 0))
         place_char(heavy, (4.5, fy(4.5), -4.2), (-9, 0))
-        if boss: place_char(boss, (11.0, fy(11.0), 0.3), (-9, 0))
+        if boss: place_char(boss, (8.8, fy(8.8), -1.6), (-9, 0))
         for nm, W, H_ in (('bande_1600', 1600, 900), ('bande_832x384', 832, 384)):
             render(ns['make_cam']('cam_' + nm, G(-17.0, 4.6, -3.0), G(1.5, 0.2, 0.2), W, H_, 44), os.path.join(out, nm + '.png'), W, H_)
         if chars == 'new' or S == 'AVANT':
@@ -567,7 +573,7 @@ def add_gold(root):
     m = bpy.data.materials.new('M_gold'); m.use_nodes = True; bs = m.node_tree.nodes['Principled BSDF']; bs.inputs['Base Color'].default_value = (1.0, 0.55, 0.0, 1); bs.inputs['Roughness'].default_value = 0.35
     for fz, hh in ((0.47, 0.05), (0.63, 0.04)):
         z0 = fz * H0; rad = max([max(abs(v.co.x), abs(v.co.y)) for c_ in body for v in c_.data.vertices if abs(v.co.z - z0) < 0.03 * H0] or [0.2 * H0])
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=rad * 1.06, depth=hh * H0, location=(0, 0, z0)); b = bpy.context.active_object
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=rad * 1.12, depth=hh * 1.3 * H0, location=(0, 0, z0)); b = bpy.context.active_object
         for c_ in list(b.users_collection): c_.objects.unlink(b)
         bpy.data.collections['Fighters'].objects.link(b) if 'Fighters' in bpy.data.collections else bpy.context.scene.collection.objects.link(b)
         b.data.materials.append(m); b.parent = root; b.location = (0, 0, z0)
