@@ -37,7 +37,7 @@ LIN = mk.lib.hex_to_lin
 # couleur du grade (compensation du rendu du jeu) : réglée sur captures moteur (voir README-model, « Compensation »)
 GRADE = dict(hue=float(opt("--hue", "0")), sat=float(opt("--sat", "1.05")), boost=float(opt("--boost", "1.0")),
              enc=float(opt("--enc", "1.0")), lift=float(opt("--lift", "0.0")),
-             shade=float(opt("--shade", "0.72")), hi=float(opt("--hi", "1.08")))
+             shade=float(opt("--shade", "0.80")), hi=float(opt("--hi", "1.08")))
 
 
 def _box(x, r):
@@ -181,8 +181,8 @@ print(f"[joint] hanche {HIPZ:.3f} genou {KNEEZ:.3f} cheville {ANKZ:.3f} épaule 
 Rg = kit.region
 # CEL (retour d'Adem, « la vibe cartoon est partie ») : seule la couleur du MILIEU sert, en aplat (pas de bruit,
 # tissage, grain de cuir ni brins) ; l'ombre et le reflet sont des bandes nettes posées par compose_cel.
-Rg("skin", "skin", ("#A8664E", "#B8754C", "#E2A878"), scale=16.0)
-Rg("jersey", "fabric", ("#8E2457", "#DE3A8E", "#E0538A"), scale=70.0)
+Rg("skin", "skin", ("#A8664E", "#C48A64", "#E2A878"), scale=16.0)
+Rg("jersey", "fabric", ("#8E2457", "#D63CA8", "#E0538A"), scale=70.0)
 Rg("cream", "paint", ("#D8C3B4", "#F6E8D0", "#FFF8EA"), scale=10.0)
 Rg("choc", "leather", ("#6B3A33", "#8E4E2C", "#A8683F"), scale=26.0)
 Rg("hair", "fur", ("#5A3038", "#66341F", "#8E5034"), scale=55.0)
@@ -198,9 +198,9 @@ if "--grain" not in ARGV:
 SKIN, JER, CREAM, CHOC, HAIR, PINK, TEAL, STEEL, WHITE, INK, TAN, GLOW = (kit.rid(n) for n in (
     "skin", "jersey", "cream", "choc", "hair", "pink", "teal", "steel", "white", "ink", "tan", "glow"))
 # couleurs directes (attribut pcol) pour les petites pièces : pas de région en plus
-PC_HEX = dict(jerd="#B82270", mustard="#F2B530", tape="#A3A7B0", orange="#EE7A32", mirror="#8FE3EE", bubble="#FF9CC2",
+PC_HEX = dict(jerd="#A8288A", mustard="#F2B530", tape="#A3A7B0", orange="#EE7A32", mirror="#8FE3EE", bubble="#FF9CC2",
               lid="#58B9C9", freck="#A86A52", guard="#FF7FB0", white="#FBF7F0", ink="#3A2830", cream="#F4E9D8",
-              choc="#8A5236", pink="#F0588F", teal="#3FB6AE", steel="#B4B8C2", jersey="#DE3A8E", lips="#B0605A")
+              choc="#8A5236", pink="#F0588F", teal="#3FB6AE", steel="#B4B8C2", jersey="#D63CA8", lips="#B0605A")
 for g in ("body", "head", "p1helmet", "p2shades", "p1wheels", "p2wheels", "skateR"):
     kit.group(g)
 
