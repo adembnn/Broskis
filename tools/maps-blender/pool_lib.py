@@ -11,6 +11,15 @@ TEX = os.path.join(HERE, 'pool-tex')
 LAY = json.load(open(os.path.join(TEX, 'layout.json')))
 RNG = random.Random(13)
 
+def configure(tex_dir, solids=None, glows=None, seed=None):
+    """Pointe la boite a outils vers un autre jeu de textures (gym3-tex/...) et enregistre des couleurs unies ou des emissifs de plus.
+    La piscine n'appelle pas cette fonction : son comportement ne change pas."""
+    global TEX, LAY
+    TEX = tex_dir; LAY = json.load(open(os.path.join(tex_dir, 'layout.json')))
+    if solids: SOLIDS.update(solids)
+    if glows: GLOWS.update(glows)
+    if seed is not None: RNG.seed(seed)
+
 def G(x, y, z):
     """Repere du jeu (x est, y haut, z nord) vers Blender : (x, -z, y)."""
     return Vector((x, -z, y))
@@ -284,3 +293,78 @@ def stats():
         t = sum(len(p.vertices) - 2 for p in me.polygons); tris += t; per[o.name] = t
         ev.to_mesh_clear()
     return tris, per
+
+
+# ------------------------------------------------------------------ aides de scene partagees (gymnase ; la piscine garde ses copies dans pool.py)
+def clear():
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+    for coll_ in (bpy.data.meshes, bpy.data.materials, bpy.data.images, bpy.data.curves, bpy.data.cameras, bpy.data.lights):
+        for d in list(coll_): coll_.remove(d)
+    for c in list(bpy.data.collections): bpy.data.collections.remove(c)
+    MATS.clear()
+
+def light(name, kind, loc, energy, color, target=None, size=None, spot=None, blend=0.5, rot=None, shadow=True, parent=None):
+    d = bpy.data.lights.new(name, kind); d.energy = energy; d.color = color
+    if kind == 'SPOT': d.spot_size = math.radians(spot or 60); d.spot_blend = blend; d.shadow_soft_size = size or 0.3
+    if kind == 'AREA': d.size = size or 3
+    if kind == 'POINT': d.shadow_soft_size = size or 0.2
+    if kind == 'SUN': d.angle = math.radians(size or 8)
+    d.use_shadow = shadow
+    ob = bpy.data.objects.new(name, d); ob.location = loc; collection('Lights').objects.link(ob)
+    if target is not None:
+        dv = Vector(target) - Vector(loc); ob.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler()
+    if rot: ob.rotation_euler = rot
+    return ob
+
+CAM = dict(dist=6.5, h=3.6, lat=2.0, aim=0.62, aimh=-0.4, fov=45)
+
+def make_cam(name, loc, look, W, H, fov=45, ortho=None):
+    cd = bpy.data.cameras.new(name); ob = bpy.data.objects.new(name, cd); bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc; d = Vector(look) - Vector(loc); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cd.sensor_fit = 'VERTICAL'; cd.angle = math.radians(fov); cd.clip_end = 400
+    if ortho: cd.type = 'ORTHO'; cd.ortho_scale = ortho; cd.sensor_fit = 'HORIZONTAL'
+    return ob
+
+def game_cam_pos(P, O):
+    """Position de la camera du jeu (6,5 m derriere le joueur, 3,6 m plus haut, 2 m sur le cote) et point vise, en repere jeu."""
+    P = Vector(P); O = Vector(O)
+    f = Vector((O.x - P.x, 0, O.z - P.z)); f.normalize()
+    right = Vector((-f.z, 0, f.x))
+    cam = P - f * CAM['dist'] + right * CAM['lat'] + Vector((0, CAM['h'], 0))
+    aim = P.lerp(O, CAM['aim']); aim.y = P.y + CAM['aimh']
+    return cam, aim
+
+def game_cam(name, P, O, W, H):
+    cam, aim = game_cam_pos(P, O)
+    return make_cam(name, G(*cam), G(*aim), W, H, CAM['fov'])
+
+def fighter(name, hexkey, yaw, bulk=1.0):
+    """Mannequin de 1,8 m (collection Fighters, exclue des mesures)."""
+    A = Acc(); s = bulk; body = hexkey
+    for sx in (-1, 1):
+        A.box((0.22 * s, 0.24 * s, 0.52), (0, sx * 0.15 * s, 0.26), body)
+        A.box((0.15 * s, 0.15 * s, 0.5 * s), (0, sx * 0.40 * s, 0.82), body)
+    A.box((0.36 * s, 0.56 * s, 0.56), (0, 0, 0.8), body)
+    A.sphere((0.36, 0.38, 0.38), (0, 0, 1.42), 'fighter_skin')
+    for sx in (-1, 1): A.sphere((0.045, 0.045, 0.07), (0.33, sx * 0.13, 1.47), 'fighter_dark', seg=8, rings=6)
+    o = A.build(name, coll='Fighters', bevel=0.03, outline=0.022, bseg=2)
+    o.rotation_euler = (0, 0, yaw); return o
+
+def place(ob, P, face):
+    """Pose un mannequin au point P (x, y, z jeu), regardant vers le point `face` (x, z jeu)."""
+    ob.location = G(*P); d = Vector((face[0] - P[0], -(face[1] - P[2]), 0)); ob.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+
+def setup_render(W, H, samples=48, exposure=-0.2):
+    sc = bpy.context.scene
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = 'PNG'; sc.render.film_transparent = False
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = exposure
+    try:
+        sc.eevee.taa_render_samples = samples
+        sc.eevee.use_raytracing = False
+    except Exception: pass
+
+def render(cam, path, W, H, samples=48, exposure=-0.2):
+    sc = bpy.context.scene; setup_render(W, H, samples, exposure); sc.camera = cam; sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)

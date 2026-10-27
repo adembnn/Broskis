@@ -1,0 +1,27 @@
+MESURES gymnase v3 passe 1
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 63398  (budget : 80 000)
+objets de scene : 64 (budget 62) ; par type : {'static': 37, 'phys': 11, 'break': 9, 'move': 7}
+materiaux utilises (9) : M_decals, M_glow_flick, M_glow_lens, M_glow_sky, M_glow_warm, M_glow_white, M_ink, M_props, M_terrain
+familles de surfaces utilisees (16, budget 16) : block, brick, brick_green, canvas, cardboard, cream, green, navy, parquet_a, parquet_b, parquet_c, rubber, skin, steel, wood, yellow
+decalques utilises (30) : banner_b, banner_c, banner_champs, banner_d, banner_e, cards, crate_sign, curtain, exit, fan_a, fan_b, fan_c, fansign_brosky, hazard, line_cream, line_gold, muskrat, paint_key, scoreboard, scuff_a, scuff_b, scuff_c, scuff_d, sign_skirt, soda_front, soda_note, stain_wall, tape_a, tape_b, valance
+supports de texte lisibles (8, budget 8) : skirt, scoreboard, poster_nigel, soldout, banner_champs, fansign_brosky, valance, soda_note
+textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
+appels de dessin, modele jeu (statiques fusionnes par materiau 9, panneaux de mur 22, familles mobiles 19 avec leurs materiaux) : 74  (budget 60)
+plus large panneau de mur : 6.40 m (limite 7)
+objets mobiles hors |x|<18, |z|<15 ou de demi-taille > 1,5 m (hors gradins, exempts) : aucun
+objets physiques nommes : break_chairrow0, break_chairrow1, break_chairrow2, break_crates, break_gradins_box, break_judges_table, break_merch, break_nigel_booth, break_soda, move_bleachers, move_hoop_E, move_hoop_W, move_ladder_gary, move_polisher, move_seesaw, move_springboard, phys_ballcart, phys_chair0, phys_chair1, phys_chair2, phys_chair3, phys_chair4, phys_chair5, phys_chaircart, phys_pa_nigel, phys_trophy, phys_wetfloor
+plus gros objets (triangles) :
+  static_roof 7992
+  static_fans_real 7888
+  static_ring_rig 5620
+  phys_ballcart 3352
+  static_windows 3168
+  static_ring_ropes 2304
+  static_ring_posts 2208
+  static_set_dressing 2156
+  static_wall_dressing 1908
+  break_nigel_booth 1704
+  move_bleachers 1644
+  static_terrain 1600
+  static_ring_structure 1566
+  break_merch 1452
