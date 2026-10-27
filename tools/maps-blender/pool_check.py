@@ -81,7 +81,7 @@ def flat_regions(a, blk=8, thr=0.035):
     return sorted(regs, reverse=True)
 
 lines = ['', 'MESURES SUR LES RENDUS 832x384 (pool_check.py)']
-flat_lines = ['', 'SURFACES PLATES (blocs 8x8, variation de luminance locale / luminance < 0,035 ; faute si un amas depasse 3 % de l ecran)']
+flat_lines = ['', 'SURFACES PLATES (ecart-type de luminance du bloc / luminance moyenne sous 0,035 pour 8 px, 0,03 pour 16 px ; faute si un amas depasse 3 % de l ecran ; le test a 8 px est plus fin que les joints a 50 cm)']
 tot_nonfight = 0; tot_red = 0
 for f in sorted(os.listdir(OUT)):
     if not (f.startswith('combat') and f.endswith('_832x384.png')): continue
@@ -114,8 +114,11 @@ for f in sorted(os.listdir(OUT)):
                  f'lignes d eau luminance {ll:.2f}, ecart local avec le carrelage voisin {ldiff:.2f} ; luminance heros {lh:.2f} contre sol {gray_floor:.2f} (ecart {100 * abs(lh - gray_floor) / max(gray_floor, 1e-6):.0f} %) ; '
                  f'contour du heros {thick:.1f} px ; bord interieur du heros {ein:.2f} contre fond voisin {eout:.2f} (plus clair : {"oui" if ein > eout else "non"})')
     g = Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')); g.save(os.path.join(OUT, f.replace('.png', '_gris.png')))
-    regs = flat_regions(a); big = [r for r in regs if r[0] > 0.03]
-    flat_lines.append(f'  {f}: plus grand amas plat {100 * regs[0][0] if regs else 0:.1f} % (centre x {regs[0][1]:.2f}, y {regs[0][2]:.2f}) ; amas > 3 % : {len(big)}' if regs else f'  {f}: aucun amas plat')
+    parts = []
+    for blk, thr in ((8, 0.035), (16, 0.03)):
+        regs = flat_regions(a, blk, thr); big = [r for r in regs if r[0] > 0.03]
+        parts.append(f'blocs {blk} px : plus grand amas {100 * regs[0][0] if regs else 0:.1f} %' + (f' (centre x {regs[0][1]:.2f}, y {regs[0][2]:.2f})' if regs else '') + f', amas > 3 % : {len(big)}')
+    flat_lines.append(f'  {f}: ' + ' ; '.join(parts))
 lines.append(f'TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : {100 * tot_red / max(tot_nonfight, 1):.2f} % (cible < 1,5 %)')
 lines += flat_lines + audit_materials()
 with open(os.path.join(OUT, 'mesures.txt'), 'a', encoding='utf8') as fh: fh.write('\n'.join(lines) + '\n')
