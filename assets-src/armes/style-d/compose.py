@@ -167,9 +167,36 @@ def board(out):
     print('board', bd.size)
 
 
+def board_big(out):
+    """2 rows x 4: each weapon about 470 px wide, no 52 px row (readable on screen)."""
+    W, pad, gap = 2000, 30, 20
+    colw = (W - 2 * pad - gap * 3) // 4
+    cell_h = colw + 70
+    H = pad + 90 + 2 * (cell_h + gap)
+    bd = Image.new('RGB', (W, H), KRAFT)
+    d = ImageDraw.Draw(bd)
+    d.text((pad, pad), "Les 8 armes en style D · en grand", font=F('arialbd', 38), fill=INK)
+    d.text((pad, pad + 48), "Rien de visuel n'est retenu avant validation d'Adem.", font=F('arialbd', 24), fill=(150, 40, 20))
+    for i, n in enumerate(ORDER):
+        title, cat, rar, cur, absurd = META[n]
+        x = pad + (i % 4) * (colw + gap)
+        y = pad + 90 + (i // 4) * (cell_h + gap)
+        d.rounded_rectangle((x, y, x + colw, y + cell_h), 14, fill=CARD)
+        d.text((x + 14, y + 10), title, font=F('arialbd', 26), fill=INK)
+        d.rounded_rectangle((x + colw - 140, y + 12, x + colw - 14, y + 42), 8, fill=RARITY_COL[rar])
+        d.text((x + colw - 128, y + 14), rar, font=F('arialbd', 22), fill=(255, 255, 255))
+        d.text((x + 14, y + 44), f"{cat} · {absurd}", font=F('arial', 19), fill=(60, 40, 25))
+        g = Image.open(os.path.join(out, n, 'grand.png')).convert('RGBA').resize((colw, colw), Image.LANCZOS)
+        bd.paste(g, (x, y + 70), g)
+    bd.save(os.path.join(out, 'planche-8-armes-grand.png'))
+    print('board big', bd.size)
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'images':
         images(sys.argv[2], sys.argv[3], sys.argv[4:] or ORDER)
+    elif mode == 'big':
+        board_big(sys.argv[2])
     else:
         board(sys.argv[2])
