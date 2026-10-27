@@ -8,11 +8,14 @@ import { mkdirSync } from 'node:fs';
 const nom = process.argv[2] ?? 'gary';
 const OUT = `reports/bosses/moteur/${nom}`;
 mkdirSync(OUT, { recursive: true });
-const url = 'http://localhost:5321';
+// Port propre à chaque agent/worktree (sinon un serveur d'un autre worktree répond à la place) : --port 5331
+const pi = process.argv.indexOf('--port');
+const PORT = pi > 0 ? process.argv[pi + 1] : '5321';
+const url = `http://localhost:${PORT}`;
 const up = async () => { try { return (await fetch(url)).ok; } catch { return false; } };
 let server;
 if (!(await up())) {
-  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', '5321', '--strictPort'], { stdio: 'ignore' });
+  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', PORT, '--strictPort'], { stdio: 'ignore' });
   for (let i = 0; i < 60 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
 }
 const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default'] });
