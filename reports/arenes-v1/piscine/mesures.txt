@@ -1,27 +1,30 @@
-MESURES piscine passe 3
-triangles (apres modificateurs, contours inclus, sans les mannequins) : 64460  (budget R-C : 80 000)
-objets de scene : 62 ; par type : {'static': 28, 'phys': 27, 'break': 1, 'move': 2}
-materiaux utilises (8) : M_decals, M_glow_cyan, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_terrain
+MESURES piscine passe 4
+triangles (apres modificateurs, contours inclus, sans les personnages) : 90690  (budget R-C : 80 000)
+objets de scene : 65 ; par type : {'static': 35, 'phys': 23, 'break': 1, 'move': 2}
+materiaux utilises (14) : M_decals, M_glow_cloud, M_glow_cyan, M_glow_moon, M_glow_moon2, M_glow_red, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_puddle, M_sky, M_terrain
   dont textures (images 1024) : ['M_decals', 'M_props', 'M_terrain']
 textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
-objets physiques nommes (phys/break/move) : break_GULLY, move_diving_board_S, move_robot_R, phys_K1_cart, phys_K2_cart, phys_bench, phys_bench.001, phys_bin1, phys_bin2, phys_buoy_post, phys_cable_ramp, phys_chair0, phys_chair1, phys_chair2, phys_chlorine, phys_chlorine2, phys_cone0, phys_cone1, phys_cone2, phys_cone3, phys_cone4, phys_cone5, phys_cooler, phys_easel, phys_lane_reel, phys_lifeguard_chair_L, phys_mop_bucket, phys_nigel_table, phys_pa_nigel, phys_wetfloor_sign
+FAMILLES DE SURFACES (liste fermee, plafond 16) : 16 = tile, concrete, coping, plaster, asphalt, gravel, grass, wood, steel(+galvanise), paint, rubber, fabric, vinyl, cardboard, chainlink, skin ; plus les decalques (alpha) qui forment une 17e feuille de texture, pas une surface. 32 cases de 256 px au total.
+APPELS DE DESSIN : maintenant 124 (un par objet et par materiau, contour compris) ; apres fusion 56 (plafond 60). Plan : (1) tous les static_ fusionnes par materiau (14 appels : M_decals, M_glow_cloud, M_glow_cyan, M_glow_moon, M_glow_moon2, M_glow_red, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_puddle, M_sky, M_terrain) ; (2) accessoires physiques, un objet chacun (42 appels pour 20 maillages distincts) ; (3) cones, chaises, poubelles, bidons, bancs en instances d un meme maillage ; (4) decalques attaches aux accessoires cuits dans la feuille props pour ne pas ajouter d appel.
+objets physiques nommes (phys/break/move) : break_GULLY, move_diving_board_S, move_robot_R, phys_K1_cart, phys_K2_cart, phys_bench, phys_bench.001, phys_bin1, phys_bin2, phys_buoy_post, phys_cable_ramp, phys_chair0, phys_chair1, phys_chair2, phys_chlorine, phys_chlorine2, phys_cone0, phys_cone1, phys_cooler, phys_easel, phys_lane_reel, phys_lifeguard_chair_L, phys_mop_bucket, phys_nigel_table, phys_pa_nigel, phys_wetfloor_sign
 plus gros objets (triangles) :
+  static_street_puddles_clouds 11264
+  static_moon_stars 4964
+  static_skyline 4860
   static_fans_real 4392
-  break_GULLY 4100
+  static_bulb_string 4056
+  static_pool_fittings 3968
+  static_ghost_water 3780
+  break_GULLY 3752
   static_coping 3608
-  static_backdrop 3168
-  static_pool_fittings 3136
-  static_terrain 2886
   static_nigel 2344
+  static_terrain 2294
+  static_ground_outer 2248
   static_fence_posts 2200
   phys_pa_nigel 2072
-  static_pipes_valve 1928
-  move_robot_R 1752
-  phys_K1_cart 1736
-  static_sky 1680
-  phys_mop_bucket 1672
 
-CONTRASTE ET SATURATION (pool_check.py, sur les rendus finaux)
-combat1_longueur_832x384.png: heros 2447 px (0.8 % de l image), luminance heros 0.37 contre sol du tiers bas 0.87 (ecart 58 %) ; contre l anneau voisin 0.53 (pollue par l ombre du heros), saturation heros 0.75, saturation moyenne du sol (tiers bas) 0.13, du decor lointain (haut) 0.51
-combat2_mouette_832x384.png: heros 3441 px (1.1 % de l image), luminance heros 0.47 contre sol du tiers bas 0.73 (ecart 35 %) ; contre l anneau voisin 0.47 (pollue par l ombre du heros), saturation heros 0.73, saturation moyenne du sol (tiers bas) 0.16, du decor lointain (haut) 0.28
-combat3_gradins_832x384.png: heros 6377 px (2.0 % de l image), luminance heros 0.38 contre sol du tiers bas 0.62 (ecart 39 %) ; contre l anneau voisin 0.44 (pollue par l ombre du heros), saturation heros 0.77, saturation moyenne du sol (tiers bas) 0.17, du decor lointain (haut) 0.36
+MESURES SUR LES RENDUS 832x384 (pool_check.py)
+combat1_longueur_832x384.png: heros 3909 px, teinte moyenne 13 deg ; bots jaunes 371 px ; rouge hors combattants 0.58 % ; aqua teinte 171 deg, 0.8 % de l aqua cramé (L>0,93), luminance aqua 0.62 ; lignes d eau luminance 0.33 (ecart avec le carrelage 0.29) ; luminance heros 0.48 contre sol 0.84 (ecart 43 %) ; contour du heros 0.1 px ; bord interieur du heros 0.43 contre fond voisin 0.52 (plus clair : non)
+combat2_mouette_832x384.png: heros 3032 px, teinte moyenne 9 deg ; bots jaunes 151 px ; rouge hors combattants 0.32 % ; aqua teinte 171 deg, 2.5 % de l aqua cramé (L>0,93), luminance aqua 0.69 ; lignes d eau luminance 0.28 (ecart avec le carrelage 0.42) ; luminance heros 0.48 contre sol 0.72 (ecart 33 %) ; contour du heros 0.2 px ; bord interieur du heros 0.43 contre fond voisin 0.50 (plus clair : non)
+combat3_gradins_832x384.png: heros 5309 px, teinte moyenne 8 deg ; bots jaunes 762 px ; rouge hors combattants 1.15 % ; aqua teinte 172 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.60 ; lignes d eau luminance 0.27 (ecart avec le carrelage 0.33) ; luminance heros 0.37 contre sol 0.61 (ecart 39 %) ; contour du heros 0.2 px ; bord interieur du heros 0.35 contre fond voisin 0.44 (plus clair : non)
+TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : 0.67 % (cible < 1,5 %)

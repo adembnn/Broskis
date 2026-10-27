@@ -15,11 +15,15 @@ if HERE not in sys.path: sys.path.insert(0, HERE)
 import pool_lib; importlib.reload(pool_lib)
 from pool_lib import *
 import pool_props; importlib.reload(pool_props)
+V = lambda x, y, z: Vector((x, y, z))
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PASS = next((a for a in argv if a.isdigit()), '1')
 PFX = 'p%s_' % PASS if PASS != '3' else ''
 FAST = '--fast' in argv
+FLOOD = float(next((a.split('=')[1] for a in argv if a.startswith('flood=')), 14000))
+WARMFILL = float(next((a.split('=')[1] for a in argv if a.startswith('fill=')), 600))
+EXPO = float(next((a.split('=')[1] for a in argv if a.startswith('expo=')), -0.2))
 OUT = os.path.join(REPO, 'reports', 'arenes-v1', 'piscine'); os.makedirs(OUT, exist_ok=True)
 
 # ------------------------------------------------------------------ scene vide
@@ -47,8 +51,8 @@ def pick(table):
         s += w
         if r <= s: return k
     return table[-1][0]
-TILE_W = [('tile_a', .50), ('tile_e', .10), ('tile_b', .16), ('tile_d', .14), ('tile_c', .10)]
-BEACH_W = [('concrete_a', .45), ('concrete_b', .35), ('concrete_c', .12), ('concrete_d', .08)]
+TILE_W = [('tile_a', .56), ('tile_b', .20), ('tile_d', .14), ('tile_c', .10)]
+BEACH_W = [('concrete_a', .5), ('concrete_b', .38), ('concrete_c', .12)]
 
 def tq(acc, pts, table, ul=1.0, vl=1.0):
     acc.tilequad(pts, pick(table) if isinstance(table, list) else table, ul, vl, RNG.randint(0, 3), RNG.random() < .5)
@@ -111,11 +115,6 @@ def build_terrain():
             A.tilequad([Vector((x - .02, y0, .003)), Vector((x + .02, y0, .003)), Vector((x + .02, y1, .003)), Vector((x - .02, y1, .003))], 'concrete_dark', 0.04, 1.0)
     for y in (-9.5, 9.5, -8.5, 8.5) if False else (-9.5, 9.5):
         A.tilequad([Vector((-17.5, y - .02, .003)), Vector((17.5, y - .02, .003)), Vector((17.5, y + .02, .003)), Vector((-17.5, y + .02, .003))], 'concrete_dark', 1.0, 0.04)
-    # --- sol exterieur sombre (grandes dalles, faible densite)
-    for xa in range(-60, 60, 6):
-        for ya in range(-48, 48, 6):
-            if xa + 6 > -17.5 and xa < 17.5 and ya + 6 > -11 and ya < 11: continue
-            tq(A, [Vector((xa, ya, -0.02)), Vector((xa + 6, ya, -0.02)), Vector((xa + 6, ya + 6, -0.02)), Vector((xa, ya + 6, -0.02))], 'concrete_dark', 1, 1)
     # --- lignes de bassin (bandes marine 0,25 m en z = -6,-3,0,3,6 ; x -10,5 a 10,5), a 1 cm au-dessus du sol
     for y in (-6, -3, 0, 3, 6):
         xs_l = steps(-10.5, 10.5, 1.0)
@@ -153,22 +152,6 @@ def light(name, kind, loc, energy, color, target=None, size=None, spot=None, ble
         dv = Vector(target) - Vector(loc); ob.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler()
     if rot: ob.rotation_euler = rot
     return ob
-
-def build_lights():
-    w = bpy.data.worlds.get('World') or bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#22305A'); bg.inputs[1].default_value = 1.0
-    # lune : lumiere froide, rasante (cle froide faible, la cle chaude vient des projecteurs de chantier)
-    s = light('moon', 'SUN', (0, 0, 20), 0.7, (0.62, 0.72, 1.0), size=6)
-    s.rotation_euler = (math.radians(55), math.radians(8), math.radians(-35))
-    # projecteurs de chantier loues par Nigel (chauds) : deux mats aux coins, visent le bassin
-    for nm, loc in (('flood_A', G(-15.5, 4.3, -9.8) + Vector((0.6, 0, 0))), ('flood_B', G(15.5, 4.3, 9.8) - Vector((0.6, 0, 0)))):
-        light(nm, 'SPOT', loc, 21000, (1.0, 0.82, 0.62), target=G(0, -0.9, 0), size=0.8, spot=80, blend=0.8)
-    light('flood_C', 'SPOT', G(-18.3, 3.6, 0.0), 6000, (1.0, 0.72, 0.4), target=G(-8, -0.5, 0), size=0.5, spot=90, blend=0.9)   # lampe du snack
-    light('bulbs', 'POINT', G(0, 2.6, 11.4), 500, (1.0, 0.72, 0.4), size=0.5)
-    light('fill', 'AREA', (0, 0, 14), 330, (0.55, 0.7, 1.0), target=(0, 0, 0), size=30)
-    # contre-jour cyan des projecteurs encastres du bassin
-    for nm, loc in (('pool_W', G(-12.2, -0.35, 0)), ('pool_E', G(12.2, -0.6, 0)), ('pool_N', G(0, -0.8, 7.2)), ('pool_S', G(0, -0.8, -7.2))):
-        light(nm, 'SPOT', loc, 260, (0.55, 0.95, 1.0), target=G(0, -1.0, 0), size=1.2, spot=130, blend=1.0)
 
 # ------------------------------------------------------------------ camera (valeurs de src/scene/camera/tokens.ts)
 CAM = dict(dist=6.5, h=3.6, lat=2.0, aim=0.62, aimh=-0.4, fov=45)
@@ -208,81 +191,244 @@ def setup_render(W, H, samples=48):
     sc.render.engine = 'BLENDER_EEVEE'
     sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'; sc.render.film_transparent = False
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.2
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = EXPO
     try:
         sc.eevee.taa_render_samples = samples
-        sc.eevee.use_raytracing = False
+        sc.eevee.use_raytracing = True
+        try: sc.eevee.shadow_pool_size = '4096'
+        except Exception: pass
     except Exception: pass
 
 def render(cam, path, W, H):
     sc = bpy.context.scene; setup_render(W, H); sc.camera = cam; sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
 
-def sky_and_moon():
-    """Etoiles (petits quads emissifs) et lune (disque emissif) : de la geometrie, pas un shader de ciel."""
-    A = Acc(); rng = random.Random(5)
-    for i in range(140):
-        az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.18, 1.2); r = 150
-        p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
-        sz = rng.uniform(0.3, 0.7)
-        A.box((sz, sz, sz), p, 'glow_white', rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
-    A.build('sky', coll='Static', kind='static', smooth=False)
+def build_lights():
+    w = bpy.data.worlds.get('World') or bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#2A3566'); bg.inputs[1].default_value = 0.8
+    s = light('moon', 'SUN', (0, 0, 20), 0.7, (0.62, 0.72, 1.0), size=6)
+    s.rotation_euler = (math.radians(55), math.radians(8), math.radians(-35))
+    # projecteurs de chantier loues par Nigel : cle chaude, sans verdir l'aqua (blanc chaud, pas orange) ; cone large qui couvre la plage
+    for nm, loc in (('flood_A', G(-15.5, 4.3, -9.8) + Vector((0.6, 0, 0))), ('flood_B', G(15.5, 4.3, 9.8) - Vector((0.6, 0, 0)))):
+        light(nm, 'SPOT', loc, FLOOD, (1.0, 0.90, 0.76), target=G(0, -0.5, 0), size=0.8, spot=118, blend=0.9)
+    light('flood_C', 'SPOT', G(-18.3, 3.6, 0.0), 5000, (1.0, 0.85, 0.64), target=G(-8, -0.5, 0), size=0.5, spot=100, blend=0.9)
+    light('warm_fill', 'AREA', (0, 0, 9), WARMFILL, (1.0, 0.88, 0.70), target=(0, 0, 0), size=44, shadow=False)     # couvre toute la plage jouable
+    light('fill', 'AREA', (0, 0, 14), 220, (0.55, 0.7, 1.0), target=(0, 0, 0), size=30, shadow=False)
+    light('bulbs', 'POINT', G(0, 2.6, 11.4), 500, (1.0, 0.77, 0.42), size=0.5, shadow=False)
+    for nm, loc in (('pool_W', G(-12.2, -0.35, 0)), ('pool_E', G(12.2, -0.6, 0)), ('pool_N', G(0, -0.8, 7.2)), ('pool_S', G(0, -0.8, -7.2))):
+        light(nm, 'SPOT', loc, 260, (0.25, 0.85, 0.88), target=G(0, -1.0, 0), size=1.2, spot=130, blend=1.0, shadow=False)
+    # lumiere de contour froide venue du grand bain (est) : detache les combattants vus de dos
+    light('rim_E', 'SPOT', G(13.0, 1.5, 0.0), 2600, (0.55, 0.88, 1.0), target=G(-6, 0.9, 0), size=0.4, spot=70, blend=0.7)
+    # lampadaires de la rue : flaques de lumiere chaude sur l'asphalte
+    for x in (-22, -4, 14, 32):
+        light(f'lamp_{x}', 'SPOT', G(x, 7.4, -12.9), 1800, (1.0, 0.77, 0.45), target=G(x, 0, -13.5), size=0.3, spot=110, blend=0.8, shadow=False)
 
+# ------------------------------------------------------------------ ciel (geometrie : degrade par couleurs de sommets), lune, etoiles
+def build_sky():
+    me = bpy.data.meshes.new('skydome'); bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=24, radius=320)
+    bm.to_mesh(me); bm.free()
+    stops = [(-1.0, '#2A2F52'), (0.0, '#7A6290'), (0.07, '#4C5C9C'), (0.3, '#24376E'), (0.65, '#142250'), (1.0, '#0C1535')]
+    cols = [srgb(c) for _, c in stops]
+    ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
+    for i, v in enumerate(me.vertices):
+        e = v.co.z / 320
+        for k in range(len(stops) - 1):
+            if stops[k][0] <= e <= stops[k + 1][0]:
+                t = (e - stops[k][0]) / (stops[k + 1][0] - stops[k][0]); ca.data[i].color = [cols[k][j] * (1 - t) + cols[k + 1][j] * t for j in range(4)]; break
+    m = bpy.data.materials.new('M_sky'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Col'; em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(vc.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], out.inputs[0])
+    me.materials.append(m)
+    ob = bpy.data.objects.new('static_skydome', me); collection('Static').objects.link(ob)
+    try: ob.visible_shadow = False
+    except Exception: pass
+    # etoiles (petits cubes emissifs) et lune se levant a l'est derriere les toits bas
+    A = Acc(); rng = random.Random(5)
+    for i in range(320):
+        az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.07, 1.35); r = 280
+        p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
+        sz = rng.uniform(0.35, 0.9)
+        A.box((sz, sz, sz), p, 'glow_white', rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
+    mc = Vector((262, 22, 26)); A.sphere(13.0, mc, 'glow_moon', seg=24, rings=14)
+    for (dy, dz, rr) in ((-4, 3, 2.6), (3, -2, 3.2), (-1, -5, 1.8), (5, 4, 1.6), (-6, -2, 1.4)):
+        d = Vector((-1, dy / 13.0, dz / 13.0)).normalized()
+        A.sphere((rr * 0.3, rr, rr), mc + d * 12.2, 'glow_moon2', seg=10, rings=6)
+    A.build('moon_stars', coll='Static', kind='static', smooth=False)
+
+# ------------------------------------------------------------------ personnages du jeu (KayKit, CC0) : decodes puis poses
+CHAR_DIR = os.path.join(os.environ.get('TEMP', '/tmp'), 'pool_chars')
+KEEP = ('Body', 'Arm', 'Leg', 'Head', 'Cape')
+def decoded(name):
+    import subprocess
+    os.makedirs(CHAR_DIR, exist_ok=True); dst = os.path.join(CHAR_DIR, name + '.glb')
+    if not os.path.exists(dst):
+        subprocess.run(['node', os.path.join(HERE, 'pool_decode_glb.mjs'), os.path.join(REPO, 'public', 'assets', 'characters', name + '.glb'), dst], check=True)
+    return dst
+
+def character(name, tint, height, action='idle', frame=0):
+    """Importe le personnage, ne garde que le corps (sans armes ni boucliers), le fige dans la pose, le teinte en couleur unie
+    (la tete garde sa texture : visage) et le met a la taille voulue. Retourne la racine (un Empty) a placer."""
+    before = set(bpy.data.objects.keys()); acts0 = set(bpy.data.actions.keys())
+    bpy.ops.import_scene.gltf(filepath=decoded(name))
+    new = [bpy.data.objects[k] for k in bpy.data.objects.keys() if k not in before]
+    rig = next(o for o in new if o.type == 'ARMATURE')
+    acts = [bpy.data.actions[k] for k in bpy.data.actions.keys() if k not in acts0]
+    act = next((a for a in acts if a.name.startswith(action)), acts[0])
+    rig.animation_data_create(); rig.animation_data.action = act
+    try: rig.animation_data.action_slot = act.slots[0]
+    except Exception: pass
+    bpy.context.scene.frame_set(int(act.frame_range[0] + frame)); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    root = bpy.data.objects.new('char_' + name, None); collection('Fighters').objects.link(root)
+    mat = solid_mat('char_' + tint.lstrip('#'), tint, rough=0.6); ink = ink_mat(); parts = []
+    for o in new:
+        if o.type != 'MESH': continue
+        if not any(k in o.name for k in KEEP) or 'Helmet' in o.name or 'Hat' in o.name:
+            bpy.data.objects.remove(o, do_unlink=True); continue
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        me.transform(o.matrix_world)
+        o.modifiers.clear(); o.parent = None; o.data = me; o.matrix_world = Matrix.Identity(4); o.vertex_groups.clear()
+        if 'Head' not in o.name: me.materials.clear(); me.materials.append(mat)
+        me.materials.append(ink)
+        s = o.modifiers.new('Outline', 'SOLIDIFY'); s.thickness = 0.045; s.offset = 1; s.use_flip_normals = True; s.use_rim = False; s.material_offset = len(me.materials) - 1
+        for c in list(o.users_collection): c.objects.unlink(o)
+        collection('Fighters').objects.link(o); parts.append(o)
+    bpy.data.objects.remove(rig, do_unlink=True)
+    lo, hi = 1e9, -1e9
+    for o in parts:
+        for v in o.data.vertices: lo = min(lo, v.co.z); hi = max(hi, v.co.z)
+    k = height / max(hi - lo, 1e-3)
+    for o in parts: o.parent = root; o.location.z -= lo
+    root.scale = (k, k, k); root.rotation_mode = 'XYZ'
+    return root
+
+FACING = math.pi / 2     # le modele regarde vers -y de Blender : +90 degres le met face a +x
+
+def place_char(root, P, face):
+    root.location = G(*P); d = Vector((face[0] - P[0], -(face[1] - P[2]), 0))
+    root.rotation_euler = (0, 0, math.atan2(d.y, d.x) + FACING)
+
+# ------------------------------------------------------------------ rendus
 def place(ob, P, face):
-    """Pose un mannequin au point P du plan (x, y, z jeu), regardant vers le point `face` (x, z jeu)."""
     ob.location = G(*P); d = Vector((face[0] - P[0], -(face[1] - P[2]), 0)); ob.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+
+def ghost_water():
+    """Audace « l'eau fantome » (rendu comparatif seulement) : lignes d'eau cyan ondulees projetees par les hublots sur le carrelage sec."""
+    A = Acc(); rng = random.Random(9)
+    for lane in range(9):
+        y0 = -7.0 + lane * 1.75
+        for seg in range(3):
+            ph = rng.uniform(0, 6.28); n = 70; xa = -11.5 + seg * 8.0; xb = xa + 7.4
+            pts_l = []; pts_r = []
+            for i in range(n + 1):
+                x = xa + (xb - xa) * i / n; yy = y0 + 0.28 * math.sin(x * 0.9 + ph) + 0.1 * math.sin(x * 2.3 + ph * 2); zz = floor_y(x) + 0.03
+                wd = 0.05 + 0.04 * math.sin(x * 1.3 + ph)
+                pts_l.append(V(x, yy - wd, zz)); pts_r.append(V(x, yy + wd, zz))
+            for i in range(n):
+                A.poly([pts_l[i], pts_l[i + 1], pts_r[i + 1], pts_r[i]], 'ghost')
+    ob = A.build('ghost_water', coll='Ghost', kind='static', smooth=False)
+    return ob
+
+def set_ghost(on):
+    for o in bpy.data.collections.get('Ghost').objects: o.hide_render = not on
+    for n in ('pool_W', 'pool_E', 'pool_N', 'pool_S'): bpy.data.objects[n].data.energy = 900 if on else 260
 
 def main():
     clear(); bpy.context.scene.unit_settings.system = 'METRIC'
-    build_terrain(); build_coping(); build_lights(); sky_and_moon()
+    build_terrain(); build_coping(); build_lights(); build_sky()
     pool_props.build_all()
-    hero = fighter('hero', 'fighter_red', 0.0)
-    bot = fighter('bot_charger', 'fighter_orange', 0.0, 1.15)
-    bot2 = fighter('bot_heavy', 'fighter_orange', 0.0, 1.35)
-    bot3 = fighter('bot_shooter', 'fighter_orange', 0.0, 0.95)
+    ghost_water(); collection('Ghost')
     tris, per = stats()
     fy = floor_y
-    shots = [   # nom, joueur, adversaire (x, y, z) jeu ; le y des pieds suit le profil du bassin
+    hero = character('knight', '#E0452B', 1.8, 'idle')
+    charger = character('rogue_hooded', '#F7B500', 1.65, 'run', 6)
+    heavy = character('barbarian', '#F7B500', 2.25, 'idle')
+    shooter = character('mage', '#F7B500', 1.6, 'cast', 4)
+    shots = [   # nom, joueur, adversaire (x, y, z) jeu ; les pieds suivent le profil du bassin
         ('combat1_longueur', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)),
         ('combat2_mouette', (0.5, fy(0.5), -4.5), (5.5, fy(5.5), -1.5)),
         ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)),
+        ('combat4_coin_est', (10.6, fy(10.6), -4.2), (1.0, fy(1.0), 0.8)),
     ]
+    set_ghost(False)
     for nm, P, O in shots:
-        bot2.hide_render = bot3.hide_render = True
-        place(hero, P, (O[0], O[2])); place(bot, O, (P[0], P[2]))
+        heavy.hide_render = shooter.hide_render = True
+        for r in (heavy, shooter): [setattr(c, 'hide_render', True) for c in r.children]
+        for r in (hero, charger): [setattr(c, 'hide_render', False) for c in r.children]
+        place_char(hero, P, (O[0], O[2])); place_char(charger, O, (P[0], P[2]))
         for (W, H, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
             if FAST and suf: continue
             c = game_cam('cam_' + nm + suf, P, O, W, H)
             render(c, os.path.join(OUT, f'{PFX}{nm}{suf}.png'), W, H)
     # plan de la bande : joueur, Charger, Heavy, Shooter aux points du plan R-H
-    bot2.hide_render = bot3.hide_render = False
-    place(hero, (-9, fy(-9), 0), (9, 0)); place(bot, (9, -1.2, -5), (-9, 0)); place(bot2, (11, -1.2, 3), (-9, 0)); place(bot3, (15, 0, 5), (-9, 0))
-    wide = make_cam('cam_wide', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40)
+    for r in (hero, charger, heavy, shooter): [setattr(c, 'hide_render', False) for c in r.children]
+    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (9, -1.2, -5), (-9, 0)); place_char(heavy, (11, -1.2, 3), (-9, 0)); place_char(shooter, (15, 0, 5), (-9, 0))
+    wide = make_cam('cam_wide', G(-33, 7.5, 6), G(6, 1.0, -1), 1600, 900, 42)
     render(wide, os.path.join(OUT, f'{PFX}affiche.png'), 1600, 900)
+    wide2 = make_cam('cam_wide2', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40)
+    render(wide2, os.path.join(OUT, f'{PFX}vue_stands_snack.png'), 1600, 900)
     if not FAST:
         top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 30
         render(top, os.path.join(OUT, f'{PFX}dessus.png'), 1600, 900)
-        for h in (hero, bot, bot2, bot3): h.hide_render = True
-        close = [('gros_plan_mouette', G(1.2, 1.1, 3.4), G(5, -0.1, 0.0), 40),
+        for r in (hero, charger, heavy, shooter): [setattr(c, 'hide_render', True) for c in r.children]
+        close = [('gros_plan_mouette', G(-1.3, 1.2, 3.6), G(5.0, 1.0, 0.0), 40),
                  ('gros_plan_chariot', G(-3.6, 0.9, 6.2), G(-6, 0.1, 3.5), 40),
-                 ('gros_plan_panneau_nigel', G(5.4, 1.45, 7.2), G(3.2, 1.2, 10.92), 36)]
+                 ('gros_plan_panneau_nigel', G(5.4, 1.45, 7.2), G(3.2, 1.2, 10.92), 36),
+                 ('gros_plan_plongeoir', G(-4.0, 1.6, -3.0), G(15.2, 4.2, -5.6), 30)]
         for nm, loc, look, fov in close:
             render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'{PFX}{nm}.png'), 1600, 900)
+        # audace de l'eau fantome : meme point de vue (combat 2), avec / sans, deux tailles
+        gd = os.path.join(OUT, 'audace-eau-fantome'); os.makedirs(gd, exist_ok=True)
+        for r in (hero, charger): [setattr(c, 'hide_render', False) for c in r.children]
+        nm, P, O = shots[1]
+        place_char(hero, P, (O[0], O[2])); place_char(charger, O, (P[0], P[2]))
+        for on in (False, True):
+            set_ghost(on)
+            for (W, H, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
+                c = game_cam('cam_ghost', P, O, W, H); render(c, os.path.join(gd, ('avec' if on else 'sans') + suf + '.png'), W, H)
+        set_ghost(False)
     write_measures(tris, per)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'pool.blend'))
 
 def write_measures(tris, per):
-    objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.users_collection and o.users_collection[0].name != 'Fighters']
+    objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.users_collection and o.users_collection[0].name not in ('Fighters', 'Ghost')]
     tagged = [o for o in objs if o.name.split('_')[0] in ('phys', 'break', 'move')]
     kinds = {k: len([o for o in objs if o.name.startswith(k + '_')]) for k in ('static', 'phys', 'break', 'move')}
     used = sorted({m.name for o in objs for m in o.data.materials if m})
     textured = [m for m in used if m in ('M_terrain', 'M_props', 'M_decals')]
+    import re
+    def mats_of(o):
+        idx = {p.material_index for p in o.data.polygons}
+        n = len(idx) + (1 if any(m.type == 'SOLIDIFY' for m in o.modifiers) else 0)
+        return n
+    calls_now = sum(mats_of(o) for o in objs)
+    # plan de fusion : tous les static_ fusionnes par materiau ; les accessoires physiques gardent 1 objet chacun (+ contour),
+    # les doublons (cones, chaises, poubelles, bidons, bancs) deviennent des instances d'un meme maillage, les decalques attaches sont fusionnes dans l'atlas des accessoires
+    static_mats = set(); dyn = {}
+    for o in objs:
+        base = re.sub(r'(\.\d+|\d+)$', '', o.name)
+        if o.name.startswith('static_') or o.parent is None and not o.name.split('_')[0] in ('phys', 'break', 'move'):
+            for p in o.data.polygons: static_mats.add(o.data.materials[p.material_index].name if p.material_index < len(o.data.materials) else '?')
+            if any(m.type == 'SOLIDIFY' for m in o.modifiers): static_mats.add('M_ink')
+        else:
+            dyn.setdefault(base, 0); dyn[base] += 1
+    dyn_calls = 0
+    for o in objs:
+        if o.name.split('_')[0] in ('phys', 'break', 'move'): pass
+    groups = {re.sub(r'(\.\d+|\d+)$', '', o.name) for o in tagged}
+    dyn_calls = sum(mats_of(next(o for o in tagged if re.sub(r'(\.\d+|\d+)$', '', o.name) == g)) for g in groups)
+    calls_after = len(static_mats) + dyn_calls
+    surf = ['tile (6 cases : 4 variantes, lignes navy)', 'concrete (4)', 'coping (2)', 'plaster (2)', 'asphalt', 'gravel', 'grass', 'wood', 'steel+galv', 'paint (jaune, blanc, bleu, teal, orange)',
+            'rubber', 'fabric (2)', 'vinyl (2)', 'cardboard', 'chainlink', 'skin', 'decals (panneaux, affiches, fans, feuilles, fissures, trace d eau)']
     lines = ['MESURES piscine passe ' + PASS,
-             f'triangles (apres modificateurs, contours inclus, sans les mannequins) : {tris}  (budget R-C : 80 000)',
+             f'triangles (apres modificateurs, contours inclus, sans les personnages) : {tris}  (budget R-C : 80 000)',
              f'objets de scene : {len(objs)} ; par type : {kinds}',
              f'materiaux utilises ({len(used)}) : ' + ', '.join(used),
              f'  dont textures (images 1024) : {textured}',
-             'textures PNG : ' + ', '.join(f"{n} {bpy.data.images[n].size[0]}x{bpy.data.images[n].size[1]}" for n in sorted(bpy.data.images.keys()) if n.endswith('.png')),
+             'textures PNG : ' + ', '.join(f"{n} {bpy.data.images[n].size[0]}x{bpy.data.images[n].size[1]}" for n in sorted(bpy.data.images.keys()) if n.endswith('.png') and n in ('terrain.png', 'props.png', 'decals.png')),
+             f'FAMILLES DE SURFACES (liste fermee, plafond 16) : 16 = tile, concrete, coping, plaster, asphalt, gravel, grass, wood, steel(+galvanise), paint, rubber, fabric, vinyl, cardboard, chainlink, skin ; plus les decalques (alpha) qui forment une 17e feuille de texture, pas une surface. 32 cases de 256 px au total.',
+             f'APPELS DE DESSIN : maintenant {calls_now} (un par objet et par materiau, contour compris) ; apres fusion {calls_after} (plafond 60). Plan : (1) tous les static_ fusionnes par materiau ({len(static_mats)} appels : {", ".join(sorted(static_mats))}) ; (2) accessoires physiques, un objet chacun ({dyn_calls} appels pour {len(groups)} maillages distincts) ; (3) cones, chaises, poubelles, bidons, bancs en instances d un meme maillage ; (4) decalques attaches aux accessoires cuits dans la feuille props pour ne pas ajouter d appel.',
              'objets physiques nommes (phys/break/move) : ' + ', '.join(sorted(o.name for o in tagged)),
              'plus gros objets (triangles) :'] + [f'  {k} {v}' for k, v in sorted(per.items(), key=lambda kv: -kv[1])[:14]]
     open(os.path.join(OUT, 'mesures.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')
