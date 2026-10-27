@@ -1,87 +1,80 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 4 · lecture à l'écran</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 4 · lecture à l'écran (v2)</title>
 <link rel="stylesheet" href="commun.css"><script src="data.js"></script>
 <style>
-.ligne { display: grid; grid-template-columns: 915px 1fr; gap: 36px; margin-top: 30px; align-items: start; }
-.ligne.r .tel { outline: 6px solid var(--rouge); outline-offset: 6px; }
-/* téléphone : 915 x 412 dp = écran paysage d'un Galaxy A55, à l'échelle 1 */
+:root { --c1: #B9B4AB; --c2: #3F8FE8; --c3: #A24BD8; --c4: #F5A623; }
+.legende { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+.legende > div { background: var(--papier); border: 4px solid var(--encre); border-radius: 14px; padding: 14px 18px; box-shadow: 0 4px 0 var(--encre); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.legende b { font: 400 26px var(--titre); display: block; margin-bottom: 4px; }
+.formes { display: flex; gap: 18px; margin-top: 10px; align-items: flex-end; }
+.formes figure { text-align: center; font-size: 14px; font-weight: 800; } .formes .it { width: 74px; height: 74px; margin: 0 auto 4px; }
+.duo { display: grid; grid-template-columns: 915px 915px; gap: 70px; margin-top: 34px; }
+.duo h3 { font: 400 36px var(--titre); margin-bottom: 10px; } .duo p { font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 14px; max-width: 900px; }
+.duo .r .tel { outline: 6px solid var(--rouge); outline-offset: 6px; }
 .tel { position: relative; width: 915px; height: 412px; border: 5px solid var(--encre); border-radius: 22px; overflow: hidden; background: url(../maquettes-hud/fond-bande.png) center / cover; box-shadow: 0 6px 0 var(--encre); }
 .tel > * { position: absolute; }
 .joy { left: 36px; top: 262px; width: 118px; height: 118px; border-radius: 50%; background: rgba(43,29,20,.22); border: 3px solid rgba(240,233,220,.7); }
 .joy i { position: absolute; left: 34px; top: 34px; width: 50px; height: 50px; border-radius: 50%; background: rgba(240,233,220,.85); border: 2.5px solid var(--encre); }
 .bt { border-radius: 50%; border: 3px solid var(--vinyle); box-shadow: 0 0 0 2.5px var(--encre); }
-.tir { right: 36px; top: 296px; width: 84px; height: 84px; background: var(--rouge); }
-.saut { right: 140px; top: 332px; width: 56px; height: 56px; background: var(--bleu); }
-.para { right: 112px; top: 250px; width: 56px; height: 56px; background: #3E6E77; }
-.hautg { left: 24px; top: 16px; display: flex; gap: 8px; }
-.hautg b { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--encre); background: var(--p1, #F5B4A4); }
-.hautg b.b { background: #B2CCF4; }
+.tir { right: 36px; top: 296px; width: 84px; height: 84px; background: var(--rouge); } .saut { right: 140px; top: 332px; width: 56px; height: 56px; background: var(--bleu); } .para { right: 112px; top: 250px; width: 56px; height: 56px; background: #3E6E77; }
+.hautg { left: 24px; top: 16px; display: flex; gap: 8px; } .hautg b { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--encre); background: #F5B4A4; } .hautg b.b { background: #B2CCF4; }
 .pct { font: 400 22px var(--titre); color: var(--vinyle); -webkit-text-stroke: 4px var(--encre); paint-order: stroke fill; }
-/* armes du monde : portées par les bots, ou posées au sol */
-.mond { width: 84px; height: 84px; transform: translate(-50%, -50%); }
-.mond img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.sol { width: 62px; height: 62px; transform: translate(-50%, -50%); }
-.sol::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -10px; height: 12px; border-radius: 50%; background: rgba(43,29,20,.35); z-index: -1; }
-.sol img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.ping { width: 74px; height: 74px; border: 4px dashed var(--alerte); border-radius: 50%; transform: translate(-50%, -50%); }
-.ping.ico { width: 40px; height: 40px; border: 3px solid var(--encre); background: var(--alerte); border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; font: 400 22px var(--titre); }
-/* liste d'armes, en haut à droite : en main d'abord, plus grande, cerclée de rouge */
-.liste { right: 22px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-.it { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
-.it.main { width: 72px; height: 72px; } .it.main::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid var(--rouge); background: rgba(240,233,220,.55); }
+.mond { width: 84px; height: 84px; transform: translate(-50%, -50%); } .mond img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.liste { right: 22px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.it { position: relative; width: 52px; height: 52px; display: grid; place-items: center; }
+.it.main { width: 76px; height: 76px; } .it.main::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 4px solid var(--rouge); background: rgba(240,233,220,.55); }
 .it img { position: relative; width: 100%; height: 100%; object-fit: contain; }
-.it.main img { width: 82%; height: 82%; }
-.it.fin img { filter: drop-shadow(2.5px 0 0 var(--encre)) drop-shadow(-2.5px 0 0 var(--encre)) drop-shadow(0 2.5px 0 var(--encre)) drop-shadow(0 -2.5px 0 var(--encre)); }
-/* B : plaque à la forme de la catégorie + pastille de trait */
-.shp { position: relative; width: 100%; height: 100%; background: var(--encre); display: grid; place-items: center; }
-.shp .in { position: absolute; inset: 3px; background: var(--k); }
-.shp img { position: relative; width: 76%; height: 76%; }
+.it.nu img { filter: drop-shadow(2.5px 0 0 var(--encre)) drop-shadow(-2.5px 0 0 var(--encre)) drop-shadow(0 2.5px 0 var(--encre)) drop-shadow(0 -2.5px 0 var(--encre)); }
+.pw { position: relative; width: 100%; height: 100%; }
+.shp { position: absolute; inset: 0; background: var(--encre); } .shp .in { position: absolute; inset: 3px; background: var(--k); overflow: hidden; }
+.shp .in::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 30%; width: var(--sw, 0%); transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); }
+.pw img { position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; z-index: 2; }
 .shape-blaster, .shape-blaster .in { clip-path: polygon(0 14%, 64% 14%, 100% 50%, 64% 86%, 0 86%); }
 .shape-grenade, .shape-grenade .in { clip-path: circle(50%); }
 .shape-throwable, .shape-throwable .in { clip-path: inset(0 round 24%); }
 .shape-shield, .shape-shield .in { clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 100%, 0 52%); }
-.shape-blaster .in { clip-path: polygon(0 14%, 64% 14%, 100% 50%, 64% 86%, 0 86%); }
-.tp { position: absolute; left: -7px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--encre); color: var(--alerte); display: grid; place-items: center; font-size: 14px; z-index: 3; }
+.tp { position: absolute; left: -7px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--encre); color: var(--alerte); display: grid; place-items: center; font-size: 14px; z-index: 5; }
 .it.main .tp { width: 26px; height: 26px; font-size: 17px; }
-/* C : contour de la couleur de la catégorie, sur l'objet lui-même */
-.cc-blaster { --c: var(--blaster); } .cc-grenade { --c: var(--grenade); } .cc-throwable { --c: var(--throwable); } .cc-shield { --c: var(--shield); }
-.ct img { filter: drop-shadow(3px 0 0 var(--c)) drop-shadow(-3px 0 0 var(--c)) drop-shadow(0 3px 0 var(--c)) drop-shadow(0 -3px 0 var(--c)) drop-shadow(1.5px 1.5px 0 var(--encre)); }
-.notes h3 { font: 400 40px var(--titre); } .notes .p { font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 8px; max-width: 880px; }
-.notes .cp { font-size: 17px; font-weight: 600; line-height: 1.35; margin-top: 14px; border-top: 3px solid var(--encre); padding-top: 10px; max-width: 880px; } .cp b { font: 400 20px var(--titre); }
-.zoom { display: flex; gap: 30px; align-items: flex-end; margin-top: 16px; background: rgba(240,233,220,.5); border: 3px solid var(--encre); border-radius: 14px; padding: 14px 20px; width: max-content; }
-.zoom .it { width: 124px; height: 124px; } .zoom .it.main { width: 150px; height: 150px; }
-.zoom small { display: block; font: 400 15px var(--titre); text-align: center; margin-top: 8px; }
+.sol { width: 70px; height: 70px; transform: translate(-50%, -50%); z-index: 3; } .sol img { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 3; }
+.halo { transform: translate(-50%, -50%); width: 150px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, #3F8FE8dd, transparent); z-index: 1; }
+.faisc { transform: translate(-50%, 0); width: 64px; height: 120px; background: linear-gradient(0deg, #3F8FE8cc, transparent); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); z-index: 1; }
+.q { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.q > div { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 18px; box-shadow: 0 5px 0 var(--encre); font-size: 18px; font-weight: 600; line-height: 1.35; } .q > div.r { outline: 6px solid var(--rouge); outline-offset: 4px; } .q h3 { font: 400 28px var(--titre); }
 </style></head>
 <body>
-<h1 class="titre">4 · Comment une arme se lit sur un petit téléphone</h1>
-<p class="sous">Écran de Galaxy A55 en paysage, à l'échelle 1 : 915 × 412 dp; HUD d'après la fiche #4 (liste d'objets seuls en haut à droite, l'arme en main plus grande cerclée de rouge). Trois endroits où l'arme doit se reconnaître sans lire : dans la liste, <b>dans la main d'un bot</b> (c'est ainsi qu'on reconnaît Charger, Shooter, Heavy, fiche #14) et <b>posée au sol</b> après un K.O. (cercle jaune pointillé : l’arme à ramasser ; le ramassage lui-même suit la fiche #4, un appui sur l’icône au-dessus de FIRE). La même scène, trois traitements. Décor, personnage et boutons sont des placeholders du hackathon.</p>
+<h1 class="titre">4 · Comment on reconnaît une arme sans lire (v2)</h1>
+<p class="sous">La question, en simple : en plein combat, sur un écran de 6,6 pouces, le joueur ne lit rien. Il doit comprendre <b>trois choses d'un regard</b> sur chaque arme : ce qu'elle fait, si elle est rare, et son effet spécial. Je propose un code simple où chaque chose a son propre signe, pour que les trois ne se mélangent pas. Écran de Galaxy A55 en paysage à l'échelle 1 (915 × 412 dp).</p>
 <span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
-<div id="lignes"></div>
-<p class="pied">Lecture faite à 52 px (liste) et 84 px (bot) sans zoom. Les armes en main de la liste (canard, poêle, banane) sont les mêmes que sur la planche e1 de la fiche #4 ; les armes tenues par les bots (gnome, baguette, chaise) rappellent les types : lancer / tir / bouclier.</p>
+<div class="legende">
+  <div><b>La forme dit ce que ça fait</b>Flèche = tir (rafale de 3). Rond = grenade (lancer en cloche, éclaboussure). Carré arrondi = lancer (tir tendu qui rebondit). Écu = bouclier.
+    <div class="formes" id="formes"></div></div>
+  <div><b>La couleur dit la rareté</b>Gris Common, bleu Rare, violet Epic, orange Legendary (planche 3). Un reflet en plus sur les rares.</div>
+  <div><b>Le petit symbole dit l'effet</b>Un glyphe dans un rond noir en bas à gauche : rebond, colle, explose, lourd, soigne, éclats, glisse, bruit, boomerang. On l'apprend en jouant.</div>
+</div>
+<div class="duo" id="duo"></div>
+<div class="q" id="q"></div>
+<p class="pied">Pourquoi j'ai retiré l'idée « contour de la couleur de la catégorie » de la v1 : maintenant que la rareté prend les couleurs, la catégorie ne peut plus en prendre sans que les deux se confondent. Les armes tenues par les bots restent l'objet seul, grand : c'est ce qui permet de reconnaître Charger, Shooter, Heavy (fiche #14). Exemples de rareté de la liste : canard Common, agrafeuse Rare, téléphone Epic (niveaux de travail de la planche 3).</p>
 <script>
-const byId = Object.fromEntries(W.map((w) => [w.id, w]));
-const shell = (id, mode, cls = '') => {
-  const w = byId[id];
-  if (mode === 'B') return `<div class="${cls}"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat})"><div class="in"></div><img src="img/${id}.png" alt=""></div><span class="tp">${gl(w.tr)}</span></div>`;
-  return `<img src="img/${id}.png" alt="">`;
-};
-function item(id, mode, extra = '') { const w = byId[id]; return `<div class="it ${extra} ${mode === 'A' ? 'fin' : ''} ${mode === 'C' ? 'ct cc-' + w.cat : ''}">${mode === 'B' ? `<div style="position:relative;width:100%;height:100%"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat})"><div class="in"></div><img src="img/${id}.png" alt=""></div><span class="tp">${gl(w.tr)}</span></div>` : `<img src="img/${id}.png" alt="">`}</div>`; }
-function monde(id, mode, st, cls) { const w = byId[id]; return `<div class="${cls} ${mode === 'C' ? 'ct cc-' + w.cat : ''}" style="${st}">${mode === 'B' ? `<div style="position:relative;width:100%;height:100%"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat});opacity:.95"><div class="in"></div><img src="img/${id}.png" alt=""></div></div>` : `<img src="img/${id}.png" alt="" style="${mode === 'A' ? 'filter:drop-shadow(2.5px 0 0 #2B1D14) drop-shadow(-2.5px 0 0 #2B1D14) drop-shadow(0 2.5px 0 #2B1D14) drop-shadow(0 -2.5px 0 #2B1D14)' : ''}">`}</div>`; }
+const byId = Object.fromEntries(W.map((w) => [w.id, w])), COL = { 1: '#B9B4AB', 2: '#3F8FE8', 3: '#A24BD8', 4: '#F5A623' };
+const plaque = (id) => { const w = byId[id]; return `<div class="pw"><div class="shp shape-${w.cat}" style="--k:${COL[w.t]};--sw:${w.t > 1 ? [0, 14, 22, 30][w.t - 1] + '%' : '0%'}"><div class="in"></div></div><img src="img/${id}.png" alt=""><span class="tp">${gl(w.tr)}</span></div>`; };
+function item(id, mode, extra = '') { return `<div class="it ${extra} ${mode === 'avant' ? 'nu' : ''}">${mode === 'avant' ? `<img src="img/${id}.png" alt="">` : plaque(id)}</div>`; }
+const mond = (id, x, y) => `<div class="mond" style="left:${x}px;top:${y}px"><img src="img/${id}.png" alt="" style="filter:drop-shadow(2.5px 0 0 #2B1D14) drop-shadow(-2.5px 0 0 #2B1D14) drop-shadow(0 2.5px 0 #2B1D14) drop-shadow(0 -2.5px 0 #2B1D14)"></div>`;
 function tel(mode) {
-  return `<div class="tel">
-    <div class="hautg"><b></b><b class="b"></b><b class="b"></b><b class="b"></b></div>
-    ${monde('pan', mode, 'left:130px;top:232px;', 'mond')}${monde('baguette', mode, 'left:440px;top:148px;', 'mond')}${monde('gnome', mode, 'left:545px;top:178px;', 'mond')}
-    <span class="pct" style="left:100px;top:156px">18%</span><span class="pct" style="left:420px;top:92px">47%</span><span class="pct" style="left:530px;top:112px">112%</span>
-    ${monde('stapler', mode, 'left:330px;top:318px;', 'sol')}<div class="ping" style="left:330px;top:318px"></div>
-    <div class="liste">${item('duck', mode, 'main')}${item('pan', mode)}${item('banana', mode)}</div>
-    <div class="joy"><i></i></div><div class="bt tir"></div><div class="bt saut"></div><div class="bt para"></div></div>`;
+  const sol = mode === 'avant' ? `<div class="sol" style="left:330px;top:318px"><img src="img/baguette.png" alt="" style="filter:drop-shadow(2.5px 0 0 #2B1D14) drop-shadow(-2.5px 0 0 #2B1D14) drop-shadow(0 2.5px 0 #2B1D14) drop-shadow(0 -2.5px 0 #2B1D14)"></div>`
+    : `<div class="halo" style="left:330px;top:344px"></div><div class="faisc" style="left:330px;top:238px"></div><div class="sol" style="left:330px;top:316px"><img src="img/baguette.png" alt=""></div>`;
+  return `<div class="tel"><div class="hautg"><b></b><b class="b"></b><b class="b"></b><b class="b"></b></div>
+  ${mond('pan', 130, 232)}${mond('stapler', 440, 148)}${mond('gnome', 545, 178)}
+  <span class="pct" style="left:100px;top:156px">18%</span><span class="pct" style="left:420px;top:92px">47%</span><span class="pct" style="left:530px;top:112px">112%</span>
+  ${sol}<div class="liste">${item('duck', mode, 'main')}${item('stapler', mode)}${item('phone', mode)}</div>
+  <div class="joy"><i></i></div><div class="bt tir"></div><div class="bt saut"></div><div class="bt para"></div></div>`;
 }
-const L = [
-  { m: 'A', t: 'L’objet seul, contour d’encre', p: 'Le choix déjà fait pour la liste (fiche #4, e1), étendu au monde. L’objet reconnaît l’arme par sa silhouette : un pistolet-baguette, une chaise, un canard. Rien d’autre ne s’ajoute : la catégorie se devine à la forme, la rareté à la marge de sticker (planche 3).', pour: 'Zéro code à apprendre, rien qui encombre le HUD. | Un bouclier et un lancer qui se ressemblent (poêle, plateau) se confondent à 52 px ; le trait ne se lit pas du tout avant le premier coup.' },
-  { m: 'B', t: 'Plaque à la forme de la catégorie, pastille de trait', p: 'Chaque arme vit dans une plaque : flèche pour le tir, rond pour la grenade, carré arrondi pour le lancer, écu pour le bouclier, avec la couleur de la catégorie et le glyphe du trait en pastille. Catégorie et trait se lisent d’un coup d’œil, même si l’objet est inconnu.', pour: 'Réponse complète à la question « qu’est-ce que ça fait ». | Plus de bruit dans le HUD : 3 plaques et 3 pastilles dans le coin, et l’objet rapetisse dans sa plaque (planche de la fiche #4 : « l’arme montre l’objet »). Les glyphes de trait sont à apprendre.' },
-  { m: 'C', t: 'Contour de la couleur de la catégorie, sur l’objet', p: 'Pas de plaque : l’objet reste un grand sticker, mais son contour prend la couleur de sa catégorie (orange, vert, rose, bleu-vert). La même couleur sert dans la liste, dans la main du bot et sur l’arme au sol. Le trait se dit par un détail du modèle, pas par une pastille.', pour: 'Garde l’objet grand et la grammaire sticker ; la couleur se voit de loin, sur un bot comme sur une arme posée. Un contour par coque inversée est l’option peu chère de R14 (à confirmer sur le jeu avant de s’engager). | Un code couleur à apprendre (4 teintes) et le trait n’est pas lisible.' },
-];
-document.getElementById('lignes').innerHTML = L.map((o, i) => `<div class="ligne ${i === 2 ? 'r' : ''}">${tel(o.m)}<div class="notes"><h3><span style="color:var(--rouge)">${o.m}</span> · ${o.t}${i === 2 ? ' <span class="reco">ma reco</span>' : ''}</h3><div class="p">${o.p}</div>
-  <div class="zoom">${['duck', 'pan', 'banana'].map((id, k) => `<div>${item(id, o.m, k === 0 ? 'main' : '')}<small>${k === 0 ? 'en main' : 'en réserve'}</small></div>`).join('')}</div>
-  <div class="cp"><b>Pour</b> ${o.pour.split(' | ')[0]}<br><b>Contre</b> ${o.pour.split(' | ')[1]}</div></div></div>`).join('');
+document.getElementById('formes').innerHTML = [['blaster', 'tir'], ['grenade', 'grenade'], ['throwable', 'lancer'], ['shield', 'bouclier']].map(([c, n]) => `<figure><div class="it"><div class="pw"><div class="shp shape-${c}" style="--k:#E8DFC8"><div class="in"></div></div></div></div>${n}</figure>`).join('');
+document.getElementById('duo').innerHTML =
+  `<div><h3>Avant : l'objet seul</h3>${tel('avant')}<p>C'est le choix de la fiche #4. On reconnaît l'objet, mais rien ne dit si c'est une grenade ou un bouclier, ni si l'arme posée au sol vaut le détour. Tout est lu à la silhouette.</p></div>
+   <div class="r"><h3>Proposé : forme + couleur + symbole</h3>${tel('propose')}<p>Même scène. La liste donne les 3 infos sans un mot. L'arme posée au sol (au centre) est la baguette Rare : son halo et son faisceau bleus la montrent de loin. Les armes dans les mains des bots restent l'objet seul, en grand.</p></div>`;
+document.getElementById('q').innerHTML = [
+  ['A', 'Objet seul', 'Comme avant. Rien à apprendre, mais on lit peu de choses d’un coup.', 0],
+  ['B', 'Forme + couleur + symbole', 'Le code ci-dessus. Les 3 infos d’un regard. Un peu plus chargé dans le coin du HUD, et le symbole est à apprendre.', 1],
+  ['C', 'Forme + couleur, sans symbole', 'Comme B sans le petit symbole : le coin reste plus propre. L’effet spécial se découvre en jouant (et Nigel l’annonce en voix au ramassage).', 0],
+].map(([l, t, d, r]) => `<div class="${r ? 'r' : ''}"><h3><span style="color:var(--rouge)">${l}</span> · ${t} ${r ? '<span class="reco">ma reco</span>' : ''}</h3>${d}</div>`).join('');
 </script></body></html>

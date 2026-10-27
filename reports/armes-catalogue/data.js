@@ -1,6 +1,6 @@
 // Catalogue de travail de la fiche #15. Les 8 premières armes viennent de src/gameplay/catalogue/armes.ts (catégorie, trait réels).
 // Les 12 suivantes sont des PROPOSITIONS : noms de travail, catégorie et trait à valider (rien n'est retenu).
-// t = rareté de travail (1 courante, 2 rare, 3 haut de gamme) ; v = salle d'origine dans le lore A.
+// t = rareté de travail (1 Common, 2 Rare, 3 Epic, 4 Legendary) ; v = salle d'origine dans le lore A.
 const W = [
   { id: 'duck', n: 'Quack Attack', cat: 'grenade', tr: 'bouncy', t: 1, v: 'hall', have: 1 },
   { id: 'pan', n: 'Pan of Steel', cat: 'shield', tr: 'loud', t: 1, v: 'hall', have: 1 },
@@ -14,17 +14,17 @@ const W = [
   { id: 'whistle', n: 'Ref Whistle', cat: 'blaster', tr: 'loud', t: 1, v: 'gym', c14: 0 },
   { id: 'tray', n: 'Lunch Tray', cat: 'shield', tr: 'bouncy', t: 1, v: 'gym', c14: 1 },
   { id: 'ball', n: 'Air Ball', cat: 'throwable', tr: 'bouncy', t: 1, v: 'gym', c14: 0 },
-  { id: 'trophy', n: 'Participation Trophy', cat: 'throwable', tr: 'healing', t: 2, v: 'gym', c14: 0 },
+  { id: 'trophy', n: 'Participation Trophy', cat: 'throwable', tr: 'healing', t: 3, v: 'gym', c14: 0 },
   { id: 'extinguisher', n: 'Foam Party', cat: 'blaster', tr: 'slippery', t: 2, v: 'gym', c14: 1 },
   // propositions, salle des fêtes (chapitre 2, Port Gullet)
   { id: 'bingo', n: 'Lucky Number', cat: 'grenade', tr: 'split', t: 2, v: 'hall', c14: 1 },
   { id: 'stamp', n: 'Paid in Full', cat: 'throwable', tr: 'sticky', t: 1, v: 'hall', c14: 1 },
   { id: 'ladle', n: 'Soup’s On', cat: 'blaster', tr: 'loud', t: 1, v: 'hall', c14: 0 },
-  { id: 'disco', n: 'Saturday Night', cat: 'grenade', tr: 'explosive', t: 2, v: 'hall', c14: 0 },
+  { id: 'disco', n: 'Saturday Night', cat: 'grenade', tr: 'explosive', t: 3, v: 'hall', c14: 0 },
   { id: 'table', n: 'Folding Table', cat: 'shield', tr: 'heavy', t: 3, v: 'hall', c14: 0 },
   // armes de boss (lore A)
-  { id: 'hubcap', n: 'Hubcap Halo', cat: 'throwable', tr: 'boomerang', t: 3, v: 'boss1', c14: 1 },
-  { id: 'gravy', n: 'The Gravy Boat', cat: 'grenade', tr: 'slippery', t: 3, v: 'boss2', c14: 1 },
+  { id: 'hubcap', n: 'Hubcap Halo', cat: 'throwable', tr: 'boomerang', t: 4, v: 'boss1', c14: 1 },
+  { id: 'gravy', n: 'The Gravy Boat', cat: 'grenade', tr: 'slippery', t: 4, v: 'boss2', c14: 1 },
 ];
 const VENUE = { gym: 'Gymnase de Millbrook (chap. 1)', hall: 'Salle des fêtes de Port Gullet (chap. 2)', boss1: 'Boss 1 · Big Bill Tornado', boss2: 'Boss 2 · Captain Keelhaul' };
 const CAT = { blaster: 'Tir', grenade: 'Grenade', throwable: 'Lancer', shield: 'Bouclier' };

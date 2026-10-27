@@ -1,33 +1,33 @@
-# Fiche #15 · le catalogue d'armes de la v1 (cadrage, rien de tranché)
+# Fiche #15 · le catalogue d'armes de la v1 (cadrage, rien de figé)
 
-Quatre planches visuelles, à regarder dans l'ordre. **Rien de visuel n'est retenu** : ce sont des maquettes de principe. Les 8 armes en 3D sont de vrais rendus du jeu (`outils/rendre-armes.mjs`) ; les 12 autres sont des noms de travail.
+Cinq planches visuelles. **Rien de visuel n'est retenu** : maquettes de principe. Les 8 armes 3D sont de vrais rendus du jeu (`outils/rendre-armes.mjs`), les 12 autres sont des noms de travail. Les planches se régénèrent avec `node reports/armes-catalogue/outils/capturer.mjs`.
 
-| Planche | Question | Ma reco |
-|---|---|---|
-| `planche-1-combien.png` | 30, 20 ou 14 armes ? | **20** (8 existantes + 5 par salle + 2 de boss) |
-| `planche-2-categories-traits.png` | Une 5e catégorie ? Quels traits ? | **Garder les 4 catégories**, 8 traits + **Boomerang** |
-| `planche-3-raretes.png` | Comment dire « plus rare » ? 5 pistes plates | **C · marges de sticker**, 3 niveaux (8 / 8 / 4) |
-| `planche-4-lecture-ecran.png` | Comment l'arme se lit sur un petit téléphone ? | **C · contour de la couleur de la catégorie** |
+| Planche | Contenu |
+|---|---|
+| `planche-1-combien.png` | 30, 20 ou 14 armes ; répartition par salle du lore A |
+| `planche-2-categories-traits.png` | 4 catégories, une 5e ?, 9 traits (8 + Boomerang) |
+| `planche-3-raretes.png` | **v2** : 4 niveaux en 3 couches empilables (couleur, brillance, aura au sol) |
+| `planche-4-lecture-ecran.png` | **v2** : forme = ce que ça fait, couleur = rareté, symbole = effet |
+| `planche-5-les-8-au-crible.png` | mon avis sur les 8 armes actuelles, à corriger par Adem |
 
-## Ce que le code et le lore disent
-- Le moteur a 4 catégories (tir, grenade, lancer, bouclier) et 8 traits, un trait par arme. Les 8 armes 3D se répartissent 2 par catégorie. Aucune notion de rareté n'existe.
-- **La grenade n'a pas de propriétaire** : Charger tient un lancer, Shooter un tir, Heavy un bouclier (fiche #14), donc une grenade ne tombe jamais d'un K.O.
-- **Le trait `healing` n'est porté par aucune arme** aujourd'hui.
-- Le lore A donne un rangement naturel : une arme appartient à la salle où on la trouve (gymnase, salle des fêtes), plus les 2 armes de boss. Le Hubcap Halo de Big Bill « revient » : il faut un trait **Boomerang** neuf. Le Gravy Boat laisse une flaque : c'est déjà le trait `slippery`.
-- La grammaire du jeu (`src/ui/styles.ts`) interdit holographie et dégradé de rareté : les pistes de rareté sont plates.
-- Poids : 61 à 118 Ko par glb, donc 30 armes ≈ 3 Mo. Le coût d'une arme est son travail (modèle, réglage, 4 répliques, voix), pas la performance.
-- Dilution (estimation, pas mesure) : dans 8 combats de bande, un bot K.O. lâche une arme de sa catégorie. Avec 30 armes chaque arme tombe ≈ 1 fois, avec 20 de 1,3 à 2, avec 14 de 2 à 2,7. Sous une fois, la fusion des doublons n'a rien à fusionner.
+## Réponses d'Adem (27 oct.)
+- **Rareté obligatoire** ; la règle « zéro holographie, zéro dégradé de rareté » est levée.
+- **Les 8 armes actuelles sont à améliorer grandement** (« moches ») : inspiration jeux mobiles et PC. Recherche de références en cours (`refs/REFERENCES.md` quand elle sera finie).
+- **Grenade : un 4e type de bot** qui la lance (Lobber, nom de travail).
+- Questions 5 et 6 mal comprises : planches refaites (3 et 4).
 
-## Questions pour Adem
-Chaque réponse par défaut vaut si tu ne réponds pas.
+## Faits tirés du code et du lore
+- Le moteur a 4 catégories (tir, grenade, lancer, bouclier) et 8 traits, un trait par arme. Les 8 armes 3D se répartissent 2 par catégorie. Le trait `healing` n'est porté par aucune arme.
+- Le Hubcap Halo de Big Bill (lore A) « revient » : trait **Boomerang** neuf. Le Gravy Boat laisse une flaque : déjà `slippery`.
+- 61 à 118 Ko par glb : 30 armes ≈ 3 Mo. Le coût d'une arme est son travail, pas la performance.
+- Dilution (estimation) : sur 8 combats de bande, avec 30 armes chaque arme tombe ≈ 1 fois, avec 20 de 1,3 à 2, avec 14 de 2 à 2,7.
 
-1. **Taille du catalogue v1** : a) 30 · **b) 20 (reco, défaut)** · c) 14.
-2. **Les 8 armes déjà modélisées** : **a) toutes gardées (reco, défaut)** · b) j'en écarte certaines (dis lesquelles).
-3. **Catégories** : **a) garder les 4 (reco, défaut)** · b) + Piège (zone posée au sol) · c) + Balayage (mêlée).
-4. **Traits** : **a) 8 + Boomerang (reco, défaut)** · b) + Appât, Billard, Public (pensés pour la bande, 3 effets de plus dans le moteur).
-5. **Rareté** : a) couleurs classiques · b) place à l'affiche · **c) marges de sticker (reco, défaut)** · d) pas de rareté, rubans de fusion · e) étiquette de prix.
-6. **Lecture à l'écran** : a) objet seul · b) plaque de catégorie + pastille de trait · **c) contour de la couleur de la catégorie (reco, défaut)**.
-7. **La grenade, sans bot qui la tient** : a) un 4e type de bot qui la lance · **b) grenade réservée aux coffres et aux boss (reco, défaut)** · c) le Heavy lâche aussi une grenade.
-8. **Une arme lâchée par un bot** : **a) reste en main le temps du combat seulement, la collection vient des coffres et des boss (reco, défaut)** · b) elle rejoint la collection. (Touche à la fiche #17.)
-
-Option la plus forte écartée de ma reco : la rareté **d** (aucune rareté, seulement la fusion) : la plus simple, mais rien ne distingue un coffre précieux d'un autre.
+## Questions encore ouvertes (la réponse par défaut vaut si pas de réponse)
+1. **Taille** : a) 30 · **b) 20 (défaut)** · c) 14.
+2. **Les 8 armes** : refaites (design à reprendre à partir des références) ; dis lesquelles tu aimes, et ce qui cloche.
+3. **Catégories** : **a) garder les 4 (défaut)** · b) + Piège · c) + Balayage.
+4. **Traits** : **a) 8 + Boomerang (défaut)** · b) + Appât, Billard, Public.
+5. **Couches de rareté** : a) couleur seule · b) couleur + brillance · **c) couleur + brillance + aura au sol (défaut)**.
+6. **Lecture à l'écran** : a) objet seul · **b) forme + couleur + symbole (défaut)** · c) forme + couleur sans symbole.
+7. **Armes lâchées par un bot** : **a) temporaires, le temps du combat (défaut)** · b) elles rejoignent la collection (touche à la fiche #17).
+8. **Lobber** : comportement du 4e type de bot (à définir dans la fiche #14 : tient une grenade, reste derrière le Heavy, cercle rouge au sol avant de lancer).

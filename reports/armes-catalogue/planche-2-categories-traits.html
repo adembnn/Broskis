@@ -26,7 +26,7 @@ h2.s { margin-top: 38px; }
 </style></head>
 <body>
 <h1 class="titre">2 · Catégories et traits</h1>
-<p class="sous">Le moteur a 4 catégories (tir, grenade, lancer, bouclier) et 8 traits ; chaque arme porte une catégorie et un seul trait. Les 8 armes modélisées se répartissent 2 par catégorie. Deux faits tirés du code et de la fiche #14 : <b>la grenade n'est tenue par aucun type de bot</b> (Charger = lancer, Shooter = tir, Heavy = bouclier), donc elle ne tombe jamais d'un K.O. ; et <b>le trait « healing » n'est porté par aucune arme</b> d'aujourd'hui.</p>
+<p class="sous">Le moteur a 4 catégories (tir, grenade, lancer, bouclier) et 8 traits ; chaque arme porte une catégorie et un seul trait. Les 8 armes modélisées se répartissent 2 par catégorie. Deux faits tirés du code et de la fiche #14 : <b>la grenade n'était tenue par aucun type de bot</b> (Charger = lancer, Shooter = tir, Heavy = bouclier) : Adem a répondu qu'on ajoute un <b>4<sup>e</sup> type de bot qui la lance</b> (nom de travail : Lobber, à définir dans la fiche #14) ; et <b>le trait « healing » n'est porté par aucune arme</b> d'aujourd'hui.</p>
 <span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
 
 <h2 class="titre s">Les 4 catégories actuelles, et ce qu'elles font en combat</h2>
@@ -54,7 +54,7 @@ const PIC = {
 PIC.four = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${['blaster','grenade','throwable','shield'].map((k)=>PIC[k].replace('class="pic"','class="pic" style="margin:0"')).join('')}</div>`;
 const CATS = [
   ['blaster', 'Tir', 'Rafale de 3 tirs rapides ; la charge allonge la vitesse.', 'Shooter'],
-  ['grenade', 'Grenade', 'Lancer en cloche calculé jusqu’à l’ennemi, éclaboussure à l’arrivée.', 'personne (pas de bot)'],
+  ['grenade', 'Grenade', 'Lancer en cloche calculé jusqu’à l’ennemi, éclaboussure à l’arrivée.', 'Lobber (4e type de bot, à définir)'],
   ['throwable', 'Lancer', 'Tir tendu d’un objet entier : il rebondit sur le décor.', 'Charger'],
   ['shield', 'Bouclier', 'Pose un mur devant soi pendant 5 s ; la parade renvoie le tir.', 'Heavy'],
 ];

@@ -25,7 +25,7 @@ function colonne(L, titre, ws, extra, reco, notes, pool) {
   ${extra ? `<div class="rang"><div class="lib">Encore à inventer</div><div class="grille g5">${inconnues(extra)}</div></div>` : ''}
   <div class="chiffres"><div>À modéliser : <b>${ws.length - 8 + extra}</b></div>
   <div>Dans une partie test (8 combats de bande), un bot K.O. lâche une arme de sa catégorie : chaque <b>lancer</b> tombe ≈ <b>${drops('throwable')}</b> fois, chaque <b>tir</b> ≈ <b>${drops('blaster')}</b>, chaque <b>bouclier</b> ≈ <b>${drops('shield')}</b>.</div></div>
-  <div class="petit">Estimation arithmétique, pas une mesure. Hypothèses : 1 bot de chaque type par bande (8 par type), tirage au hasard dans la catégorie du bot. Une grenade n'est tenue par aucun type de bot : elle ne tombe jamais d'un K.O.</div></div>`;
+  <div class="petit">Estimation arithmétique, pas une mesure. Hypothèses : 1 bot de chaque type par bande (8 par type), tirage au hasard dans la catégorie du bot. Ces chiffres ignorent le 4e type de bot (Lobber, qui tient une grenade) : la composition des bandes est à refaire (fiches #14 et #18).</div></div>`;
 }
 const B = W, A = W, C = W.filter((w) => w.have || w.c14);
 const poolA = { throwable: 9, blaster: 8, shield: 6, grenade: 7 }, poolB = POOL(B), poolC = POOL(C);

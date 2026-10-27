@@ -1,59 +1,93 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 3 · raretés</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 3 · raretés (v2)</title>
 <link rel="stylesheet" href="commun.css"><script src="data.js"></script>
 <style>
-.cinq { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 24px; }
-.opt { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 16px 16px; box-shadow: 0 5px 0 var(--encre); display: flex; flex-direction: column; }
-.opt.r { outline: 6px solid var(--rouge); outline-offset: 4px; }
-.opt h3 { font: 400 27px var(--titre); line-height: 1.05; min-height: 58px; }
-.opt .p { font-size: 15px; font-weight: 600; line-height: 1.3; min-height: 118px; margin-top: 4px; }
-.tier { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 3px dashed rgba(43,29,20,.4); }
-.tier .petits { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 4px; }
-.tier .legende { font-size: 14px; font-weight: 700; line-height: 1.25; }
-.tier .legende b { font: 400 18px var(--titre); display: block; }
-/* plaque générique : un sticker plat, contour encre 3 px */
-.pl { --s: 130px; position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2); border: 3px solid var(--encre); background: var(--vinyle); display: grid; place-items: center; box-shadow: 0 3px 0 var(--encre); }
-.pl img { width: 84%; height: 84%; object-fit: contain; }
-.pl.m { --s: 52px; border-width: 2.5px; box-shadow: 0 2px 0 var(--encre); }
-/* option 1 : couleurs plates */
-.o1.t1 { background: #B9B4AB; } .o1.t2 { background: #5B93E0; } .o1.t3 { background: #F7C325; }
-/* option 2 : place à l'affiche */
-.aff { position: absolute; left: -4px; right: -4px; bottom: -14px; text-align: center; font: 400 15px var(--titre); background: var(--encre); color: var(--vinyle); border-radius: 6px; padding: 3px 0 2px; white-space: nowrap; }
-.aff.t2 { font-size: 17px; background: var(--rouge); } .aff.t3 { font-size: 20px; background: var(--alerte); color: var(--encre); border: 2.5px solid var(--encre); }
-.etoiles { position: absolute; top: -12px; right: -8px; display: flex; gap: 1px; font: 400 18px var(--titre); color: var(--alerte); -webkit-text-stroke: 2px var(--encre); paint-order: stroke fill; }
-/* option 3 : marges de découpe */
-.o3.t1 { box-shadow: 0 3px 0 var(--encre); }
-.o3.t2 { box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre), 0 6px 0 8px var(--encre); }
-.o3.t3 { background: var(--alerte); box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre), 0 0 0 13px var(--vinyle), 0 0 0 16px var(--encre), 0 6px 0 16px var(--encre); }
-.pl.m.o3.t2 { box-shadow: 0 0 0 3px var(--vinyle), 0 0 0 5px var(--encre), 0 4px 0 5px var(--encre); }
-.pl.m.o3.t3 { box-shadow: 0 0 0 3px var(--vinyle), 0 0 0 5px var(--encre), 0 0 0 8px var(--vinyle), 0 0 0 10px var(--encre), 0 4px 0 10px var(--encre); }
-/* option 4 : ruban de fusion */
-.ruban { position: absolute; width: 74%; height: 22%; background: #B8BEC4; border: 2.5px solid var(--encre); top: 6%; right: -14%; transform: rotate(38deg); display: grid; place-items: center; font: 400 12px var(--titre); }
-.ruban.deux { top: 24%; right: -18%; } .ruban.or { background: var(--alerte); }
-.pin { position: absolute; left: -8px; top: -10px; background: var(--encre); color: var(--vinyle); font: 400 13px var(--titre); border-radius: 6px; padding: 2px 6px 1px; }
-/* option 5 : étiquette de prix */
-.px { position: absolute; right: -12px; bottom: -12px; background: var(--vinyle); border: 2.5px solid var(--encre); border-radius: 6px 14px 14px 6px; padding: 3px 9px 2px 17px; font: 400 17px var(--titre); transform: rotate(-8deg); }
-.px::before { content: ""; position: absolute; left: 4px; top: 50%; width: 5px; height: 5px; margin-top: -3px; border-radius: 50%; border: 2px solid var(--encre); background: var(--carton); }
-.pm .pl.m .px { font-size: 12px; padding: 1px 6px 0 13px; right: -9px; bottom: -8px; }
-.cp { font-size: 14.5px; font-weight: 600; line-height: 1.3; margin-top: 12px; border-top: 3px solid var(--encre); padding-top: 8px; }
-.cp b { font: 400 16px var(--titre); }
+:root { --c1: #B9B4AB; --c2: #3F8FE8; --c3: #A24BD8; --c4: #F5A623; }
+.intro { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 22px; }
+.intro > div { background: var(--papier); border: 4px solid var(--encre); border-radius: 14px; padding: 12px 16px; font-size: 18px; font-weight: 600; line-height: 1.35; box-shadow: 0 4px 0 var(--encre); }
+.intro b { font: 400 24px var(--titre); display: block; }
+.grille4 { display: grid; grid-template-columns: 200px repeat(4, 1fr); gap: 16px; margin-top: 26px; align-items: stretch; }
+.tete { text-align: center; font: 400 34px var(--titre); }
+.tete small { display: block; font: 700 16px var(--texte); opacity: .8; margin-top: 4px; }
+.lab { font: 400 26px var(--titre); align-self: center; line-height: 1.1; }
+.lab small { display: block; font: 600 16px var(--texte); margin-top: 6px; }
+.cel { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; min-height: 230px; display: grid; place-items: center; position: relative; box-shadow: 0 4px 0 var(--encre); padding: 14px; }
+/* plaque d'arme */
+.pl { --s: 150px; --c: var(--c1); position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2); border: 4px solid var(--encre); background: var(--c); display: grid; place-items: center; box-shadow: 0 4px 0 var(--encre); }
+.pl img { position: relative; width: 82%; height: 82%; object-fit: contain; z-index: 2; }
+.pl.t2 { --c: var(--c2); } .pl.t3 { --c: var(--c3); } .pl.t4 { --c: var(--c4); }
+.pl.neutre { --c: var(--c1); }
+/* couche 2 : brillance. Reflet qui passe + étoiles ; l'Epic brille plus ; le Legendary a un cadre arc-en-ciel et des rayons */
+.shine { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; z-index: 3; pointer-events: none; }
+.shine::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 30%; width: 28%; transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); }
+.t2 .shine::before { width: 16%; opacity: .6; } .t3 .shine::before { width: 24%; } .t4 .shine::before { width: 30%; left: 24%; }
+.st { position: absolute; z-index: 4; width: 26px; height: 26px; }
+.pl.t4.foil { border: 6px solid transparent; background: linear-gradient(var(--c), var(--c)) padding-box, conic-gradient(from 30deg, #ff5e5e, #ffd34d, #6dff8f, #4dc3ff, #b36bff, #ff5e5e) border-box; }
+.pl.t4.foil::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.4) 0 9deg, transparent 9deg 18deg); z-index: 1; }
+.pl.t3.foil { box-shadow: 0 4px 0 var(--encre), 0 0 0 4px #E9C8FF; }
+.pl.t2.foil { box-shadow: 0 4px 0 var(--encre); }
+/* couche 3 : aura dans le monde (arme posée au sol après un K.O.) */
+.sol { width: 100%; height: 100%; min-height: 200px; position: absolute; inset: 0; border-radius: 12px; overflow: hidden; background: url(../maquettes-hud/fond-bande.png) -740px -580px / 1830px auto; }
+.sol .halo { position: absolute; left: 50%; bottom: 36px; width: var(--w); height: calc(var(--w) * .34); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, var(--cc), transparent); }
+.sol .faisceau { position: absolute; left: 50%; bottom: 52px; width: var(--fw); height: var(--fh); transform: translateX(-50%); background: linear-gradient(0deg, var(--cc), transparent); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); opacity: .85; }
+.sol .obj { position: absolute; left: 50%; bottom: 40px; width: 74px; transform: translateX(-50%); z-index: 3; }
+.sol .ombre { position: absolute; left: 50%; bottom: 36px; width: 66px; height: 16px; border-radius: 50%; background: rgba(43,29,20,.4); transform: translateX(-50%); }
+.sol .pt { position: absolute; width: 8px; height: 8px; background: #fff; border: 2px solid var(--encre); border-radius: 50%; z-index: 4; }
+.sol .rayons { position: absolute; left: 50%; bottom: 20px; width: 220px; height: 220px; transform: translateX(-50%); background: repeating-conic-gradient(from 0deg, rgba(255,230,120,.5) 0 8deg, transparent 8deg 24deg); border-radius: 50%; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); z-index: 1; }
+/* ligne 4 : taille réelle */
+.hud { display: flex; align-items: center; gap: 22px; }
+.hud .pl { --s: 52px; border-width: 2.5px; box-shadow: 0 2px 0 var(--encre); border-radius: 11px; }
+.hud .pl.t4.foil { border-width: 3px; }
+.hud .pl.gd { --s: 72px; }
+.hud .st { width: 14px; height: 14px; }
+.nom { font: 400 20px var(--titre); margin-top: 6px; text-align: center; } .nom small { display: block; font: 700 14px var(--texte); opacity: .7; }
+.carte-coffre { width: 190px; border: 4px solid var(--encre); border-radius: 18px; background: var(--c); padding: 10px 10px 12px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 5px 0 var(--encre); }
+.carte-coffre img { width: 140px; height: 140px; object-fit: contain; position: relative; z-index: 2; }
+.carte-coffre .r { display: inline-block; font: 400 17px var(--titre); background: var(--encre); color: var(--vinyle); padding: 3px 12px 1px; border-radius: 14px; position: relative; z-index: 2; }
+.carte-coffre .nm { font: 400 19px var(--titre); color: var(--vinyle); -webkit-text-stroke: 3.5px var(--encre); paint-order: stroke fill; margin-top: 4px; position: relative; z-index: 2; }
+.carte-coffre.t4 { border: 6px solid transparent; background: linear-gradient(var(--c), var(--c)) padding-box, conic-gradient(from 30deg, #ff5e5e, #ffd34d, #6dff8f, #4dc3ff, #b36bff, #ff5e5e) border-box; }
+.carte-coffre.t4::before { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.4) 0 9deg, transparent 9deg 18deg); z-index: 1; }
+.carte-coffre.t1 { --c: var(--c1); } .carte-coffre.t2 { --c: var(--c2); } .carte-coffre.t3 { --c: var(--c3); } .carte-coffre.t4 { --c: var(--c4); }
+.quest { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.quest > div { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 18px; box-shadow: 0 5px 0 var(--encre); font-size: 18px; font-weight: 600; line-height: 1.35; }
+.quest > div.r { outline: 6px solid var(--rouge); outline-offset: 4px; }
+.quest h3 { font: 400 30px var(--titre); margin-bottom: 4px; }
 </style></head>
 <body>
-<h1 class="titre">3 · Raretés : comment une arme dit « je suis plus forte »</h1>
-<p class="sous">Aucune rareté n'existe dans le code aujourd'hui. Il faut décider ce qu'elle sert : pondérer les coffres, fixer le nombre de copies à fusionner, faire désirer l'arme suivante. La grammaire du jeu (<code>src/ui/styles.ts</code>) interdit « holographie » et « dégradé de rareté » : les 5 pistes sont donc plates, en stickers à contour d'encre. Chaque piste montre les mêmes trois armes (courante : Quack Attack, rare : Crimson Clincher, haut de gamme : Doom Scroller) en grand, puis à la taille réelle du HUD sur téléphone (52 px).</p>
+<h1 class="titre">3 · La rareté (v2) : 4 niveaux, avec de la brillance</h1>
+<p class="sous">Tu m'as dit « il faut absolument de la rareté » : la règle « zéro holographie, zéro dégradé de rareté » de l'ancienne direction artistique n'existe plus pour cela (elle est dans le commentaire de <code>src/ui/styles.ts</code>, à lever quand on code). Le joueur doit voir en une seconde si une arme est <b>spéciale</b>, sans lire. Au lieu de 5 styles à choisir, voici <b>3 couches qu'on peut empiler</b>. Tu me dis jusqu'où on va.</p>
 <span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
-<div class="cinq" id="cinq"></div>
-<p class="pied">Les catégories ont déjà leur code couleur (orange, vert, rose, bleu-vert sur les cartes de la planche 1) : une rareté en couleurs s'y ajouterait. Les trois niveaux de fusion du lore A (Taped, Double Taped, Gold Tape) sont un autre axe que la rareté : un objet a une rareté fixe et un niveau qui monte quand on fusionne ses doublons. Le tableau de répartition proposé pour 20 armes : 8 courantes, 8 rares, 4 haut de gamme (dont les 2 armes de boss).</p>
+<div class="intro">
+  <div><b>Couche 1 · La couleur</b>Le fond de l'arme change : gris, bleu, violet, orange. C'est le code des jeux de collection (Clash Royale, Brawl Stars) que les joueurs de 13 ans et plus connaissent déjà.</div>
+  <div><b>Couche 2 · La brillance</b>Plus l'arme est rare, plus elle brille : un reflet qui passe, des étoiles, puis un cadre irisé et des rayons pour la plus rare. Visible dans les menus et la liste d'armes.</div>
+  <div><b>Couche 3 · L'aura dans le monde</b>Quand une arme tombe d'un K.O., elle projette un halo ou un faisceau de lumière. On repère l'arme rare de loin, en plein combat.</div>
+</div>
+<div class="grille4" id="g"></div>
+<div class="quest" id="q"></div>
+<p class="pied">Niveaux de travail pour 20 armes : 8 Common, 6 Rare, 4 Epic, 2 Legendary (les 2 armes de boss). Les noms (Common, Rare, Epic, Legendary) sont ceux que tout le monde connaît ; on peut les habiller en « programme de catch » (Opener, Midcard, Semi-Main, Main Event) sans changer le système. Arme montrée au niveau Legendary : office chair en remplacement (les vrais Legendary, Hubcap Halo et The Gravy Boat, ne sont pas encore modélisés).</p>
 <script>
-const E = [['duck', 1, 'Courante', 'tombe des bots'], ['stapler', 2, 'Rare', 'surtout en coffre'], ['phone', 3, 'Haut de gamme', 'coffre ou boss']];
-const O = [
-  { c: 'o1', t: 'Couleurs classiques', p: 'Gris, bleu, or : la convention de tous les jeux de collection. Se lit en une fraction de seconde. Plat, sans reflet.', pl: 'Se lit immédiatement, y compris au pouce. | Ajoute un 2<sup>e</sup> code couleur au-dessus des catégories ; c’est le réflexe de tous les jeux.', fn: (w, t, m) => `<div class="pl ${m} o1 t${t}"><img src="img/${w}.png" alt=""></div>` },
-  { c: 'o2', t: 'La place à l’affiche', p: 'Dans une soirée de catch, l’ordre du programme : Opener, Midcard, Main Event. Le mot change de taille et de couleur, avec 0, 1 ou 2 étoiles.', pl: 'Colle au monde de Nigel et à « booked to lose ». | Du texte sous un objet de 52 px : illisible sur petit téléphone (leçon n°1 des HUD de référence).', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt="">${m ? '' : `<span class="aff t${t}">${['OPENER', 'MIDCARD', 'MAIN EVENT'][t - 1]}</span>`}${t > 1 ? `<span class="etoiles">${'★'.repeat(t - 1)}</span>` : ''}</div>` },
-  { c: 'o3', t: 'Marges de sticker', p: 'Un sticker plus rare a une découpe plus généreuse : 1 contour d’encre, puis marge vinyle + 2<sup>e</sup> contour, puis double marge sur fond jaune. Aucun texte, aucune couleur de code.', pl: 'Tout reste dans la grammaire sticker, ne concurrence pas la couleur des catégories. | Se lit moins vite que la couleur : la différence entre 2 et 3 couches tient à 3 px à 52 px.', fn: (w, t, m) => `<div class="pl ${m} o3 t${t}"><img src="img/${w}.png" alt=""></div>` },
-  { c: 'o4', t: 'Pas de rareté : rubans et épingles', p: 'Toutes les armes ont la même plaque. La force vient du niveau de fusion (ruban gris, double ruban, ruban or) et la provenance reste lisible par une épingle (salle, boss). On joue sur « j’ai fusionné », pas sur « j’ai eu de la chance ».', pl: 'Le plus simple : 0 tableau de rareté, 0 pondération. | Rien ne distingue à la vue d’un coffre ce qui est précieux.', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt=""><span class="ruban ${t === 2 ? 'deux' : t === 3 ? 'or' : ''}" style="${t === 1 ? 'display:none' : ''}">${m ? '' : (t === 2 ? 'TAPED' : 'GOLD TAPE')}</span><span class="pin">${m ? '' : ['HALL', 'GYM', 'BOSS'][t - 1]}</span></div>` },
-  { c: 'o5', t: 'Étiquette de prix', p: 'Chez Nigel tout s’imprime et se vend : la rareté est le prix collé sur l’objet (1, 3, 9). Le prix sert aussi de coût de fusion ou d’achat, donc rareté et monnaie sont le même chiffre.', pl: 'Lie la rareté à la monnaie (fiche #17, pas encore tranchée). | Un chiffre sous le pouce : lisible à 52 px seulement s’il est gros ; dépend d’une décision d’économie qui n’existe pas.', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt=""><span class="px">${[1, 3, 9][t - 1]}</span></div>` },
-];
-$('#cinq').innerHTML = O.map((o, i) => `<div class="opt ${i === 2 ? 'r' : ''}"><h3><span style="color:var(--rouge)">${'ABCDE'[i]}</span> · ${o.t}${i === 2 ? ' <span class="reco">ma reco</span>' : ''}</h3><div class="p">${o.p}</div>
-  ${E.map(([w, t, nom, d]) => `<div class="tier"><div>${o.fn(w, t, '')}</div><div class="legende"><b>${nom}</b>${d}<div class="petits pm">${o.fn(w, t, 'm')}</div></div></div>`).join('')}
-  <div class="cp"><b>Pour</b> ${o.pl.split(' | ')[0]}<br><b>Contre</b> ${o.pl.split(' | ')[1]}</div></div>`).join('');
+const NOMS = ['Common', 'Rare', 'Epic', 'Legendary'], EX = ['duck', 'stapler', 'phone', 'chair'], COL = ['#B9B4AB', '#3F8FE8', '#A24BD8', '#F5A623'];
+const star = (st) => `<svg class="st" style="${st}" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff" stroke="#2B1D14" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const stars = (t, sz) => t === 2 ? star('right:12%;top:10%;') : t === 3 ? star('right:8%;top:8%;') + star('left:10%;bottom:14%;width:20px;height:20px') : t === 4 ? star('right:6%;top:6%;width:32px;height:32px') + star('left:8%;top:12%;width:22px;height:22px') + star('left:14%;bottom:10%;width:26px;height:26px') + star('right:10%;bottom:14%;width:18px;height:18px') : '';
+const plaque = (t, o = {}) => `<div class="pl t${t} ${o.foil ? 'foil' : ''} ${o.cls || ''}"><img src="img/${EX[t - 1]}.png" alt="">${o.foil && t > 1 ? '<div class="shine"></div>' + stars(t) : ''}</div>`;
+const sol = (t) => {
+  const p = { 1: [0, 0, 0], 2: [90, 0, 0], 3: [130, 46, 120], 4: [200, 100, 170] }[t];
+  return `<div class="sol" style="--cc:${COL[t - 1]}cc">
+   <div class="rayons" style="${t === 4 ? '' : 'display:none'}"></div>
+   ${t > 1 ? `<div class="halo" style="--w:${p[0]}px"></div>` : ''}${t > 2 ? `<div class="faisceau" style="--fw:${p[1]}px;--fh:${p[2]}px"></div>` : ''}
+   <div class="ombre"></div><img class="obj" src="img/${EX[t - 1]}.png" alt="">
+   ${t > 2 ? '<span class="pt" style="left:38%;bottom:112px"></span><span class="pt" style="left:62%;bottom:140px;width:6px;height:6px"></span>' : ''}${t > 3 ? '<span class="pt" style="left:30%;bottom:160px"></span><span class="pt" style="left:70%;bottom:100px"></span><span class="pt" style="left:52%;bottom:190px;width:10px;height:10px"></span>' : ''}
+  </div>`;
+};
+let h = '<div></div>' + NOMS.map((n, i) => `<div class="tete" style="color:${COL[i]};-webkit-text-stroke:4px #2B1D14;paint-order:stroke fill">${n}<small style="color:#2B1D14;-webkit-text-stroke:0">${['8 armes', '6 armes', '4 armes', '2 armes (boss)'][i]}</small></div>`).join('');
+h += '<div class="lab">Couche 1<small>la couleur seule</small></div>' + [1, 2, 3, 4].map((t) => `<div class="cel">${plaque(t)}</div>`).join('');
+h += '<div class="lab">+ Couche 2<small>la brillance (menus, liste)</small></div>' + [1, 2, 3, 4].map((t) => `<div class="cel">${plaque(t, { foil: 1 })}</div>`).join('');
+h += '<div class="lab">+ Couche 3<small>l’aura quand l’arme est au sol</small></div>' + [1, 2, 3, 4].map((t) => `<div class="cel" style="padding:0">${sol(t)}</div>`).join('');
+h += '<div class="lab">Tout ensemble<small>à la taille réelle du téléphone (52 px et 72 px), puis la carte d’un coffre</small></div>' + [1, 2, 3, 4].map((t) => `<div class="cel"><div class="hud">${plaque(t, { foil: 1 })}${plaque(t, { foil: 1, cls: 'gd' })}</div><div class="carte-coffre t${t}" style="margin-top:12px;width:150px"><img src="img/${EX[t - 1]}.png" style="width:90px;height:90px" alt=""><br><span class="r">${NOMS[t - 1].toUpperCase()}</span></div></div>`).join('');
+document.getElementById('g').innerHTML = h;
+document.getElementById('q').innerHTML = [
+  ['A', 'Couleur seule', 'Le plus simple et le plus lisible. Aucune animation, aucun effet en jeu. On voit la différence entre 4 niveaux.', 0],
+  ['B', 'Couleur + brillance', 'Les menus et la liste d’armes brillent selon la rareté. Aucun coût en 3D : tout se passe dans l’interface.', 0],
+  ['C', 'Les 3 couches', 'En plus, l’arme posée au sol dans l’arène a un halo et un faisceau. On repère à distance ce qui vaut la peine de courir pendant un combat. Petit coût : quelques effets de lumière à préchauffer pour le téléphone.', 1],
+].map(([l, t, d, r]) => `<div class="${r ? 'r' : ''}"><h3><span style="color:var(--rouge)">${l}</span> · ${t} ${r ? '<span class="reco">ma reco</span>' : ''}</h3>${d}</div>`).join('');
 </script></body></html>
