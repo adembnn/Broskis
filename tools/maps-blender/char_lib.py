@@ -29,7 +29,7 @@ def tinted_char_mat(objs, tint):
     w, h = src.size; px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
     lum = px[..., 0] * 0.2126 + px[..., 1] * 0.7152 + px[..., 2] * 0.0722
     tc = np.array([int(tint.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
-    q = np.where(lum < 0.30, 0.72, np.where(lum < 0.62, 0.95, 1.2))                  # 3 tons nets (ombre, base, eclat), couleur proche de la teinte demandee
+    q = np.where(lum < 0.30, 0.8, np.where(lum < 0.62, 1.02, 1.28))                  # 3 tons nets (ombre, base, eclat), couleur proche de la teinte demandee
     out = np.clip(q[..., None] * tc[None, None, :], 0, 1)
     img = bpy.data.images.new(key, w, h, alpha=True); img.colorspace_settings.name = 'sRGB'
     arr = np.dstack([out, np.ones((h, w))]).astype(np.float32); img.pixels.foreach_set(arr.ravel()); img.pack()

@@ -249,19 +249,19 @@ def fan_figure(A, x, y, z, yaw, body, hat=None, arms='up', s=1.0, mask=False, mo
     A.box((0.34 * s, 0.5 * s, 0.52 * s), R(-0.02, 0, 0.34), body, rot=rot)
     for sy in (-1, 1):
         if arms == 'up':
-            A.tube(R(0.0, sy * 0.3, 0.5), R(0.12, sy * 0.38, 0.98), 0.075 * s, body, seg=6)
-            A.sphere((0.1 * s, 0.1 * s, 0.1 * s), R(0.13, sy * 0.39, 1.05), 'skin', seg=6, rings=4)
+            A.tube(R(0.0, sy * 0.3, 0.5), R(0.12, sy * 0.38, 0.98), 0.075 * s, body, seg=5)
+            A.sphere((0.1 * s, 0.1 * s, 0.1 * s), R(0.13, sy * 0.39, 1.05), 'skin', seg=5, rings=3)
         else:
-            A.tube(R(0.0, sy * 0.3, 0.5), R(0.25, sy * 0.16, 0.32), 0.075 * s, body, seg=6)
+            A.tube(R(0.0, sy * 0.3, 0.5), R(0.25, sy * 0.16, 0.32), 0.075 * s, body, seg=5)
     hz = 0.98
-    A.sphere((0.3 * s, 0.33 * s, 0.34 * s), R(0.02, 0, hz), 'skin', seg=7, rings=5)
+    A.sphere((0.3 * s, 0.33 * s, 0.34 * s), R(0.02, 0, hz), 'skin', seg=6, rings=4)
     for sy in (-1, 1):
-        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=6, rings=4); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'ink', seg=5, rings=3)
+        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=5, rings=3); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'ink', seg=5, rings=3)
         A.box((0.05 * s, 0.17 * s, 0.045 * s), R(0.28, sy * 0.13, hz + 0.16 + 0.025 * (mood == 0)), 'ink', rot=(sy * (0.35 if mood == 1 else -0.2 if mood == 0 else 0.0), 0, yaw))
     if mood == 0: A.sphere((0.06 * s, 0.14 * s, 0.1 * s), R(0.3, 0, hz - 0.14), 'ink', seg=7, rings=5)
     elif mood == 1: A.box((0.04 * s, 0.2 * s, 0.04 * s), R(0.3, 0, hz - 0.12), 'ink', rot=(0.2, 0, yaw))
     else: A.sphere((0.045 * s, 0.07 * s, 0.07 * s), R(0.3, 0, hz - 0.13), 'ink', seg=6, rings=4)
-    A.sphere((0.05 * s, 0.05 * s, 0.07 * s), R(0.32, 0, hz - 0.03), 'skin', seg=6, rings=4)
+    A.box((0.05 * s, 0.07 * s, 0.07 * s), R(0.32, 0, hz - 0.03), 'skin', rot=rot)
     if mask: A.box((0.04 * s, 0.4 * s, 0.3 * s), R(0.31, 0, hz + 0.0), 'cream', rot=rot)
     if hat == 'cap': A.box((0.3 * s, 0.34 * s, 0.1 * s), R(0.04, 0, hz + 0.3), 'green', rot=rot); A.box((0.2 * s, 0.26 * s, 0.03 * s), R(0.22, 0, hz + 0.26), 'green', rot=rot)
     elif hat == 'cone': A.cone(0.22 * s, 0.34 * s, R(0.02, 0, hz + 0.44), 'yellow', seg=8, r2=0.03)
@@ -316,17 +316,15 @@ def build_fans(parent, rng_seed=14):
         sx, sy, sz = seat(i, x)
         fan_figure(F, sx, sy, sz, -PI / 2 + rng.uniform(-0.25, 0.25), FAN_COLS[k % len(FAN_COLS)], hat=('cap' if k % 5 == 0 else 'cone' if k % 7 == 3 else 'hair' if k % 4 == 1 else None),
                    arms=('up' if k % 3 != 0 else 'fold'), s=1.1, mask=(k % 6 == 2), mood=k % 3)
-    faces = ['fan_a', 'fan_b', 'fan_c']; used = []
-    for (i, x) in slots:
-        if abs(x) > 12.2: continue
-        if any(i == ui and abs(x - ux) < 1.4 for ui, ux in used + real_pick): continue
+    cuts = ['cut_a', 'cut_b', 'cut_c', 'cut_d', 'cut_e', 'cut_f']; used = []
+    for (i, x) in slots:                  # fans en carton : silhouettes arrondies a contour d'encre (decalque a alpha, double face), bras leves, pancartes ; tailles variees
+        if abs(x) > 13.5: continue
+        if any(i == ui and abs(x - ux) < 1.3 for ui, ux in used + real_pick): continue
         used.append((i, x))
-        if len(used) > 22: break
-        sx, sy, sz = seat(i, x)
-        z0 = sz + 0.0
-        C.box((0.8, 0.07, 1.25), (sx, sy - 0.0, z0 + 0.5), 'cardboard', rot=(0, 0, rng.uniform(-0.1, 0.1)))
-        C.tube((sx, sy - 0.02, z0 - 0.1), (sx, sy - 0.02, z0 + 0.2), 0.012, 'wood', seg=4)
-        C.decal(faces[len(used) % 3], (sx, sy - 0.037, z0 + 0.52), 0.74, 1.14, (0, -1, 0), up=(0, 0, 1))
+        if len(used) > 30: break
+        sx, sy, sz = seat(i, x); z0 = sz; s_ = rng.uniform(0.95, 1.15)
+        C.tube((sx, sy - 0.02, z0 - 0.1), (sx, sy - 0.02, z0 + 0.3), 0.012, 'wood', seg=4)
+        C.decal(cuts[len(used) % 6], (sx, sy - 0.03, z0 + 0.62 * s_), 0.95 * s_, 1.46 * s_, (0, -1, 0), up=(0, 0, 1), off=0.01)
     # pancarte BROSKY #1
     sx, sy, sz = seat(2, -3.2)
     C.tube((sx, sy, sz + 0.1), (sx, sy, sz + 1.55), 0.02, 'wood', seg=5); C.decal('fansign_brosky', (sx, sy - 0.02, sz + 1.5), 0.62, 0.4, (0, -1, 0), up=(0, 0, 1))

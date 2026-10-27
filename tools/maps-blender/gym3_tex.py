@@ -28,9 +28,36 @@ GREEN = hexc('#52B848'); GREEND = hexc('#3A9440'); CORAL = hexc('#FF6F5B')
 def C(h): return hexc(h)
 
 # ================================================================ outils : formes a contour d'encre
+K = 4        # facteur de suréchantillonnage
+PW = float(os.environ.get('GYM_PW', '3.0'))     # affutage des poids a la reduction
+
+class SC:
+    """Canevas suréchantillonné : memes appels que Canvas (coordonnees en pixels de sortie), dessin a K fois la resolution (bord franc), reduction par moyenne a la lecture de .a."""
+    def __init__(s, w, h): s.w, s.h = w, h; s.c = Canvas(w * K, h * K)
+    def fill(s, col): s.c.a[..., :3] = col; s.c.a[..., 3] = 1
+    def rect(s, x0, y0, x1, y1, col, r=0, alpha=1.0, soft=1.0): s.c.rect(x0 * K, y0 * K, x1 * K, y1 * K, col, r=r * K, alpha=alpha)
+    def disk(s, cx, cy, rx, ry, col, alpha=1.0, rot=0.0): s.c.disk(cx * K, cy * K, rx * K, ry * K, col, alpha, rot)
+    def seg(s, p0, p1, w, col, alpha=1.0): s.c.seg((p0[0] * K, p0[1] * K), (p1[0] * K, p1[1] * K), w * K, col, alpha)
+    def poly(s, pts, col, alpha=1.0): s.c.poly([(x * K, y * K) for x, y in pts], col, alpha)
+    def line_poly(s, pts, w, col, alpha=1.0, wob=0, rng=None): s.c.line_poly([(x * K, y * K) for x, y in pts], w * K, col, alpha)
+    def text(s, txt, h, x, y, col, **kw):
+        W, H = s.c.text(txt, h * K, x * K, y * K, col, **kw); return W / K, H / K
+    @property
+    def a(s):
+        """Reduction K x K : chaque pixel de sortie melange les couleurs PLATES presentes dans son bloc (aucune couleur intermediaire inventee), avec des poids affutes (puissance PW) :
+        bord lisse sur 1 pixel environ, sans escalier, et sans frange de teintes parasites."""
+        A = s.c.a; H, W = A.shape[:2]
+        key = np.where(A[..., 3] > 0.5, (np.round(A[..., 0] * 255).astype(np.int64) << 16) | (np.round(A[..., 1] * 255).astype(np.int64) << 8) | np.round(A[..., 2] * 255).astype(np.int64), -1)
+        uk, inv = np.unique(key.ravel(), return_inverse=True); inv = inv.reshape(H, W)
+        fr = np.stack([(inv == i).reshape(s.h, K, s.w, K).mean((1, 3)) for i in range(len(uk))], axis=-1) ** PW
+        fr = fr / np.maximum(fr.sum(-1, keepdims=True), 1e-9)
+        cols = np.array([[0, 0, 0] if k < 0 else [(k >> 16) & 255, (k >> 8) & 255, k & 255] for k in uk], np.float64) / 255; op = np.array([0.0 if k < 0 else 1.0 for k in uk])
+        al = (fr * op).sum(-1); rgb = (fr[..., :, None] * (cols * op[:, None])[None, None]).sum(-2) / np.maximum(al[..., None], 1e-9)
+        return np.concatenate([rgb, al[..., None]], axis=2)
+
 def newc(w, h, col=None):
-    c = Canvas(w, h)
-    if col is not None: c.a[..., :3] = col; c.a[..., 3] = 1
+    c = SC(w, h)
+    if col is not None: c.fill(col)
     return c
 
 def orect(c, x0, y0, x1, y1, col, r=6, ink=4):
@@ -97,8 +124,8 @@ def brick_cell(n, base1, base2, mortar):
 
 def canvas_cell(n):
     """Toile du ring : laizes de 12,5 cm en deux tons de creme (un seul sens, pas de quadrillage)."""
-    c = newc(n, n, C('#FFEFC0')); S = n // 8
-    for k in range(0, 8, 2): c.rect(0, k * S, n, (k + 1) * S, C('#FFE08A'), r=0)
+    c = newc(n, n, C('#FFE9A0')); S = n // 8
+    for k in range(0, 8, 2): c.rect(0, k * S, n, (k + 1) * S, C('#FFD468'), r=0)
     return c.a[..., :3]
 
 TERRAIN = ['parquet_a', 'parquet_b', 'parquet_c', 'brick', 'brick_green', 'block', 'canvas']
@@ -128,7 +155,7 @@ def rubber_cell(n):
 PROPS = ['steel', 'cream', 'green', 'navy', 'wood', 'rubber', 'cardboard', 'yellow', 'skin']
 
 def make_props(n):
-    return {'steel': prop_flat(n, '#BFE6E3', '#E6F7F5', '#8FC9C8'), 'cream': prop_flat(n, '#FBF1D0', '#FFFAEA', '#EEDDA8'),
+    return {'steel': prop_flat(n, '#8EDCDC', '#C4F0EE', '#5FBFC4'), 'cream': prop_flat(n, '#FBF1D0', '#FFFAEA', '#EEDDA8'),
             'green': prop_flat(n, '#52B848', '#7BD16A', '#3A9440'), 'navy': prop_flat(n, '#243E8F', '#3A5CC0', '#1A2C6E'),
             'wood': wood_cell(n), 'rubber': rubber_cell(n),
             'cardboard': prop_flat(n, '#F3E0A8', '#FFF0C4', '#E6C77E'), 'yellow': prop_flat(n, '#FFC93C', '#FFE08A', '#E8A81E'),
@@ -223,21 +250,48 @@ def d_muskrat(w=280, h=210):
     c.line_poly([(cx - 24, cy - 36), (cx - 6, cy - 32)], 5, INK); c.line_poly([(cx + 6, cy - 32), (cx + 24, cy - 36)], 5, INK)
     return c.a
 
-def d_fanface(kind, w=150, h=230):
-    """Fan en carton : couleurs pastel, desaturees de plus de 40 % par rapport aux combattants (heros S 94 %)."""
-    c = newc(w, h); orect(c, 0, 0, w, h, C('#F3E6C6'), r=6, ink=5); cx = w / 2
-    shirt = [C('#9DB4DE'), C('#A5CFA0'), C('#E2CD98')][kind]; skin = [C('#F3D8C0'), C('#E8C4A6'), C('#F6E0CC')][kind]
-    opoly(c, [(14, 226), (16, 152), (cx - 24, 140), (cx + 24, 140), (w - 16, 152), (w - 14, 226)], shirt, ink=4)
-    odisk(c, cx, 84, 50, 54, skin)
+def limb(c, p0, p1, w, col):
+    c.seg(p0, p1, w + 8, INK); c.seg(p0, p1, w, col)
+
+def d_cutout(kind, w=130, h=200):
+    """Fan en carton decoupe : silhouette arrondie a contour d'encre, tete enorme, bras leves, pancarte, megaphone ou doigt de mousse ; couleurs pastel (S <= 35 %, le heros est a 94 %)."""
+    c = newc(w, h); cx = 65
+    shirt = [C('#A8BEE6'), C('#B5D8AE'), C('#E8D3A0'), C('#9FD0D6'), C('#C8D6A0'), C('#D8C9A8')][kind]
+    skin = [C('#F3D8C0'), C('#E8C4A6'), C('#F6E0CC'), C('#EBCFB4'), C('#F2D2B8'), C('#E4BE9E')][kind]
+    hair = C('#8A7468'); cap = [C('#9DB8D8'), None, C('#A8C8A0'), None, C('#E0CE98'), None][kind]
+    sign = C('#FFF0C4')
+    hy = 98 if kind in (1, 5) else 84
+    def arm_up(side, hi=True, hold=None):
+        sh = (cx + side * 30, hy + 52); hd = (cx + side * 52, hy - (24 if hi else -4))
+        limb(c, sh, hd, 20, shirt); odisk(c, hd[0], hd[1], 11, 11, skin, ink=3); return hd
     if kind == 0:
-        for sg in (-1, 1): odisk(c, cx + sg * 18, 78, 9, 11, WHITE, ink=3); c.disk(cx + sg * 18 + 2, 80, 4, 5, INK)
-        c.disk(cx, 112, 14, 10, INK); opoly(c, [(cx - 52, 62), (cx - 40, 30), (cx, 22), (cx + 40, 30), (cx + 52, 62), (cx + 30, 48), (cx - 30, 48)], C('#8A7468'), ink=4)
+        arm_up(-1); arm_up(1)
     elif kind == 1:
-        for sg in (-1, 1): c.disk(cx + sg * 18, 78, 8, 8, INK)
-        c.line_poly([(cx - 22, 108), (cx, 120), (cx + 22, 108)], 5, INK); opoly(c, [(cx - 54, 58), (cx, 22), (cx + 54, 58), (cx + 30, 46), (cx - 30, 46)], C('#7FB8A0'), ink=4)
+        hd = arm_up(1); c.seg((hd[0], hd[1] - 4), (hd[0], 6), 18, INK); c.seg((hd[0], hd[1] - 4), (hd[0], 6), 10, C('#C8A878'))
+        orect(c, hd[0] - 26, 2, hd[0] + 26, 40, sign, r=4, ink=4); c.rect(hd[0] - 18, 15, hd[0] + 18, 27, C('#7FA8E0'), r=0)
+        limb(c, (cx - 30, hy + 52), (cx - 46, hy + 82), 20, shirt)
+    elif kind == 2:
+        limb(c, (cx - 34, hy + 56), (cx + 22, hy + 92), 20, shirt); limb(c, (cx + 34, hy + 56), (cx - 22, hy + 92), 20, shirt)
+    elif kind == 3:
+        hd = arm_up(1); opoly(c, [(hd[0] - 12, hd[1] - 8), (hd[0] + 12, hd[1] - 8), (hd[0] + 6, hd[1] - 54), (hd[0] - 6, hd[1] - 54)], C('#F0D890'), ink=4)
+        limb(c, (cx - 30, hy + 52), (cx - 46, hy + 82), 20, shirt)
+    elif kind == 4:
+        arm_up(1); limb(c, (cx - 30, hy + 52), (cx - 38, hy + 90), 20, shirt)
     else:
-        for sg in (-1, 1): c.disk(cx + sg * 18, 78, 9, 9, INK)
-        c.disk(cx, 112, 18, 12, INK); c.disk(cx, 107, 18, 8, skin); opoly(c, [(cx - 52, 72), (cx - 50, 40), (cx, 28), (cx + 50, 40), (cx + 52, 72), (cx + 40, 52), (cx - 40, 52)], C('#B09A7E'), ink=4)
+        a1 = arm_up(-1); a2 = arm_up(1); c.seg((a2[0], a2[1] - 4), (a2[0] + 6, 6), 16, INK); c.seg((a2[0], a2[1] - 4), (a2[0] + 6, 6), 9, C('#C8A878'))
+        opoly(c, [(a2[0] + 6, 0), (a2[0] + 6, 40), (a2[0] - 38, 20)], C('#B8D4F0'), ink=4)
+    # torse arrondi, tete enorme
+    odisk(c, cx, hy + 100, 40, 54, shirt)
+    odisk(c, cx, hy, 32, 34, skin)
+    if kind in (0, 2, 4) and cap is not None:
+        opoly(c, [(cx - 34, hy - 6), (cx - 26, hy - 30), (cx, hy - 40), (cx + 26, hy - 30), (cx + 34, hy - 6), (cx + 18, hy - 14), (cx - 18, hy - 14)], cap, ink=3)
+    else:
+        opoly(c, [(cx - 30, hy - 8), (cx - 22, hy - 32), (cx, hy - 38), (cx + 22, hy - 32), (cx + 30, hy - 8), (cx + 16, hy - 18), (cx - 16, hy - 18)], hair, ink=3)
+    for sg in (-1, 1): odisk(c, cx + sg * 12, hy - 2, 7, 8, WHITE, ink=2); c.disk(cx + sg * 12 + 1, hy - 1, 3, 3.5, INK)
+    if kind in (0, 5): c.disk(cx, hy + 20, 9, 7, INK)
+    elif kind == 4:
+        opoly(c, [(cx + 8, hy + 14), (cx + 46, hy + 2), (cx + 46, hy + 34), (cx + 8, hy + 24)], C('#E0CE98'), ink=3)
+    else: c.line_poly([(cx - 12, hy + 16), (cx, hy + 24), (cx + 12, hy + 16)], 5, INK)
     return c.a
 
 def d_fansign(w=170, h=110):
@@ -251,6 +305,21 @@ def d_curtain(w=128, h=384):
     c = newc(w, h, C('#1FB5C9')); bw = 32
     for k in range(w // bw): c.rect(k * bw, 0, (k + 1) * bw, h, C('#1FB5C9') if k % 2 == 0 else C('#0E7C95'), r=0)
     c.rect(0, h - 32, w, h, YEL, r=0); c.rect(0, h - 40, w, h - 32, INK, r=0)
+    return c.a
+
+def d_curtain_back(w=128, h=384):
+    """Rideau de fond de scene : 4 grands plis de 32 px, 3 tons de bleu."""
+    c = newc(w, h, C('#2C44A0')); tones = [C('#3A55B8'), C('#2C44A0'), C('#4C6AD0'), C('#2C44A0')]
+    for k in range(4): c.rect(k * 32, 0, (k + 1) * 32, h, tones[k], r=0)
+    return c.a
+
+def d_flag(kind, w=110, h=170):
+    """Drapeaux d'ecole : champ uni, gros emblème, bande de pied ; ni texte ni petit detail."""
+    c = newc(w, h)
+    if kind == 0:
+        orect(c, 0, 0, w, h, GREEN, r=3, ink=5); ostar(c, w / 2, 70, 38, YEL, ink=4); c.rect(14, 126, w - 14, 142, YEL, r=0)
+    else:
+        orect(c, 0, 0, w, h, YEL, r=3, ink=5); c.rect(14, 14, 42, h - 14, BLUE, r=0); c.rect(w - 42, 14, w - 14, h - 14, BLUE, r=0); odisk(c, w / 2, 84, 22, 22, WHITE, ink=4)
     return c.a
 
 def d_valance(w=400, h=64):
@@ -267,7 +336,7 @@ def d_hazard(w=512, h=32):
     for k in range(w // 24 + 1):
         x = k * 24
         if k % 4 == 1 or k % 4 == 3: c.rect(x, 0, x + 24, h, INK, r=0)
-        elif k % 4 == 2: c.rect(x, 0, x + 24, h, MUST, r=0)
+        elif k % 4 == 2: c.rect(x, 0, x + 24, h, C('#FFF0A8'), r=0)
     return c.a
 
 def d_confetti(kind, n=96):
@@ -290,8 +359,8 @@ def d_tape(i, n=64):
 
 def d_paint_key(n=128):
     """Raquette peinte : turquoise clair en larges bandes de 2 tons."""
-    c = newc(n, n, C('#8FE0E8'))
-    for k in range(0, 4, 2): c.rect(0, k * 32, n, k * 32 + 32, C('#5FC9D8'), r=0)
+    c = newc(n, n, C('#8FE3A8'))
+    for k in range(0, 4, 2): c.rect(0, k * 32, n, k * 32 + 32, C('#5FCB86'), r=0)
     return c.a
 
 def d_line(w=256, h=24, core='#FFFFFF', edge='#FFE9A8'):
@@ -308,7 +377,7 @@ def d_exit(w=96, h=64):
 def d_soda_note(w=170, h=96):
     TEXTS.append('soda_note')
     c = newc(w, h); orect(c, 0, 0, w, h, WHITE, r=3, ink=4)
-    c.text('OUT OF ORDER', 18, w / 2, 14, CORAL, weight=1.5, anchor='c', rot=-1.5, track=0.75); c.text('EXCEPT GRAPE', 16, w / 2, 52, INK, weight=1.9, anchor='c', rot=1.5, track=0.6)
+    c.text('OUT OF ORDER', 18, w / 2, 14, CORAL, weight=1.5, anchor='c', rot=-1.5, track=0.75); c.text('EXCEPT GRAPE', 16, w / 2, 52, INK, weight=2.1, anchor='c', rot=1.5, track=0.6)
     tape(c, w / 2, 4)
     return c.a
 
@@ -323,10 +392,10 @@ def d_soda_front(w=140, h=260):
     return c.a
 
 def d_cards(n=128):
-    c = newc(n, n, C('#F2B01E')); pal = [GREEN, BLUEL, YELL]
+    c = newc(n, n, C('#F2B01E')); pal = [GREEN, BLUEL, YELL, GREEN]
     for r in range(2):
-        for k in range(3):
-            x = 6 + k * 40; y = 10 + r * 56; orect(c, x, y, x + 36, y + 48, pal[(r * 3 + k) % 3], r=3, ink=4); odisk(c, x + 18, y + 22, 9, 9, C('#F8CFA4'), ink=3)
+        for k in range(2):
+            x = 8 + k * 60; y = 8 + r * 60; orect(c, x, y, x + 52, y + 52, pal[r * 2 + k], r=4, ink=4); c.rect(x + 12, y + 20, x + 40, y + 32, CREAM, r=0)
     return c.a
 
 def d_crate_sign(n=128):
@@ -338,10 +407,10 @@ def d_crate_sign(n=128):
 def d_window(w=248, h=192):
     """Vue de nuit : ciel bleu clair, 3 immeubles bleus a grosses fenetres jaunes, 4 vitres cernees d'encre epaisse."""
     c = newc(w, h, C('#5AA8EA'))
-    for (x0, bw, bh) in ((12, 96, 104), (140, 48, 80), (196, 42, 128)):
+    for (x0, bw, bh) in ((12, 100, 104), (134, 48, 80), (196, 42, 128)):
         c.rect(x0, h - bh, x0 + bw, h, C('#1E64D8'), r=0)
-        for wx in range(x0 + 12, x0 + bw - 24, 36):
-            for wy in range(int(h - bh + 16), h - 40, 44): c.rect(wx, wy, wx + 24, wy + 26, YEL, r=0)
+        for wx in range(x0 + 10, x0 + bw - 28, 40):
+            for wy in range(int(h - bh + 16), h - 40, 46): c.rect(wx, wy, wx + 28, wy + 30, YEL, r=0)
     c.rect(w / 2 - 8, 0, w / 2 + 8, h, INK, r=0); c.rect(0, h / 2 - 8, w, h / 2 + 8, INK, r=0)
     c.rect(0, 0, w, 12, INK, r=0); c.rect(0, h - 12, w, h, INK, r=0); c.rect(0, 0, 12, h, INK, r=0); c.rect(w - 12, 0, w, h, INK, r=0)
     return c.a
@@ -349,19 +418,25 @@ def d_window(w=248, h=192):
 DECALS = [('sign_skirt', d_skirt), ('scoreboard', d_scoreboard), ('poster_nigel', d_poster), ('board_soldout', d_soldout),
           ('banner_champs', lambda: d_banner('champs')), ('banner_b', lambda: d_banner('b')), ('banner_c', lambda: d_banner('c')),
           ('banner_d', lambda: d_banner('d')), ('banner_e', lambda: d_banner('e')), ('muskrat', d_muskrat),
-          ('fan_a', lambda: d_fanface(0)), ('fan_b', lambda: d_fanface(1)), ('fan_c', lambda: d_fanface(2)),
-          ('fansign_brosky', d_fansign), ('curtain', d_curtain), ('valance', d_valance), ('hazard', d_hazard),
+          ('cut_a', lambda: d_cutout(0)), ('cut_b', lambda: d_cutout(1)), ('cut_c', lambda: d_cutout(2)), ('cut_d', lambda: d_cutout(3)), ('cut_e', lambda: d_cutout(4)), ('cut_f', lambda: d_cutout(5)),
+          ('flag_a', lambda: d_flag(0)), ('flag_b', lambda: d_flag(1)),
+          ('fansign_brosky', d_fansign), ('valance', d_valance),
           ('scuff_a', lambda: d_confetti(0)), ('scuff_b', lambda: d_confetti(1)), ('scuff_c', lambda: d_confetti(2)), ('scuff_d', lambda: d_confetti(3)),
           ('tape_a', lambda: d_tape(0)), ('tape_b', lambda: d_tape(1)), ('paint_key', d_paint_key), ('line_cream', d_line), ('line_gold', lambda: d_line(core='#FFC93C', edge='#F2B01E')),
-          ('exit', d_exit), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('cards', d_cards), ('crate_sign', d_crate_sign), ('window_night', d_window)]
+          ('exit', d_exit), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('cards', d_cards), ('crate_sign', d_crate_sign)]
+OPAQUE = [('curtain', d_curtain, (0, 512)), ('curtain_back', d_curtain_back, (136, 512)), ('window_night', d_window, (280, 512)), ('hazard', d_hazard, (280, 720))]      # rectangles de la feuille terrain
 
 SCALE = {}
 
 def main():
     layout = {'terrain': {}, 'props': {}, 'decals': {}, 'city': {}, 'text': []}
     cell = 256
-    terr = make_terrain(cell); save_png(os.path.join(OUT, 'terrain.png'), build_sheet(terr, TERRAIN))
+    terr = make_terrain(cell); tsheet = build_sheet(terr, TERRAIN)
+    for name, fn, (ox, oy) in OPAQUE:
+        arr = fn(); h_, w_ = arr.shape[:2]; tsheet[oy:oy + h_, ox:ox + w_] = arr; layout['terrain'][name] = [ox, oy, w_, h_]
+    save_png(os.path.join(OUT, 'terrain.png'), tsheet)
     for i, k in enumerate(TERRAIN): layout['terrain'][k] = [(i % 4) * cell, (i // 4) * cell, cell, cell]
+    layout['terrain_cells'] = list(TERRAIN)
     props = make_props(cell); save_png(os.path.join(OUT, 'props.png'), build_sheet(props, PROPS))
     for i, k in enumerate(PROPS): layout['props'][k] = [(i % 4) * cell, (i // 4) * cell, cell, cell]
     rx, ry_ = layout['props']['rubber'][:2]; layout['props']['ink'] = [rx + 8, ry_ + int(cell * 0.84), cell - 16, int(cell * 0.12)]      # sous-zone d'encre de la case 'rubber' (meme image, pas une famille de plus)
