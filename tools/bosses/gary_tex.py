@@ -257,7 +257,14 @@ def compose_cel(T, AO, EDGE, UP, EM, g):
     la lumière sur les surfaces tournées vers le haut et dégagées ; quelques arêtes franches éclaircies (éraflures)."""
     c = CEL
     sm = lambda x, a: np.clip((x - (a - c["soft"])) / (2 * c["soft"]), 0, 1)
-    ao, up, ed = AO[..., :1], UP[..., :1], EDGE[..., :1]
+    def blur(x, r, n=2):                       # flou de boîte séparable : l'AO cuite à 48 échantillons est granuleuse
+        for _ in range(n):
+            for ax in (0, 1):
+                p = np.pad(x, [(r + 1, r) if a == ax else (0, 0) for a in range(x.ndim)], mode="edge")
+                cs = np.cumsum(p, axis=ax)
+                x = (np.take(cs, range(2 * r + 1, cs.shape[ax]), axis=ax) - np.take(cs, range(0, cs.shape[ax] - 2 * r - 1), axis=ax)) / (2 * r + 1)
+        return x
+    ao, up, ed = blur(AO[..., :1], c.get("blur", 3)), blur(UP[..., :1], 2), EDGE[..., :1]
     shadow = 1 - sm(ao, c["shadow_ao"])
     light = sm(up, c["light_up"]) * sm(ao, c["light_ao"])
     out = T[1] * (1 - shadow) + T[0] * shadow
