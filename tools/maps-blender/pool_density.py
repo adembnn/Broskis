@@ -334,16 +334,14 @@ def layers(level):
     # ---------------- couche 3 (D3) : jouets geants, bannieres, guirlandes, foule caricaturale, grande roue, lumiere
     lv = 'D3'
     for o in [o for o in bpy.data.objects if o.name.startswith(('static_tree', 'static_hedge')) and abs(o.location.y) < 10.5]: bpy.data.objects.remove(o, do_unlink=True)      # les geants remplacent la file d'arbres
-    dup(duck, 20.6, -9.0, PI, scale=4.6, zone='Z2', level=lv)
-    mk(D.beach_ball(), 'beach_ball_giant', 20.4, 7.2, 0.0, kind='static', outline=0.07, zone='Z2', level=lv, scale=3.4)
-    dup(next(o for o in bpy.data.objects if o.name.startswith('phys_toy_whale')), 20.6, 0.0, PI / 2, scale=4.8, zone='Z2', level=lv)
-    dup(next(o for o in bpy.data.objects if o.name.startswith('phys_toy_turtle')), 20.6, 11.8, PI, scale=3.4, zone='Z2', level=lv)
+    dup(duck, 20.6, -9.0, PI, scale=5.2, zone='Z2', level=lv)
+    mk(D.beach_ball(), 'beach_ball_giant', 20.4, 7.6, 0.0, kind='static', outline=0.07, zone='Z2', level=lv, scale=3.6)
+    dup(next(o for o in bpy.data.objects if o.name.startswith('phys_toy_whale')), 20.6, -0.5, PI / 2, scale=5.2, zone='Z2', level=lv)
     bn = D.banner(); bo = mk(bn, 'banner', 17.2, -4.2, PI / 2, outline=0.0, zone='Z1', level=lv)
-    for (x, z, a) in ((17.2, 4.4, PI / 2), (17.2, -9.2, PI / 2), (17.2, 9.2, PI / 2)): dup(bo, x, z, a)
-    for x in (-15.0, -7.5, 0.0, 7.5, 15.0): dup(bo, x, -10.7, 0.0, y=0.0)
+    dup(bo, 17.2, 4.4, PI / 2)
+    for x in (-15.0, 0.0, 15.0): dup(bo, x, -10.7, 0.0, y=0.0)
     gar3 = D.garland(V(-17.0, 9.0, 3.9), V(-17.0, -9.0, 3.9), 0.7, 22); mk(gar3, 'garland_w', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
     gar4 = D.garland(V(17.0, 9.0, 3.9), V(17.0, -9.0, 3.9), 0.7, 22); mk(gar4, 'garland_e', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
-    gar5 = D.garland(V(-17.5, 10.8, 5.0), V(17.5, -10.8, 5.0), 1.6, 26); mk(gar5, 'garland_x', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
     D.build_fans_extra(lv, 20)
     mk(D.ferris_wheel(), 'ferris_wheel', 70.0, 18.0, 0.0, outline=0.0, zone='Z2', level=lv)
     mk(D.pylon_sign(11.0), 'pylon3', 28.0, 7.0, -PI / 2 - 0.3, outline=0.0, zone='Z2', level=lv)

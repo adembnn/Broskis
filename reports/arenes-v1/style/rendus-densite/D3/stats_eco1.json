@@ -32,25 +32,25 @@
   "M_glow_win": "emissif"
  },
  "visible_tris": {
-  "combat1": 44966,
-  "combat3": 44966
+  "combat1": 44110,
+  "combat3": 44110
  },
  "tag": "D3",
  "eco": 1,
- "triangles": 77024,
- "new_objects": 114,
- "new_props": 108,
- "new_instances": 43,
- "new_unique_meshes": 71,
- "new_tris_total": 30378,
- "new_tris_unique": 20420,
+ "triangles": 75352,
+ "new_objects": 108,
+ "new_props": 103,
+ "new_instances": 38,
+ "new_unique_meshes": 70,
+ "new_tris_total": 28706,
+ "new_tris_unique": 19772,
  "tris_by_zone": {
-  "Z1": 12646,
+  "Z1": 11830,
   "Z0": 2832,
-  "Z2": 14900
+  "Z2": 14044
  },
- "scene_instances": 43,
- "draw_calls_now": 342,
+ "scene_instances": 38,
+ "draw_calls_now": 333,
  "draw_calls_merged": 107,
  "fits_80k": true,
  "biggest": [
@@ -147,10 +147,6 @@
    856
   ],
   [
-   "phys_toy_turtle.001",
-   856
-  ],
-  [
    "static_garland_n",
    852
   ],
@@ -207,10 +203,6 @@
    688
   ],
   [
-   "static_garland_x",
-   648
-  ],
-  [
    "static_skydome",
    624
   ],
@@ -233,6 +225,14 @@
   [
    "static_garland_w",
    556
+  ],
+  [
+   "static_billboard",
+   548
+  ],
+  [
+   "static_tarp_pile",
+   512
   ]
  ],
  "new_list": [
@@ -249,11 +249,6 @@
   [
    "phys_toy_turtle",
    "D2",
-   856
-  ],
-  [
-   "phys_toy_turtle.001",
-   "D3",
    856
   ],
   [
@@ -295,11 +290,6 @@
    "phys_toy_whale.001",
    "D3",
    688
-  ],
-  [
-   "static_garland_x",
-   "D3",
-   648
   ],
   [
    "static_billboard3",
@@ -535,6 +525,16 @@
    "phys_cover_boards",
    "D1",
    192
+  ],
+  [
+   "phys_high_board",
+   "D1",
+   160
+  ],
+  [
+   "phys_bin_a",
+   "D2",
+   144
   ]
  ],
  "sightline_blockers": {
@@ -542,5 +542,5 @@
   "combat3": [],
   "affiche": []
  },
- "render_seconds": 21
+ "render_seconds": 20
 }
