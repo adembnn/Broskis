@@ -59,3 +59,4 @@ reports/planches-monde/img/
 # Calibration CPU par-PC du telephone simule (donnees generees)
 /tools/perf/telephone.calibration.json
 /reports/perf/
+__pycache__/
