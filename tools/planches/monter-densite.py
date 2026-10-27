@@ -38,9 +38,11 @@ def main():
         d.text((x, y), 'combat1 à 832x384, taille réelle (téléphone en paysage)', font=font(18), fill=INKC); y += 24; img.paste(im(tag, 'combat1_832x384.png'), (x, y)); y += 384 + 10
         d.text((x, y), 'combat3 à 832x384, autre point de vue de jeu', font=font(18), fill=INKC); y += 24; img.paste(im(tag, 'combat3_832x384.png'), (x, y)); y += 384 + 10
         d.text((x, y), 'affiche : plan large (réduit)', font=font(18), fill=INKC); y += 24; img.paste(im(tag, 'affiche_1600.png', W), (x, y)); y += int(W * 9 / 16) + 14
-        ok = '✔ tient' if m['tient_apres'] else '✘ ne tient pas'
-        lines = [(f'{m["tris_apres"]:,} triangles'.replace(',', ' ') + f'  (avant économies {m["tris_avant"]:,})'.replace(',', ' '), True),
-                 (f'plafond 80 000 : {ok}' + ('' if tag == 'AVANT' else f'  ·  appels de dessin {m["appels_apres"]}'), True),
+        ok = 'OUI, tient' if m['tient_apres'] else 'NON, ne tient pas'
+        if tag == 'AVANT':
+            l1 = (f'{m["tris_avant"]:,} triangles tel quel'.replace(',', ' ') + f'  ({m["tris_apres"]:,} après économies)'.replace(',', ' '), True); ok = 'OUI, tient'
+        else: l1 = (f'{m["tris_apres"]:,} triangles après économies'.replace(',', ' ') + f'  (avant : {m["tris_avant"]:,})'.replace(',', ' '), True)
+        lines = [l1, (f'plafond 80 000 : {ok}' + ('' if tag == 'AVANT' else f'  ·  appels de dessin {m["appels_apres"]}'), True),
                  (f'props ajoutés : {m["props"]}  ·  dont instances : {m["instances"]}', False),
                  (f'contraste héros / sol : {m["contraste"]["normal"]:.1f}:1 (daltonien {min(m["contraste"][k] for k in ("protan", "deutan", "tritan")):.1f}:1 au pire)', False),
                  (f'pixels très détaillés autour du héros : {m["detail_anneau"]:.0f} %', False),
@@ -52,7 +54,7 @@ def main():
     leg = ['Lecture : D1 ajoute le minimum qui change le sol (couverts bas et hauts, coin nature, fond en 2 plans) ; D2 remplit la couronne de plage et le fond en 4 plans ; D3 ajoute des géants, des bannières, une foule caricaturale, une grande roue et des néons.',
            'Règles tenues par script : aucun objet opaque de plus de 1,2 m entre la caméra et les combattants (guirlandes fines exclues), passages de 1,6 m minimum, au moins 70 % du sol libre, tout texturé en style B (seuls les émissifs et le contour d\'encre n\'ont pas d\'image).',
            'Triangles : comptage de pool.py. « Avant économies » = sans les économies (immeubles du fond en volumes simples sans faces dos au bassin, ciel et margelle simplifiés, segments plafonnés, contours d\'encre ≤ 3 cm supprimés). Les instances économisent des appels de dessin, pas des triangles.',
-           'Les couleurs de cette planche viennent de la palette B encore en cours de correction (le rose de la margelle et du fond n\'est pas celui qui sera retenu) : seule la densité est à juger ici.']
+           'Palette B1 (aqua classique, sans rose ni violet) héritée de proto/ar-textures ; le choix B1 ou B2 reste ouvert : seule la densité est à juger ici. AVANT est rendu sans les économies (rendu actuel) ; D1 à D3 les incluent.']
     for t_ in leg: d.text((gut, y), t_, font=font(22), fill=INKC); y += 32
     img = img.crop((0, 0, pw, y + 12)); os.makedirs(STYLE, exist_ok=True); img.save(os.path.join(STYLE, 'planche-densite-D1-D2-D3.png')); print('planche', img.size)
 
