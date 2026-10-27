@@ -194,13 +194,79 @@ def setup_scene(objs, el=18.0, az=-28.0, pad=1.10):
     return sc
 
 
-def finish(name, workdir, here, parts, MATS, HEX, shiny, hull_default, grip, el, az, pad=1.10):
-    """Build, render the three passes, write info + .blend. `shiny`: materials that get a glint."""
+def make_palette_image(MATS, HEX, boost=1.0):
+    """4x4 grid of flat swatches (256 px). Returns (image, {material name: (u, v)})."""
+    n, cell = 4, 64
+    img = bpy.data.images.new('palette', n * cell, n * cell, alpha=False)
+    img.colorspace_settings.name = 'Non-Color'          # write the sRGB bytes as they are
+    px = [0.0] * (n * cell * n * cell * 4)
+    uv = {}
+    for i, m in enumerate(MATS):
+        cx, cy = i % n, i // n
+        h = HEX[m].lstrip('#')
+        r, g, b = [min(1.0, int(h[k:k + 2], 16) / 255 * boost) for k in (0, 2, 4)]
+        uv[m] = ((cx + 0.5) / n, (cy + 0.5) / n)
+        for y in range(cell):
+            row = ((cy * cell + y) * n * cell + cx * cell) * 4
+            for x in range(cell):
+                o = row + x * 4
+                px[o:o + 4] = [r, g, b, 1.0]
+    img.pixels.foreach_set(px)
+    img.pack()
+    img.colorspace_settings.name = 'sRGB'
+    return img, uv
+
+
+def export_glb(name, workdir, obj, grip, MATS, HEX, matrix, boost=1.0):
+    """One mesh (single material = palette texture) + the 'grip' empty, glTF axes = our axes (+Y up).
+    `matrix` re-poses the model to the game's convention (see WEAPON_FX in src/scene/weapons/tokens.ts)."""
+    img, uvmap = make_palette_image(MATS, HEX, boost)
+    me = obj.data
+    names = [m.name for m in me.materials]
+    uvl = me.uv_layers.new(name='UVMap')
+    for poly in me.polygons:
+        u, v = uvmap[names[poly.material_index]]
+        for li in poly.loop_indices:
+            uvl.data[li].uv = (u, v)
+        poly.material_index = 0
+    me.materials.clear()
+    mat = bpy.data.materials.new('weapon')
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = img
+    tex.interpolation = 'Closest'
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    bsdf.inputs['Roughness'].default_value = 1.0
+    me.materials.append(mat)
+    obj.parent = None
+    grip.parent = None
+    me.transform(matrix)
+    me.update()
+    grip.location = matrix @ grip.location
+    for o in bpy.data.objects:
+        o.select_set(False)
+    obj.select_set(True)
+    grip.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    path = os.path.join(workdir, f'{name}-raw.glb')
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_yup=False,
+                              export_apply=True, export_texcoords=True, export_normals=True,
+                              export_cameras=False, export_lights=False, export_animations=False)
+    print('GLB', path)
+
+
+def finish(name, workdir, here, parts, MATS, HEX, shiny, hull_default, grip, el, az, pad=1.10, glb=None, glb_boost=1.0):
+    """Build, render the three passes, write info; optionally export the game glb (`glb` = 3x3 matrix)."""
     os.makedirs(workdir, exist_ok=True)
     mats = pc_mats[0]
     hull_mat = pc_mats[1]
     obj, hobj = build_objects(parts, MATS, mats, hull_default, name)
-    add_grip(grip, obj)
+    gripobj = add_grip(grip, obj)
     hobj.parent = obj
     hobj.data.materials.append(hull_mat)
     bpy.context.view_layer.update()
@@ -215,6 +281,9 @@ def finish(name, workdir, here, parts, MATS, HEX, shiny, hull_default, grip, el,
     json.dump(info, open(os.path.join(workdir, f'{name}-info.json'), 'w'))
     hobj.hide_render = False
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(workdir, f'{name}_D.blend'))   # not in the repo: the scripts are the source
+    if glb is not None:
+        bpy.data.objects.remove(hobj)       # the game draws its own outline hull
+        export_glb(name, workdir, obj, gripobj, MATS, HEX, glb.to_4x4() if hasattr(glb, 'to_4x4') else glb, glb_boost)
     print('DONE', info)
 
 

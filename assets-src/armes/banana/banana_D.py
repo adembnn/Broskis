@@ -52,4 +52,4 @@ eye_w['hull_t'] = 0.008
 HEX = {'peel': '#FFD81F', 'peelshade': '#E2B300', 'tip': '#5A3A1E', 'stem': '#6FA52B', 'gaffer': '#5E6269',
        'tie': '#FF6A13', 'eyewhite': '#FFFFFF', 'eye': '#1A1B1F'}
 gp0 = ROT @ Vector(path[mid])
-finish('banana', workdir, HERE, parts, MATS, HEX, {'peel', 'eyewhite'}, 0.010, (gp0.x, gp0.y, 0.0), 8.0, 0.0, 1.12)
+finish('banana', workdir, HERE, parts, MATS, HEX, {'peel', 'eyewhite'}, 0.010, (gp0.x, gp0.y, 0.0), 8.0, 0.0, 1.12, glb=Matrix.Identity(3))  # glb pose: throwable, boomerang plane XY

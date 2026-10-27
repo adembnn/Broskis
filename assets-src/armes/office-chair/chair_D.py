@@ -55,4 +55,4 @@ for P_ in parts:
     P_.setdefault('hull_t', 0.010)
 HEX = {'seat': '#EC6A2C', 'frame': '#34445F', 'metal': '#A4ADB8', 'caster': '#1F2025', 'gaffer': '#5E6269',
        'bladeR': '#E0302B', 'bladeY': '#FFD21A', 'hub': '#FF6A13'}
-finish('chair', workdir, HERE, parts, MATS, HEX, {'metal', 'seat', 'bladeR', 'bladeY'}, 0.010, (-0.19, 0.45, 0.0), 16.0, 38.0, 1.10)
+finish('chair', workdir, HERE, parts, MATS, HEX, {'metal', 'seat', 'bladeR', 'bladeY'}, 0.010, (-0.19, 0.45, 0.0), 16.0, 38.0, 1.10, glb=Matrix.Rotation(math.pi / 2, 3, 'Y'))  # glb pose: shield: backrest toward +Z (the enemy), grip on the backrest (aimFace)

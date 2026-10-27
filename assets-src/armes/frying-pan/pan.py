@@ -59,4 +59,4 @@ parts = [bowl, shank, grip, tie1, s1, s2] + horn_parts
 tip = Vector((0.2, 0.06, 0)) + Matrix.Rotation(math.radians(5), 3, 'Z') @ Vector((0.14, 0.0, 0))
 HEX = {'ext': '#E6E1D2', 'int': '#1FA7A8', 'rim': '#FFFFFF', 'gaffer': '#5E6269', 'gafpatch': '#43464D',
        'bulb': '#E0302B', 'flare': '#F2B91C', 'mouth': '#2B2D31', 'clamp': '#FF6A13'}
-finish('pan', workdir, HERE, parts, MATS, HEX, {'ext', 'rim', 'flare', 'int'}, 0.010, tuple(tip), 50.0, -52.0, 1.10)
+finish('pan', workdir, HERE, parts, MATS, HEX, {'ext', 'rim', 'flare', 'int'}, 0.010, tuple(tip), 50.0, -52.0, 1.10, glb=Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0))))  # glb pose: bowl normal +Z, handle down -Y (shield, aimFace)

@@ -46,4 +46,4 @@ for P_ in parts:
 HEX = {'coat': '#2F7BE0', 'hat': '#E0302B', 'beard': '#F7F4EC', 'skin': '#F2A58A', 'boot': '#6A4326', 'grass': '#4FA83A',
        'belt': '#26272B', 'buckle': '#FFD21A', 'eye': '#1A1B1F', 'gaffer': '#5E6269',
        'rocket': '#F2F2F2', 'rred': '#E0302B', 'flame': '#FF8A12', 'dark': '#2B2D31'}
-finish('gnome', workdir, HERE, parts, MATS, HEX, {'coat', 'hat', 'rocket'}, 0.010, (0.0, 0.02, 0.0), 14.0, 40.0, 1.10)
+finish('gnome', workdir, HERE, parts, MATS, HEX, {'coat', 'hat', 'rocket'}, 0.010, (0.0, 0.02, 0.0), 14.0, 40.0, 1.10, glb=Matrix.Rotation(-math.pi / 2, 3, 'Y'))  # glb pose: throwable: face +Z, +Y up

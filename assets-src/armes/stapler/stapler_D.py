@@ -48,4 +48,4 @@ for P_ in parts:
     P_.setdefault('hull_t', 0.010)
 HEX = {'red': '#E0262B', 'base': '#34373E', 'steel': '#C7CDD4', 'gaffer': '#5E6269',
        'wood': '#9A6235', 'band': '#FFD21A', 'tie': '#FF6A13'}
-finish('stapler', workdir, HERE, parts, MATS, HEX, {'red', 'steel'}, 0.010, (-0.20, -0.06, 0.0), 12.0, 24.0, 1.10)
+finish('stapler', workdir, HERE, parts, MATS, HEX, {'red', 'steel'}, 0.010, (-0.20, -0.06, 0.0), 12.0, 24.0, 1.10, glb=Matrix.Identity(3))  # glb pose: blaster: muzzle +X, +Y up (aim)

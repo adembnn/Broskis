@@ -48,4 +48,4 @@ for P_ in (loaf, grip, wedge, guard):
     P_['hull_t'] = 0.010
 HEX = {'bread': '#E39A3B', 'crumb': '#F6E3B0', 'score': '#F8D48F', 'grip': '#D8322B', 'gaffer': '#5E6269',
        'cheese': '#FFD21A', 'hole': '#C99800', 'dark': '#2B2D31'}
-finish('baguette', workdir, HERE, parts, MATS, HEX, {'bread', 'cheese', 'grip'}, 0.010, (-0.13, -0.10, 0.0), 10.0, 24.0, 1.10)
+finish('baguette', workdir, HERE, parts, MATS, HEX, {'bread', 'cheese', 'grip'}, 0.010, (-0.13, -0.10, 0.0), 10.0, 24.0, 1.10, glb=Matrix.Identity(3))  # glb pose: blaster: muzzle +X, +Y up (aim)

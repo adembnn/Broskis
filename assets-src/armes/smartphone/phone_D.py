@@ -62,4 +62,4 @@ for P_ in parts:
 spark['hull_t'] = 0.009
 HEX = {'case': '#2D3E78', 'screen': '#35D6E6', 'bar': '#F4FBFF', 'badge': '#E0302B', 'dyn': '#E0302B', 'cap': '#F7E7C0',
        'label': '#F7E7C0', 'fuse': '#2B2D31', 'spark': '#FF8A12', 'sparkin': '#FFE23A', 'gaffer': '#5E6269', 'notch': '#101114'}
-finish('phone', workdir, HERE, parts, MATS, HEX, {'case', 'screen', 'dyn'}, 0.010, (0.0, -0.10, 0.0), 8.0, 20.0, 1.10)
+finish('phone', workdir, HERE, parts, MATS, HEX, {'case', 'screen', 'dyn'}, 0.010, (0.0, -0.10, 0.0), 8.0, 20.0, 1.10, glb=Matrix.Identity(3))  # glb pose: grenade: screen +Z, +Y up (poseByModel keeps its rotation)

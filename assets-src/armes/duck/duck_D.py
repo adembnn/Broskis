@@ -43,4 +43,4 @@ for P_ in (body, head, tail):
     P_.setdefault('hull_t', 0.010)
 HEX = {'body': '#FFD21A', 'wing': '#F2AC00', 'beak': '#FF7A12', 'eye': '#1A1B1F', 'shine': '#FFFFFF', 'gaffer': '#5E6269',
        'ring': '#E0302B', 'pin': '#D5DAE0', 'clamp': '#FF6A13'}
-finish('duck', workdir, HERE, parts, MATS, HEX, {'body', 'pin', 'ring'}, 0.010, (0.0, 0.03, 0.0), 12.0, 28.0, 1.12)
+finish('duck', workdir, HERE, parts, MATS, HEX, {'body', 'pin', 'ring'}, 0.010, (0.0, 0.03, 0.0), 12.0, 28.0, 1.12, glb=Matrix.Rotation(-math.pi / 2, 3, 'Y'))  # glb pose: +Z = beak, +Y up (WEAPON_FX.slotPose.grenade)
