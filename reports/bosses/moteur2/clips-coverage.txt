@@ -1,0 +1,47 @@
+┌─────────┬────────────────┬──────────────────────────────────────────────┬───────┬───────┬──────────────────────────────────┬──────────────────────────┐
+│ (index) │ clip           │ source                                       │ ref   │ boss  │ role                             │ etat                     │
+├─────────┼────────────────┼──────────────────────────────────────────────┼───────┼───────┼──────────────────────────────────┼──────────────────────────┤
+│ 0       │ 'block'        │ 'perso KayKit'                               │ 1.067 │ 1.067 │ 'corps'                          │ 'ok durée identique'     │
+│ 1       │ 'cheer'        │ 'perso KayKit'                               │ 1.667 │ 1.667 │ 'corps'                          │ 'ok durée identique'     │
+│ 2       │ 'death'        │ 'perso KayKit'                               │ 0.8   │ 0.8   │ 'corps'                          │ 'ok durée identique'     │
+│ 3       │ 'dodge'        │ 'perso KayKit'                               │ 0.4   │ 0.4   │ 'corps'                          │ 'ok durée identique'     │
+│ 4       │ 'hit'          │ 'perso KayKit'                               │ 0.667 │ 0.667 │ 'corps'                          │ 'ok durée identique'     │
+│ 5       │ 'hitB'         │ 'perso KayKit'                               │ 0.867 │ 0.867 │ 'corps'                          │ 'ok durée identique'     │
+│ 6       │ 'idle'         │ 'perso KayKit'                               │ 1.067 │ 4.267 │ 'corps'                          │ 'DURÉE DIFFÉRENTE'       │
+│ 7       │ 'jump'         │ 'perso KayKit'                               │ 1.167 │ 1.167 │ 'corps'                          │ 'ok durée identique'     │
+│ 8       │ 'run'          │ 'perso KayKit'                               │ 0.8   │ 0.8   │ 'corps'                          │ 'ok durée identique'     │
+│ 9       │ 'castLong'     │ 'perso KayKit'                               │ 2.533 │ 2.533 │ 'corps'                          │ 'ok durée identique'     │
+│ 10      │ 'raise'        │ 'perso KayKit'                               │ 2.1   │ 2.1   │ 'corps'                          │ 'ok durée identique'     │
+│ 11      │ 'cast'         │ 'perso KayKit'                               │ 0.933 │ 0.933 │ 'corps'                          │ 'ok durée identique'     │
+│ 12      │ 'throw'        │ 'perso KayKit'                               │ 1.367 │ 1.367 │ 'corps'                          │ 'ok durée identique'     │
+│ 13      │ 'throwP'       │ 'pack General/Throw'                         │ 1.367 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 14      │ 'aim1h'        │ 'pack CombatRanged/Ranged_1H_Aiming'         │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 15      │ 'shoot1h'      │ 'pack CombatRanged/Ranged_1H_Shoot'          │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 16      │ 'slam'         │ 'pack CombatMelee/Melee_2H_Attack_Chop'      │ 1.633 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 17      │ 'guardUp'      │ 'pack CombatMelee/Melee_Block'               │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 18      │ 'guardHold'    │ 'pack CombatMelee/Melee_Blocking'            │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 19      │ 'guardHit'     │ 'pack CombatMelee/Melee_Block_Hit'           │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 20      │ 'guardCounter' │ 'pack CombatMelee/Melee_Block_Attack'        │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 21      │ 'blockHit2'    │ 'pack CombatMelee/Melee_Block_Hit'           │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 22      │ 'melee2hIdle'  │ 'pack CombatMelee/Melee_2H_Idle'             │ 1.067 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 23      │ 'holdA'        │ 'pack Tools/Holding_A'                       │ 1     │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 24      │ 'holdB'        │ 'pack Tools/Holding_B'                       │ 1     │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 25      │ 'holdC'        │ 'pack Tools/Holding_C'                       │ 1     │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 26      │ 'magicRaise'   │ 'pack CombatRanged/Ranged_Magic_Raise'       │ 2.1   │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 27      │ 'bowAim'       │ 'pack CombatRanged/Ranged_Bow_Aiming_Idle'   │ 1.833 │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 28      │ 'useItem'      │ 'pack General/Use_Item'                      │ 1.6   │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 29      │ 'interact'     │ 'pack General/Interact'                      │ 1.3   │ null  │ 'haut du corps (le pack suffit)' │ 'non cuit : pack du jeu' │
+│ 30      │ 'deathB'       │ 'pack General/Death_B'                       │ 2.633 │ 2.633 │ 'corps'                          │ 'ok durée identique'     │
+│ 31      │ 'spawnAir'     │ 'pack General/Spawn_Air'                     │ 1.3   │ 1.3   │ 'corps'                          │ 'ok durée identique'     │
+│ 32      │ 'strafeL'      │ 'pack MovementAdvanced/Running_Strafe_Left'  │ 0.8   │ 0.8   │ 'corps'                          │ 'ok durée identique'     │
+│ 33      │ 'strafeR'      │ 'pack MovementAdvanced/Running_Strafe_Right' │ 0.8   │ 0.8   │ 'corps'                          │ 'ok durée identique'     │
+│ 34      │ 'backpedal'    │ 'pack MovementAdvanced/Walking_Backwards'    │ 1.067 │ 1.067 │ 'corps'                          │ 'ok durée identique'     │
+│ 35      │ 'dodgeF'       │ 'pack MovementAdvanced/Dodge_Forward'        │ 0.4   │ 0.4   │ 'corps'                          │ 'ok durée identique'     │
+│ 36      │ 'cheering'     │ 'pack Simulation/Cheering'                   │ 1.667 │ 1.667 │ 'corps'                          │ 'ok durée identique'     │
+│ 37      │ 'jumpStart'    │ 'pack MovementBasic/Jump_Start'              │ 0.6   │ 0.6   │ 'corps'                          │ 'ok durée identique'     │
+│ 38      │ 'jumpAir'      │ 'pack MovementBasic/Jump_Idle'               │ 1.067 │ 1.067 │ 'corps'                          │ 'ok durée identique'     │
+│ 39      │ 'jumpLand'     │ 'pack MovementBasic/Jump_Land'               │ 0.667 │ 0.667 │ 'corps'                          │ 'ok durée identique'     │
+│ 40      │ 'walk'         │ 'pack MovementBasic/Walking_A'               │ 1.067 │ 1.067 │ 'corps'                          │ 'ok durée identique'     │
+└─────────┴────────────────┴──────────────────────────────────────────────┴───────┴───────┴──────────────────────────────────┴──────────────────────────┘
+clips propres au boss : boss_roar, boss_slam, face_angry, face_dazed, face_effort, face_laugh, face_neutral, face_pain, face_shout, face_smirk, face_surprise
+manquants : aucun
