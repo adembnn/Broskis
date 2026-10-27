@@ -109,3 +109,6 @@ Après ta réponse : décision dans la fiche #20 (en anglais), ligne dans « Dé
 - Q5 : **les 133 répliques d'un coup** (boss provisoires compris, réécrits si #16 change les boss).
 - Q6 : **les 192 anciens grognements sont supprimés** (« on va tout refaire ») : fichiers et entrées du manifeste retirés ; `barks.ts` reste intact et joue le silence quand il ne trouve pas de réplique. Le cri de taunt des bots (`taunt-bubble.ts`) est donc muet jusqu'à la fiche voix du héros et des bots.
 - Q4 et Q7 : mal compris, reformulés ; Q1 et Q2 : en attente. Aucune génération avant le choix de la voix et le feu vert sur l'audition.
+
+## Retour d'Adem sur le visage (27 oct.)
+Aucune des 3 options HUD (A, B, C) : **on entend Nigel, rien de lui sur le HUD ; on peut éventuellement le voir dans le fond**. 6 pistes dans le décor : `maquettes/planche-decor.png` (sono qui vibre, tableau à ampoules, cabine en caisses, Nigel qui fait le tour du ring, ombre sur le mur, Nigel en carton). La planche `planche-visage.png` est écartée. Sous-titre : question ouverte (beaucoup de joueurs mobiles jouent sans le son).

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Fiche #20 · Nigel dans le décor</title>
+<style>
+@font-face { font-family: "Lilita One"; src: url(lilita-one-latin.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; src: url(nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --p1:#E0452B; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1130px; background: var(--carton); font-family: "Nunito", system-ui, sans-serif; color: var(--encre); padding: 26px 40px 34px; }
+h1 { font: 400 38px "Lilita One"; }
+.lead { font-size: 15px; line-height: 1.45; max-width: 900px; margin: 8px 0 12px; }
+.badge { display: inline-block; background: var(--alerte); border: 3px solid var(--encre); border-radius: 6px; padding: 4px 10px; font: 400 15px "Lilita One"; transform: rotate(-1deg); margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 16px; }
+.opt h2 { font: 400 22px "Lilita One"; display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+.opt h2 b { background: var(--p1); color: #fff; border: 3px solid var(--encre); border-radius: 7px; padding: 0 10px; }
+.reco { font-size: 12px; background: var(--alerte); border: 2px solid var(--encre); border-radius: 5px; padding: 0 7px; white-space: nowrap; }
+.opt p { font-size: 13px; line-height: 1.4; margin-top: 8px; }
+.opt p span { display: block; }
+.pro::before { content: "+ "; font-weight: 900; color: #2c6e2c; } .con::before { content: "− "; font-weight: 900; color: #a32a17; }
+/* écran de téléphone en paysage, ratio 915:412 */
+.ph { position: relative; width: 530px; height: 239px; border: 4px solid var(--encre); border-radius: 14px; overflow: hidden; background: url(gym-camera.png) center 0 / 530px auto no-repeat; }
+.sk { background: var(--papier); border: 2px solid var(--encre); box-shadow: 0 0 0 2px var(--vinyle), 0 0 0 3.5px var(--encre); }
+.abs { position: absolute; }
+.wave path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: .9; }
+.cap { position: absolute; left: 8px; bottom: 6px; font: 800 10px "Nunito"; padding: 2px 7px; background: rgba(43,29,20,.82); color: #fff; border-radius: 4px; }
+.bulb { font: 400 9.5px/1 "Lilita One"; letter-spacing: 1.4px; color: #F7C325; text-shadow: 0 0 4px #F7C325; white-space: nowrap; }
+.foot { margin-top: 26px; font-size: 13.5px; line-height: 1.5; max-width: 940px; }
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="nigel" viewBox="0 0 200 200">
+  <path d="M34 200c4-30 26-44 66-44s62 14 66 44z" fill="#6B4A8A" stroke="#2B1D14" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 168l-20-9v18zM100 168l20-9v18z" fill="#E0452B" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="42" cy="92" rx="10" ry="15" fill="#E8B98A" stroke="#2B1D14" stroke-width="6"/><ellipse cx="158" cy="92" rx="10" ry="15" fill="#E8B98A" stroke="#2B1D14" stroke-width="6"/>
+  <ellipse cx="100" cy="90" rx="58" ry="66" fill="#E8B98A" stroke="#2B1D14" stroke-width="7"/>
+  <path d="M52 52c4-28 34-38 58-32 22 4 36 18 38 34-14-14-40-20-64-14-14 4-24 8-32 12z" fill="#5A3A22" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="78" cy="82" r="8" fill="#fff" stroke="#2B1D14" stroke-width="5"/><circle cx="122" cy="82" r="8" fill="#fff" stroke="#2B1D14" stroke-width="5"/>
+  <circle cx="80" cy="84" r="3.5" fill="#2B1D14"/><circle cx="120" cy="84" r="3.5" fill="#2B1D14"/>
+  <ellipse cx="100" cy="132" rx="19" ry="13" fill="#2B1D14"/>
+  <path d="M100 112c-14-6-26-4-40 6 10 10 28 8 40 0 12 8 30 10 40 0-14-10-26-12-40-6z" fill="#5A3A22" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+</symbol>
+<symbol id="horn" viewBox="0 0 60 40">
+  <path d="M6 14h10l30-12v36L16 26H6z" fill="#8A8F96" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="46" cy="20" rx="5" ry="18" fill="#B9BEC4" stroke="#2B1D14" stroke-width="3"/>
+  <path d="M6 20h-4" stroke="#2B1D14" stroke-width="3"/>
+</symbol></defs></svg>
+
+<h1>Nigel dans le décor, jamais sur le HUD</h1>
+<p class="lead">Fiche #20 · Adem : « on doit l'entendre uniquement, et le voir dans le fond, potentiellement ». Six façons de faire exister Nigel <b>dans la salle</b> (rendu du gymnase v2 validé, vue de combat), sans rien ajouter à l'écran de jeu. Le HUD n'est pas dessiné. Chacune se règle sur la voix : il n'apparaît pas, il est <b>là</b> et réagit quand il parle.</p>
+<div class="badge">Maquette de principe : rien de visuel n'est retenu</div>
+
+<div class="grid">
+
+<section class="opt">
+  <h2><b>1</b> La sono qui vibre</h2>
+  <div class="ph">
+    <svg class="abs" style="left:176px;top:52px" width="52" height="34" viewBox="0 0 60 40"><use href="#horn"/></svg>
+    <svg class="abs wave" style="left:150px;top:44px" width="40" height="46" viewBox="0 0 40 46"><path d="M30 12q-12 11 0 22"/><path d="M22 6q-22 17 0 34"/><path d="M14 0q-30 23 0 46"/></svg>
+    <div class="cap">Nigel n'est jamais montré : sa voix sort d'un haut-parleur scotché au poteau</div>
+  </div>
+  <p><span class="pro">Le moins cher, le plus sûr : un objet, une animation</span><span class="con">Nigel reste une voix : pas de visage du tout</span></p>
+</section>
+
+<section class="opt">
+  <h2><b>2</b> Le tableau à ampoules <span class="reco">sous-titre dans le décor</span></h2>
+  <div class="ph">
+    <div class="abs" style="left:306px;top:17px;width:112px;height:42px;background:#1d1a1c;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px #2B1D14"></div>
+    <div class="abs bulb" style="left:312px;top:24px">THE STAPLER! INVENTED</div>
+    <div class="abs bulb" style="left:312px;top:39px">IN 1841 TO KEEP SANDWI</div>
+    <div class="cap">Les mots de Nigel défilent en ampoules sur le tableau des scores du gymnase</div>
+  </div>
+  <p><span class="pro">Le sous-titre existe sans rien poser sur le jeu</span><span class="con">Petit à lire sur 360 px de haut : il faut que le tableau reste dans le cadre</span></p>
+</section>
+
+<section class="opt">
+  <h2><b>3</b> La cabine en caisses (lore A)</h2>
+  <div class="ph">
+    <div class="abs" style="left:10px;top:78px;width:92px;height:56px;background:#9A6B3F;border:2.5px solid #2B1D14;border-radius:3px"></div>
+    <div class="abs" style="left:10px;top:78px;width:92px;height:10px;background:#7a5230;border:2.5px solid #2B1D14;border-radius:3px"></div>
+    <svg class="abs" style="left:34px;top:47px" width="44" height="44" viewBox="0 0 200 200"><use href="#nigel"/></svg>
+    <svg class="abs" style="left:5px;top:68px" width="102" height="14" viewBox="0 0 102 14"><path d="M2 8q12-10 24 0t24 0 24 0 24 0" fill="none" stroke="#F7C325" stroke-width="2.5"/><g fill="#F7C325" stroke="#2B1D14"><circle cx="14" cy="6" r="2.4"/><circle cx="38" cy="9" r="2.4"/><circle cx="62" cy="6" r="2.4"/><circle cx="86" cy="9" r="2.4"/></g></svg>
+    <div class="cap">Petite cabine au bord du ring : il bouge la bouche et les bras quand il parle</div>
+  </div>
+  <p><span class="pro">C'est lui, en vrai, et il est dans le lore</span><span class="con">Il faut un modèle 3D animé ; invisible si la caméra regarde l'autre côté</span></p>
+</section>
+
+<section class="opt">
+  <h2><b>4</b> Il fait le tour du ring</h2>
+  <div class="ph">
+    <svg class="abs" style="left:34px;top:118px" width="190" height="40" viewBox="0 0 190 40"><path d="M10 28q40-26 80-6t90-14" fill="none" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="5 4"/></svg>
+    <svg class="abs" style="left:126px;top:96px" width="30" height="30" viewBox="0 0 200 200"><use href="#nigel"/></svg>
+    <div class="cap">Petit Nigel, micro à fil, qui trotte hors des cordes et suit le combat de loin</div>
+  </div>
+  <p><span class="pro">Il vit : il réagit au combat, comme l'arbitre Dwayne du lore</span><span class="con">Une silhouette de 30 px sur téléphone : on le devine, on ne le lit pas</span></p>
+</section>
+
+<section class="opt">
+  <h2><b>5</b> Son ombre géante sur le mur</h2>
+  <div class="ph">
+    <svg class="abs" style="left:14px;top:4px" width="150" height="96" viewBox="0 0 150 96"><g fill="#1b0f0a" opacity=".55"><ellipse cx="70" cy="52" rx="34" ry="40"/><path d="M36 40c-4-26 20-38 40-34 20 2 30 16 30 30-10-8-32-12-50-6z"/><path d="M70 66c-16-6-26-4-34 4 8 8 22 6 34 0 12 6 26 8 34 0-8-8-18-10-34-4z"/><path d="M104 66l34-30 8 8-30 36z"/><circle cx="144" cy="38" r="6"/><rect x="40" y="86" width="60" height="12"/></g></svg>
+    <div class="cap">Une ombre énorme qui mime au fond du gymnase ; on voit ses gestes, jamais son visage</div>
+  </div>
+  <p><span class="pro">Image forte, peu de pixels, aucun visage à dessiner</span><span class="con">Il faut un mur dégagé dans chaque arène ; difficile à placer dans la piscine du chapitre 2</span></p>
+</section>
+
+<section class="opt">
+  <h2><b>6</b> Nigel en carton, avec le haut-parleur sur la tête</h2>
+  <div class="ph">
+    <div class="abs" style="left:58px;top:78px;width:36px;height:62px;background:#C49A6C;border:2.5px solid #2B1D14;border-radius:3px;transform:rotate(-4deg)"></div>
+    <svg class="abs" style="left:61px;top:80px;transform:rotate(-4deg)" width="30" height="30" viewBox="0 0 200 200"><use href="#nigel"/></svg>
+    <svg class="abs" style="left:68px;top:62px" width="30" height="20" viewBox="0 0 60 40"><use href="#horn"/></svg>
+    <svg class="abs wave" style="left:40px;top:52px" width="34" height="38" viewBox="0 0 40 46"><path d="M30 12q-12 11 0 22"/><path d="M22 6q-22 17 0 34"/></svg>
+    <div class="cap">Un Nigel grandeur nature en carton imprimé : la voix sort de lui ; il tombe quand on le touche, et continue de parler par terre</div>
+  </div>
+  <p><span class="pro">Dans le lore (l'imprimerie fait les fans en carton), objet physique du décor, gag gratuit</span><span class="con">Un visage plat et fixe : il ne bouge pas la bouche</span></p>
+</section>
+
+</div>
+
+<p class="foot"><b>Combinaisons possibles.</b> 2 + 1 (sono qui vibre et sous-titre en ampoules) est la plus légère. 3 + 2 donne un vrai Nigel et un sous-titre dans le décor. 6 peut doubler 1 sans coût supplémentaire. <b>Hors planche :</b> un plan de réalisateur d'une seconde aux grands moments (K.O. final, entrée de boss) où la caméra coupe sur Nigel dans sa cabine puis revient ; il demande 3.</p>
+</body></html>
