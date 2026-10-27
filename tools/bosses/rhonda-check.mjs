@@ -24,6 +24,8 @@ mkdirSync(OUT, { recursive: true });
 const url = `http://localhost:${PORT}`;
 const up = async () => { try { return (await fetch(url)).ok; } catch { return false; } };
 let server;
+// garde-fou : une séquence vivante bloquée (onglet en arrière-plan, boss hors champ) ne doit pas figer la chaîne entière
+setTimeout(() => { console.log('[garde-fou] 6 min dépassées : arrêt'); server?.kill(); process.exit(3); }, +opt('--max-s', 360) * 1000).unref();
 if (!(await up())) {
   server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', PORT, '--strictPort'], { stdio: 'ignore' });
   for (let i = 0; i < 80 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
@@ -55,6 +57,20 @@ await page.evaluate((hide) => {
   window.__setPhase = (pref) => { r.root.traverse((o) => { if (o.isMesh && !o.userData.isOutline) { const h = pref.some((p) => o.name.startsWith(p)); o.visible = !h; } }); };
   window.__setPhase(hide);
 }, hide);
+// --no-team-tint : simule le correctif moteur proposé (pas d'émissif de couleur d'équipe sur un boss,
+// src/scene/fighters/loader.ts : `totalEmissiveRadiance += uTeamColor * 0.15` teinte tout le boss en bleu/violet)
+if (args.includes('--no-team-tint')) {
+  await page.evaluate(() => {
+    window.__fighters.rigs[1].root.traverse((o) => {
+      const m = o.material;
+      if (!o.isMesh || o.userData.isOutline || !m?.onBeforeCompile) return;
+      const prev = m.onBeforeCompile;
+      m.onBeforeCompile = (s, r) => { prev(s, r); s.uniforms.uTeamColor.value.setRGB(0, 0, 0); };
+      m.customProgramCacheKey = () => 'boss-no-team';
+      m.needsUpdate = true;
+    });
+  });
+}
 const info = await page.evaluate(async (camMode) => {
   const F = window.__fighters, rig = F.rigs[1], a = rig.animator;
   const V3 = rig.container.position.constructor;
@@ -77,6 +93,8 @@ const info = await page.evaluate(async (camMode) => {
     const dl = Math.hypot(v.x, v.z) || 1;
     const H = window.__bossH, ux = -v.x / dl, uz = -v.z / dl;
     const mode = window.__camMode;
+    if (mode === 'rtview') { window.__rt(); return; }
+    if (window.__fov0 && T.cameras[0].fov !== window.__fov0) { T.cameras[0].fov = window.__fov0; T.cameras[0].updateProjectionMatrix(); }
     if (mode === 'face' && head) {
       head.getWorldPosition(v);
       // l'os head est à la base du crâne : on vise un peu au-dessus
@@ -98,6 +116,50 @@ console.log('boss : hauteur', info.height, 'm (joueur', info.playerHeight, ') ·
 
 // ---- temps gelé dès le début (aucun tir, aucun effet : image propre), puis balayage des clips
 await page.evaluate((fx) => { window.__fast = 1e-6; window.__faceExtra = fx; }, opt('--face-extra', null));
+// ---- vue du JEU sur téléphone (RTVIEW de la planche concept : 45° vertical, 6,5 m derrière le héros, 3,6 m au-dessus,
+// 2 m à droite) avec le héros à 7,5 m puis 13 m du boss : mesure la hauteur du boss en pixels CSS (cible 60-110 px)
+if (args.includes('--rtview')) {
+  await page.waitForTimeout(2600);   // le « GO! » de départ masque le boss
+  const rtv = [];
+  for (const d of opt('--rtview-d', '6,13').split(',').map(Number)) {
+    const px = await page.evaluate((d) => {
+      const T = window.ctx.three, cam = T.cameras[0], rig = window.__fighters.rigs[1];
+      const V3 = rig.container.position.constructor;
+      const foe = new V3(...window.ctx.state.players[1].pos), me = new V3(...window.ctx.state.players[0].pos);
+      const dir = foe.clone().sub(me); dir.y = 0; dir.normalize();
+      const right = new V3(-dir.z, 0, dir.x);
+      window.__fov0 ??= cam.fov;
+      window.__rt = () => {
+        cam.fov = 45; cam.updateProjectionMatrix();
+        cam.position.copy(foe).addScaledVector(dir, -(d + 6.5)).addScaledVector(right, 2).add(new V3(0, 3.6, 0));
+        cam.lookAt(foe.x - dir.x * d * 0.35, foe.y + 0.6, foe.z - dir.z * d * 0.35);
+        // le boss regarde le héros (comme en combat) : +Z du modèle vers le héros
+        const c = rig.container; c.rotation.y = Math.atan2(-dir.x, -dir.z); c.updateMatrixWorld(true);
+      };
+      window.__camMode = 'rtview';
+      rig.animator.play?.('idle', { loop: true, restart: true, fade: 0 });
+      // hauteur à l'écran : boîte du boss projetée
+      let bx = null; rig.container.updateMatrixWorld(true);
+      rig.container.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline && o.visible) { o.computeBoundingBox(); const b = o.boundingBox.clone().applyMatrix4(o.matrixWorld); bx = bx ? bx.union(b) : b; } });
+      return { lo: [bx.min.x, bx.min.y, bx.min.z], hi: [bx.max.x, bx.max.y, bx.max.z] };
+    }, d);
+    await page.waitForTimeout(400);
+    const h = await page.evaluate(({ lo, hi }) => {
+      const T = window.ctx.three, cam = T.cameras[0], V3 = window.__fighters.rigs[1].container.position.constructor;
+      const c = new V3((lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2), t = c.clone(); t.y = hi[1];
+      c.project(cam); t.project(cam);
+      return { h: Math.round(Math.abs(t.y - c.y) / 2 * innerHeight), x: Math.round((c.x + 1) / 2 * innerWidth),
+        top: Math.round((1 - t.y) / 2 * innerHeight), bottom: Math.round((1 - c.y) / 2 * innerHeight) };
+    }, px);
+    const file = `rtview-${String(d).replace('.', '_')}m.png`;
+    await page.screenshot({ path: `${OUT}/${file}` });
+    rtv.push({ d, file, ...h });
+    console.log(`vue du jeu, héros à ${d} m : boss ≈ ${h.h} px de haut (écran ${await page.evaluate(() => innerHeight)} px)`);
+  }
+  writeFileSync(`${OUT}/rtview.json`, JSON.stringify(rtv, null, 1));
+  await page.evaluate((m) => { window.__camMode = m; }, camMode);
+  if (args.includes('--rtview-only')) { await browser.close(); server?.kill(); process.exit(0); }
+}
 // ---- 2. clips forcés, temps gelé, balayage image par image
 await page.waitForTimeout(300);
 // l'objet tenu (sticker d'arme du moteur) masquerait le visage et la queue : on le cache pendant les balayages

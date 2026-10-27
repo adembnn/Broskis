@@ -35,18 +35,54 @@ R = math.radians
 LIN = mk.lib.hex_to_lin
 
 # couleur du grade (compensation du rendu du jeu) : réglée sur captures moteur (voir README-model, « Compensation »)
-GRADE = dict(hue=float(opt("--hue", "4")), sat=float(opt("--sat", "1.12")), boost=float(opt("--boost", "0.85")),
-             enc=float(opt("--enc", "1.0")), lift=float(opt("--lift", "0.0")))
+GRADE = dict(hue=float(opt("--hue", "0")), sat=float(opt("--sat", "1.05")), boost=float(opt("--boost", "1.0")),
+             enc=float(opt("--enc", "1.0")), lift=float(opt("--lift", "0.0")),
+             shade=float(opt("--shade", "0.72")), hi=float(opt("--hi", "1.08")))
+
+
+def _box(x, r):
+    """Flou boîte séparable (numpy, sommes cumulées) : lisse l'AO bruitée avant de la seuiller en aplats."""
+    for ax in (0, 1):
+        c = np.cumsum(np.pad(x, [(r + 1, r) if a == ax else (0, 0) for a in range(x.ndim)], mode="edge"), axis=ax)
+        hi_, lo_ = [slice(None)] * x.ndim, [slice(None)] * x.ndim
+        hi_[ax], lo_[ax] = slice(2 * r + 1, None), slice(None, -(2 * r + 1))
+        x = (c[tuple(hi_)] - c[tuple(lo_)]) / (2 * r + 1)
+    return x
+
+
+def compose_cel(A, AO, UP, g):
+    """« Cel peint » (direction A de la planche concept) : albédo en aplats, lumière peinte en 3 bandes NETTES
+    (ombre froide sous les formes et dans les creux / ton de base / reflet chaud sur le dessus), sans bruit,
+    sans saleté ni usure. Le moteur ajoute sa propre lumière douce par-dessus : la peinture reste discrète."""
+    sm = lambda e0, e1, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - e0) / (e1 - e0), 0, 1))
+    ao = _box(np.clip(AO, 0, 1), 5)
+    up = _box(UP, 1)
+    shadow = np.maximum(1 - sm(0.30, 0.34, up), 1 - sm(0.38, 0.43, ao))         # dessous des formes + creux profonds
+    high = sm(0.86, 0.89, up) * (1 - shadow)
+    cool = np.array((0.84, 0.86, 1.0), dtype=np.float32) * g["shade"]           # ombre : plus sombre, vers le prune
+    warm = np.array((1.03, 1.0, 0.95), dtype=np.float32) * g["hi"]
+    light = 1.0 + (cool - 1.0) * shadow + (warm - 1.0) * high
+    out = A * light * g["boost"]
+    out = tb.hue_sat(np.clip(out, 0, 1), g["hue"], g["sat"]).astype(np.float32)
+    return g["lift"] + (1 - g["lift"]) * np.clip(out, 0, 1)
+
+
+def recompose_cel(outdir):
+    z = np.load(os.path.join(mk.CACHE, "rhonda_passes.npz"))
+    out = compose_cel(z["A"], z["AO"], z["UP"], GRADE)
+    path = os.path.join(outdir, "rhonda_albedo.png")
+    tb.save_srgb(out, path, GRADE["enc"])
+    return path
+
 
 if STAGE == "regrade":
     if "--variant" in ARGV:        # essai de couleurs : PNG à part, sans toucher au .blend (voir glb-swap-texture.mjs)
-        import shutil
-        png = tb.recompose("rhonda", WORK, GRADE)
+        png = recompose_cel(WORK)
         print("[regrade] variante", png, GRADE, flush=True)
         sys.stdout.flush()
         os._exit(0)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(WORK, "rhonda_model.blend"))
-    png = tb.recompose("rhonda", OUT, GRADE)
+    png = recompose_cel(OUT)
     for im in bpy.data.images:
         if im.name.endswith("_albedo"):
             im.filepath = png
@@ -143,11 +179,13 @@ print(f"[joint] hanche {HIPZ:.3f} genou {KNEEZ:.3f} cheville {ANKZ:.3f} épaule 
 # ====================================================================================== matières peintes (12 au plus)
 # (ombre décalée vers le froid/prune, base, lumière chaude) ; albédos clairs/moyens : le jeu écrase les sombres
 Rg = kit.region
-Rg("skin", "skin", ("#A8664E", "#C98A5E", "#E2A878"), scale=16.0, blush="#D9806E")
-Rg("jersey", "fabric", ("#8E2457", "#C2306A", "#E0538A"), scale=70.0)
-Rg("cream", "paint", ("#D8C3B4", "#F4E9D8", "#FFF8EA"), scale=10.0)
-Rg("choc", "leather", ("#6B3A33", "#8A5236", "#A8683F"), scale=26.0)
-Rg("hair", "fur", ("#5A3038", "#6E3A28", "#8E5034"), scale=55.0)
+# CEL (retour d'Adem, « la vibe cartoon est partie ») : seule la couleur du MILIEU sert, en aplat (pas de bruit,
+# tissage, grain de cuir ni brins) ; l'ombre et le reflet sont des bandes nettes posées par compose_cel.
+Rg("skin", "skin", ("#A8664E", "#B8754C", "#E2A878"), scale=16.0)
+Rg("jersey", "fabric", ("#8E2457", "#DE3A8E", "#E0538A"), scale=70.0)
+Rg("cream", "paint", ("#D8C3B4", "#F6E8D0", "#FFF8EA"), scale=10.0)
+Rg("choc", "leather", ("#6B3A33", "#8E4E2C", "#A8683F"), scale=26.0)
+Rg("hair", "fur", ("#5A3038", "#66341F", "#8E5034"), scale=55.0)
 Rg("pink", "paint", ("#C8417C", "#F0588F", "#FF86B0"), scale=12.0)
 Rg("teal", "plain", ("#2E8A93", "#3FB6AE", "#6FD3C9"), scale=14.0)
 Rg("steel", "metal", ("#8E8AA3", "#B4B8C2", "#DADDE4"), scale=30.0)
@@ -155,12 +193,14 @@ Rg("white", "fabric", ("#C9C3D6", "#F6F1EA", "#FFFFFF"), scale=60.0)
 Rg("ink", "paint", ("#3A2830", "#4A3238", "#5E4248"), scale=8.0)
 Rg("tan", "leather", ("#A8703F", "#D7A26C", "#EBC08C"), scale=24.0)
 Rg("glow", "plain", ("#FF8CC8", "#FFB8DE", "#FFEAF6"), scale=8.0)
+if "--grain" not in ARGV:
+    tb.region_color = lambda b, spec, tc: tb.hex_lin(spec["colors"][1])       # aplat (le kit n'est pas modifié)
 SKIN, JER, CREAM, CHOC, HAIR, PINK, TEAL, STEEL, WHITE, INK, TAN, GLOW = (kit.rid(n) for n in (
     "skin", "jersey", "cream", "choc", "hair", "pink", "teal", "steel", "white", "ink", "tan", "glow"))
 # couleurs directes (attribut pcol) pour les petites pièces : pas de région en plus
-PC_HEX = dict(jerd="#9E2456", mustard="#F2B530", tape="#A3A7B0", orange="#EE7A32", mirror="#8FE3EE", bubble="#FF9CC2",
+PC_HEX = dict(jerd="#B82270", mustard="#F2B530", tape="#A3A7B0", orange="#EE7A32", mirror="#8FE3EE", bubble="#FF9CC2",
               lid="#58B9C9", freck="#A86A52", guard="#FF7FB0", white="#FBF7F0", ink="#3A2830", cream="#F4E9D8",
-              choc="#8A5236", pink="#F0588F", teal="#3FB6AE", steel="#B4B8C2", jersey="#C2306A", lips="#B0605A")
+              choc="#8A5236", pink="#F0588F", teal="#3FB6AE", steel="#B4B8C2", jersey="#DE3A8E", lips="#B0605A")
 for g in ("body", "head", "p1helmet", "p2shades", "p1wheels", "p2wheels", "skateR"):
     kit.group(g)
 
@@ -315,18 +355,16 @@ def ring(c, rx, ry, z, n=18, axis="z"):
 # ---- maillot : col rond et ourlet chocolat, deux bandes crème sur la poitrine, liserés de manche
 kit.band(ring((0, 0.0), 0.11, 0.105, SHZ + 0.105), 0.045, 0.024, "choc", closed=True, off=-0.004)
 kit.band(ring((0, 0.0), 0.215, 0.19, HIPZ + 0.13), 0.05, 0.02, "choc", closed=True, off=-0.004)
-for dz in (-0.165, -0.215):
-    kit.band(ring((0, 0.0), 0.34, 0.25, SHZ + dz, 22), 0.034, 0.012, "cream", closed=True, off=-0.003)
+# (cel : plus de bandes de poitrine, le « 77 » géant prend la place, comme sur la planche concept)
 for s in (1, -1):
     kit.band(ring((s * (SHX + 0.15), 0.004, SHZ), 0.12, 0.12, 0, 16, axis="x"), 0.03, 0.014, "cream", closed=True, off=-0.003)
     kit.band([(s * 0.33, 0.0, HIPZ + 0.09), (s * 0.31, -0.005, HIPZ - 0.02), (s * 0.315, -0.005, HIPZ - 0.10)], 0.036, 0.012,
              "cream", off=-0.003)                                                                   # bandes latérales du short
     # sangles crème de genouillère
-    for dz in (0.035, -0.03):
-        kit.band(ring((s * LX, -0.03), 0.112, 0.105, KNEEZ + dz, 16), 0.022, 0.014, "cream", closed=True, off=-0.002)
-    # chaussettes tube : trois rayures (framboise, sarcelle, framboise)
-    for k, reg in enumerate(("jersey", "teal", "jersey")):
-        kit.band(ring((s * LX, 0.006), 0.09, 0.09, KNEEZ - 0.085 - k * 0.026, 16), 0.016, 0.008, reg, closed=True, off=-0.003)
+    kit.band(ring((s * LX, -0.03), 0.112, 0.105, KNEEZ, 16), 0.04, 0.016, "cream", closed=True, off=-0.002)     # une sangle large
+    # chaussettes tube : deux grosses rayures (framboise, sarcelle) lisibles de loin
+    for k, reg in enumerate(("jersey", "teal")):
+        kit.band(ring((s * LX, 0.006), 0.09, 0.09, KNEEZ - 0.09 - k * 0.042, 16), 0.032, 0.01, reg, closed=True, off=-0.003)
 print("[detail] bandes", kit.det_tris(), flush=True)
 
 # ---- protège-poignets framboise foncé + attelle blanche ; coudes : sangle
@@ -761,7 +799,7 @@ def decal(name, bm, center, N, U, key, scale=1.0, off=0.0035, cuts=2, bvhs=None,
 
 FRONT, BACK = (Vector((0, -1, 0)), Vector((1, 0, 0))), (Vector((0, 1, 0)), Vector((-1, 0, 0)))
 # maillot : « 77 » devant, « RINK RAT » + « 77 » géant dans le dos
-decal("num_f", shape_text("77", 0.17), (0, -0.2, SHZ - 0.03), *FRONT, "white")
+decal("num_f", shape_text("77", 0.25), (0, -0.2, SHZ - 0.10), *FRONT, "white")
 decal("num_b", shape_text("77", 0.30), (0, 0.2, SHZ - 0.19), *BACK, "white")
 decal("name_b", shape_text("RINK RAT", 0.072), (0, 0.2, SHZ + 0.005), *BACK, "cream")
 # visage : bouche en coin, lèvre, fossette, taches de rousseur
@@ -769,24 +807,18 @@ MOUTH = [(-0.058, -0.088), (-0.01, -0.092), (0.04, -0.087), (0.07, -0.074)]
 decal("mouth", shape_line([(x, z) for x, z in MOUTH], 0.011), HC + Vector((0, -0.18, 0)), *FRONT, "ink", off=0.0025, cuts=1, bvhs=(H_bvh,))
 decal("lip", shape_line([(x * 0.85, z - 0.013) for x, z in MOUTH[:3]], 0.01), HC + Vector((0, -0.18, 0)), *FRONT, "lips", off=0.002, cuts=1,
       bvhs=(H_bvh,))
-decal("dimple", shape_line([(0.078, -0.064), (0.084, -0.074), (0.08, -0.084)], 0.006), HC + Vector((0, -0.18, 0)), *FRONT, "freck",
-      off=0.0025, cuts=1, bvhs=(H_bvh,))
-for k, (fx, fz) in enumerate(((0.088, -0.036), (0.106, -0.03), (0.097, -0.05), (-0.088, -0.036), (-0.106, -0.03), (-0.097, -0.05))):
-    decal(f"freck{k}", shape_circle(0.0042, 8), HC + Vector((fx, -0.15, fz)), Vector((fx * 2, -1, 0.1)), (1, 0, 0), "freck", off=0.0025,
-          cuts=0, bvhs=(H_bvh,))
-# patins : lacets roses croisés (4 croisements), pastille éraflée sur l'embout, « RR » au talon
+# (cel : taches de rousseur, fossette et éraflures retirées, illisibles à 110 px)
+# patins : deux GROS croisements de lacets roses, « RR » au talon
 sk_grp = lambda side: "body" if side == "l" else "skateR"
 for s, side in ((1, "l"), (-1, "r")):
     x = s * LX
     Nl = Vector((0, -0.55, 0.84))
-    for k in range(4):
-        cy, cz = -0.30 + k * 0.05, 0.47 + k * 0.022
+    for k in range(2):
+        cy, cz = -0.285 + k * 0.09, 0.475 + k * 0.04
         for sg in (1, -1):
-            decal(f"lace{side}{k}{sg}", shape_line([(-0.045, -0.018 * sg), (0.045, 0.018 * sg)], 0.016), (x, cy, cz), Nl, (1, 0, 0), "pink",
+            decal(f"lace{side}{k}{sg}", shape_line([(-0.055, -0.03 * sg), (0.055, 0.03 * sg)], 0.028), (x, cy, cz), Nl, (1, 0, 0), "pink",
                   cuts=1, bvhs=(mesh_bvh,), grp=sk_grp(side))
-    decal(f"scuff{side}", shape_circle(0.028, 12), (x + 0.045 * s, -0.43, 0.40), Vector((0.35 * s, -1, 0.25)), (1, 0, 0), "cream",
-          cuts=0, bvhs=(mesh_bvh,), grp=sk_grp(side))
-    decal(f"rr{side}", shape_text("RR", 0.07), (x, 0.24, 0.40), *BACK, "cream", bvhs=(mesh_bvh,), grp=sk_grp(side))
+    decal(f"rr{side}", shape_text("RR", 0.10), (x, 0.24, 0.40), *BACK, "cream", bvhs=(mesh_bvh,), grp=sk_grp(side))
 # patins de location : pointures sur les étiquettes
 for tag, txt in (("rental_f", "9"), ("rental_b", "11")):
     p = RENTALS[tag]
@@ -794,17 +826,12 @@ for tag, txt in (("rental_f", "9"), ("rental_b", "11")):
 # casque : cœur framboise de l'étoile, 5 autocollants, 3 aérations
 p, n = STAR_AT
 decal("star_in", shape_star(0.088, 0.039), p + n * 0.02, n, Vector((1, 0, 0)), "jersey", off=0.003, bvhs=(mesh_bvh,), grp="p1helmet")
-for k, (az, el, kind) in enumerate(((-72, 22, "bolt"), (72, 28, "disc"), (-128, 40, "rect"), (125, 45, "dot"), (100, 8, "disco"))):
+# (cel : 2 gros autocollants au lieu de 5 petits, plus d'aérations)
+for k, (az, el, kind) in enumerate(((-75, 24, "bolt"), (75, 28, "disc"))):
     q, nq = on_helmet(az, el)
     Uq = Vector((0, 0, 1)).cross(nq).normalized()
-    shp, key = {"bolt": (shape_star(0.055, 0.02, 3, 0.4), "pink"), "disc": (shape_circle(0.045), "teal"),
-                "rect": (shape_poly([(-0.06, -0.022), (0.06, -0.022), (0.06, 0.022), (-0.06, 0.022)]), "choc"),
-                "dot": (shape_circle(0.03), "teal"), "disco": (shape_circle(0.042), "steel")}[kind]
+    shp, key = {"bolt": (shape_star(0.085, 0.032, 3, 0.4), "pink"), "disc": (shape_circle(0.07), "teal")}[kind]
     decal(f"stk{k}", shp, q, nq, Uq, key, bvhs=(mesh_bvh,), grp="p1helmet")
-for k in range(3):
-    q, nq = on_helmet(180 + (k - 1) * 32, 22)
-    decal(f"vent{k}", shape_poly([(-0.02, -0.045), (0.02, -0.045), (0.02, 0.045), (-0.02, 0.045)]), q, nq, Vector((0, 0, 1)).cross(nq), "choc",
-          bvhs=(mesh_bvh,), grp="p1helmet")
 print(f"[decals] {len(DECALS)} décalques", flush=True)
 
 # ---- extension de texture_bake (sans modifier l'outil) : couleur directe pcol + décalques comme sources de cuisson
@@ -1050,7 +1077,7 @@ def bake_rh(k, size, outdir, name, grade):
     os.makedirs(mk.CACHE, exist_ok=True)
     np.savez_compressed(os.path.join(mk.CACHE, f"{name}_passes.npz"), A=A, AO=AO, EDGE=EDGE, UP=UP, EM=EM,
                         meta=json.dumps(dict(rows=[], regions=k.regions, strip=0.0)))
-    out = tb.compose(k, A, AO, EDGE, UP, g)
+    out = compose_cel(A, AO, UP, GRADE)
     path = os.path.join(outdir, f"{name}_albedo.png")
     tb.save_srgb(out, path, g["enc"])
     for o in (body_src, item_src):

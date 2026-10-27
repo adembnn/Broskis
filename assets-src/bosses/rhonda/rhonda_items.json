@@ -1,124 +1,124 @@
 {
  "items": {
-  "18": "wristguard_l",
-  "19": "wristguard_r",
-  "20": "pad_l",
-  "21": "pad2_l",
-  "22": "pad_r",
-  "23": "pad2_r",
-  "24": "tape",
-  "25": "tape",
-  "26": "strap",
-  "27": "rental_f",
-  "28": "rental_b",
-  "29": "boot_l",
-  "30": "cuff_l",
-  "31": "bow_l",
-  "32": "laceend_la",
-  "33": "laceend_lb",
-  "34": "wheel_lf",
-  "35": "wheel_lf",
-  "36": "wheel_lf",
-  "37": "wheel_lf",
-  "38": "wheel_lb",
-  "39": "wheel_lb",
-  "40": "wheel_lb",
-  "41": "wheel_lb",
-  "42": "boot_r",
-  "43": "cuff_r",
-  "44": "bow_r",
-  "45": "laceend_ra",
-  "46": "laceend_rb",
-  "47": "wheel_rf",
-  "48": "wheel_rf",
-  "49": "wheel_rf",
-  "50": "wheel_rf",
-  "51": "wheel_rb",
-  "52": "wheel_rb",
-  "53": "wheel_rb",
-  "54": "wheel_rb",
-  "55": "eye_l",
-  "56": "pupil_l",
-  "57": "lid_l",
-  "58": "brow_l",
-  "59": "hoop_l",
-  "60": "eye_r",
-  "61": "pupil_r",
-  "62": "lid_r",
-  "63": "brow_r",
-  "64": "hoop_r",
-  "65": "guard",
-  "66": "gum",
-  "67": "scrunchie",
-  "68": "helmet",
-  "69": "shades",
-  "70": "headband"
+  "12": "wristguard_l",
+  "13": "wristguard_r",
+  "14": "pad_l",
+  "15": "pad2_l",
+  "16": "pad_r",
+  "17": "pad2_r",
+  "18": "tape",
+  "19": "tape",
+  "20": "strap",
+  "21": "rental_f",
+  "22": "rental_b",
+  "23": "boot_l",
+  "24": "cuff_l",
+  "25": "bow_l",
+  "26": "laceend_la",
+  "27": "laceend_lb",
+  "28": "wheel_lf",
+  "29": "wheel_lf",
+  "30": "wheel_lf",
+  "31": "wheel_lf",
+  "32": "wheel_lb",
+  "33": "wheel_lb",
+  "34": "wheel_lb",
+  "35": "wheel_lb",
+  "36": "boot_r",
+  "37": "cuff_r",
+  "38": "bow_r",
+  "39": "laceend_ra",
+  "40": "laceend_rb",
+  "41": "wheel_rf",
+  "42": "wheel_rf",
+  "43": "wheel_rf",
+  "44": "wheel_rf",
+  "45": "wheel_rb",
+  "46": "wheel_rb",
+  "47": "wheel_rb",
+  "48": "wheel_rb",
+  "49": "eye_l",
+  "50": "pupil_l",
+  "51": "lid_l",
+  "52": "brow_l",
+  "53": "hoop_l",
+  "54": "eye_r",
+  "55": "pupil_r",
+  "56": "lid_r",
+  "57": "brow_r",
+  "58": "hoop_r",
+  "59": "guard",
+  "60": "gum",
+  "61": "scrunchie",
+  "62": "helmet",
+  "63": "shades",
+  "64": "headband"
  },
  "weights": {
-  "18": {
+  "12": {
    "wrist.l": 0.6,
    "lowerarm.l": 0.4
   },
-  "19": {
+  "13": {
    "wrist.r": 0.6,
    "lowerarm.r": 0.4
   },
-  "20": {
+  "14": {
    "chest": 0.55,
    "upperarm.l": 0.45
   },
-  "21": {
+  "15": {
    "upperarm.l": 1.0
   },
-  "22": {
+  "16": {
    "chest": 0.55,
    "upperarm.r": 0.45
   },
-  "23": {
+  "17": {
    "upperarm.r": 1.0
   },
-  "24": {
+  "18": {
    "chest": 0.55,
    "upperarm.l": 0.45
   },
-  "25": {
+  "19": {
    "chest": 0.55,
    "upperarm.l": 0.45
   },
-  "26": {
+  "20": {
    "chest": 1.0
   },
-  "29": {
+  "23": {
    "foot.l": 1.0
   },
-  "30": {
+  "24": {
    "lowerleg.l": 0.75,
    "foot.l": 0.25
   },
-  "31": {
+  "25": {
    "lowerleg.l": 1.0
   },
-  "42": {
+  "36": {
    "foot.r": 1.0
   },
-  "43": {
+  "37": {
    "lowerleg.r": 0.75,
    "foot.r": 0.25
   },
-  "44": {
+  "38": {
    "lowerleg.r": 1.0
   },
-  "55": {
+  "49": {
    "head": 1.0
   },
-  "60": {
+  "54": {
    "head": 1.0
   },
-  "65": {
+  "59": {
    "face_jaw": 0.4,
    "head": 0.6
   },
-  "70": {
+  "64": {
    "head": 1.0
   }
  },
