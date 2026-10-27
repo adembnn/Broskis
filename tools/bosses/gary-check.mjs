@@ -1,4 +1,4 @@
-﻿// Copie de engine-check2.mjs pour Gary (fiche #16), plus --phase 1|2 (cache les meshes Gary_p2_* ou Gary_p1_*).
+// Copie de engine-check2.mjs pour Gary (fiche #16), plus --phase 1|2 (cache les meshes Gary_p2_* ou Gary_p1_*).
 // Vérifie un boss ANIMÉ dans le VRAI moteur, téléphone en paysage (915×412, HUD tactile) :
 //  1. séquence vivante : le boss (IA du jeu) court, tire ; coups reçus via le vrai événement `hit` -> captures rapprochées ;
 //  2. clips forcés par leur nom (le temps du jeu est gelé, le clip est balayé image par image) -> planche de contact par
@@ -56,6 +56,20 @@ const hidden = await page.evaluate((phase) => {
   return out;
 }, PHASE);
 console.log('phase', PHASE, '· meshes cachés :', hidden.join(', ') || 'aucun');
+// --no-team-tint : simule le correctif moteur proposé (pas d'émissif de couleur d'équipe sur un boss, loader.ts toonify)
+if (args.includes('--no-team-tint')) {
+  const n = await page.evaluate(() => {
+    const r = window.__fighters.rigs[1]; let k = 0;
+    r.root.traverse((o) => {
+      if (!o.isMesh || o.userData.isOutline || !o.material || !o.material.onBeforeCompile) return;
+      const m = o.material, prev = m.onBeforeCompile;
+      m.onBeforeCompile = (sh, rd) => { prev.call(m, sh, rd); if (sh.uniforms.uTeamColor) sh.uniforms.uTeamColor.value.setRGB(0, 0, 0); };
+      m.customProgramCacheKey = () => 'boss-noteam'; m.needsUpdate = true; k++;
+    });
+    return k;
+  });
+  console.log('teinte d\'équipe retirée sur', n, 'matériaux (simulation du correctif moteur)');
+}
 
 // ---- mesures + caméra
 const info = await page.evaluate(async (camMode) => {
@@ -80,6 +94,7 @@ const info = await page.evaluate(async (camMode) => {
     const dl = Math.hypot(v.x, v.z) || 1;
     const H = window.__bossH, ux = -v.x / dl, uz = -v.z / dl;
     const mode = window.__camMode;
+    if (mode === 'game') return;             // --gamecam : la caméra du jeu, telle que le joueur la voit
     if (mode === 'face' && head) {
       head.getWorldPosition(v);
       // l'os head est à la base du crâne : on vise un peu au-dessus
@@ -204,6 +219,7 @@ console.log('mouvement monde des os extras sur', motion.clip, ':', JSON.stringif
 
 // ---- 3. séquence vivante (IA du jeu) : on rend le temps et les vraies fonctions de lecture
 await page.evaluate(() => { const a = window.__fighters.rigs[1].animator; if (a.__orig) { a.play = a.__orig.play; a.playUpper = a.__orig.playUpper; delete a.update; } for (const [, ac] of a.actions) { ac.timeScale = 1; ac.stop(); } a.play('idle', { restart: true, fade: 0 }); window.__fast = 1; window.__camMode = 'body'; });
+if (args.includes('--gamecam')) await page.evaluate(() => { window.__camMode = 'game'; });
 // ---- 1. séquence vivante (IA du jeu) : captures rapprochées
 const live = [];
 async function liveSequence() {

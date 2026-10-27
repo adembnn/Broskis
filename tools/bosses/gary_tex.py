@@ -1,4 +1,4 @@
-"""Atlas peint de Gary (fiche #16) : texture_bake.py étendu, sans le modifier.
+﻿"""Atlas peint de Gary (fiche #16) : texture_bake.py étendu, sans le modifier.
 
 Ajouts par rapport à texture_bake.bake :
   * sources de cuisson supplémentaires (les têtes lisses ont leur propre peau haute définition) et pièces exclues de la
@@ -129,15 +129,16 @@ def _vmath(b, op, a, v):
     return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs["Vector"]
 
 
-def make_albedo_material(kit, decals):
-    m, b = tb._mat("_bake_albedo")
+def make_albedo_material(kit, decals, tone=None):
+    """tone = None : matières procédurales (texture_bake) ; 0/1/2 : APLAT de la teinte ombre/base/lumière (atlas « cel peint »)."""
+    m, b = tb._mat("_bake_albedo" if tone is None else f"_bake_flat{tone}")
     nt = m.node_tree
     tc = b.n("ShaderNodeTexCoord").outputs["Object"]
     masks = tb._region_masks(b, nt)
     col = (0.5, 0.5, 0.5)
     cur = b.mix(0.0, col, col)
     for name, spec in kit.regions.items():
-        rc = tb.region_color(b, spec, tc)
+        rc = tb.region_color(b, spec, tc) if tone is None else b.mix(0.0, tb.hex_lin(spec["colors"][tone]), tb.hex_lin(spec["colors"][tone]))
         mask = b.math("MULTIPLY", b.math("SUBTRACT", masks[spec["id"]], 0.3), 2.5, clamp=True)
         cur = b.mix(mask, cur, rc)
     for i, dc in enumerate(decals):
@@ -204,8 +205,13 @@ def bake(kit, size, outdir, name, extra_sources=(), skip_items=(), decals=(), ao
     img = {k: bpy.data.images.new(f"_b_{k}", size, size, alpha=False, float_buffer=True) for k in ("albedo", "ao", "edge", "up", "emit")}
     for im in img.values():
         im.colorspace_settings.name = "Non-Color"
+    img.update({k: bpy.data.images.new(f"_b_{k}", size, size, alpha=False, float_buffer=True) for k in ("t0", "t1", "t2")})
+    for k in ("t0", "t1", "t2"):
+        img[k].colorspace_settings.name = "Non-Color"
     alb = make_albedo_material(kit, decals)
     tb._bake_pass(kit, "EMIT", sources, obj, size, alb, img["albedo"], 4)
+    for k in range(3):
+        tb._bake_pass(kit, "EMIT", sources, obj, size, make_albedo_material(kit, decals, tone=k), img[f"t{k}"], 4)
     tb._bake_pass(kit, "EMIT", sources, obj, size, tb.mat_edge(kit), img["edge"], 4)
     tb._bake_pass(kit, "EMIT", sources, obj, size, tb.mat_up(kit), img["up"], 4)
     tb._bake_pass(kit, "EMIT", sources, obj, size, tb.mat_emit(kit), img["emit"], 4)
@@ -217,9 +223,10 @@ def bake(kit, size, outdir, name, extra_sources=(), skip_items=(), decals=(), ao
     EM = tb._read(img["emit"])[:, :, 0:1]
     import json
     os.makedirs(mk.CACHE, exist_ok=True)
-    np.savez_compressed(os.path.join(mk.CACHE, f"{name}_passes.npz"), A=A, AO=AO, EDGE=EDGE, UP=UP, EM=EM,
+    TONES = np.stack([tb._read(img[f"t{k}"]) for k in range(3)])
+    np.savez_compressed(os.path.join(mk.CACHE, f"{name}_passes.npz"), A=A, AO=AO, EDGE=EDGE, UP=UP, EM=EM, TONES=TONES,
                         meta=json.dumps(dict(rows=kit.swatch_rows, regions=kit.regions, strip=kit.strip)))
-    out = compose(kit, A, AO, EDGE, UP, EM, grade)
+    out = compose_cel(TONES, AO, EDGE, UP, EM, grade)
     out = tb.paint_swatches(kit, out, size, grade)
     path = os.path.join(outdir, f"{name}_albedo.png")
     tb.save_srgb(out, path, grade["enc"])
@@ -241,6 +248,30 @@ def compose(kit, A, AO, EDGE, UP, EM, g):
     return out * (1 - em) + lit * em
 
 
+CEL = dict(shadow_ao=0.60, light_up=0.80, light_ao=0.86, edge=0.80, edge_mix=0.45, soft=0.04)
+
+
+def compose_cel(T, AO, EDGE, UP, EM, g):
+    """Atlas « cel peint » (direction du concept) : aplats de couleur, 2 à 3 bandes nettes, aucun grain ni saleté.
+    T[0..2] = aplat ombre / base / lumière de chaque matière ; l'ombre peinte ne va que dans les creux (AO bas),
+    la lumière sur les surfaces tournées vers le haut et dégagées ; quelques arêtes franches éclaircies (éraflures)."""
+    c = CEL
+    sm = lambda x, a: np.clip((x - (a - c["soft"])) / (2 * c["soft"]), 0, 1)
+    ao, up, ed = AO[..., :1], UP[..., :1], EDGE[..., :1]
+    shadow = 1 - sm(ao, c["shadow_ao"])
+    light = sm(up, c["light_up"]) * sm(ao, c["light_ao"])
+    out = T[1] * (1 - shadow) + T[0] * shadow
+    out = out * (1 - light) + T[2] * light
+    edge = sm(ed, c["edge"]) * c["edge_mix"]
+    out = out * (1 - edge) + T[2] * edge
+    out = out * g["boost"] * np.array(g.get("tint", (1, 1, 1)), dtype=np.float32)
+    if g.get("hue") or g.get("sat", 1.0) != 1.0:
+        out = tb.hue_sat(np.clip(out, 0, 1), g.get("hue", 0.0), g.get("sat", 1.0)).astype(np.float32)
+    em = np.clip(EM, 0, 1)
+    out = out * (1 - em) + np.clip(T[2] * 1.1, 0, 1) * em
+    return np.clip(out, 0, 1)
+
+
 def recompose(kit_like, name, outdir, grade=None):
     import json
     z = np.load(os.path.join(mk.CACHE, f"{name}_passes.npz"))
@@ -251,7 +282,7 @@ def recompose(kit_like, name, outdir, grade=None):
         pass
     k = K()
     k.swatch_rows, k.regions = meta["rows"], meta["regions"]
-    out = compose(k, z["A"], z["AO"], z["EDGE"], z["UP"], z["EM"], g)
+    out = compose_cel(z["TONES"], z["AO"], z["EDGE"], z["UP"], z["EM"], g) if "TONES" in z else compose(k, z["A"], z["AO"], z["EDGE"], z["UP"], z["EM"], g)
     out = tb.paint_swatches(k, out, out.shape[0], g)
     path = os.path.join(outdir, f"{name}_albedo.png")
     tb.save_srgb(out, path, g["enc"])

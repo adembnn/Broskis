@@ -1,4 +1,4 @@
-﻿"""Gary the Muskrat, modèle FINAL (fiche #16, direction B « Le gril »). Script canonique, rejouable.
+"""Gary the Muskrat, modèle FINAL (fiche #16, direction B « Le gril »). Script canonique, rejouable.
 
 Corps lisse unique (union voxel + QuadriFlow, model_kit), têtes lisses séparées (mascotte phase 1, Gary phase 2),
 détails durs posés sur la peau, poids par chaînes d'os (calculés ici : les bras du boss sont allongés, le transfert
@@ -94,18 +94,18 @@ log("bras : épaule", tuple(round(x, 3) for x in J("upperarm.l")), "main", tuple
 # ======================================================================================= matières peintes (12 au plus)
 # Rampes (ombre, base, lumière) du dossier §4, décalées en teinte. Albédo moyen/clair : le jeu écrase les sombres.
 RG = kit.region
-RG("fur", "fur", ("#94603F", "#B98250", "#DDAA70"), scale=55.0)
-RG("jersey", "fabric", ("#2F8C7C", "#3FAE8F", "#7FD3B4"), scale=40.0)
-RG("mustard", "fabric", ("#D69A3A", "#F2C24E", "#FCE39A"), scale=45.0)
-RG("foam", "foam", ("#CFC8BE", "#F3EEE4", "#FFFDF8"), scale=18.0)
-RG("dark", "paint", ("#4A4F68", "#646A80", "#9097A6"), scale=14.0)
-RG("silver", "metal", ("#9097A6", "#C8CDD6", "#EEF0F3"), scale=30.0)
-RG("mat", "foam", ("#3B66B0", "#4F86D6", "#8FB6EC"), scale=10.0)
-RG("orange", "paint", ("#C8642E", "#EC8A3A", "#F7B57A"), scale=12.0)
-RG("tail", "leather", ("#857169", "#A68F82", "#C8B5A8"), scale=26.0)
-RG("card", "paint", ("#B88A55", "#D2AA74", "#E8CC9C"), scale=16.0)
-RG("skin", "skin", ("#D99A78", "#EDB58C", "#F7D2B2"), scale=14.0, blush="#F0A08A")
-RG("lens", "paint", ("#F2E2B0", "#FFF1C2", "#FFFCEE"), scale=8.0, emit=True)
+RG("fur", "fur", ("#8A4A1E", "#BF7232", "#E39C55"), scale=55.0)          # compensé : le moteur (brume rose, émissif bleu) tire le brun vers le saumon
+RG("jersey", "fabric", ("#1E8A62", "#2DAE76", "#6FD6A0"), scale=40.0)   # compensé : le moteur tire la sarcelle vers le bleu
+RG("mustard", "fabric", ("#D08A1E", "#F2B530", "#FFD66A"), scale=45.0)
+RG("foam", "foam", ("#C9BFB0", "#F4EEE2", "#FFFFFF"), scale=18.0)
+RG("dark", "paint", ("#3A3F58", "#525873", "#7E86A0"), scale=14.0)
+RG("silver", "metal", ("#8C93A6", "#C3C9D6", "#EEF1F6"), scale=30.0)
+RG("mat", "foam", ("#2F5DB8", "#3F7BE0", "#86B3F2"), scale=10.0)
+RG("orange", "paint", ("#C8521E", "#F07A2A", "#FFAA60"), scale=12.0)
+RG("tail", "leather", ("#7A5238", "#A0714C", "#C99A72"), scale=26.0)
+RG("card", "paint", ("#B07E44", "#D6A764", "#F0CC90"), scale=16.0)
+RG("skin", "skin", ("#D08A64", "#F0AE84", "#FAD0AE"), scale=14.0, blush="#F0A08A")
+RG("lens", "paint", ("#FFE9A8", "#FFF4CC", "#FFFFFF"), scale=8.0, emit=True)
 FU, JE, MU, FO, DK, SI, MA, OR, TA, CA, SK, LE = (kit.rid(n) for n in
                                                   ("fur", "jersey", "mustard", "foam", "dark", "silver", "mat", "orange", "tail", "card", "skin", "lens"))
 for g in ("body", "p1_mhead", "p1_parL", "p2_ghead", "p2_flail", "cannon"):
@@ -489,12 +489,9 @@ with bound(None):
     kit.band(ell(0, -0.10, 1.43, 0.34, 0.31, 18), 0.07, 0.03, "mustard", closed=True, off=-0.004, spacing=0.09)           # col
     for s in (1, -1):
         kit.band(ring_x(1.0 * s, 0.01, 1.30, 0.30), 0.08, 0.03, "mustard", closed=True, off=-0.006, spacing=0.09)          # bord de manche
-    kit.band([(0, 0.62, 1.36), (0, 0.66, 1.15), (0, 0.58, 0.90), (0, 0.48, 0.66)], 0.045, 0.018, "silver", profile="flat")   # fermeture éclair (dos)
-    kit.plate((0, 0.50, 0.70), (0.05, 0.10, 0.025), "silver", bevel=0.008)                                   # tirette
-    kit.ridge([(0.42, -0.38, 1.20), (0.62, -0.20, 1.32), (0.78, 0.0, 1.50)], 0.012, "mustard")             # coutures d'épaule
-    kit.ridge([(-0.42, -0.38, 1.20), (-0.62, -0.20, 1.32), (-0.78, 0.0, 1.50)], 0.012, "mustard")
-    kit.stitches([(0.48, -0.34, 0.66), (0.66, -0.20, 0.82), (0.62, -0.30, 0.98), (0.44, -0.44, 0.92)], "dark", gap=0.06)   # mousse enfoncée recousue
-    kit.plate((0, 0.36, 1.50), (0.08, 0.10, 0.02), "foam", bevel=0.006, rot=(0, 0, R(12)))                   # étiquette de lavage
+    kit.band([(0, 0.62, 1.36), (0, 0.66, 1.15), (0, 0.58, 0.90), (0, 0.48, 0.66)], 0.07, 0.025, "silver", profile="flat")   # fermeture éclair (dos)
+    kit.plate((0, 0.50, 0.70), (0.08, 0.16, 0.035), "silver", bevel=0.01)                                   # tirette
+    kit.plate((0, 0.36, 1.50), (0.14, 0.16, 0.03), "foam", bevel=0.01, rot=(0, 0, R(12)))                     # étiquette de lavage
 TT("maillot")
 # ---------------------------------------------------------------- tapis de gym bleus en épaulettes, sanglés au gaffer (repris de C)
 for s, sd in ((1, "l"), (-1, "r")):
@@ -524,8 +521,7 @@ for s, sd in ((1, "l"), (-1, "r")):
         it = item()
         obox((x * 1.07, 0.22, 0.022), (1, 0, 0), (0, 1, 0), (0.22, 0.12, 0.04), DK, it, bevel=0.01)              # semelle
 with bound(None):
-    kit.plate((0.235, -0.22, 0.31), (0.17, 0.14, 0.025), "jersey", bevel=0.01, rot=(0, 0, R(8)))               # rapiéçage du genou gauche
-    kit.stitches([(0.13, -0.23, 0.38), (0.27, -0.23, 0.39), (0.28, -0.23, 0.24), (0.13, -0.23, 0.24), (0.13, -0.23, 0.38)], "dark", gap=0.04)
+    kit.plate((0.235, -0.22, 0.31), (0.22, 0.18, 0.03), "mustard", bevel=0.01, rot=(0, 0, R(8)))               # rapiéçage du genou gauche
 TT("jambes")
 # ---------------------------------------------------------------- ceinture : gradateur à LED, rouleaux de gaffer, mousqueton de clés
 with bound({"hips": 0.7, "spine": 0.3}):
@@ -536,12 +532,9 @@ with bound({"hips": 0.7, "spine": 0.3}):
     for j in range(3):
         it = item()
         D.cylinder(dc + xd * (-0.09 + j * 0.07) - yd * 0.075 + Vector((0, 0, 0.04)), -yd, 0.025, 0.04, SI, sides=8, item=it)
-    for j, reg in enumerate((OR, JE)):
+    for k, (cx, cy, reg, rr) in enumerate(((-0.52, -0.16, SI, 0.11),)):
         it = item()
-        D.blob(dc + xd * (-0.07 + j * 0.06) - yd * 0.068 - Vector((0, 0, 0.055)), 0.02, reg, sub=1, item=it)        # LED (« rouge » et verte)
-    for k, (cx, cy, reg, rr) in enumerate(((-0.52, -0.16, SI, 0.085), (-0.55, 0.0, DK, 0.075))):
-        it = item()
-        D.torus((cx, cy, 0.50), (1, 0.2, 0), rr, 0.035, reg, segs=14, sides=6, item=it)                         # rouleaux de gaffer et de scotch
+        D.torus((cx, cy, 0.50), (1, 0.2, 0), rr, 0.05, reg, segs=14, sides=6, item=it)                         # rouleaux de gaffer et de scotch
 with bound({"sec_keys_01": 1.0}):
     it = item()
     D.torus(KEYS_TOP + Vector((0, -0.01, -0.03)), (0, 1, 0), 0.045, 0.012, SI, segs=12, sides=5, item=it)         # mousqueton
@@ -558,15 +551,15 @@ with bound(None):
     cord_path = [(0.82, 0.20, 1.48), (0.62, 0.48, 1.12), (0.46, 0.50, 0.78), (0.10, 0.52, 0.585), (-0.48, 0.40, 0.585)]
     pp = [sn(p) for p in cord_path]
     it = item()
-    D.limb([loc + nrm * 0.035 for loc, nrm in pp] + [CORD_TOP], [0.035] * 6, OR, sides=8, per_seg=4, item=it)
+    D.limb([loc + nrm * 0.045 for loc, nrm in pp] + [CORD_TOP], [0.048] * 6, OR, sides=8, per_seg=4, item=it)
 cbones = CH["cord"]["bones"]
 n0 = len(D.bm.verts)
 it = item()
-D.limb([CORD_TOP + Vector((0, 0, -0.14 * k + 0.02)) for k in range(4)], [0.035] * 4, OR, sides=8, per_seg=3, item=it)
+D.limb([CORD_TOP + Vector((0, 0, -0.14 * k + 0.02)) for k in range(4)], [0.048] * 4, OR, sides=8, per_seg=3, item=it)
 it2 = item()
-D.box(CORD_TOP + Vector((0, 0, -0.46)), (0.09, 0.07, 0.12), OR, bevel=0.015, item=it2)                             # prise
+D.box(CORD_TOP + Vector((0, 0, -0.47)), (0.14, 0.11, 0.17), OR, bevel=0.02, item=it2)                             # prise
 for dx in (-0.02, 0.02):
-    D.box(CORD_TOP + Vector((dx, 0, -0.545)), (0.012, 0.025, 0.05), SI, bevel=0.0, item=it2)
+    D.box(CORD_TOP + Vector((dx * 1.6, 0, -0.58)), (0.022, 0.035, 0.07), SI, bevel=0.0, item=it2)
 soft(n0, lambda co: chain_weights(co, cbones, root="hips", root_len=0.06))
 TT("rallonge")
 # ---------------------------------------------------------------- pancarte de grève devant (UNPAID SINCE MARCH), ficelles, scotch
@@ -581,7 +574,7 @@ for s in (1, -1):
     n0 = len(D.bm.verts)
     it = item()
     a, b_ = SIGNF_C + Vector((0.40 * s, -0.01, 0.23)), Vector((0.24 * s, -0.36, 1.42))
-    D.limb([a, a.lerp(b_, 0.5) + Vector((0, -0.03, 0)), b_], [0.014] * 3, DK, sides=6, per_seg=3, item=it)
+    D.limb([a, a.lerp(b_, 0.5) + Vector((0, -0.03, 0)), b_], [0.022] * 3, DK, sides=6, per_seg=3, item=it)
     soft(n0, lambda co, a=a, b_=b_: (lambda t: {"sec_signf_01": 1 - t, "chest": t})(max(0.0, min(1.0, (co - a).dot(b_ - a) / (b_ - a).length_squared))))
 # ---------------------------------------------------------------- pancarte du dos (PAY ME, NIGEL)
 SIGN_B = dict(c=SIGNB_C, size=(0.74, 0.03, 0.42), tilt=R(10))
@@ -612,13 +605,12 @@ with bound({TBONE: 1.0}):
         offs = (Vector((0, -0.08, 0)), Vector((0, 0.08, 0)), Vector((0, 0.0, 0.13)))
         it = item()
         for o in offs:
-            rod(TRUSS_TOP + o, end + o, 0.042, SI, it, sides=8)
-        for j in range(5):
-            t0, t1 = j / 5, (j + 1) / 5
+            rod(TRUSS_TOP + o, end + o, 0.055, SI, it, sides=8)
+        for j in range(4):
+            t0, t1 = j / 4, (j + 1) / 4
             a = TRUSS_TOP.lerp(end, t0) + offs[j % 2]
             b_ = TRUSS_TOP.lerp(end, t1) + offs[2]
-            rod(a, b_, 0.02, SI, it, sides=6)
-            rod(TRUSS_TOP.lerp(end, t1) + offs[0], TRUSS_TOP.lerp(end, t1) + offs[1], 0.016, SI, it, sides=5)
+            rod(a, b_, 0.03, SI, it, sides=6)
         it = item()
         obox(end + Vector((0, 0, 0.05)), (1, 0, 0), (0, 1, 0), (0.12, 0.24, 0.26), DK, it, bevel=0.02)          # bout de poutre scotché
         it = item()
@@ -660,7 +652,7 @@ def par_can(c, d, side, group, bone, doors=True, door_bones=None):
             w = {door_bones[k - 1]: 1.0} if door_bones else {bone: 1.0}
             with bound(w):
                 it = item(group)
-                obox(h + d * 0.075 + up * 0.025 * upd, xs, d, (0.40, 0.15, 0.018), DK, it, bevel=0.004)
+                obox(h + d * 0.085 + up * 0.03 * upd, xs, d, (0.42, 0.17, 0.03), DK, it, bevel=0.008)
 
 
 for s, sd in ((1, "l"), (-1, "r")):
@@ -669,7 +661,7 @@ for s, sd in ((1, "l"), (-1, "r")):
     n0 = len(D.bm.verts)
     it = item("p1_parL" if s > 0 else "body")
     a, b_ = PAR_C[s] + Vector((0, 0.08, 0.20)), Vector((0.78 * s, 0.04, 1.88))
-    D.limb([a, a.lerp(b_, 0.5) + Vector((0, 0.04, -0.03)), b_], [0.012] * 3, SI, sides=5, per_seg=3, item=it)      # câble de sécurité
+    D.limb([a, a.lerp(b_, 0.5) + Vector((0, 0.04, -0.03)), b_], [0.022] * 3, SI, sides=5, per_seg=3, item=it)      # câble de sécurité
     BIND[it] = {f"acc_par_{s > 0 and 'l' or 'r'}": 1.0}
 TT("projecteurs")
 
@@ -768,7 +760,7 @@ for s, sd in ((1, "l"), (-1, "r")):
     with bound({f"face_eye_{sd}": 1.0}):
         it = item("p1_mhead")
         off = Vector((0.045, -0.07, -0.015)) if s > 0 else Vector((0.0, -0.07, 0.05))                                # pupilles qui regardent ailleurs
-        D.blob(EYE[s] + off, (0.056, 0.026, 0.062), DK, sub=2, item=it)
+        D.blob(EYE[s] + off, (0.066, 0.03, 0.074), DK, sub=2, item=it)
     with bound({f"face_lid_up_{sd}": 1.0}):
         it = item("p1_mhead")
         D.blob(EYE[s] + Vector((0, -0.004, 0.068)), (0.138, 0.092, 0.085), TA, sub=2, item=it)                       # paupière baissée à moitié (il boude)
@@ -781,20 +773,20 @@ for s, sd in ((1, "l"), (-1, "r")):
             it = item("p1_mhead")
             xd = Vector((s * math.cos(R(ang)), 0, math.sin(R(ang))))
             xd = (xd - fn_ * xd.dot(fn_)).normalized()
-            obox(EYE[s] + Vector((-0.01 * s + dx * s, -0.075 - 0.008 * k, 0.125 + dz)), xd, fn_, (ln, 0.016, 0.095 - 0.01 * k), SI, it, bevel=0.004)
+            obox(EYE[s] + Vector((-0.01 * s + dx * s, -0.08 - 0.01 * k, 0.13 + dz)), xd, fn_, (ln + 0.04, 0.022, 0.115 - 0.012 * k), SI, it, bevel=0.005)
 with bound({"acc_mhead": 1.0}):
     it = item("p1_mhead")
     D.blob(HC + Vector((-0.03, -0.80, -0.055)), (0.03, 0.018, 0.02), FO, sub=2, item=it)                             # reflet du nez
     for s, ln in ((1, 0.13), (-1, 0.095)):                                                                            # incisives orange, la droite ébréchée
         it = item("p1_mhead")
-        obox(HC + Vector((0.042 * s, -0.725, -0.255 - (ln - 0.13) / 2)), (1, 0, 0), (0, 1, 0), (0.07, 0.04, ln), OR, it, bevel=0.012)
+        obox(HC + Vector((0.05 * s, -0.725, -0.27 - (ln - 0.16) / 2)), (1, 0, 0), (0, 1, 0), (0.09, 0.05, ln + 0.03), OR, it, bevel=0.015)
     it = item("p1_mhead")
     D.cylinder(FAN_C + Vector((0, 0, -0.03)), (0, 0.05, 1), 0.135, 0.05, SI, sides=14, item=it)                     # grille de ventilateur
     for j in (-1, 0, 1):
         obox(FAN_C + Vector((j * 0.05, 0, 0.0)), (0, 1, 0), (1, 0, 0), (0.25, 0.016, 0.016), DK, it, bevel=0.0)
     for k, (a_, b2) in enumerate((((0.24, -0.14, 0.07), (0.33, 0.10, 0.27)), ((0.25, 0.08, 0.06), (0.32, -0.12, 0.27)))):   # croix de scotch sur une déchirure
         kit.band([HC + Vector(a_), HC + Vector(b2)], 0.075, 0.012, "silver", group="p1_mhead", profile="flat", off=0.003 + 0.005 * k, spacing=0.04)
-    kit.ridge([HC + Vector((0, -0.28, 0.27)), HC + Vector((0, -0.08, 0.36)), HC + Vector((0, 0.14, 0.33)), HC + Vector((0, 0.33, 0.12))], 0.013, "tail", group="p1_mhead")   # couture du crâne
+    kit.ridge([HC + Vector((0, -0.28, 0.27)), HC + Vector((0, -0.08, 0.36)), HC + Vector((0, 0.14, 0.33)), HC + Vector((0, 0.33, 0.12))], 0.022, "tail", group="p1_mhead")   # couture du crâne
     it = item("p1_mhead")
     D.torus(HC + Vector((0, 0.02, -0.30)), (0, 0, 1), 0.30, 0.05, TA, segs=18, sides=5, item=it)  # bord du col de la tête
 with bound({"acc_fan": 1.0}):
@@ -813,7 +805,7 @@ for s, sd in ((1, "l"), (-1, "r")):
         n0 = len(D.bm.verts)
         it = item("p1_mhead")
         a = Vector((0.11 * s, -0.94, 1.445 - 0.04 * j))
-        D.limb([a, a + Vector((0.18 * s, 0.03, -0.02 - 0.02 * j)), a + Vector((0.36 * s, 0.08, -0.03 - 0.05 * j))], [0.014, 0.012, 0.009], DK, sides=5, per_seg=2, item=it)
+        D.limb([a, a + Vector((0.18 * s, 0.03, -0.02 - 0.03 * j)), a + Vector((0.38 * s, 0.08, -0.04 - 0.07 * j))], [0.026, 0.022, 0.016], DK, sides=5, per_seg=2, item=it)
         soft(n0, lambda co, sd=sd: chain_weights(co, wb[sd], root="acc_mhead", root_len=0.05))
 TT("tête mascotte")
 # ---------------------------------------------------------------- TÊTE DE GARY (phase 2) : yeux, sourcils, casquette STAFF, casque audio à micro, sueur
@@ -1046,7 +1038,8 @@ for s in (1, -1):
     ux = Vector((math.cos(R(-20 * s)), 0, math.sin(R(-20 * s))))
     DECALS.append(gt.Decal("PE DEPT", IMPACT, Vector((0.63 * s, -0.29, 1.70)), ux, (-ux.z, 0, ux.x), 0.42, 0.07, INK, "mustard", dmin=-0.03, dmax=0.05))
 SKIP = set(SMOOTH_ITEMS)
-png = gt.bake(kit, SIZE, OUT, "gary", extra_sources=[MH.H, GH.H], skip_items=SKIP, decals=DECALS)
+GRADE_GARY = dict(hue=0.0, sat=1.2, boost=0.95, tint=(1.04, 1.0, 0.90))          # mesuré dans le moteur (captures gary-check) : voir le rapport
+png = gt.bake(kit, SIZE, OUT, "gary", extra_sources=[MH.H, GH.H], skip_items=SKIP, decals=DECALS, grade=GRADE_GARY)
 parts = kit.split_groups(max_meshes=8)
 PARTS = {o.name: o for o in parts}
 log("meshes :", {k: kit._tris(o) for k, o in PARTS.items()})
