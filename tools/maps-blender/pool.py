@@ -19,7 +19,7 @@ V = lambda x, y, z: Vector((x, y, z))
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PASS = next((a for a in argv if a.isdigit()), '1')
-PFX = 'p%s_' % PASS if PASS != '5' else ''
+PFX = 'p%s_' % PASS if PASS != '6' else ''
 FAST = '--fast' in argv
 FLOOD = float(next((a.split('=')[1] for a in argv if a.startswith('flood=')), 14000))
 WARMFILL = float(next((a.split('=')[1] for a in argv if a.startswith('fill=')), 600))
@@ -51,7 +51,7 @@ def pick(table):
         s += w
         if r <= s: return k
     return table[-1][0]
-TILE_W = [('tile_a', .60), ('tile_b', .22), ('tile_d', .14), ('tile_c', .04)]
+TILE_W = [('tile_a', .42), ('tile_b', .32), ('tile_d', .21), ('tile_c', .05)]
 BEACH_W = [('concrete_a', .5), ('concrete_b', .38), ('concrete_c', .12)]
 
 def tq(acc, pts, table, ul=1.0, vl=1.0):
@@ -173,18 +173,6 @@ def make_cam(name, loc, look, W, H, fov=45, ortho=None):
     return ob
 
 # ------------------------------------------------------------------ combattants mannequins
-def fighter(name, hexkey, yaw, bulk=1.0):
-    A = Acc(); s = bulk
-    body = hexkey
-    for sx in (-1, 1):
-        A.box((0.22 * s, 0.24 * s, 0.52), (0, sx * 0.15 * s, 0.26), body)
-        A.box((0.15 * s, 0.15 * s, 0.5 * s), (0, sx * 0.40 * s, 0.82), body)
-    A.box((0.36 * s, 0.56 * s, 0.56), (0, 0, 0.8), body)
-    A.sphere((0.36, 0.38, 0.38), (0, 0, 1.42), 'fighter_skin')
-    for sx in (-1, 1): A.sphere((0.045, 0.045, 0.07), (0.33, sx * 0.13, 1.47), 'fighter_dark', seg=8, rings=6)
-    o = A.build(name, coll='Fighters', bevel=0.03, outline=0.022, bseg=2)
-    o.rotation_euler = (0, 0, yaw); return o
-
 # ------------------------------------------------------------------ rendu
 def setup_render(W, H, samples=48):
     sc = bpy.context.scene
@@ -225,36 +213,24 @@ def build_lights():
 
 # ------------------------------------------------------------------ ciel (geometrie : degrade par couleurs de sommets), lune, etoiles
 def build_sky():
+    """Dome du ciel : une sphere dont l'UV est l'azimut et l'elevation, texture sky.png peinte (degrade, nuages, etoiles) ; la lune est un quad a image."""
     me = bpy.data.meshes.new('skydome'); bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=24, radius=320)
+    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=320)
+    uvl = bm.loops.layers.uv.new('UVMap'); R = 320.0
+    for f in bm.faces:
+        us = []
+        for l in f.loops:
+            c = l.vert.co; u = 0.5 + math.atan2(c.y, c.x) / (2 * math.pi); v = 0.5 + math.asin(max(-1, min(1, c.z / R))) / math.pi; l[uvl].uv = (u, v); us.append(u)
+        if max(us) - min(us) > 0.5:
+            for l in f.loops:
+                if l[uvl].uv[0] < 0.5: l[uvl].uv = (l[uvl].uv[0] + 1.0, l[uvl].uv[1])
     bm.to_mesh(me); bm.free()
-    stops = [(-1.0, '#2A2F52'), (0.0, '#7A6290'), (0.07, '#4C5C9C'), (0.3, '#24376E'), (0.65, '#142250'), (1.0, '#0C1535')]
-    cols = [srgb(c) for _, c in stops]
-    ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
-    for i, v in enumerate(me.vertices):
-        e = v.co.z / 320
-        for k in range(len(stops) - 1):
-            if stops[k][0] <= e <= stops[k + 1][0]:
-                t = (e - stops[k][0]) / (stops[k + 1][0] - stops[k][0]); ca.data[i].color = [cols[k][j] * (1 - t) + cols[k + 1][j] * t for j in range(4)]; break
-    m = bpy.data.materials.new('M_sky'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-    vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Col'; em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
-    nt.links.new(vc.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], out.inputs[0])
-    me.materials.append(m)
+    me.materials.append(get_mat('sky'))
     ob = bpy.data.objects.new('static_skydome', me); collection('Static').objects.link(ob)
     try: ob.visible_shadow = False
     except Exception: pass
-    # etoiles (petits cubes emissifs) et lune se levant a l'est derriere les toits bas
-    A = Acc(); rng = random.Random(5)
-    for i in range(130):
-        az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.07, 1.35); r = 280
-        p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
-        sz = rng.uniform(0.35, 0.9)
-        A.box((sz, sz, sz), p, 'glow_white', rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
-    mc = Vector((262, 22, 26)); A.sphere(13.0, mc, 'glow_moon', seg=24, rings=14)
-    for (dy, dz, rr) in ((-4, 3, 2.6), (3, -2, 3.2), (-1, -5, 1.8), (5, 4, 1.6), (-6, -2, 1.4)):
-        d = Vector((-1, dy / 13.0, dz / 13.0)).normalized()
-        A.sphere((rr * 0.3, rr, rr), mc + d * 12.2, 'glow_moon2', seg=8, rings=5)
-    A.build('moon_stars', coll='Static', kind='static', smooth=False)
+    A = Acc(); mc = Vector((262, 22, 26)); A.decal('moon_glow', mc, 28.0, 28.0, (-mc.x, -mc.y, -mc.z), up=(0, 0, 1), off=0.0)
+    A.build('moon', coll='Decals', kind='static', smooth=False)
 
 # ------------------------------------------------------------------ personnages du jeu (KayKit, CC0) : decodes puis poses
 CHAR_DIR = os.path.join(os.environ.get('TEMP', '/tmp'), 'pool_chars')
@@ -265,6 +241,27 @@ def decoded(name):
     if not os.path.exists(dst):
         subprocess.run(['node', os.path.join(HERE, 'pool_decode_glb.mjs'), os.path.join(REPO, 'public', 'assets', 'characters', name + '.glb'), dst], check=True)
     return dst
+
+def tinted_char_mat(objs, tint):
+    """Materiau image : la palette KayKit passee en niveaux de gris puis multipliee par la teinte (le heros reste rouge, les bots jaunes) ; la tete garde l'image d'origine."""
+    import numpy as np
+    src = None
+    for o in objs:
+        if o.type == 'MESH' and 'Head' in o.name and o.data.materials and o.data.materials[0] and o.data.materials[0].node_tree:
+            for n in o.data.materials[0].node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image: src = n.image
+    key = 'char_' + tint.lstrip('#') + '_' + (src.name if src else 'x')
+    if key in MATS: return MATS[key]
+    w, h = src.size; px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    lum = px[..., 0] * 0.2126 + px[..., 1] * 0.7152 + px[..., 2] * 0.0722
+    tc = np.array([int(tint.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+    out = np.clip(lum[..., None] * tc[None, None, :] * 1.5 + 0.35 * tc[None, None, :], 0, 1)
+    img = bpy.data.images.new(key, w, h, alpha=True); img.colorspace_settings.name = 'sRGB'
+    arr = np.dstack([out, np.ones((h, w))]).astype(np.float32); img.pixels.foreach_set(arr.ravel()); img.pack()
+    m = bpy.data.materials.new('M_' + key); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    o_ = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); tx = nt.nodes.new('ShaderNodeTexImage')
+    tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.6
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
 
 def character(name, tint, height, action='idle', frame=0):
     """Importe le personnage, ne garde que le corps (sans armes ni boucliers), le fige dans la pose, le teinte en couleur unie
@@ -281,7 +278,7 @@ def character(name, tint, height, action='idle', frame=0):
     bpy.context.scene.frame_set(int(act.frame_range[0] + frame)); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     root = bpy.data.objects.new('char_' + name, None); collection('Fighters').objects.link(root)
-    mat = solid_mat('char_' + tint.lstrip('#'), tint, rough=0.6); ink = ink_mat(); parts = []
+    mat = tinted_char_mat(new, tint); ink = ink_mat(); parts = []
     for o in new:
         if o.type != 'MESH': continue
         if not any(k in o.name for k in KEEP) or 'Helmet' in o.name or 'Hat' in o.name:
@@ -313,32 +310,10 @@ def place_char(root, P, face):
 def place(ob, P, face):
     ob.location = G(*P); d = Vector((face[0] - P[0], -(face[1] - P[2]), 0)); ob.rotation_euler = (0, 0, math.atan2(d.y, d.x))
 
-def ghost_water():
-    """Audace « l'eau fantome » (rendu comparatif seulement) : lignes d'eau cyan ondulees projetees par les hublots sur le carrelage sec."""
-    A = Acc(); rng = random.Random(9)
-    for lane in range(9):
-        y0 = -7.0 + lane * 1.75
-        for seg in range(3):
-            ph = rng.uniform(0, 6.28); n = 70; xa = -11.5 + seg * 8.0; xb = xa + 7.4
-            pts_l = []; pts_r = []
-            for i in range(n + 1):
-                x = xa + (xb - xa) * i / n; yy = y0 + 0.28 * math.sin(x * 0.9 + ph) + 0.1 * math.sin(x * 2.3 + ph * 2); zz = floor_y(x) + 0.03
-                wd = 0.05 + 0.04 * math.sin(x * 1.3 + ph)
-                pts_l.append(V(x, yy - wd, zz)); pts_r.append(V(x, yy + wd, zz))
-            for i in range(n):
-                A.poly([pts_l[i], pts_l[i + 1], pts_r[i + 1], pts_r[i]], 'ghost')
-    ob = A.build('ghost_water', coll='Ghost', kind='static', smooth=False)
-    return ob
-
-def set_ghost(on):
-    for o in bpy.data.collections.get('Ghost').objects: o.hide_render = not on
-    for n in ('pool_W', 'pool_E', 'pool_N', 'pool_S'): bpy.data.objects[n].data.energy = 900 if on else 260
-
 def main():
     clear(); bpy.context.scene.unit_settings.system = 'METRIC'
     build_terrain(); build_coping(); build_lights(); build_sky()
     pool_props.build_all()
-    ghost_water(); collection('Ghost')
     tris, per = stats()
     fy = floor_y
     hero = character('knight', '#E0452B', 1.8, 'idle')
@@ -351,7 +326,6 @@ def main():
         ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)),
         ('combat4_coin_est', (10.4, fy(10.4), 1.2), (1.2, fy(1.2), -2.8)),
     ]
-    set_ghost(False)
     for nm, P, O in shots:
         heavy.hide_render = shooter.hide_render = True
         for r in (heavy, shooter): [setattr(c, 'hide_render', True) for c in r.children]
@@ -379,18 +353,13 @@ def main():
                  ('gros_plan_plongeoir', G(-4.0, 1.6, -3.0), G(15.2, 4.2, -5.6), 30)]
         for nm, loc, look, fov in close:
             render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'{PFX}{nm}.png'), 1600, 900)
-        # audace de l'eau fantome : meme point de vue (combat 2), avec / sans, deux tailles
-        gd = os.path.join(OUT, 'audace-eau-fantome'); os.makedirs(gd, exist_ok=True)
-        for r in (hero, charger): [setattr(c, 'hide_render', False) for c in r.children]
-        nm, P, O = shots[1]
-        place_char(hero, P, (O[0], O[2])); place_char(charger, O, (P[0], P[2]))
-        for on in (False, True):
-            set_ghost(on)
-            for (W, H, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
-                c = game_cam('cam_ghost', P, O, W, H); render(c, os.path.join(gd, ('avec' if on else 'sans') + suf + '.png'), W, H)
-        set_ghost(False)
     write_measures(tris, per)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'pool.blend'))
+
+def mem_estimate():
+    imgs = [(n, bpy.data.images[n].size) for n in ('terrain.png', 'props.png', 'decals.png', 'city.png', 'sky.png') if n in bpy.data.images]
+    px = sum(w * h for _, (w, h) in imgs)
+    return f'{len(imgs)} feuilles, {px / 1e6:.2f} Mpx ; compressees KTX2 8 bits par pixel avec mips : {px * 1.0 * 1.33 / 1e6:.1f} Mo ; non compressees RGBA : {px * 4 * 1.33 / 1e6:.1f} Mo (plafond 8 Mo : tenu seulement compressees)'
 
 def write_measures(tris, per):
     objs = [o for o in bpy.data.objects if o.type == 'MESH' and o.users_collection and o.users_collection[0].name not in ('Fighters', 'Ghost')]
@@ -428,7 +397,8 @@ def write_measures(tris, per):
              f'materiaux utilises ({len(used)}) : ' + ', '.join(used),
              f'  dont textures (images 1024) : {textured}',
              'textures PNG : ' + ', '.join(f"{n} {bpy.data.images[n].size[0]}x{bpy.data.images[n].size[1]}" for n in sorted(bpy.data.images.keys()) if n.endswith('.png') and n in ('terrain.png', 'props.png', 'decals.png')),
-             f'FAMILLES DE SURFACES (liste fermee, plafond 16) : 16 = tile, concrete, coping, plaster, asphalt, gravel, grass, wood, steel(+galvanise), paint, rubber, fabric, vinyl, cardboard, chainlink, skin ; plus les decalques (alpha) qui forment une 17e feuille de texture, pas une surface. 32 cases de 256 px au total.',
+             'FAMILLES DE SURFACES (liste fermee, plafond 16) : 16 = tile, concrete (+coping), facade (4 facades, rideau, toits), ground (asphalte, gravier, herbe, terre, paves, haie), wood, metal (acier, galva, peintures ecaillees, poteau, citerne), rubber, fabric, vinyl, cardboard, chainlink, skin, decals (panneaux, affiches, lune), sky (dome peint), water (flaque), char (palette KayKit teintee) ; 5 feuilles : terrain, props, decals, city (1024x1024) et sky (1024x512).',
+             'MEMOIRE GPU (estimation) : ' + mem_estimate(),
              f'APPELS DE DESSIN : maintenant {calls_now} (un par objet et par materiau, contour compris) ; apres fusion {calls_after} (plafond 60). Plan : (1) tous les static_ fusionnes par materiau ({len(static_mats)} appels : {", ".join(sorted(static_mats))}) ; (2) accessoires physiques, un objet chacun ({dyn_calls} appels pour {len(groups)} maillages distincts) ; (3) cones, chaises, poubelles, bidons, bancs en instances d un meme maillage ; (4) decalques attaches aux accessoires cuits dans la feuille props pour ne pas ajouter d appel.',
              'objets physiques nommes (phys/break/move) : ' + ', '.join(sorted(o.name for o in tagged)),
              'plus gros objets (triangles) :'] + [f'  {k} {v}' for k, v in sorted(per.items(), key=lambda kv: -kv[1])[:14]]

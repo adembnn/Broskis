@@ -80,7 +80,7 @@ def tile_cell(n, rng, kind):
     gbase = hexc('#98BEBB') if kind != 'navy' else hexc('#7C9BD0')
     yy, xx = np.mgrid[0:n, 0:n]
     ty, tx = yy // t, xx // t
-    jit = rng.normal(0, 0.016, (2, 2)); hue = rng.normal(0, 0.008, (2, 2, 3))
+    jit = rng.normal(0, 0.045, (2, 2)); hue = rng.normal(0, 0.02, (2, 2, 3))
     col = base[None, None, :] * (1 + jit[ty, tx][..., None]) + hue[ty, tx]
     u = (xx % t) / t; v = (yy % t) / t
     glaze = 1 + 0.03 * (0.5 - u) * (0.5 - v) * 4 - 0.012 * (1 - np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) * 6).clip(0, 1)
@@ -90,10 +90,11 @@ def tile_cell(n, rng, kind):
     dirt = fbm(n, 6, 4, rng)
     gcol = gbase[None, None, :] * (0.88 + 0.2 * dirt[..., None])
     col = col * (1 - joint[..., None]) + gcol * joint[..., None]
-    col *= (0.97 + 0.06 * fbm(n, 3, 3, rng))[..., None]
+    col *= (0.90 + 0.2 * fbm(n, 3, 3, rng) + 0.05 * fbm(n, 30, 2, rng))[..., None]
+    col -= speckle(n, rng, 0.07, 0.04)[..., None]
     if kind in ('b', 'd'):
-        stain = smooth(fbm(n, 4, 5, rng), 0.54, 0.74)
-        col = mix(col, col * 0.78 + hexc('#8DA690') * 0.22, stain * 0.8)
+        stain = smooth(fbm(n, 4, 5, rng), 0.5, 0.7)
+        col = mix(col, col * 0.72 + hexc('#8DA690') * 0.28, stain * 0.9)
     if kind == 'd':
         alg = smooth(fbm(n, 5, 4, rng), 0.64, 0.8)
         col = mix(col, hexc('#7E9C6C') * 0.9, alg * 0.5)
@@ -132,9 +133,9 @@ def gravel_cell(n, rng):
 
 def grass_cell(n, rng):
     c = hexc('#456B43')
-    col = c[None, None, :] * (0.72 + 0.4 * fbm(n, 4, 4, rng))[..., None]
+    col = c[None, None, :] * (0.55 + 0.75 * fbm(n, 4, 4, rng))[..., None]
     bl = fbm(n, 28, 3, rng, aniso=(1, 5))
-    col = col * (0.8 + 0.35 * bl)[..., None]
+    col = col * (0.65 + 0.65 * bl)[..., None]
     col += speckle(n, rng, 0.12, 0.08)[..., None] * np.array([0.5, 1, 0.3])
     dry = smooth(fbm(n, 5, 4, rng), 0.62, 0.8)
     col = mix(col, hexc('#8C8654') * 0.7, dry * 0.5)
@@ -143,14 +144,14 @@ def grass_cell(n, rng):
 def concrete_cell(n, rng, kind):
     base = {'a': '#BDB5A5', 'b': '#B2AA9A', 'c': '#B8B0A0', 'd': '#B5AD9F', 'dark': '#6E6A66'}[kind]
     c = hexc(base)
-    lum = 0.88 + 0.16 * fbm(n, 3, 5, rng) + 0.05 * fbm(n, 24, 3, rng)
+    lum = 0.74 + 0.34 * fbm(n, 3, 5, rng) + 0.12 * fbm(n, 24, 3, rng)
     col = c[None, None, :] * lum[..., None]
     warm = fbm(n, 5, 3, rng)
     col = col * (1 + 0.04 * (warm - 0.5)[..., None] * np.array([1, 0.2, -1]))
-    col -= speckle(n, rng, 0.10, 0.07)[..., None]
-    col += speckle(n, rng, 0.05, 0.03)[..., None]
-    stain = smooth(fbm(n, 4, 5, rng), 0.6, 0.8)
-    col = mix(col, col * 0.8, stain * 0.5)
+    col -= speckle(n, rng, 0.16, 0.10)[..., None]
+    col += speckle(n, rng, 0.08, 0.05)[..., None]
+    stain = smooth(fbm(n, 4, 5, rng), 0.56, 0.78)
+    col = mix(col, col * 0.7, stain * 0.6)
     # ponçage : stries tres douces
     col *= (0.985 + 0.03 * fbm(n, 2, 2, rng, aniso=(8, 1)))[..., None]
     if kind == 'c':
@@ -314,7 +315,222 @@ def chainlink_cell(n, rng):
     alpha = 1 - smooth(w, 1.1, 2.2)
     shade = 0.62 + 0.25 * np.sin((xx + yy) / P * math.pi * 2) * 0.5 + 0.14 * fbm(n, 6, 3, rng)
     col = np.ones((n, n, 3)) * hexc('#A9B3BD')[None, None, :] * shade[..., None]
+    rust = smooth(fbm(n, 5, 4, rng), 0.58, 0.75)
+    col = mix(col, hexc('#8A6A4C') * 0.9, rust * 0.55)
+    col *= (0.85 + 0.3 * fbm(n, 24, 2, rng))[..., None]
     return np.dstack([col, alpha])
+
+
+def brick_wall(n, rng, base='#8C6350', mortar='#A9A196'):
+    yy, xx = np.mgrid[0:n, 0:n]; bh, bw = 12, 28
+    row = yy // bh; off = (row % 2) * (bw // 2); col_i = ((xx + off) // bw)
+    jit = rng.normal(0, 0.05, (n // bh + 2, n // bw + 3))
+    c = hexc(base)[None, None, :] * (1 + jit[row, col_i][..., None]) * (0.9 + 0.2 * fbm(n, 24, 2, rng))[..., None]
+    mj = ((yy % bh) < 2) | (((xx + off) % bw) < 2)
+    c = np.where(mj[..., None], hexc(mortar)[None, None, :] * (0.8 + 0.3 * fbm(n, 8, 2, rng))[..., None], c)
+    return c
+
+def plaster_wall(n, rng, base='#A9B4BC'):
+    c = hexc(base)[None, None, :] * (0.88 + 0.16 * fbm(n, 4, 4, rng) + 0.05 * fbm(n, 48, 1, rng))[..., None]
+    st = smooth(fbm(n, 3, 5, rng), 0.58, 0.8); c = mix(c, c * 0.72, st * 0.6)
+    c -= speckle(n, rng, 0.07, 0.04)[..., None]
+    return c
+
+def block_wall(n, rng, base='#9A9A94'):
+    yy, xx = np.mgrid[0:n, 0:n]; bh, bw = 32, 64
+    row = yy // bh; off = (row % 2) * (bw // 2); ci = ((xx + off) // bw)
+    jit = rng.normal(0, 0.045, (n // bh + 2, n // bw + 3))
+    c = hexc(base)[None, None, :] * (1 + jit[row, ci][..., None]) * (0.9 + 0.18 * fbm(n, 10, 3, rng))[..., None]
+    mj = ((yy % bh) < 3) | (((xx + off) % bw) < 3)
+    c = np.where(mj[..., None], c * 0.62, c)
+    return c
+
+def stucco_wall(n, rng, base='#C9BEA2'):
+    c = hexc(base)[None, None, :] * (0.86 + 0.18 * fbm(n, 6, 4, rng) + 0.08 * fbm(n, 80, 1, rng))[..., None]
+    st = smooth(fbm(n, 4, 5, rng), 0.55, 0.78); c = mix(c, c * np.array([0.7, 0.68, 0.62]), st * 0.7)
+    return c
+
+def facade_cell(n, rng, kind):
+    """Un module de facade de 4 x 4 m (256 px) : mur, fenetre a cadre et appui, linteau, bande de balcon, traces de pluie."""
+    wall = {'brick': lambda: brick_wall(n, rng), 'plaster': lambda: plaster_wall(n, rng), 'block': lambda: block_wall(n, rng), 'stucco': lambda: stucco_wall(n, rng)}[kind]()
+    c = Canvas(n, n); c.texture(np.dstack([wall, np.ones((n, n))]))
+    frame = hexc({'brick': '#D8D0BC', 'plaster': '#E4E0D4', 'block': '#C8C8C0', 'stucco': '#7A5E48'}[kind])
+    # linteau, appui, cadre, vitre
+    c.rect(70, 48, 186, 58, hexc('#5A5650') if kind != 'stucco' else hexc('#6A5240'))
+    c.rect(66, 172, 190, 184, frame * 0.95); c.rect(66, 184, 190, 190, frame * 0.5, alpha=0.5)
+    c.rect(78, 58, 178, 172, frame)
+    c.rect(86, 66, 170, 164, hexc('#1D2736'))
+    gl = (np.linspace(0, 1, n)[None, :] * 0 + np.linspace(0.8, 1.15, n)[:, None])
+    c.over(smooth(fbm(n, 5, 3, rng), 0.5, 0.7) * ((c.xx > 86) & (c.xx < 170) & (c.yy > 66) & (c.yy < 164)), hexc('#46587A'), 0.5)
+    c.rect(126, 66, 130, 164, frame); c.rect(86, 112, 170, 116, frame)
+    c.seg((92, 150), (110, 78), 5, hexc('#9AB0D0'), alpha=0.25)                      # reflet
+    if kind == 'stucco':                                                              # volets
+        for sx0, sx1 in ((54, 76), (180, 202)): c.rect(sx0, 58, sx1, 172, hexc('#4C7A6A'))
+    # bande de balcon / dalle en bas du module
+    c.rect(0, 232, n, n, hexc('#B7B3A8')); c.rect(0, 228, n, 233, hexc('#6D6A62'), alpha=0.6)
+    for bx in range(8, n, 22): c.rect(bx, 214, bx + 4, 232, hexc('#3E4A52'))          # barreaux
+    c.rect(0, 212, n, 217, hexc('#3E4A52'))
+    # coulures de pluie sous l'appui
+    rain = fbm(n, 2, 3, rng, aniso=(14, 1))
+    c.over(smooth(rain, 0.55, 0.75) * ((c.yy > 184) & (c.yy < 228)), hexc('#3A3630'), 0.25)
+    out = c.a[..., :3]; return out
+
+def shutter_cell(n, rng):
+    """Rez-de-chaussee : rideau metallique ferme, porte, boite aux lettres."""
+    wall = brick_wall(n, rng, '#7E6A5C') * 1.0
+    c = Canvas(n, n); c.texture(np.dstack([wall, np.ones((n, n))]))
+    c.rect(14, 60, 140, 256, hexc('#4C6E86'))
+    for y in range(66, 256, 9): c.rect(14, y, 140, y + 2, hexc('#38546A'))
+    c.rect(150, 70, 232, 256, hexc('#5A4A3A')); c.rect(158, 80, 224, 150, hexc('#46382C')); c.disk(216, 170, 5, 5, hexc('#D0C080'))
+    c.rect(140, 40, 240, 62, hexc('#3A3630'))
+    m = smooth(fbm(n, 6, 4, rng), 0.62, 0.8); c.over(m, hexc('#2A2824'), 0.3)
+    return c.a[..., :3]
+
+def roof_tiles(n, rng):
+    yy, xx = np.mgrid[0:n, 0:n]; bh, bw = 16, 22
+    row = yy // bh; off = (row % 2) * (bw // 2); ci = ((xx + off) // bw)
+    jit = rng.normal(0, 0.07, (n // bh + 2, n // bw + 3))
+    c = hexc('#84604E')[None, None, :] * (1 + jit[row, ci][..., None]) * (0.85 + 0.25 * fbm(n, 6, 3, rng))[..., None]
+    sh = ((yy % bh) / bh) ** 2
+    c = c * (1 - 0.35 * sh[..., None])
+    moss = smooth(fbm(n, 5, 4, rng), 0.62, 0.8); c = mix(c, hexc('#5A6A48'), moss * 0.5)
+    return c
+
+def roof_tar(n, rng):
+    c = hexc('#4C4C50')[None, None, :] * (0.8 + 0.3 * fbm(n, 5, 4, rng))[..., None]
+    c += speckle(n, rng, 0.2, 0.12)[..., None]
+    yy, xx = np.mgrid[0:n, 0:n]
+    seam = ((xx % 64) < 2); c = np.where(seam[..., None], c * 0.5, c)
+    patch = smooth(fbm(n, 3, 3, rng), 0.62, 0.7); c = mix(c, hexc('#2E2E32'), patch * 0.6)
+    pud = smooth(fbm(n, 4, 4, rng), 0.7, 0.8); c = mix(c, hexc('#56606E'), pud * 0.5)
+    return c
+
+def grass_b_cell(n, rng):
+    c = hexc('#3F6640')[None, None, :] * (0.5 + 0.85 * fbm(n, 5, 4, rng))[..., None]
+    canv = Canvas(n, n); canv.texture(np.dstack([c, np.ones((n, n))]))
+    for _ in range(420):
+        x = rng.integers(0, n); y = rng.integers(0, n); l = rng.integers(8, 22); a = rng.normal(0, 0.35)
+        g = hexc(['#5E8E4C', '#7DA85A', '#2E5434', '#6E9A52'][rng.integers(0, 4)])
+        canv.seg((x, y), (x + l * math.sin(a), y - l * math.cos(a)), 2, g, alpha=0.8)
+    for _ in range(26):
+        x = rng.integers(0, n); y = rng.integers(0, n)
+        canv.disk(x, y, 3, 3, hexc(['#E8E2D0', '#E8C23A', '#C8A0D0'][rng.integers(0, 3)]))
+    clov = smooth(fbm(n, 7, 3, rng), 0.62, 0.78); canv.over(clov, hexc('#2D5A3A'), 0.5)
+    return canv.a[..., :3]
+
+def dirt_cell(n, rng):
+    c = hexc('#7C6C58')[None, None, :] * (0.78 + 0.35 * fbm(n, 4, 5, rng))[..., None]
+    c += (speckle(n, rng, 0.2, 0.08))[..., None] * np.array([1, 0.9, 0.8])
+    yy, xx = np.mgrid[0:n, 0:n]
+    for ry in (n * 0.3, n * 0.7):
+        rut = 1 - smooth(np.abs(yy - ry), 6, 20); c = c * (1 - 0.3 * rut[..., None])
+    peb = smooth(fbm(n, 60, 1, rng), 0.7, 0.85); c = mix(c, hexc('#A89C88'), peb * 0.6)
+    dry = smooth(fbm(n, 6, 3, rng), 0.62, 0.8); c = mix(c, hexc('#5C6A3C'), dry * 0.4)
+    return c
+
+def asphalt_b_cell(n, rng):
+    c = asphalt_cell(n, rng)
+    yy, xx = np.mgrid[0:n, 0:n]
+    patch = np.zeros((n, n)); patch[40:150, 30:190] = 1; c = np.where(patch[..., None] > 0, c * 0.72, c)
+    c[(yy > 150) & (yy < 154)] *= 0.5
+    for x in (90, 91): c[:, x] *= 0.6
+    tyre = 1 - smooth(np.abs(((yy + 128) % 256) - 128), 8, 22); c = c * (1 - 0.18 * tyre[..., None])
+    return c
+
+def gravel_b_cell(n, rng):
+    c = gravel_cell(n, rng); yy, xx = np.mgrid[0:n, 0:n]
+    for xr in (n * 0.25, n * 0.75):
+        tr = 1 - smooth(np.abs(xx - xr), 10, 30); c = c * (1 - 0.25 * tr[..., None])
+    return c
+
+def puddle_cell(n, rng):
+    c = hexc('#5B7C8A')[None, None, :] * (0.8 + 0.3 * fbm(n, 4, 4, rng))[..., None]
+    yy, xx = np.mgrid[0:n, 0:n]
+    for _ in range(5):
+        cx, cy = rng.integers(0, n, 2); r = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+        c = c * (1 + 0.12 * np.sin(r / 5.0) * np.exp(-r / 60.0))[..., None]
+    c += speckle(n, rng, 0.08, 0.01)[..., None]
+    return c
+
+def pole_cell(n, rng):
+    return paint_cell(n, rng, '#4F6258', chip=0.72, primer='#6B625A')
+
+def hedge_cell(n, rng):
+    c = hexc('#2F5A3A')[None, None, :] * (0.55 + 0.7 * fbm(n, 14, 4, rng))[..., None]
+    canv = Canvas(n, n); canv.texture(np.dstack([c, np.ones((n, n))]))
+    for _ in range(260):
+        x = rng.integers(0, n); y = rng.integers(0, n)
+        canv.disk(x, y, rng.integers(5, 11), rng.integers(3, 7), hexc(['#4C8A4A', '#3A7040', '#6AA254', '#244A30'][rng.integers(0, 4)]), alpha=0.85, rot=rng.integers(0, 180))
+    gap = smooth(fbm(n, 9, 3, rng), 0.7, 0.85); canv.over(gap, hexc('#122018'), 0.8)
+    return canv.a[..., :3]
+
+def tank_cell(n, rng):
+    c = hexc('#7B8283')[None, None, :] * (0.85 + 0.25 * fbm(n, 4, 4, rng))[..., None]
+    canv = Canvas(n, n); canv.texture(np.dstack([c, np.ones((n, n))]))
+    for y in range(0, n, 64): canv.rect(0, y, n, y + 3, hexc('#4A5052'))
+    for x in range(0, n, 85): canv.rect(x, 0, x + 3, n, hexc('#4A5052'))
+    for y in range(8, n, 64):
+        for x in range(10, n, 21): canv.disk(x, y, 2, 2, hexc('#3C4244'))
+    rust = smooth(fbm(n, 3, 3, rng, aniso=(1, 6)), 0.58, 0.78); canv.over(rust, hexc('#8A5A3A'), 0.7)
+    return canv.a[..., :3]
+
+def cobble_cell(n, rng):
+    yy, xx = np.mgrid[0:n, 0:n]; s = 64
+    row = yy // s; off = (row % 2) * (s // 2); ci = (xx + off) // s
+    jit = rng.normal(0, 0.06, (n // s + 2, n // s + 3))
+    c = hexc('#9C968A')[None, None, :] * (1 + jit[row, ci][..., None]) * (0.88 + 0.2 * fbm(n, 12, 3, rng))[..., None]
+    mj = ((yy % s) < 3) | (((xx + off) % s) < 3); c = np.where(mj[..., None], c * 0.55, c)
+    return c
+
+CITY = ['fac_brick', 'fac_plaster', 'fac_block', 'fac_stucco', 'roof_tiles', 'roof_tar', 'shutter', 'grass_b', 'dirt', 'asphalt_b', 'gravel_b', 'puddle', 'pole', 'hedge', 'tank', 'cobble']
+
+def make_city(n, rng):
+    return {'fac_brick': facade_cell(n, rng, 'brick'), 'fac_plaster': facade_cell(n, rng, 'plaster'), 'fac_block': facade_cell(n, rng, 'block'), 'fac_stucco': facade_cell(n, rng, 'stucco'),
+            'roof_tiles': roof_tiles(n, rng), 'roof_tar': roof_tar(n, rng), 'shutter': shutter_cell(n, rng), 'grass_b': grass_b_cell(n, rng), 'dirt': dirt_cell(n, rng),
+            'asphalt_b': asphalt_b_cell(n, rng), 'gravel_b': gravel_b_cell(n, rng), 'puddle': puddle_cell(n, rng), 'pole': pole_cell(n, rng), 'hedge': hedge_cell(n, rng),
+            'tank': tank_cell(n, rng), 'cobble': cobble_cell(n, rng)}
+
+def make_sky(rng, W=1024, H=512):
+    """Dome du ciel (equirectangulaire, u = azimut, v = elevation) : degrade de nuit, nuages peints en deux tons, etoiles, halo de lune."""
+    yy, xx = np.mgrid[0:H, 0:W]
+    el = (1 - yy / (H - 1)) * 180 - 90                         # -90 .. +90 degres
+    stops = [(-90, '#2A2F52'), (0, '#7A6290'), (4, '#5A5E9C'), (18, '#2E4078'), (45, '#182A5C'), (90, '#0C1535')]
+    img = np.zeros((H, W, 3))
+    for k in range(len(stops) - 1):
+        a, ca = stops[k]; b, cb = stops[k + 1]; m = (el >= a) & (el <= b); tt = np.clip((el - a) / (b - a), 0, 1)[..., None]
+        img = np.where(m[..., None], hexc(ca)[None, None, :] * (1 - tt) + hexc(cb)[None, None, :] * tt, img)
+    # nuages : bandes basses, bords eclaires par la lune (a l'est), ventre sombre
+    f = fbm(max(W, H), 6, 5, rng)[:H, :W] if False else None
+    big = np.zeros((H, W))
+    g = vnoise(1024, 8, 3, rng)[:H, :W] * 0.5 + vnoise(1024, 16, 6, rng)[:H, :W] * 0.3 + vnoise(1024, 40, 14, rng)[:H, :W] * 0.2
+    band = np.exp(-((el - 16) / 12.0) ** 2) + 0.6 * np.exp(-((el - 34) / 9.0) ** 2)
+    dens = g * band
+    cloud = smooth(dens, 0.42, 0.5)
+    top = smooth(np.roll(dens, 3, 0), 0.42, 0.5)
+    light = np.clip(cloud - np.roll(cloud, -5, 0), 0, 1)
+    img = mix(img, hexc('#5468A6') * 1.0, cloud * 0.95)
+    img = mix(img, hexc('#9AAAD6'), np.clip(cloud - smooth(np.roll(dens, -4, 0), 0.42, 0.5), 0, 1) * 0.9)
+    img = mix(img, hexc('#1E2A58'), np.clip(cloud - smooth(np.roll(dens, 4, 0), 0.42, 0.5), 0, 1) * 0.6)
+    img *= (0.97 + 0.05 * fbm(max(W, H), 40, 2, rng)[:H, :W])[..., None]                  # coups de brosse
+    # etoiles
+    for _ in range(420):
+        x = int(rng.integers(0, W)); y = int(rng.integers(0, int(H * 0.46))); s = rng.random()
+        r = 1 if s < 0.8 else 2
+        img[max(0, y - r + 1):y + r, max(0, x - r + 1):x + r] = np.maximum(img[max(0, y - r + 1):y + r, max(0, x - r + 1):x + r], (0.75 + 0.25 * rng.random()))
+    # halo de lune a l'est (azimut ~ +5 degres, elevation 6 degres) : u = 0.5 + az/360
+    mu = (0.5 + 4.8 / 360) * W; mv = (1 - (5.7 + 90) / 180) * (H - 1)
+    d = np.sqrt(((xx - mu) / 1.0) ** 2 + ((yy - mv) / 1.0) ** 2); img = img + hexc('#F3E2AE')[None, None, :] * (0.28 * np.exp(-d / 26.0))[..., None]
+    return np.clip(img, 0, 1)
+
+def d_moon(rng, n=200):
+    c = Canvas(n, n); cx = n / 2
+    c.disk(cx, cx, cx - 3, cx - 3, hexc('#F3E2AE'))
+    for (dx, dy, r) in ((-40, -30, 26), (30, -10, 34), (-10, 44, 20), (50, 40, 16), (-55, 20, 14), (10, -56, 12)):
+        c.disk(cx + dx, cx + dy, r, r * 0.9, hexc('#CDBA86'), alpha=0.9); c.disk(cx + dx + 3, cx + dy + 3, r * 0.8, r * 0.7, hexc('#DCCB98'), alpha=0.7)
+    c.over(smooth(fbm(n, 6, 4, rng), 0.5, 0.75) * c.a[..., 3], hexc('#D9C894'), 0.5)
+    rr = np.sqrt((c.xx - cx) ** 2 + (c.yy - cx) ** 2); c.over(smooth(rr, cx * 0.7, cx - 3) * c.a[..., 3], hexc('#B8A468'), 0.45)
+    return c.a
+
 
 PROPS = ['wood', 'steel', 'yellow', 'white', 'blue', 'teal', 'orange', 'rubber',
          'fabric', 'fabric_teal', 'vinyl', 'vinyl_grey', 'cardboard', 'chainlink', 'skin', 'galv']
@@ -790,7 +1006,7 @@ DECALS = [  # nom, fonction(rng) ; 8 supports de texte au plus : closed, sticker
     ('sign_wetfloor', d_sign_wetfloor), ('banner_nigel', d_banner_nigel), ('waterline', d_waterline),
     ('fan_a', lambda r: d_fanface(r, 0)), ('fan_b', lambda r: d_fanface(r, 1)), ('fan_c', lambda r: d_fanface(r, 2)),
     ('fansign_a', lambda r: d_fansign(r, ('star',))), ('fansign_b', lambda r: d_fansign(r, ('heart',))),
-    ('gull_tag', d_gulltag),
+    ('gull_tag', d_gulltag), ('moon', d_moon),
     ('leaf_a', lambda r: d_leaf(r, '#C77A2E')), ('leaf_b', lambda r: d_leaf(r, '#A8641F')), ('leaf_c', lambda r: d_leaf(r, '#8E5A22')),
     ('crack_a', d_crack), ('crack_b', d_crack), ('stain_a', lambda r: d_stain(r, '#6F8C6E')), ('stain_b', lambda r: d_stain(r, '#59686C')),
 ]
@@ -860,6 +1076,12 @@ def main():
     props = make_props(cell, rng)
     save_png(os.path.join(OUT, 'props.png'), build_sheet(props, PROPS))
     for i, k in enumerate(PROPS): layout['props'][k] = [(i % 4) * cell, (i // 4) * cell, cell, cell]
+    city = make_city(cell, rng)
+    save_png(os.path.join(OUT, 'city.png'), build_sheet(city, CITY))
+    layout['city'] = {}
+    for i, k in enumerate(CITY): layout['city'][k] = [(i % 4) * cell, (i // 4) * cell, cell, cell]
+    sky = make_sky(rng)
+    save_png(os.path.join(OUT, 'sky.png'), sky); layout['sky'] = {'sky': [0, 0, 1024, 512]}
     # decalques
     arrs = {}
     for name, fn in DECALS:
