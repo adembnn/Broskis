@@ -322,19 +322,18 @@ if STAGE == "body":
     os._exit(0)
 
 # ======================================================================================= RIG : os supplémentaires (rig_full)
-for s, sd in ((1, "l"), (-1, "r")):
-    pass
-rf.add_face_rig(arm, head="head", center=tuple(HC), radius=0.40, front=-0.66, eye_dx=0.40, eye_dz=0.12, brow_dz=0.42,
+rf.add_accessory_bone(arm, "mhead", "head", (0, -0.05, 1.30), (0, -0.05, 1.50))       # tête de mascotte : os à part (elle saute en phase 2)
+rf.add_face_rig(arm, head="acc_mhead", center=tuple(HC), radius=0.40, front=-0.66, eye_dx=0.40, eye_dz=0.12, brow_dz=0.42,
                 mouth_dz=-0.55, parts=("jaw", "lids", "brows", "eyes"))
-rf.add_chain(arm, "mear", "head", start=(0.33, -0.17, 1.66), direction=(0.55, 0.35, 0.6), length=0.15, n=2, mirror=True,
+rf.add_chain(arm, "mear", "acc_mhead", start=(0.33, -0.17, 1.66), direction=(0.55, 0.35, 0.6), length=0.15, n=2, mirror=True,
              freq=4.5, zeta=0.22, gravity=2.0, limit_deg=40)
 WH_START = Vector((0.12, -0.94, 1.43))
-rf.add_chain(arm, "whisk", "head", start=tuple(WH_START), direction=(1.0, 0.12, -0.12), length=0.34, n=2, mirror=True,
+rf.add_chain(arm, "whisk", "acc_mhead", start=tuple(WH_START), direction=(1.0, 0.12, -0.12), length=0.34, n=2, mirror=True,
              freq=5.0, zeta=0.18, gravity=1.0, limit_deg=35)
 FAN_C = HC + Vector((0.03, 0.04, 0.345))
-rf.add_accessory_bone(arm, "fan", "head", tuple(FAN_C), tuple(FAN_C + Vector((0, 0, 0.12))))
+rf.add_accessory_bone(arm, "fan", "acc_mhead", tuple(FAN_C), tuple(FAN_C + Vector((0, 0, 0.12))))
 SPOT_C = HC + Vector((0.0, -0.20, 0.33))
-rf.add_accessory_bone(arm, "spot", "head", tuple(SPOT_C), tuple(SPOT_C + Vector((0, -0.12, 0))))
+rf.add_accessory_bone(arm, "spot", "acc_mhead", tuple(SPOT_C), tuple(SPOT_C + Vector((0, -0.12, 0))))
 
 
 def resample(pts, n):
@@ -748,11 +747,11 @@ def append_body_mesh(obj, group, weight_fn, parts):
 def mhead_w(co, pt):
     if pt.startswith("mear"):
         sd = pt[-1]
-        return chain_weights(co, CH[f"mear_{sd}"]["bones"], root="head", root_len=0.06)
+        return chain_weights(co, CH[f"mear_{sd}"]["bones"], root="acc_mhead", root_len=0.06)
     jaw = max(0.0, min(1.0, (HC.z - 0.19 - co.z) / 0.07)) * max(0.0, min(1.0, (HC.y - 0.12 - co.y) / 0.10))
     if pt == "mjaw":
         jaw = max(jaw, 0.85 if co.z < HC.z - 0.21 else jaw)
-    return {"head": 1 - jaw, "face_jaw": jaw} if jaw > 0 else {"head": 1.0}
+    return {"acc_mhead": 1 - jaw, "face_jaw": jaw} if jaw > 0 else {"acc_mhead": 1.0}
 
 
 MH_ITEM = append_body_mesh(MH.L, "p1_mhead", mhead_w, MH.lpart)
@@ -763,7 +762,7 @@ EYE = {}
 for s, sd in ((1, "l"), (-1, "r")):
     loc, nrm = kit.surf.snap(HC + Vector((0.165 * s, -0.42, 0.07)))
     EYE[s] = loc - nrm * 0.025
-    with bound({"head": 1.0}):
+    with bound({"acc_mhead": 1.0}):
         it = item("p1_mhead")
         D.blob(EYE[s], (0.13, 0.085, 0.145), FO, sub=2, item=it)                                                     # œil de plastique bombé
     with bound({f"face_eye_{sd}": 1.0}):
@@ -773,7 +772,7 @@ for s, sd in ((1, "l"), (-1, "r")):
     with bound({f"face_lid_up_{sd}": 1.0}):
         it = item("p1_mhead")
         D.blob(EYE[s] + Vector((0, -0.004, 0.068)), (0.138, 0.092, 0.085), TA, sub=2, item=it)                       # paupière baissée à moitié (il boude)
-    with bound({"head": 1.0}):
+    with bound({"acc_mhead": 1.0}):
         kit.band([HC + Vector((0.05 * s, -0.36, 0.30)), HC + Vector((0.16 * s, -0.34, 0.345)), HC + Vector((0.28 * s, -0.25, 0.30))],
                  0.045, 0.022, "tail", group="p1_mhead", spacing=0.035)                                               # sourcils d'origine, gentils
     with bound({f"face_brow_{sd}": 1.0}):
@@ -783,7 +782,7 @@ for s, sd in ((1, "l"), (-1, "r")):
             xd = Vector((s * math.cos(R(ang)), 0, math.sin(R(ang))))
             xd = (xd - fn_ * xd.dot(fn_)).normalized()
             obox(EYE[s] + Vector((-0.01 * s + dx * s, -0.075 - 0.008 * k, 0.125 + dz)), xd, fn_, (ln, 0.016, 0.095 - 0.01 * k), SI, it, bevel=0.004)
-with bound({"head": 1.0}):
+with bound({"acc_mhead": 1.0}):
     it = item("p1_mhead")
     D.blob(HC + Vector((-0.03, -0.80, -0.055)), (0.03, 0.018, 0.02), FO, sub=2, item=it)                             # reflet du nez
     for s, ln in ((1, 0.13), (-1, 0.095)):                                                                            # incisives orange, la droite ébréchée
@@ -815,7 +814,7 @@ for s, sd in ((1, "l"), (-1, "r")):
         it = item("p1_mhead")
         a = Vector((0.11 * s, -0.94, 1.445 - 0.04 * j))
         D.limb([a, a + Vector((0.18 * s, 0.03, -0.02 - 0.02 * j)), a + Vector((0.36 * s, 0.08, -0.03 - 0.05 * j))], [0.014, 0.012, 0.009], DK, sides=5, per_seg=2, item=it)
-        soft(n0, lambda co, sd=sd: chain_weights(co, wb[sd], root="head", root_len=0.05))
+        soft(n0, lambda co, sd=sd: chain_weights(co, wb[sd], root="acc_mhead", root_len=0.05))
 TT("tête mascotte")
 # ---------------------------------------------------------------- TÊTE DE GARY (phase 2) : yeux, sourcils, casquette STAFF, casque audio à micro, sueur
 kit.surf = mk.Surface(GH.H)
