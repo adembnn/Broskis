@@ -19,7 +19,7 @@ V = lambda x, y, z: Vector((x, y, z))
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PASS = next((a for a in argv if a.isdigit()), '1')
-PFX = 'p%s_' % PASS if PASS != '3' else ''
+PFX = 'p%s_' % PASS if PASS != '5' else ''
 FAST = '--fast' in argv
 FLOOD = float(next((a.split('=')[1] for a in argv if a.startswith('flood=')), 14000))
 WARMFILL = float(next((a.split('=')[1] for a in argv if a.startswith('fill=')), 600))
@@ -51,7 +51,7 @@ def pick(table):
         s += w
         if r <= s: return k
     return table[-1][0]
-TILE_W = [('tile_a', .56), ('tile_b', .20), ('tile_d', .14), ('tile_c', .10)]
+TILE_W = [('tile_a', .60), ('tile_b', .22), ('tile_d', .14), ('tile_c', .04)]
 BEACH_W = [('concrete_a', .5), ('concrete_b', .38), ('concrete_c', .12)]
 
 def tq(acc, pts, table, ul=1.0, vl=1.0):
@@ -218,7 +218,7 @@ def build_lights():
     for nm, loc in (('pool_W', G(-12.2, -0.35, 0)), ('pool_E', G(12.2, -0.6, 0)), ('pool_N', G(0, -0.8, 7.2)), ('pool_S', G(0, -0.8, -7.2))):
         light(nm, 'SPOT', loc, 260, (0.25, 0.85, 0.88), target=G(0, -1.0, 0), size=1.2, spot=130, blend=1.0, shadow=False)
     # lumiere de contour froide venue du grand bain (est) : detache les combattants vus de dos
-    light('rim_E', 'SPOT', G(13.0, 1.5, 0.0), 2600, (0.55, 0.88, 1.0), target=G(-6, 0.9, 0), size=0.4, spot=70, blend=0.7)
+    light('rim_E', 'SPOT', G(13.0, 3.4, 0.0), 3200, (0.5, 0.85, 1.0), target=G(-6, 1.0, 0), size=0.4, spot=60, blend=0.6)
     # lampadaires de la rue : flaques de lumiere chaude sur l'asphalte
     for x in (-22, -4, 14, 32):
         light(f'lamp_{x}', 'SPOT', G(x, 7.4, -12.9), 1800, (1.0, 0.77, 0.45), target=G(x, 0, -13.5), size=0.3, spot=110, blend=0.8, shadow=False)
@@ -245,7 +245,7 @@ def build_sky():
     except Exception: pass
     # etoiles (petits cubes emissifs) et lune se levant a l'est derriere les toits bas
     A = Acc(); rng = random.Random(5)
-    for i in range(320):
+    for i in range(130):
         az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.07, 1.35); r = 280
         p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
         sz = rng.uniform(0.35, 0.9)
@@ -253,7 +253,7 @@ def build_sky():
     mc = Vector((262, 22, 26)); A.sphere(13.0, mc, 'glow_moon', seg=24, rings=14)
     for (dy, dz, rr) in ((-4, 3, 2.6), (3, -2, 3.2), (-1, -5, 1.8), (5, 4, 1.6), (-6, -2, 1.4)):
         d = Vector((-1, dy / 13.0, dz / 13.0)).normalized()
-        A.sphere((rr * 0.3, rr, rr), mc + d * 12.2, 'glow_moon2', seg=10, rings=6)
+        A.sphere((rr * 0.3, rr, rr), mc + d * 12.2, 'glow_moon2', seg=8, rings=5)
     A.build('moon_stars', coll='Static', kind='static', smooth=False)
 
 # ------------------------------------------------------------------ personnages du jeu (KayKit, CC0) : decodes puis poses
@@ -291,7 +291,7 @@ def character(name, tint, height, action='idle', frame=0):
         o.modifiers.clear(); o.parent = None; o.data = me; o.matrix_world = Matrix.Identity(4); o.vertex_groups.clear()
         if 'Head' not in o.name: me.materials.clear(); me.materials.append(mat)
         me.materials.append(ink)
-        s = o.modifiers.new('Outline', 'SOLIDIFY'); s.thickness = 0.045; s.offset = 1; s.use_flip_normals = True; s.use_rim = False; s.material_offset = len(me.materials) - 1
+        s = o.modifiers.new('Outline', 'SOLIDIFY'); s.thickness = 0.06; s.offset = 1; s.use_flip_normals = True; s.use_rim = False; s.material_offset = len(me.materials) - 1
         for c in list(o.users_collection): c.objects.unlink(o)
         collection('Fighters').objects.link(o); parts.append(o)
     bpy.data.objects.remove(rig, do_unlink=True)
@@ -349,7 +349,7 @@ def main():
         ('combat1_longueur', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)),
         ('combat2_mouette', (0.5, fy(0.5), -4.5), (5.5, fy(5.5), -1.5)),
         ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)),
-        ('combat4_coin_est', (10.6, fy(10.6), -4.2), (1.0, fy(1.0), 0.8)),
+        ('combat4_coin_est', (10.4, fy(10.4), 1.2), (1.2, fy(1.2), -2.8)),
     ]
     set_ghost(False)
     for nm, P, O in shots:
@@ -357,6 +357,7 @@ def main():
         for r in (heavy, shooter): [setattr(c, 'hide_render', True) for c in r.children]
         for r in (hero, charger): [setattr(c, 'hide_render', False) for c in r.children]
         place_char(hero, P, (O[0], O[2])); place_char(charger, O, (P[0], P[2]))
+        rim = bpy.data.objects['rim_E']; rim.location = G(P[0] + 7.5, 3.6, P[2]); rim.rotation_euler = (Vector(G(P[0] - 1, 1.2, P[2])) - rim.location).to_track_quat('-Z', 'Y').to_euler()
         for (W, H, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
             if FAST and suf: continue
             c = game_cam('cam_' + nm + suf, P, O, W, H)

@@ -47,8 +47,10 @@ for f in sorted(os.listdir(OUT)):
     clip = float((L[aqua] > 0.93).mean()) if aqua.any() else 0
     hue_aqua = float(np.median(H[aqua])) if aqua.any() else -1
     la = float(np.median(L[aqua])) if aqua.any() else -1; ll = float(np.median(L[line])) if line.any() else -1
+    lm = dil(line, 1) & ~ero(line, 1); lring = dil(line, 9) & ~dil(line, 3) & aqua
+    ldiff = float(L[lring].mean() - L[ero(line, 1)].mean()) if lring.any() and ero(line, 1).any() else -1
     hero_h = float(np.mean(((H[hero] + 180) % 360) - 180)) if nh else -999
-    ink = (L < 0.14) & (V < 0.35)
+    ink = (L < 0.2) & (V < 0.4)
     per = int((hero & ~ero(hero, 1)).sum()); ink_ring = int((ink & dil(hero, 8) & ~hero).sum())
     thick = ink_ring / max(per, 1)
     edge_in = hero & ~ero(hero, 3); edge_out = dil(hero, 7) & ~dil(hero, 4)
@@ -57,7 +59,7 @@ for f in sorted(os.listdir(OUT)):
     ein = float(L[edge_in].mean()) if edge_in.any() else -1; eout = float(L[edge_out].mean()) if edge_out.any() else -1
     lines.append(f'{f}: heros {nh} px, teinte moyenne {hero_h:.0f} deg ; bots jaunes {int(bot.sum())} px ; '
                  f'rouge hors combattants {100 * red.sum() / nonf:.2f} % ; aqua teinte {hue_aqua:.0f} deg, {100 * clip:.1f} % de l aqua cramé (L>0,93), luminance aqua {la:.2f} ; '
-                 f'lignes d eau luminance {ll:.2f} (ecart avec le carrelage {abs(la - ll):.2f}) ; luminance heros {lh:.2f} contre sol {gray_floor:.2f} (ecart {100 * abs(lh - gray_floor) / max(gray_floor, 1e-6):.0f} %) ; '
+                 f'lignes d eau luminance {ll:.2f}, ecart local avec le carrelage voisin {ldiff:.2f} ; luminance heros {lh:.2f} contre sol {gray_floor:.2f} (ecart {100 * abs(lh - gray_floor) / max(gray_floor, 1e-6):.0f} %) ; '
                  f'contour du heros {thick:.1f} px ; bord interieur du heros {ein:.2f} contre fond voisin {eout:.2f} (plus clair : {"oui" if ein > eout else "non"})')
     g = Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')); g.save(os.path.join(OUT, f.replace('.png', '_gris.png')))
 lines.append(f'TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : {100 * tot_red / max(tot_nonfight, 1):.2f} % (cible < 1,5 %)')

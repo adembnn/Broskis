@@ -54,8 +54,9 @@ def solid_mat(key, hexcol, rough=0.7):
 def puddle_mat():
     """Flaque : couleur unie sombre, rugosite 0,05 (miroir), reflete la guirlande."""
     if 'puddle' in MATS: return MATS['puddle']
-    m = solid_mat('puddle', '#3B6877', rough=0.05)
+    m = solid_mat('puddle', '#9CC4D2', rough=0.05)
     bs = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    bs.inputs['Metallic'].default_value = 0.85
     for nm in ('Specular IOR Level', 'Specular'):
         if nm in bs.inputs: bs.inputs[nm].default_value = 0.9
     return m
@@ -307,7 +308,7 @@ def stats():
     tris = 0; per = {}
     for o in bpy.data.objects:
         if o.type != 'MESH' or o.hide_render: continue
-        if o.users_collection and o.users_collection[0].name in ('Fighters',): continue
+        if o.users_collection and o.users_collection[0].name in ('Fighters', 'Ghost'): continue
         ev = o.evaluated_get(dg); me = ev.to_mesh()
         t = sum(len(p.vertices) - 2 for p in me.polygons); tris += t; per[o.name] = t
         ev.to_mesh_clear()

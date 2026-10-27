@@ -10,7 +10,7 @@ PI = math.pi
 def steps(a, b, h):
     n = max(1, int(math.ceil((b - a) / h - 1e-6))); k = (b - a) / n
     return [a + k * i for i in range(n)] + [b]
-OL = 0.025   # epaisseur de contour des accessoires
+OL = 0.035   # epaisseur de contour des accessoires
 def V(x, y, z): return Vector((x, y, z))
 
 # ================================================================== objets physiques et scripts (au plan R-H)
@@ -49,8 +49,8 @@ def gully(loc, yaw):
     A.sphere((0.85, 0.5, 0.2), (0.3, 0, 1.3), 'vinyl_grey', rot=(0, -0.22, 0), seg=14, rings=8)    # manteau gris
     A.sphere((0.6, 0.3, 0.12), (1.5, 0, 1.2), 'vinyl_grey', rot=(0, 0.35, 0), seg=10, rings=6)      # queue en eventail relevee
     for s in (-1, 1):
-        A.sphere((0.8, 0.07, 0.34), (0.45, s * 0.95, 1.18), 'vinyl_grey', rot=(s * 0.55, 0.0, s * 0.35), seg=14, rings=8)  # ailes ouvertes
-        A.cone(0.12, 0.62, (0.7, s * 1.72, 1.55), 'rubber', rot=(s * (-PI / 2 + 0.2), 0, 0), seg=6, r2=0.0)          # bouts d'ailes noirs, pointus
+        A.sphere((0.45, 0.62, 0.07), (0.3, s * 0.88, 1.2), 'vinyl_grey', rot=(s * 0.3, 0.0, 0.0), seg=14, rings=8)  # ailes ouvertes
+        A.sphere((0.3, 0.2, 0.06), (0.38, s * 1.42, 1.04), 'rubber', rot=(s * 0.3, 0.0, 0.0), seg=8, rings=5)         # bouts d'ailes noirs
         A.tube((0.1, s * 0.22, 0.6), (-0.02, s * 0.22, 0.04), 0.045, 'yellow', seg=6)                                # pattes fines
         A.box((0.34, 0.26, 0.035), (-0.12, s * 0.22, 0.02), 'yellow')                                              # palmes
     A.tube((-0.75, 0, 1.12), (-1.05, 0, 1.52), 0.2, 'vinyl', seg=10, r2=0.17)                         # cou long, deux segments
@@ -63,8 +63,8 @@ def gully(loc, yaw):
         A.sphere(0.085, (-1.52, s * 0.19, 1.92), 'white', seg=8, rings=6); A.sphere(0.045, (-1.6, s * 0.2, 1.92), 'rubber', seg=6, rings=4)
         A.box((0.2, 0.04, 0.04), (-1.52, s * 0.2, 2.03), 'rubber', rot=(s * 0.5, 0, 0))               # sourcils
     A.cyl(0.055, 0.055, 0.1, (0.45, 0.0, 1.5), 'blue', seg=8)                                         # valve de gonflage
-    A.polytube([V(0.45, 0, 1.55), V(0.9, 0.5, 1.8), V(1.6, 1.0, 0.9), V(1.9, 1.1, 0.08)], 0.016, 'rubber', sides=5)
-    A.box((0.34, 0.18, 0.05), (1.9, 1.1, 0.025), 'blue'); A.tube((1.9, 1.1, 0.05), (1.9, 1.1, 0.62), 0.035, 'steel', seg=6); A.tube((1.78, 1.1, 0.68), (2.02, 1.1, 0.68), 0.02, 'steel', seg=5)
+    A.polytube([V(0.45, 0, 1.55), V(0.8, 0.35, 1.25), V(1.35, 0.8, 0.55), V(1.9, 1.1, 0.12)], 0.012, 'rubber', sides=4)
+    A.box((0.36, 0.2, 0.05), (1.9, 1.1, 0.025), 'blue'); A.tube((1.9, 1.1, 0.05), (1.9, 1.1, 0.4), 0.06, 'galv', seg=6); A.box((0.3, 0.06, 0.05), (1.9, 1.1, 0.45), 'blue')
     o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.03)
     D = Acc(); D.decal('gull_tag', (-0.65, 0.0, 0.9), 0.62, 0.22, (-1, 0, 0), double=False)
     D.build('GULLY_tag', coll='Decals', parent=o)
@@ -282,7 +282,7 @@ def bulbs(A, p0, p1, sag, n):
     A.polytube(pts, 0.01, 'rubber', sides=4)
     for i in range(n):
         t = (i + 0.5) / n; q = p0.lerp(p1, t); q.z -= sag * 4 * t * (1 - t) + 0.07
-        A.sphere(0.07, q, 'glow_warm', seg=6, rings=4)
+        A.sphere(0.07, q, 'glow_warm', seg=5, rings=3)
 
 def bunting(A, p0, p1, sag, n, cols=('yellow', 'teal', 'white', 'blue', 'vinyl_grey')):
     p0, p1 = Vector(p0), Vector(p1); pts = []
@@ -481,10 +481,10 @@ def build_dressing():
         for k in range(-2, 3): A.box((0.5, 0.045, 0.03), (x, y + k * 0.1, z + 0.035), 'rubber')
     for (x, y, z, ax) in ((-9, -7.47, -0.4, 'N'), (-3, -7.47, -0.75, 'N'), (3, -7.47, -0.95, 'N'), (9, -7.47, -0.8, 'N'), (-9, 7.47, -0.4, 'S'), (-3, 7.47, -0.75, 'S'), (3, 7.47, -0.95, 'S'), (9, 7.47, -0.8, 'S'), (-12.47, -3.5, -0.35, 'W'), (-12.47, 3.5, -0.35, 'W'), (12.47, -3.5, -0.8, 'E'), (12.47, 3.5, -0.8, 'E')):
         rot = (PI / 2, 0, 0) if ax in ('N', 'S') else (0, PI / 2, 0)
-        A.cyl(0.14, 0.14, 0.03, (x, y, z), 'steel', rot=rot, seg=14)
+        A.cyl(0.14, 0.14, 0.03, (x, y, z), 'steel', rot=rot, seg=10)
         o = 0.012 * (1 if ax in ('N', 'W') else -1)
         pos = (x, y + o if ax in ('N', 'S') else y, z) if ax in ('N', 'S') else (x + o, y, z)
-        A.cyl(0.1, 0.1, 0.03, pos, 'glow_cyan', rot=rot, seg=14)
+        A.cyl(0.1, 0.1, 0.03, pos, 'glow_cyan', rot=rot, seg=10)
     A.build('pool_fittings', coll='Static', kind='static', bevel=0, outline=0.02)
 
 def build_backdrop():
@@ -544,11 +544,11 @@ def build_backdrop():
     for x in (-50, -30, 30, 50):
         A.tube((x, -26, 0), (x, -26, 7.0), 0.1, 'galv', seg=6); A.box((0.8, 0.45, 0.16), (x, -26.6, 7.2), 'steel'); A.box((0.7, 0.36, 0.05), (x, -26.6, 7.1), 'glow_warm')
     # nuages : paquets d'ellipsoides emissifs tres sombres, plus clairs que le ciel
-    for i in range(16):
+    for i in range(13):
         ang = rng.uniform(0, 2 * PI); r = rng.uniform(190, 230); el = rng.uniform(0.12, 0.6)
         c = Vector((r * math.cos(ang), r * math.sin(ang), r * math.sin(el)))
-        for k in range(7):
-            W.sphere((rng.uniform(7, 15), rng.uniform(5, 9), rng.uniform(3, 6.5)), c + Vector((rng.uniform(-24, 24), rng.uniform(-6, 6), rng.uniform(-3, 5))), 'glow_cloud', rot=(0, 0, ang + 1.57 + rng.uniform(-.4, .4)), seg=10, rings=6)
+        for k in range(6):
+            W.sphere((rng.uniform(7, 15), rng.uniform(5, 9), rng.uniform(3, 6.5)), c + Vector((rng.uniform(-24, 24), rng.uniform(-6, 6), rng.uniform(-3, 5))), 'glow_cloud', rot=(0, 0, ang + 1.57 + rng.uniform(-.4, .4)), seg=7, rings=4)
     A.build('skyline', coll='Static', kind='static', smooth=False)
     W.build('street_puddles_clouds', coll='Static', kind='static', smooth=True)
 
