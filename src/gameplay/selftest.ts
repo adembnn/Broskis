@@ -1,7 +1,7 @@
 // Match temps réel joué uniquement par `window.gameHooks` (`input` = même chemin que le clavier/la manette),
 // lançable dans le navigateur : `await window.__selftest()`. Ne throw jamais : les erreurs sont collectées.
 // Vérifie : compte à rebours → combat, déplacement, saut, tir (rafale), recharge, blocage (parry:result),
-// caisse bonus, éjection forcée → stock:lost → respawn, fin forcée.
+// caisse bonus, chute forcée (piège) → respawn, fin forcée.
 import type { Ctx, FighterDef, InputAction, PlayerId, Weapon } from '../core/types';
 import { getRuntime } from './runtime';
 import { defaultArsenal } from './tuning';
@@ -117,14 +117,17 @@ async function runSelftest(ctx: Ctx): Promise<SelftestResult> {
     await waitUntil(() => ctx.state.players[0].weapons[ctx.state.players[0].selected].id !== before, 3000);
     step('caisse bonus ramassée → arme bonus en place');
 
-    // Éjection forcée de P2 → stock:lost → respawn.
+    // Règle de K.O. (fiche #32) : une chute hors de la map est un piège, jamais un K.O. :
+    // petit dégât, aucune vie perdue, étourdi, puis respawn.
     const stocksBefore = ctx.state.players[1].stocks;
+    const hpBefore = ctx.state.players[1].hp;
     const dir = ctx.state.players[1].pos[0] >= 0 ? 1 : -1;
     window.__lsmash?.launch(1, dir, 0, 32);
-    await waitUntil(() => ctx.state.players[1].stocks < stocksBefore, 8000);
-    await waitUntil(() => seen.includes('respawn'), 8000);
-    assert(ctx.state.players[1].pct === 0, 'réapparu à 0 %');
-    step(`éjection forcée de P2 → stock:lost (${stocksBefore} → ${ctx.state.players[1].stocks}) → respawn à 0 %`);
+    await waitUntil(() => ctx.state.players[1].hp < hpBefore, 8000).catch(() => { throw new Error(`chute : PV de P2 inchangés (${hpBefore})`); });
+    await waitUntil(() => seen.includes('respawn'), 8000).catch(() => { throw new Error('chute : pas de respawn'); });
+    assert(ctx.state.players[1].stocks === stocksBefore, 'une chute ne coûte pas de vie');
+    assert(ctx.state.players[1].hp >= 1, 'une chute ne met jamais K.O.');
+    step(`chute forcée de P2 → piège : PV ${hpBefore} → ${ctx.state.players[1].hp}, vies ${stocksBefore} → ${ctx.state.players[1].stocks} → respawn`);
 
     ctx.hooks.forcerVictoire(0);
     assert(ctx.state.phase === 'end' && ctx.state.winner === 0, 'forcerVictoire(0) → end, vainqueur 0');

@@ -91,7 +91,9 @@ export function knockOut(ctx: Ctx, player: PlayerId): void {
 function fallTrap(ctx: Ctx, player: PlayerId, side: BlastSide, exitPos: Vec3): void {
   loseStock(ctx, player, side, exitPos, true);
   const rt = getRuntime().players[player];
-  rt.dazedUntil = ctx.loop.time + RESPAWN_DELAY_S + RESPAWN_HOVER_S + KO_RULE.trapStunS;
+  rt.dazedUntil = ctx.loop.time + RESPAWN_DELAY_S + RESPAWN_HOVER_S + KO_RULE.trapStunS; // étourdi jusqu'après le retour
+  const ps = ctx.state.players[player];
+  if (!ps.dazed) { ps.dazed = true; ctx.bus.emit('daze', { player, on: true }); }
 }
 
 export function isInvulnerable(ctx: Ctx, player: PlayerId): boolean {

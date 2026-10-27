@@ -132,7 +132,7 @@ export function install(ctx: Ctx): void {
       return {
         grounded: rt.grounded, vy: rt.vy, launch: rt.launch, jumpsUsed: rt.jumpsUsed, teetering: rt.teetering,
         ledge: rt.ledge, dead: rt.dead, invulnUntil: rt.invulnUntil, bro: rt.bro, superReady: rt.superReady,
-        charging: rt.charging, vel: rt.vel, fightTime: getRuntime().fightTime,
+        charging: rt.charging, dazedUntil: rt.dazedUntil, time: ctx.loop.time, vel: rt.vel, fightTime: getRuntime().fightTime,
       };
     },
     projectiles: () => liveProjectiles().map((p) => ({ id: p.id, owner: p.owner, pos: [p.pos[0], p.pos[1], p.pos[2]] as Vec3 })), // copie : le vol réutilise p.pos

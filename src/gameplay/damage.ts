@@ -57,6 +57,7 @@ export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
   const power = ctx.state.players[opts.attacker].fighter?.power ?? 5;
   const trt = getRuntime().players[opts.target];
   const wasDazed = ctx.loop.time < trt.dazedUntil;
+  const wasCharging = trt.charging; // lu avant startLaunch, qui l'annule
   const damage = Math.round(damagePct(opts.weapon, power, mods, CRIT_MULT_V2) * (wasDazed ? KO_RULE.dazeDamageMult : 1));
   // Règle de K.O. (fiche #32) : la barre de vie décide ; le % n'en est plus que le miroir (il règle le recul).
   const hpMax = target.fighter?.hpMax ?? 100;
@@ -96,7 +97,7 @@ export function applyHit(ctx: Ctx, opts: ApplyHitOptions): void {
   if (knockedOut) { knockOut(ctx, opts.target); return; }
   if (speed > 0.5) startLaunch(ctx, opts.target, launch, opts.attacker);
   // Sonnage sur événement : tir chargé à fond, ou cible touchée en pleine attaque (charge en cours).
-  if ((opts.mods?.charge ?? 0) >= KO_RULE.fullChargeDaze || trt.charging) applyDaze(ctx, opts.target);
+  if ((opts.mods?.charge ?? 0) >= KO_RULE.fullChargeDaze || wasCharging) applyDaze(ctx, opts.target);
 }
 
 /** Splash générique (grenade, ou tout coup avec le trait `explosive`) : dégâts à qui est dans le rayon,
