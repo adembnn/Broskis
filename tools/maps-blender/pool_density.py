@@ -24,6 +24,8 @@ MODE = argv[0] if argv else 'tex'
 TAG = next((a for a in argv if a in ('AVANT', 'D1', 'D2', 'D3')), 'D1')
 ECO = 0 if 'eco=0' in argv else 1
 FAST = '--fast' in argv
+NEW = 'new=0' not in argv                        # passe « D3 retravaille » (sol de bassin sans motif, arbres, maisons) ; new=0 rejoue l'ancien D3 (colonne AVANT)
+OUTTAG = TAG + ('' if NEW or TAG == 'AVANT' else '_avant')
 
 # ------------------------------------------------------------------ outils de dessin de tex_cartoon_test (lus en memoire, sans sa fonction main)
 def load_src(fname):
@@ -35,6 +37,8 @@ T['use_palette'](PAL_NAME)
 Cv, tones, INK, cov, zone, fillsd = T['Cv'], T['tones'], T['INK'], T['cov'], T['zone'], T['fillsd']
 disc, star, rect, pill, diag_stripes, sd_rbox, hexc, H0 = T['disc'], T['star'], T['rect'], T['pill'], T['diag_stripes'], T['sd_rbox'], T['hexc'], T['H']
 CELL = 256
+import pool_density_v2 as V2
+V2.init(T)
 
 # ------------------------------------------------------------------ palette de la couche (herite de la palette B de tex_cartoon_test quand elle a la cle ; ni rose ni violet)
 def hp(k, d): return H0.get(k, d)
@@ -145,7 +149,7 @@ def install_dens():
             if 'dens' in pool_lib.MATS: return pool_lib.MATS['dens']
             m = bpy.data.materials.new('M_dens'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
             out = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); tx = nt.nodes.new('ShaderNodeTexImage')
-            tx.image = bpy.data.images.load(os.path.join(DENS_DIR, 'density.png')); tx.interpolation = 'Linear'; bs.inputs['Roughness'].default_value = 0.88
+            tx.image = bpy.data.images.load(os.path.join(DENS_DIR, 'density.png' if NEW else 'density_avant.png')); tx.interpolation = 'Linear'; bs.inputs['Roughness'].default_value = 0.88
             for n in ('Specular IOR Level', 'Specular'):
                 if n in bs.inputs: bs.inputs[n].default_value = 0.18
             nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], out.inputs[0]); pool_lib.MATS['dens'] = m; return m
@@ -236,7 +240,8 @@ def strip_thin_outlines():
 # ------------------------------------------------------------------ preparation de la scene (identique a render_set de tex_cartoon_test pour le style B)
 def prepare(ns, eco):
     import pool_lib
-    tex = os.path.join(TEXOUT, PAL_NAME)
+    tex = V2.XDIR if NEW else os.path.join(TEXOUT, PAL_NAME)
+    if NEW and not os.path.exists(os.path.join(V2.XDIR, 'dd.png')): V2.build_override_dir(PAL_NAME)
     pool_lib.TEX = tex; pool_lib.LAY.clear(); pool_lib.LAY.update(json.load(open(os.path.join(tex, 'layout.json'))))
     pool_lib.ALIAS.pop('plaster_b', None); pool_lib.ALIAS.pop('gravel', None); pool_lib.ALIAS.pop('navy', None); pool_lib.ALIAS['plaster_b'] = 'plaster_a'
     if not hasattr(pool_lib, '_orig_tq_call'): pool_lib._orig_tq_call = pool_lib.Acc.tilequad
@@ -248,14 +253,88 @@ def prepare(ns, eco):
         return pool_lib._orig_tq_call(self, pts, surf, u_len, v_len, rot90, flip, lat)
     pool_lib.Acc.tilequad = tq
     install_dens()
+    if NEW: V2.install()
     pool_lib.RNG.seed(13); ns['RNG'].seed(13)
     if eco: apply_eco_before()
     ns['clear'](); bpy.context.scene.unit_settings.system = 'METRIC'
     ns['build_terrain'](); ns['build_coping'](); ns['build_lights'](); ns['build_sky'](); T['light_v2'](ns)
+    if NEW: hook_buildings()
     ns['pool_props'].build_all()
+    if NEW: v2_floor()
     o = bpy.data.objects.get('static_floor_decals')
     if o: o.hide_render = True
     if eco: apply_eco_after(ns)
+
+
+# ------------------------------------------------------------------ passe « D3 retravaille » : sol du bassin, maisons, arbres (pool_density_v2.py)
+PENDING = []
+def hook_buildings():
+    """Les deux rangees de maisons proches (rue au sud, premiere rangee au nord) sont remplacees par les 8 modeles de V2 ; les autres immeubles restent des volumes simples (building_lite)."""
+    import pool_props
+    orig = pool_props.building
+    def b(A, cx, cy, w, d, h, ang, rng, kind, lit=0.4, front_door=False):
+        if abs(cy - 31.0) < 0.1 or abs(cy + 34.0) < 0.1: PENDING.append((cx, cy, kind)); return
+        return orig(A, cx, cy, w, d, h, ang, rng, kind, lit, front_door)
+    pool_props.building = b
+
+HOUSE_PROTO = {}
+def house(idx, x, z, yaw, variant, scale=1.0, level='D3'):
+    import pool_density_props as D
+    if idx not in HOUSE_PROTO:
+        ob = D.mk(V2.MODELS[idx](), 'house_m%d' % (idx + 1), x, z, yaw, outline=0.0, zone='Z2', level=level, scale=scale); HOUSE_PROTO[idx] = ob
+    else: ob = D.dup(HOUSE_PROTO[idx], x, z, yaw, scale=scale)
+    if variant != 'A':
+        for sl in ob.material_slots:
+            if sl.material and sl.material.name == 'M_hs': sl.link = 'OBJECT'; sl.material = V2.hs_variant_mat(variant)
+    return ob
+
+def place_houses():
+    ALLOWED = [0, 1, 2, 3, 5, 6, 7]; R = random.Random(5); n = 0
+    for cx, cy, kind in PENDING:
+        south = cy > 0; idx = ALLOWED[(n * 3 + (0 if south else 2)) % 7]; n += 1
+        house(idx, cx, -cy, 0.0 if south else math.pi, 'ABC'[(n + (0 if south else 1)) % 3], scale=R.uniform(0.94, 1.1))
+    PENDING.clear()
+
+def v2_floor():
+    import pool_density_props as D
+    from pool_lib import Acc
+    ob = bpy.data.objects.get('static_waterline')
+    if ob: ob.hide_render = True
+    W = Acc(); e = 0.006; zb, zt = -0.58, -0.33
+    for x in range(-12, 12):
+        for y_, yy in ((-7.5 + e, -1), (7.5 - e, 1)):
+            W.quad_uv([V2.V(x, y_, zb), V2.V(x + 1, y_, zb), V2.V(x + 1, y_, zt), V2.V(x, y_, zt)], 'dd_wline', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=(yy == 1))
+    for y in range(-7, 7):
+        for x_, flip in ((-12.5 + e, False), (12.5 - e, True)):
+            W.quad_uv([V2.V(x_, y, zb), V2.V(x_, y + 1, zb), V2.V(x_, y + 1, zt), V2.V(x_, y, zt)], 'dd_wline', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=flip)
+    W.build('waterline_v2', coll='Decals', kind='static', smooth=False)
+    A = Acc()
+    def fdecal(name, x, z, w, h, up=(1, 0), rot=0.0):
+        ux, uy = up; ux, uy = ux * math.cos(rot) - uy * math.sin(rot), ux * math.sin(rot) + uy * math.cos(rot); upv = V2.V(ux, uy, 0); face = V2.V(0, 0, 1); right = upv.cross(face).normalized()
+        c = V2.V(x, -z, 0); pts = []
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            p = c + right * (sx * w / 2) + upv * (sy * h / 2); pts.append(V2.V(p.x, p.y, D.floor_y(p.x) + 0.012))
+        A.quad_uv(pts, name, [(0, 1), (1, 1), (1, 0), (0, 0)])
+    for z in (-4.5, 4.5): fdecal('dd_depth_06', -9.0, z, 1.7, 1.7); fdecal('dd_depth_12', 9.0, z, 1.7, 1.7)
+    for z in (-1.5, 1.5): fdecal('dd_arrow', -1.0, z, 1.5, 1.5)
+    fdecal('dd_crack_a', -7.3, 2.9, 2.0, 2.0, rot=0.4); fdecal('dd_crack_b', 6.2, -5.6, 2.0, 2.0, rot=-0.9)
+    A.build('floor_marks', coll='Decals', kind='static', smooth=False)
+
+def v2_scene(lv):
+    """Arbres de caractere (4 especes) et deux rangees de maisons a l'est ; instances partout."""
+    import pool_density_props as D
+    mk, dup = D.mk, D.dup; R = random.Random(88); protos = {}
+    def tree(kind, x, z, s=1.0, swing=False):
+        key = kind + ('_swing' if swing else ''); yaw = R.uniform(0, 6.28)
+        if key not in protos: protos[key] = mk(getattr(V2, kind)(swing) if kind == 'platane' else getattr(V2, kind)(), 'tree_' + key, x, z, yaw, outline=0.0, zone='Z2', level=lv, scale=s)
+        else: dup(protos[key], x, z, yaw, scale=s)
+    for (k, x, z, s, sw) in TREES: tree(k, x, z, s, sw)
+    for i, z in enumerate(range(-42, 43, 14)): house(i % 8, 46 + R.uniform(-2, 2), z, -math.pi / 2, 'ABC'[(i + 1) % 3], scale=R.uniform(0.95, 1.1))
+    for i, z in enumerate(range(-49, 50, 14)): house((i + 3) % 8, 62 + R.uniform(-3, 3), z + 7, -math.pi / 2, 'ABC'[(i + 2) % 3], scale=R.uniform(0.95, 1.12))
+
+TREES = [('platane', 23.0, -12.6, 1.15, False), ('palmier', 26.4, -7.2, 1.2, False), ('sapin', 24.8, 4.2, 1.15, False), ('platane', 25.0, 12.6, 1.1, True),
+         ('arbuste', 18.9, -11.2, 1.0, False), ('arbuste', 18.8, 11.9, 1.0, False), ('arbuste', 17.2, 12.6, 0.9, False),
+         ('platane', -7.5, -12.6, 1.1, True), ('sapin', -2.6, -12.6, 1.1, False), ('arbuste', 1.6, -12.3, 0.95, False), ('palmier', 5.6, -12.6, 1.15, False), ('platane', 10.5, -12.6, 1.05, False), ('platane', -16.0, -12.6, 1.1, True)]
 
 # ------------------------------------------------------------------ couches
 def layers(level):
@@ -285,18 +364,19 @@ def layers(level):
     dup(tw, -3.6, 9.3, 1.1); dup(tw, 5.6, -8.5, 2.0)
     gar = D.garland(V(-16.0, 10.2, 2.7), V(16.0, 10.2, 2.7), 0.9, 30); mk(gar, 'garland_s', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
     ## plans de fond
-    trees = D.tree(); tr = None
-    for i, y in enumerate(range(-12, 14, 5)):
-        if tr is None: tr = mk(trees, 'tree', 21.5, -y, R.uniform(0, 6), outline=0.0, zone='Z2', level=lv, scale=R.uniform(0.9, 1.15))
-        else: dup(tr, 21.5, -y + R.uniform(-0.6, 0.6), R.uniform(0, 6), scale=R.uniform(0.85, 1.2))
-    hb = D.hedge_block(); hbo = None
-    for i, y in enumerate(range(-14, 15, 3)):
-        if hbo is None: hbo = mk(hb, 'hedge', 19.8, -y, PI / 2, outline=0.0, zone='Z2', level=lv)
-        else: dup(hbo, 19.8, -y, PI / 2)
-    faces = ['d_house_sand', 'd_house_mint', 'd_house_sky']
-    for i, y in enumerate(range(-42, 43, 14)):
-        w, d, h = R.choice(((8, 9, 8), (9, 8, 12), (10, 9, 8), (8, 8, 12)))
-        mk(D.house(w, d, h, faces[i % 3], roof='roof_tiles' if i % 2 else 'roof_tar', rng=R, chimney=(i % 3 == 0)), 'house_a%d' % i, 46 + R.uniform(-2, 2), -y, PI / 2 + R.uniform(-0.1, 0.1), outline=0.0, zone='Z2', level=lv)
+    if not (NEW and level == 'D3'):
+        trees = D.tree(); tr = None
+        for i, y in enumerate(range(-12, 14, 5)):
+            if tr is None: tr = mk(trees, 'tree', 21.5, -y, R.uniform(0, 6), outline=0.0, zone='Z2', level=lv, scale=R.uniform(0.9, 1.15))
+            else: dup(tr, 21.5, -y + R.uniform(-0.6, 0.6), R.uniform(0, 6), scale=R.uniform(0.85, 1.2))
+        hb = D.hedge_block(); hbo = None
+        for i, y in enumerate(range(-14, 15, 3)):
+            if hbo is None: hbo = mk(hb, 'hedge', 19.8, -y, PI / 2, outline=0.0, zone='Z2', level=lv)
+            else: dup(hbo, 19.8, -y, PI / 2)
+        faces = ['d_house_sand', 'd_house_mint', 'd_house_sky']
+        for i, y in enumerate(range(-42, 43, 14)):
+            w, d, h = R.choice(((8, 9, 8), (9, 8, 12), (10, 9, 8), (8, 8, 12)))
+            mk(D.house(w, d, h, faces[i % 3], roof='roof_tiles' if i % 2 else 'roof_tar', rng=R, chimney=(i % 3 == 0)), 'house_a%d' % i, 46 + R.uniform(-2, 2), -y, PI / 2 + R.uniform(-0.1, 0.1), outline=0.0, zone='Z2', level=lv)
     if k < 2: return
     # ---------------- couche 2 (D2) : couronne dense (+20 props), 2 plans de fond de plus (4 au total)
     lv = 'D2'
@@ -323,9 +403,10 @@ def layers(level):
     mk(D.billboard(7.0, 3.0, 8.0, 'd_navy_stars'), 'billboard2', 38, -17.0, -PI / 2, outline=0.0, zone='Z2', level=lv)
     mk(D.pylon_sign(), 'pylon', 30.0, -12.5, -PI / 2, outline=0.0, zone='Z2', level=lv)
     mk(D.pylon_sign(18.0), 'pylon2', 41.0, 14.5, -PI / 2 + 0.2, outline=0.0, zone='Z2', level=lv)
-    for i, y in enumerate(range(-56, 57, 14)):
-        w, d, h = R.choice(((9, 9, 12), (10, 9, 16), (8, 10, 12), (11, 9, 8)))
-        mk(D.house(w, d, h, faces[(i + 1) % 3], roof='roof_tiles' if i % 2 == 0 else 'roof_tar', rng=R), 'house_b%d' % i, 62 + R.uniform(-3, 3), -(y + 7), PI / 2 + R.uniform(-0.12, 0.12), outline=0.0, zone='Z2', level=lv)
+    if not (NEW and level == 'D3'):
+        for i, y in enumerate(range(-56, 57, 14)):
+            w, d, h = R.choice(((9, 9, 12), (10, 9, 16), (8, 10, 12), (11, 9, 8)))
+            mk(D.house(w, d, h, faces[(i + 1) % 3], roof='roof_tiles' if i % 2 == 0 else 'roof_tar', rng=R), 'house_b%d' % i, 62 + R.uniform(-3, 3), -(y + 7), PI / 2 + R.uniform(-0.12, 0.12), outline=0.0, zone='Z2', level=lv)
     mk(D.water_tower(), 'water_tower_big', 88.0, -20.0, 0.0, outline=0.0, zone='Z2', level=lv)
     for i, (x, y, w, h, f) in enumerate(((84, -30, 14, 40, 'd_house_sky'), (100, -8, 12, 52, 'd_house_mint'), (96, 46, 15, 36, 'd_house_sand'), (110, -48, 14, 44, 'd_house_sky'))):
         mk(D.tower_block(w, 12, h, f), 'tower%d' % i, x, -y, PI / 2, outline=0.0, zone='Z2', level=lv)
@@ -334,6 +415,7 @@ def layers(level):
     # ---------------- couche 3 (D3) : jouets geants, bannieres, guirlandes, foule caricaturale, grande roue, lumiere
     lv = 'D3'
     for o in [o for o in bpy.data.objects if o.name.startswith(('static_tree', 'static_hedge')) and abs(o.location.y) < 10.5]: bpy.data.objects.remove(o, do_unlink=True)      # les geants remplacent la file d'arbres
+    if NEW: v2_scene(lv)
     dup(duck, 20.6, -9.0, PI, scale=5.2, zone='Z2', level=lv)
     mk(D.beach_ball(), 'beach_ball_giant', 20.4, 7.6, 0.0, kind='static', outline=0.07, zone='Z2', level=lv, scale=3.6)
     dup(next(o for o in bpy.data.objects if o.name.startswith('phys_toy_whale')), 20.6, -0.5, PI / 2, scale=5.2, zone='Z2', level=lv)
@@ -342,7 +424,7 @@ def layers(level):
     for x in (-15.0, 0.0, 15.0): dup(bo, x, -10.7, 0.0, y=0.0)
     gar3 = D.garland(V(-17.0, 9.0, 3.9), V(-17.0, -9.0, 3.9), 0.7, 22); mk(gar3, 'garland_w', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
     gar4 = D.garland(V(17.0, 9.0, 3.9), V(17.0, -9.0, 3.9), 0.7, 22); mk(gar4, 'garland_e', 0, 0, y=0.0, outline=0.0, zone='Z1', level=lv)
-    D.build_fans_extra(lv, 20)
+    D.build_fans_extra(lv, 14)
     mk(D.ferris_wheel(), 'ferris_wheel', 70.0, 18.0, 0.0, outline=0.0, zone='Z2', level=lv)
     mk(D.pylon_sign(11.0), 'pylon3', 28.0, 7.0, -PI / 2 - 0.3, outline=0.0, zone='Z2', level=lv)
     mk(D.billboard(9.0, 3.4, 9.0, 'd_navy_stars'), 'billboard3', 52.0, -6.0, -PI / 2, outline=0.0, zone='Z2', level=lv)
@@ -453,18 +535,46 @@ def blockers(cam_loc, targets, level):
             if ok: out.append(o.name); break
     return out
 
+# ------------------------------------------------------------------ personnages en aplats a 3 tons (palette KayKit : 32 cases de 128 x 256, chacune ramenee a 3 bandes nettes)
+def posterize_palette(a):
+    """a : (1024, 1024, 4) de haut en bas. Chaque case devient 3 bandes plates (eclat, base, ombre) echantillonnees dans son degrade."""
+    out = a.copy()
+    for r in range(4):
+        for c in range(8):
+            x0, y0 = c * 128, r * 256; blk = a[y0:y0 + 256, x0:x0 + 128, :3]; s0, s1, s2 = blk[38, 40].copy(), blk[128, 40].copy(), blk[218, 40].copy()
+            lw = np.array([0.2126, 0.7152, 0.0722]); dl = 0.34 - float(s1 @ lw)
+            if dl > 0: s0 = s0 + dl; s2 = s2 + dl * 0.5; s1 = s1 + dl        # swatch sombre : remonte a un ton d'encre clair, sinon aucun ton lisible (audit C5)
+            if np.linalg.norm(s0 - s1) < 0.09: s0 = np.clip(s1 + np.maximum((1 - s1) * 0.35, 0.10), 0, 1)       # case sombre : eclat et ombre quand meme distincts (3 tons)
+            if np.linalg.norm(s2 - s1) < 0.09: s2 = np.clip(s1 * 0.70, 0, 1)
+            out[y0:y0 + 86, x0:x0 + 128, :3] = s0; out[y0 + 86:y0 + 171, x0:x0 + 128, :3] = s1; out[y0 + 171:y0 + 256, x0:x0 + 128, :3] = s2
+    return out
+
+def char_mat_v3(ns, objs, tint):
+    m = T['char_mat_v2'](ns, objs, tint)
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image and 'post' not in n.image.keys():
+            im = n.image; w, h = im.size; a = np.array(im.pixels[:], np.float32).reshape(h, w, 4)[::-1]; a = posterize_palette(a)[::-1]
+            im.pixels.foreach_set(np.ascontiguousarray(a).ravel()); im['post'] = 1
+    return m
+
+def save_char_textures():
+    d = os.path.join(V2.XDIR, 'chars_apres' if NEW else 'chars_avant'); os.makedirs(d, exist_ok=True)
+    for im in bpy.data.images:
+        if im.name.startswith('charv2_') and im.size[0] == 1024:
+            a = np.array(im.pixels[:], np.float32).reshape(1024, 1024, 4)[::-1]; T['save_png'](os.path.join(d, im.name.split('_')[1] + '.png'), a)
+
 # ------------------------------------------------------------------ rendus
 def run_render(ns, level):
     from pool_lib import G
     fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']
     C = T['CHARS_NEW']
-    ns['tinted_char_mat'] = (lambda objs, tint: T['char_mat_v2'](ns, objs, tint))
+    ns['tinted_char_mat'] = (lambda objs, tint: (char_mat_v3 if NEW else T['char_mat_v2'])(ns, objs, tint))
     hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
     shooter = character('mage', C['shooter'], 1.6, 'cast', 4); heavy = character('barbarian', C['heavy'], 2.25, 'idle')
     allc = [hero, charger, shooter, heavy]
     def show(*roots):
         for r in allc: [setattr(c_, 'hide_render', r not in roots) for c_ in r.children]
-    out = os.path.join(OUT, level); os.makedirs(out, exist_ok=True)
+    out = os.path.join(OUT, OUTTAG); os.makedirs(out, exist_ok=True)
     rim = bpy.data.objects['rim_E']; report = {}
     shots = [('combat1', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)), ('combat3', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0))]
     for nm, P, O in shots:
@@ -484,6 +594,10 @@ def run_render(ns, level):
     place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (-2.0, fy(-2.0), -2.6), (-9, 0)); place_char(shooter, (3.5, fy(3.5), 4.0), (-9, 0)); place_char(heavy, (4.5, fy(4.5), -4.2), (-9, 0))
     for (W, H_, suf) in (((1600, 900, '_1600'), (832, 384, '_832x384')) if not FAST else ((832, 384, '_832x384'),)):
         wide = ns['make_cam']('cam_affiche' + suf, G(-44, 19, 12), G(10, 0.0, -1), W, H_, 40); render(wide, os.path.join(out, 'affiche' + suf + '.png'), W, H_)
+    show(); hero.location.z -= 100
+    for nm, loc, look, fov in (('gp_arbres', G(1.0, 2.0, -19.0), G(1.0, 3.2, -12.5), 62), ('gp_maisons', G(0.5, 9.0, -14.5), G(0.5, 6.0, -31.0), 58)):
+        render(ns['make_cam']('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(out, nm + '_1600.png'), 1600, 900)
+    save_char_textures()
     wl = G(-44, 19, 12)
     report['affiche'] = blockers(wl, [G(-9, fy(-9) + 1.4, 0), G(4.5, fy(4.5) + 1.4, -4.2), G(3.5, fy(3.5) + 1.4, 4.0)], level)
     return report
@@ -497,14 +611,15 @@ def run_top(ns, level):
 def main():
     global NS
     if MODE == 'tex':
-        paint_density(); print('density.png ecrit', DENS_DIR); return
+        paint_density(); V2.build_override_dir(PAL_NAME); print('density.png et feuilles v2 ecrits', DENS_DIR); return
     ns = load_pool(); NS = ns; prepare(ns, ECO)
     lv = 'AVANT' if TAG == 'AVANT' else TAG
+    if NEW: place_houses()
     if lv != 'AVANT':
         layers(TAG); extra_lights(TAG)
     if ECO: strip_thin_outlines()
     st = level_stats(ns, TAG)
-    out = os.path.join(OUT, TAG); os.makedirs(out, exist_ok=True)
+    out = os.path.join(OUT, OUTTAG); os.makedirs(out, exist_ok=True)
     if MODE == 'stats':
         json.dump(st, open(os.path.join(out, 'stats_eco%d.json' % ECO), 'w'), indent=1); print(json.dumps(st)); return
     if MODE == 'top': run_top(ns, TAG); return

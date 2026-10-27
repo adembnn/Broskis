@@ -77,9 +77,8 @@ def barrier():
 def planter(h_bush=0.55, wide=1.4):
     """Bac a fleurs en bois et buisson rond (1,15 m)."""
     A = Acc(); A.box((wide, 0.62, 0.5), (0, 0, 0.25), 'd_wood'); A.box((wide + 0.08, 0.7, 0.07), (0, 0, 0.52), 'd_wood')
-    for i, dx in enumerate((-wide * 0.28, 0.0, wide * 0.28)):
-        A.sphere((0.4, 0.36, h_bush * 0.8), (dx, 0.0, 0.52 + h_bush * 0.6), 'd_leaf', seg=9, rings=6)
-    for i, (dx, dy) in enumerate(((-0.3, -0.2), (0.15, 0.24), (0.4, -0.12))): A.sphere(0.07, (dx, dy, 0.52 + h_bush * 1.1), 'd_yellow_dots', seg=6, rings=4)
+    for i, dx in enumerate((-wide * 0.2, wide * 0.2)):
+        A.sphere((0.5, 0.42, h_bush * 0.85), (dx, 0.0, 0.52 + h_bush * 0.6), 'd_leaf', seg=8, rings=5)
     return A
 
 def crate_cube():
@@ -121,8 +120,8 @@ def towel(c='d_teal_stripe', rolled=False):
     return A
 
 def ring_pile():
-    A = Acc(); A.torus(0.3, 0.09, (0, 0, 0.09), lambda a: ('d_sky_dots', 'd_cream_stars')[int(a // 60) % 2], seg=10, rseg=5)
-    A.torus(0.3, 0.09, (0.12, 0.05, 0.27), lambda a: ('d_yellow_stripe', 'd_cream_stars')[int(a // 60) % 2], rot=(0, 0, 0.5), seg=10, rseg=5)
+    A = Acc(); A.torus(0.3, 0.09, (0, 0, 0.09), lambda a: ('d_sky_dots', 'd_cream_stars')[int(a // 60) % 2], seg=8, rseg=4)
+    A.torus(0.3, 0.09, (0.12, 0.05, 0.27), lambda a: ('d_yellow_stripe', 'd_cream_stars')[int(a // 60) % 2], rot=(0, 0, 0.5), seg=8, rseg=4)
     return A
 
 def board_rack():

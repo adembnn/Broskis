@@ -1,0 +1,283 @@
+AUDIT « tout est cartoon » des textures de la scene (python tex_cartoon_audit.py) · piscine, style B
+
+Criteres (seuils) : C1 couleurs dominantes pour 95 pour cent des pixels <= 6 ; C2 grain (pixels hors contours a plus de 2/255 de leur voisinage) <= 4 pour cent ; C3 motifs : zones > 1500 px2 de petit cote >= 24 px (sur 1024), 400 a 1500 px2 >= 12 px, traits et miettes < 5 px <= 8 pour cent ; C4 encre >= 3.0 px sur >= 0.4 pour cent de la case si formes de plusieurs teintes ; C5 teinte principale a 2 ou 3 tons (aplat a une seule couleur = echec).
+Cases : 256 px (terrain, props, city, density, dd, hsA-C), rectangles des layouts (decalques), ciel entier reduit a 1024 x 512, 128 x 256 (palette des persos teintes).
+
+AVANT la passe : 88 PASS / 168 FAIL sur 262 cases   ->   APRES : 256 PASS / 0 FAIL sur 262 cases
+
+[city] avant 3/16 PASS · apres 16/16 PASS
+    city/asphalt_b                     PASS -> PASS  couleurs 3 grain 0.0 motif 32 encre 18.63%/15.8px tons 2  
+    city/cobble                        FAIL -> PASS  couleurs 4 grain 0.2 motif 55 encre 16.34%/19.3px tons 3  
+    city/dirt                          FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 0.0%/0.0px tons 3  
+    city/fac_block                     FAIL -> PASS  couleurs 4 grain 1.8 motif 37 encre 32.32%/45.8px tons 2  
+    city/fac_brick                     FAIL -> PASS  couleurs 3 grain 1.7 motif 36 encre 31.88%/42.9px tons 2  
+    city/fac_plaster                   FAIL -> PASS  couleurs 6 grain 0.1 motif 37 encre 27.2%/49.5px tons 3  
+    city/fac_stucco                    FAIL -> PASS  couleurs 5 grain 0.3 motif 24 encre 41.8%/20.5px tons 2  
+    city/grass_b                       FAIL -> PASS  couleurs 3 grain 0.0 motif 54 encre 3.52%/4.5px tons 3  
+    city/gravel_b                      PASS -> PASS  couleurs 3 grain 0.0 motif 28 encre 91.22%/157.5px tons 2  
+    city/hedge                         FAIL -> PASS  couleurs 3 grain 0.0 motif 27 encre 0.0%/0.0px tons 3  
+    city/pole                          FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 0.0%/0.0px tons 3  
+    city/puddle                        FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 1.95%/7.2px tons 2  
+    city/roof_tar                      PASS -> PASS  couleurs 4 grain 0.0 motif 30 encre 90.49%/122.1px tons 2  
+    city/roof_tiles                    FAIL -> PASS  couleurs 3 grain 2.3 motif 30 encre 8.01%/6.2px tons 3  
+    city/shutter                       FAIL -> PASS  couleurs 5 grain 0.2 motif 30 encre 28.2%/34.0px tons 1  
+    city/tank                          FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 0.0%/0.0px tons 3  
+[dd] avant 10/13 PASS · apres 10/13 PASS
+    dd/dd_arrow                        PASS -> PASS  couleurs 2 grain 0.0 motif 109 encre 0.0%/0.0px tons 1  
+    dd/dd_bark                         PASS -> PASS  couleurs 3 grain 0.0 motif 62 encre 1.95%/7.2px tons 2  
+    dd/dd_crack_a                      VIDE -> VIDE
+    dd/dd_crack_b                      VIDE -> VIDE
+    dd/dd_depth_06                     PASS -> PASS  couleurs 2 grain 0.1 motif 40 encre 0.0%/0.0px tons 1  
+    dd/dd_depth_12                     PASS -> PASS  couleurs 2 grain 0.1 motif 34 encre 0.0%/0.0px tons 2  
+    dd/dd_leaf_d                       PASS -> PASS  couleurs 3 grain 0.1 motif 89 encre 0.0%/0.0px tons 3  
+    dd/dd_leaf_f                       PASS -> PASS  couleurs 2 grain 0.1 motif 96 encre 0.0%/0.0px tons 2  
+    dd/dd_leaf_g                       PASS -> PASS  couleurs 3 grain 0.1 motif 100 encre 0.0%/0.0px tons 3  
+    dd/dd_leaf_l                       PASS -> PASS  couleurs 2 grain 0.0 motif 93 encre 0.0%/0.0px tons 2  
+    dd/dd_palm                         PASS -> PASS  couleurs 3 grain 0.0 motif 62 encre 1.95%/7.2px tons 2  
+    dd/dd_shadow                       VIDE -> VIDE
+    dd/dd_wline                        PASS -> PASS  couleurs 3 grain 0.0 motif 42 encre 0.0%/0.0px tons 3  
+[decals] avant 1/26 PASS · apres 23/26 PASS
+    decals/banner_nigel                FAIL -> PASS  couleurs 5 grain 0.0 motif 25 encre 6.28%/7.1px tons 3  
+    decals/board_soldout               FAIL -> PASS  couleurs 3 grain 0.0 motif 228 encre 8.73%/7.2px tons 2  
+    decals/crack_a                     VIDE -> VIDE
+    decals/crack_b                     VIDE -> VIDE
+    decals/fan_a                       FAIL -> PASS  couleurs 6 grain 1.1 motif 32 encre 19.83%/10.8px tons 1  
+    decals/fan_b                       FAIL -> PASS  couleurs 3 grain 0.1 motif 155 encre 3.72%/6.4px tons 2  
+    decals/fan_c                       FAIL -> PASS  couleurs 5 grain 0.2 motif 32 encre 19.87%/10.8px tons 3  
+    decals/fansign_a                   FAIL -> PASS  couleurs 5 grain 0.2 motif 62 encre 10.05%/6.9px tons 2  
+    decals/fansign_b                   FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 4.55%/7.2px tons 2  
+    decals/gull_tag                    FAIL -> PASS  couleurs 5 grain 0.2 motif 43 encre 12.49%/6.9px tons 3  
+    decals/leaf_a                      FAIL -> PASS  couleurs 3 grain 1.3 motif 40 encre 0.0%/0.0px tons 3  
+    decals/leaf_b                      FAIL -> PASS  couleurs 3 grain 1.5 motif 36 encre 0.0%/0.0px tons 3  
+    decals/leaf_c                      FAIL -> PASS  couleurs 3 grain 1.3 motif 36 encre 0.0%/0.0px tons 3  
+    decals/moon                        FAIL -> PASS  couleurs 3 grain 0.1 motif 60 encre 0.0%/0.0px tons 3  
+    decals/poster_kid                  FAIL -> PASS  couleurs 3 grain 0.1 motif 42 encre 5.24%/6.5px tons 2  
+    decals/poster_nigel                FAIL -> PASS  couleurs 4 grain 0.7 motif 77 encre 4.77%/15.0px tons 2  
+    decals/sign_back5                  FAIL -> PASS  couleurs 5 grain 0.0 motif 62 encre 7.38%/6.9px tons 2  
+    decals/sign_closed                 FAIL -> PASS  couleurs 2 grain 0.0 motif 29 encre 0.0%/0.0px tons 2  
+    decals/sign_deepend                FAIL -> PASS  couleurs 4 grain 0.1 motif 34 encre 20.56%/7.1px tons 2  
+    decals/sign_norunning              FAIL -> PASS  couleurs 4 grain 0.1 motif 38 encre 4.13%/6.6px tons 3  
+    decals/sign_snack                  FAIL -> PASS  couleurs 3 grain 0.0 motif 40 encre 3.56%/6.7px tons 2  
+    decals/sign_wetfloor               FAIL -> PASS  couleurs 3 grain 0.1 motif 49 encre 3.39%/6.8px tons 2  
+    decals/stain_a                     FAIL -> PASS  couleurs 4 grain 0.2 motif 40 encre 3.52%/7.1px tons 2  
+    decals/stain_b                     FAIL -> PASS  couleurs 3 grain 0.2 motif 40 encre 0.0%/0.0px tons 3  
+    decals/sticker_tuesday             PASS -> PASS  couleurs 3 grain 0.2 motif 51 encre 9.48%/7.8px tons 1  
+    decals/waterline                   VIDE -> VIDE
+[density] avant 8/16 PASS · apres 16/16 PASS
+    density/d_blue_stripe              FAIL -> PASS  couleurs 4 grain 0.6 motif 27 encre 10.44%/7.1px tons 3  
+    density/d_cream_stars              PASS -> PASS  couleurs 4 grain 0.6 motif 29 encre 5.0%/5.4px tons 2  
+    density/d_house_mint               FAIL -> PASS  couleurs 5 grain 0.0 motif 39 encre 20.0%/12.2px tons 2  
+    density/d_house_sand               FAIL -> PASS  couleurs 4 grain 2.2 motif 67 encre 25.13%/84.2px tons 2  
+    density/d_house_sky                FAIL -> PASS  couleurs 4 grain 0.8 motif 67 encre 24.99%/84.0px tons 2  
+    density/d_leaf                     PASS -> PASS  couleurs 6 grain 0.1 motif 24 encre 6.15%/4.9px tons 3  
+    density/d_navy_stars               PASS -> PASS  couleurs 4 grain 1.5 motif 32 encre 5.02%/5.4px tons 2  
+    density/d_sand_stripe              PASS -> PASS  couleurs 5 grain 3.3 motif 58 encre 9.52%/4.8px tons 1  
+    density/d_sign_star                PASS -> PASS  couleurs 4 grain 0.6 motif 64 encre 31.11%/26.2px tons 2  
+    density/d_sign_swim                PASS -> PASS  couleurs 3 grain 0.2 motif 28 encre 29.2%/27.6px tons 2  
+    density/d_sky_dots                 PASS -> PASS  couleurs 5 grain 0.1 motif 30 encre 4.44%/5.1px tons 3  
+    density/d_teal_stripe              FAIL -> PASS  couleurs 4 grain 0.6 motif 27 encre 10.44%/7.1px tons 3  
+    density/d_vend                     FAIL -> PASS  couleurs 6 grain 3.0 motif 27 encre 31.76%/29.1px tons 2  
+    density/d_wood                     FAIL -> PASS  couleurs 3 grain 0.0 motif 27 encre 7.81%/12.0px tons 2  
+    density/d_yellow_dots              PASS -> PASS  couleurs 5 grain 0.0 motif 38 encre 3.32%/5.2px tons 3  
+    density/d_yellow_stripe            FAIL -> PASS  couleurs 2 grain 0.0 motif 26 encre 0.0%/0.0px tons 2  
+[hsA] avant 10/10 PASS · apres 10/10 PASS
+    hsA/h_awning                       PASS -> PASS  couleurs 2 grain 0.0 motif 61 encre 3.52%/5.3px tons 1  
+    hsA/h_blank                        PASS -> PASS  couleurs 3 grain 0.2 motif 49 encre 13.17%/17.2px tons 2  
+    hsA/h_clock                        PASS -> PASS  couleurs 4 grain 0.1 motif 49 encre 3.75%/6.8px tons 3  
+    hsA/h_ground                       PASS -> PASS  couleurs 5 grain 0.2 motif 30 encre 28.2%/34.0px tons 1  
+    hsA/h_ground2                      PASS -> PASS  couleurs 4 grain 0.3 motif 55 encre 38.02%/42.3px tons 2  
+    hsA/h_rail                         PASS -> PASS  couleurs 3 grain 0.9 motif 46 encre 3.96%/7.0px tons 3  
+    hsA/h_roof                         PASS -> PASS  couleurs 3 grain 2.3 motif 30 encre 8.01%/6.2px tons 3  
+    hsA/h_sign                         PASS -> PASS  couleurs 4 grain 0.0 motif 30 encre 46.44%/81.7px tons 2  
+    hsA/h_up                           PASS -> PASS  couleurs 3 grain 1.7 motif 36 encre 31.88%/42.9px tons 2  
+    hsA/h_up2                          PASS -> PASS  couleurs 5 grain 0.3 motif 24 encre 41.8%/20.5px tons 2  
+[hsB] avant 10/10 PASS · apres 10/10 PASS
+    hsB/h_awning                       PASS -> PASS  couleurs 2 grain 0.0 motif 61 encre 3.52%/5.3px tons 1  
+    hsB/h_blank                        PASS -> PASS  couleurs 4 grain 0.3 motif 62 encre 14.51%/17.7px tons 3  
+    hsB/h_clock                        PASS -> PASS  couleurs 5 grain 0.1 motif 49 encre 4.55%/6.6px tons 2  
+    hsB/h_ground                       PASS -> PASS  couleurs 5 grain 1.1 motif 30 encre 37.83%/79.6px tons 1  
+    hsB/h_ground2                      PASS -> PASS  couleurs 5 grain 0.2 motif 24 encre 55.23%/29.0px tons 1  
+    hsB/h_rail                         PASS -> PASS  couleurs 3 grain 0.4 motif 46 encre 3.96%/7.0px tons 3  
+    hsB/h_roof                         PASS -> PASS  couleurs 3 grain 2.2 motif 30 encre 8.23%/6.3px tons 3  
+    hsB/h_sign                         PASS -> PASS  couleurs 4 grain 0.0 motif 30 encre 46.39%/81.8px tons 2  
+    hsB/h_up                           PASS -> PASS  couleurs 5 grain 0.1 motif 29 encre 28.81%/39.5px tons 3  
+    hsB/h_up2                          PASS -> PASS  couleurs 6 grain 0.1 motif 37 encre 27.2%/49.5px tons 3  
+[hsC] avant 10/10 PASS · apres 10/10 PASS
+    hsC/h_awning                       PASS -> PASS  couleurs 2 grain 0.0 motif 61 encre 3.52%/5.3px tons 1  
+    hsC/h_blank                        PASS -> PASS  couleurs 3 grain 0.2 motif 49 encre 13.13%/17.2px tons 2  
+    hsC/h_clock                        PASS -> PASS  couleurs 5 grain 0.0 motif 49 encre 3.74%/6.8px tons 3  
+    hsC/h_ground                       PASS -> PASS  couleurs 4 grain 0.5 motif 74 encre 18.44%/42.9px tons 1  
+    hsC/h_ground2                      PASS -> PASS  couleurs 4 grain 1.3 motif 40 encre 37.5%/42.3px tons 2  
+    hsC/h_rail                         PASS -> PASS  couleurs 4 grain 0.0 motif 46 encre 3.96%/7.0px tons 3  
+    hsC/h_roof                         PASS -> PASS  couleurs 3 grain 3.0 motif 30 encre 8.11%/6.2px tons 3  
+    hsC/h_sign                         PASS -> PASS  couleurs 4 grain 1.1 motif 33 encre 29.71%/77.0px tons 3  
+    hsC/h_up                           PASS -> PASS  couleurs 4 grain 1.8 motif 37 encre 32.32%/45.8px tons 2  
+    hsC/h_up2                          PASS -> PASS  couleurs 4 grain 1.7 motif 27 encre 32.36%/46.3px tons 2  
+[perso_0A5C99] avant 10/32 PASS · apres 32/32 PASS
+    perso_0A5C99/case00                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case01                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case02                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case03                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case04                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case05                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case06                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case07                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case08                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case09                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case10                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case11                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case12                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case13                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case14                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case15                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case16                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case17                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case18                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case19                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case20                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case21                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case22                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case23                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case24                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case25                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case26                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case27                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case28                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case29                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case30                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_0A5C99/case31                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+[perso_1F78C8] avant 2/32 PASS · apres 32/32 PASS
+    perso_1F78C8/case00                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case01                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case02                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case03                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case04                PASS -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case05                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case06                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case07                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case08                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case09                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case10                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case11                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case12                PASS -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case13                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case14                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case15                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case16                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case17                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case18                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case19                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case20                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case21                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case22                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case23                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case24                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case25                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case26                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case27                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case28                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case29                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case30                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_1F78C8/case31                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+[perso_2B3A9E] avant 3/32 PASS · apres 32/32 PASS
+    perso_2B3A9E/case00                PASS -> PASS  couleurs 2 grain 1.2 motif 172 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case01                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case02                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 1  
+    perso_2B3A9E/case03                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case04                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case05                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case06                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case07                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case08                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case09                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case10                FAIL -> PASS  couleurs 2 grain 1.2 motif 172 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case11                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case12                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case13                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case14                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case15                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case16                FAIL -> PASS  couleurs 2 grain 1.2 motif 172 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case17                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case18                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case19                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case20                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case21                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case22                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case23                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case24                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case25                FAIL -> PASS  couleurs 2 grain 1.2 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case26                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case27                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case28                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case29                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case30                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_2B3A9E/case31                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+[perso_CF4A0A] avant 4/32 PASS · apres 32/32 PASS
+    perso_CF4A0A/case00                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case01                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case02                PASS -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case03                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case04                PASS -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case05                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case06                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case07                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case08                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case09                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case10                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case11                FAIL -> PASS  couleurs 2 grain 1.6 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case12                FAIL -> PASS  couleurs 2 grain 0.0 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case13                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case14                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case15                PASS -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case16                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case17                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case18                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case19                FAIL -> PASS  couleurs 2 grain 1.6 motif 172 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case20                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case21                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case22                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case23                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case24                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case25                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case26                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case27                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case28                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case29                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case30                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+    perso_CF4A0A/case31                FAIL -> PASS  couleurs 3 grain 0.0 motif 170 encre 0.0%/0.0px tons 3  
+[props] avant 12/16 PASS · apres 16/16 PASS
+    props/blue                         PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+    props/cardboard                    PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 2  
+    props/chainlink                    FAIL -> PASS  couleurs 2 grain 1.0 motif 128 encre 0.0%/0.0px tons 2  
+    props/fabric                       FAIL -> PASS  couleurs 5 grain 0.6 motif 27 encre 12.83%/7.2px tons 3  
+    props/fabric_teal                  FAIL -> PASS  couleurs 5 grain 0.6 motif 27 encre 12.83%/7.2px tons 3  
+    props/galv                         PASS -> PASS  couleurs 2 grain 1.6 motif 66 encre 0.0%/0.0px tons 3  
+    props/orange                       PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+    props/rubber                       PASS -> PASS  couleurs 2 grain 1.2 motif 80 encre 0.0%/0.0px tons 2  
+    props/skin                         FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 1.95%/7.2px tons 2  
+    props/steel                        PASS -> PASS  couleurs 2 grain 1.6 motif 66 encre 0.0%/0.0px tons 3  
+    props/teal                         PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+    props/vinyl                        PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+    props/vinyl_grey                   PASS -> PASS  couleurs 2 grain 1.6 motif 66 encre 0.0%/0.0px tons 3  
+    props/white                        PASS -> PASS  couleurs 2 grain 0.4 motif 66 encre 0.0%/0.0px tons 3  
+    props/wood                         PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+    props/yellow                       PASS -> PASS  couleurs 3 grain 0.0 motif 66 encre 0.0%/0.0px tons 3  
+[sky] avant 0/1 PASS · apres 1/1 PASS
+    sky/ciel_complet                   FAIL -> PASS  couleurs 2 grain 0.1 motif 58 encre 0.0%/0.0px tons 2  
+[terrain] avant 5/16 PASS · apres 16/16 PASS
+    terrain/asphalt                    FAIL -> PASS  couleurs 3 grain 0.0 motif 26 encre 19.73%/15.3px tons 2  
+    terrain/concrete_a                 PASS -> PASS  couleurs 4 grain 0.0 motif 41 encre 8.07%/7.0px tons 2  
+    terrain/concrete_b                 PASS -> PASS  couleurs 4 grain 0.0 motif 41 encre 8.07%/7.0px tons 2  
+    terrain/concrete_c                 PASS -> PASS  couleurs 4 grain 0.0 motif 41 encre 8.07%/7.0px tons 2  
+    terrain/concrete_dark              FAIL -> PASS  couleurs 3 grain 0.0 motif 62 encre 0.0%/0.0px tons 3  
+    terrain/coping_a                   FAIL -> PASS  couleurs 4 grain 0.4 motif 55 encre 6.84%/7.2px tons 1  
+    terrain/coping_b                   FAIL -> PASS  couleurs 4 grain 0.4 motif 55 encre 6.84%/7.2px tons 1  
+    terrain/grass                      PASS -> PASS  couleurs 2 grain 0.1 motif 54 encre 3.45%/4.6px tons 3  
+    terrain/gravel                     FAIL -> PASS  couleurs 2 grain 0.0 motif 118 encre 0.0%/0.0px tons 2  
+    terrain/navy                       FAIL -> PASS  couleurs 4 grain 0.0 motif 27 encre 4.63%/7.1px tons 3  
+    terrain/plaster_a                  PASS -> PASS  couleurs 5 grain 0.1 motif 30 encre 3.42%/5.7px tons 3  
+    terrain/plaster_b                  FAIL -> PASS  couleurs 4 grain 0.0 motif 27 encre 4.66%/7.1px tons 3  
+    terrain/tile_a                     FAIL -> PASS  couleurs 2 grain 0.0 motif 118 encre 0.0%/0.0px tons 2  
+    terrain/tile_b                     FAIL -> PASS  couleurs 2 grain 0.0 motif 118 encre 0.0%/0.0px tons 2  
+    terrain/tile_c                     FAIL -> PASS  couleurs 2 grain 0.0 motif 45 encre 0.0%/0.0px tons 2  
+    terrain/tile_d                     FAIL -> PASS  couleurs 2 grain 0.0 motif 118 encre 0.0%/0.0px tons 2  
