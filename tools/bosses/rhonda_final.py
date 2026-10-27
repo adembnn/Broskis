@@ -152,7 +152,7 @@ SKIN, JER, CREAM, CHOC, HAIR, PINK, TEAL, STEEL, WHITE, INK, TAN, GLOW = (kit.ri
     "skin", "jersey", "cream", "choc", "hair", "pink", "teal", "steel", "white", "ink", "tan", "glow"))
 # couleurs directes (attribut pcol) pour les petites pièces : pas de région en plus
 PC_HEX = dict(jerd="#9E2456", mustard="#F2B530", tape="#A3A7B0", orange="#EE7A32", mirror="#8FE3EE", bubble="#FF9CC2",
-              lid="#58B9C9", freck="#9C5E4A", guard="#FF7FB0", white="#FBF7F0", ink="#3A2830", cream="#F4E9D8",
+              lid="#58B9C9", freck="#A86A52", guard="#FF7FB0", white="#FBF7F0", ink="#3A2830", cream="#F4E9D8",
               choc="#8A5236", pink="#F0588F", teal="#3FB6AE", steel="#B4B8C2", jersey="#C2306A", lips="#B0605A")
 for g in ("body", "head", "p1helmet", "p2shades", "p1wheels", "p2wheels", "skateR"):
     kit.group(g)
@@ -458,7 +458,7 @@ for s, side in ((1, "l"), (-1, "r")):
     paint(n0, "ink")
     it = new_item("head", f"lid_{side}")
     n0 = nv()
-    D.blob(e + Vector((0, -0.006, 0.016)), (0.06, 0.036, 0.032), TEAL, rot=(R(-6), R(-8 * s), 0), sub=2, item=it)   # mi-clos
+    D.blob(e + Vector((0, -0.002, 0.02)), (0.055, 0.031, 0.025), TEAL, rot=(R(-10), R(-8 * s), 0), sub=2, item=it)   # mi-clos
     paint(n0, "lid")
     n0 = nv()
     D.limb([e + Vector((0.05 * s, -0.004, 0.006)), e + Vector((0.078 * s, 0.012, 0.024))], [0.009, 0.003], INK, sides=6, per_seg=2, item=it)
@@ -513,10 +513,14 @@ HCEN, HRS, HN, HCUT = helmet_shell(it)
 rim = []
 for i in range(28):
     a = 2 * math.pi * i / 28
-    d = Vector((math.cos(a), math.sin(a) * math.cos(0.40), -math.sin(a) * math.sin(0.40)))
-    # rayon de l'ellipsoïde dans cette direction (approx.)
-    p = HCUT + Vector((d.x * HRS.x * 1.0, d.y * HRS.y * 0.98, d.z * HRS.z))
-    rim.append(p)
+    d = Vector((math.cos(a), math.sin(a) * math.cos(0.40), -math.sin(a) * math.sin(0.40)))     # direction dans le plan de coupe
+    # intersection exacte rayon (HCUT + t d) / ellipsoïde (centre HCEN, rayons HRS + épaisseur)
+    rs_ = HRS + Vector((0.011, 0.011, 0.011))
+    o_ = Vector(((HCUT.x - HCEN.x) / rs_.x, (HCUT.y - HCEN.y) / rs_.y, (HCUT.z - HCEN.z) / rs_.z))
+    dd = Vector((d.x / rs_.x, d.y / rs_.y, d.z / rs_.z))
+    A_, B_, C_ = dd.dot(dd), 2 * o_.dot(dd), o_.dot(o_) - 1
+    t_ = (-B_ + math.sqrt(max(B_ * B_ - 4 * A_ * C_, 0))) / (2 * A_)
+    rim.append(HCUT + d * t_)
 n0 = nv()
 D._sweep(rim, [0.02] * len(rim), CHOC, 7, False, True, it)
 # trou du chignon : bourrelet chocolat
@@ -551,10 +555,10 @@ def on_helmet(az, el, lift=0.0):
     return p + n * (0.022 + lift), n
 
 
-p, n = on_helmet(0, 40)
+p, n = on_helmet(0, 30, -0.012)
 STAR_AT = (p, n)
 n0 = nv()
-star_geo(p, n, 0.155, 0.068, 0.02, WHITE, it)
+star_geo(p, n, 0.13, 0.058, 0.02, WHITE, it)
 paint(n0, "white")
 # jugulaire chocolat sous le menton (sur l'os du casque)
 for s in (1, -1):
@@ -581,6 +585,15 @@ it = new_item("p2shades", "headband", {"head": 1.0})
 D.torus(HC + Vector((0, 0.02, 0.10)), (0, 0.21, 1), 0.198, 0.036, JER, segs=30, sides=8, item=it, squash=(1.03, 1.0))
 print("[detail] phase 2", kit.det_tris(), flush=True)
 
+# pcol : la valeur par défaut d'un calque couleur est (1,1,1,1) = « peint en blanc » ; on remet à zéro tout ce qui n'a
+# pas été peint, et le corps (H, L) reçoit un pcol nul (sinon l'attribut absent se lit alpha = 1, couleur noire)
+for v in D.bm.verts:
+    c_ = v[PC]
+    if min(c_) > 0.9999:
+        v[PC] = (0.0, 0.0, 0.0, 0.0)
+for ob in (kit.H, kit.L):
+    a_ = ob.data.attributes.get("pcol") or ob.data.attributes.new("pcol", "FLOAT_COLOR", "POINT")
+    a_.data.foreach_set("color", np.zeros(len(ob.data.vertices) * 4, dtype=np.float32))
 mesh = kit.assemble()
 # le visage et le cou (au-dessus du col) deviennent le groupe « head » (mesh à shape keys séparé du corps)
 me = mesh.data
@@ -671,7 +684,7 @@ def shape_line(pts, w):
     return bm
 
 
-def decal(name, bm, center, N, U, key, scale=1.0, off=0.0035, cuts=2, bvhs=None):
+def decal(name, bm, center, N, U, key, scale=1.0, off=0.0035, cuts=2, bvhs=None, grp="body"):
     """Pose la forme 2D (plan XY) en `center`, normale N, axe horizontal U, projetée sur la surface (le plus extérieur de
     H et du mesh assemblé)."""
     bvhs = bvhs or (H_bvh, mesh_bvh)
@@ -703,7 +716,9 @@ def decal(name, bm, center, N, U, key, scale=1.0, off=0.0035, cuts=2, bvhs=None)
     pc = me.attributes.new("pcol", "FLOAT_COLOR", "POINT")
     lin = LIN(PC_HEX[key])
     pc.data.foreach_set("color", np.tile(np.array([*lin, 1.0], dtype=np.float32), nvx))
+    me.attributes.new("grp", "FLOAT", "POINT").data.foreach_set("value", np.full(nvx, kit.groups[grp], dtype=np.float32))
     o.hide_render = True
+    o["on_item"] = H_bvh not in bvhs
     DECALS.append(o)
     return o
 
@@ -720,11 +735,11 @@ decal("lip", shape_line([(x * 0.85, z - 0.013) for x, z in MOUTH[:3]], 0.01), HC
       bvhs=(H_bvh,))
 decal("dimple", shape_line([(0.078, -0.064), (0.084, -0.074), (0.08, -0.084)], 0.006), HC + Vector((0, -0.18, 0)), *FRONT, "freck",
       off=0.0025, cuts=1, bvhs=(H_bvh,))
-for k, (fx, fz) in enumerate(((0.085, -0.035), (0.105, -0.028), (0.095, -0.05), (-0.085, -0.035), (-0.105, -0.03), (-0.097, -0.05),
-                              (0.07, -0.05), (-0.07, -0.05))):
-    decal(f"freck{k}", shape_circle(0.0055, 8), HC + Vector((fx, -0.15, fz)), Vector((fx * 2, -1, 0.1)), (1, 0, 0), "freck", off=0.0025,
+for k, (fx, fz) in enumerate(((0.088, -0.036), (0.106, -0.03), (0.097, -0.05), (-0.088, -0.036), (-0.106, -0.03), (-0.097, -0.05))):
+    decal(f"freck{k}", shape_circle(0.0042, 8), HC + Vector((fx, -0.15, fz)), Vector((fx * 2, -1, 0.1)), (1, 0, 0), "freck", off=0.0025,
           cuts=0, bvhs=(H_bvh,))
 # patins : lacets roses croisés (4 croisements), pastille éraflée sur l'embout, « RR » au talon
+sk_grp = lambda side: "body" if side == "l" else "skateR"
 for s, side in ((1, "l"), (-1, "r")):
     x = s * LX
     Nl = Vector((0, -0.55, 0.84))
@@ -732,28 +747,28 @@ for s, side in ((1, "l"), (-1, "r")):
         cy, cz = -0.30 + k * 0.05, 0.47 + k * 0.022
         for sg in (1, -1):
             decal(f"lace{side}{k}{sg}", shape_line([(-0.045, -0.018 * sg), (0.045, 0.018 * sg)], 0.016), (x, cy, cz), Nl, (1, 0, 0), "pink",
-                  cuts=1, bvhs=(mesh_bvh,))
+                  cuts=1, bvhs=(mesh_bvh,), grp=sk_grp(side))
     decal(f"scuff{side}", shape_circle(0.028, 12), (x + 0.045 * s, -0.43, 0.40), Vector((0.35 * s, -1, 0.25)), (1, 0, 0), "cream",
-          cuts=0, bvhs=(mesh_bvh,))
-    decal(f"rr{side}", shape_text("RR", 0.07), (x, 0.24, 0.40), *BACK, "cream", bvhs=(mesh_bvh,))
+          cuts=0, bvhs=(mesh_bvh,), grp=sk_grp(side))
+    decal(f"rr{side}", shape_text("RR", 0.07), (x, 0.24, 0.40), *BACK, "cream", bvhs=(mesh_bvh,), grp=sk_grp(side))
 # patins de location : pointures sur les étiquettes
 for tag, txt in (("rental_f", "9"), ("rental_b", "11")):
     p = RENTALS[tag]
     decal("size_" + tag, shape_text(txt, 0.06), (p.x + 0.072, p.y, p.z + 0.05), (1, 0, 0), (0, 1, 0), "ink", off=0.003, bvhs=(mesh_bvh,))
 # casque : cœur framboise de l'étoile, 5 autocollants, 3 aérations
 p, n = STAR_AT
-decal("star_in", shape_star(0.105, 0.046), p + n * 0.02, n, Vector((1, 0, 0)), "jersey", off=0.003, bvhs=(mesh_bvh,))
+decal("star_in", shape_star(0.088, 0.039), p + n * 0.02, n, Vector((1, 0, 0)), "jersey", off=0.003, bvhs=(mesh_bvh,), grp="p1helmet")
 for k, (az, el, kind) in enumerate(((-72, 22, "bolt"), (72, 28, "disc"), (-128, 40, "rect"), (125, 45, "dot"), (100, 8, "disco"))):
     q, nq = on_helmet(az, el)
     Uq = Vector((0, 0, 1)).cross(nq).normalized()
     shp, key = {"bolt": (shape_star(0.055, 0.02, 3, 0.4), "pink"), "disc": (shape_circle(0.045), "teal"),
                 "rect": (shape_poly([(-0.06, -0.022), (0.06, -0.022), (0.06, 0.022), (-0.06, 0.022)]), "choc"),
                 "dot": (shape_circle(0.03), "teal"), "disco": (shape_circle(0.042), "steel")}[kind]
-    decal(f"stk{k}", shp, q, nq, Uq, key, bvhs=(mesh_bvh,))
+    decal(f"stk{k}", shp, q, nq, Uq, key, bvhs=(mesh_bvh,), grp="p1helmet")
 for k in range(3):
     q, nq = on_helmet(180 + (k - 1) * 32, 22)
     decal(f"vent{k}", shape_poly([(-0.02, -0.045), (0.02, -0.045), (0.02, 0.045), (-0.02, 0.045)]), q, nq, Vector((0, 0, 1)).cross(nq), "choc",
-          bvhs=(mesh_bvh,))
+          bvhs=(mesh_bvh,), grp="p1helmet")
 print(f"[decals] {len(DECALS)} décalques", flush=True)
 
 # ---- extension de texture_bake (sans modifier l'outil) : couleur directe pcol + décalques comme sources de cuisson
@@ -798,7 +813,10 @@ def _dc_decals(k):
     return j
 
 
+_orig_unwrap = tb.unwrap
 tb.make_albedo_material, tb._detail_copy = _alb_pcol, _dc_decals
+# densité de texels : le corps (textes du maillot) d'abord, les petites pièces moins (16 roues, rivets...)
+tb.unwrap = lambda k, size, item_density=0.7: _orig_unwrap(k, size, item_density=float(opt("--item-density", "0.42")))
 
 # ====================================================================================== PEAU (poids) + test d'étirement
 
@@ -830,8 +848,183 @@ if "--no-stretch" not in ARGV:
     json.dump(res, open(os.path.join(OUT, "rhonda_stretch.json"), "w"), indent=1)
 
 # ====================================================================================== TEXTURE (atlas peint 1024) + découpe
+DECAL_ITEM = {o.name for o in DECALS if o.get("on_item")}
+
+
+def unwrap_rh(k, size, item_density):
+    """Smart UV + densité homogène, pièces rigides rétrécies (le corps et ses textes d'abord), empaquetage Blender."""
+    obj = k.mesh
+    me = obj.data
+    for uv in list(me.uv_layers):
+        me.uv_layers.remove(uv)
+    me.uv_layers.new(name="UVMap")
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.002, area_weight=0.9, correct_aspect=True, scale_to_bounds=False)
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.average_islands_scale()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    itm = np.zeros(len(me.vertices))
+    me.attributes["item"].data.foreach_get("value", itm)
+    uvd = me.uv_layers[0].data
+    for p in me.polygons:
+        if itm[p.vertices[0]] >= 0:
+            for li in p.loop_indices:
+                uvd[li].uv = uvd[li].uv * item_density
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.select_all(action="SELECT")
+    t = time.time()
+    bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=0.0035, shape_method="CONVEX")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    k.swatch_rows, k.strip = [], 0.0
+    k._log(f"UV : empaquetage {time.time() - t:.1f} s")
+
+
+def bake_pass(target, sources, kind, mat_src, image, samples, cage, selected=True):
+    for o in sources:
+        o.data.materials.clear()
+        o.data.materials.append(mat_src)
+    nt = target.data.materials[0].node_tree
+    node = nt.nodes["_bakeimg"]
+    node.image = image
+    nt.nodes.active = node
+    bpy.context.scene.cycles.samples = samples
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in sources:
+        o.select_set(True)
+    target.select_set(True)
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.bake(type=kind, use_selected_to_active=selected, cage_extrusion=cage, max_ray_distance=(cage * 2.5 if cage < 0.05 else 0.0),
+                        margin=12, margin_type="EXTEND", use_clear=True, target="IMAGE_TEXTURES")
+
+
+def join_copies(objs, name):
+    cps = []
+    for o in objs:
+        cp = o.copy()
+        cp.data = o.data.copy()
+        cp.parent = None
+        cp.modifiers.clear()
+        bpy.context.scene.collection.objects.link(cp)
+        cps.append(cp)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in cps:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = cps[0]
+    if len(cps) > 1:
+        bpy.ops.object.join()
+    j = bpy.context.active_object
+    j.name = name
+    return j
+
+
+GROUP_SHIFT = {"p2wheels": (6, 0, 0), "p2shades": (-6, 0, 0), "p1helmet": (0, 0, 6), "skateR": (0, 6, 0)}
+
+
+def shift_groups(obj, sign):
+    me = obj.data
+    g = np.zeros(len(me.vertices))
+    me.attributes["grp"].data.foreach_get("value", g)
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    for name, d in GROUP_SHIFT.items():
+        co[np.round(g) == kit.groups[name]] += np.array(d) * sign
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+
+
+def bake_rh(k, size, outdir, name, grade):
+    """Cuisson en DEUX couches : le corps depuis H (+ décalques du corps, cage 6 cm) et les pièces rigides depuis
+    elles-mêmes (+ leurs décalques, cage 1,2 cm, groupes superposés écartés) : aucune pièce ne déteint sur sa voisine
+    (roues phase 1 / phase 2 confondues, rebords sur les épaulières...). Masque des pièces cuit directement."""
+    g = {**tb.GRADE, **grade}
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.use_denoising = False
+    sc.cycles.use_adaptive_sampling = False
+    sc.world = sc.world or bpy.data.worlds.new("w")
+    sc.world.light_settings.distance = 0.45
+    obj = k.mesh
+    mk.reset_pose(k.arm)       # la pose laissée par l'import des clips déformerait la cible (rayons de cuisson ratés)
+    unwrap_rh(k, size, float(opt("--item-density", "0.45")))
+    items_obj = _orig_dc(k)                                  # pièces rigides seules (copie)
+    body_src = join_copies([k.H] + [o for o in DECALS if o.name not in DECAL_ITEM], "_src_body")
+    item_src = join_copies([items_obj] + [o for o in DECALS if o.name in DECAL_ITEM], "_src_items")
+    bpy.data.objects.remove(items_obj, do_unlink=True)
+    m = bpy.data.materials.new("_bake_target")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n_ in list(nt.nodes):
+        nt.nodes.remove(n_)
+    node = nt.nodes.new("ShaderNodeTexImage")
+    node.name = "_bakeimg"
+    # masque des pièces : émission = (item >= 0), cuite directement sur la cible
+    b = tb.NB(nt)
+    at = b.n("ShaderNodeAttribute", attribute_name="item", attribute_type="GEOMETRY")
+    msk = b.math("GREATER_THAN", at.outputs["Fac"], -0.5)
+    tb._emit_out(nt, b, b.mix(msk, (0, 0, 0), (1, 1, 1)))
+    obj.data.materials.clear()
+    obj.data.materials.append(m)
+    img = {}
+    for key in ("mask", "albedo_b", "ao_b", "edge_b", "up_b", "albedo_i", "ao_i", "edge_i", "up_i"):
+        img[key] = bpy.data.images.new(f"_b_{key}", size, size, alpha=False, float_buffer=True)
+        img[key].colorspace_settings.name = "Non-Color"
+    t0 = time.time()
+    nt.nodes.active = node
+    node.image = img["mask"]
+    sc.cycles.samples = 4
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.bake(type="EMIT", use_selected_to_active=False, margin=12, margin_type="EXTEND", use_clear=True, target="IMAGE_TEXTURES")
+    alb = tb.make_albedo_material(k)
+    edge, up = tb.mat_edge(k), tb.mat_up(k)
+    for lay, src, cage in (("b", body_src, 0.06), ("i", item_src, 0.012)):
+        if lay == "i":
+            shift_groups(obj, 1)
+            shift_groups(src, 1)
+        bake_pass(obj, [src], "EMIT", alb, img["albedo_" + lay], 4, cage)
+        bake_pass(obj, [src], "EMIT", edge, img["edge_" + lay], 4, cage)
+        bake_pass(obj, [src], "EMIT", up, img["up_" + lay], 4, cage)
+        bake_pass(obj, [src], "AO", alb, img["ao_" + lay], 40, cage)
+        if lay == "i":
+            shift_groups(obj, -1)
+            shift_groups(src, -1)
+        k._log(f"couche {lay} cuite ({time.time() - t0:.0f} s)")
+    Mk = tb._read(img["mask"])[:, :, 0:1]
+    if "--debug-bake" in ARGV:
+        Ai, Ab = tb._read(img["albedo_i"]), tb._read(img["albedo_b"])
+        m_ = Mk[:, :, 0] > 0.5
+        print(f"[dbg] masque {m_.mean():.3f} · pièces noires (couche i) {(Ai[m_].max(axis=1) < 0.01).mean():.3f} · "
+              f"corps noir (couche b) {(Ab[~m_].max(axis=1) < 0.01).mean():.3f}", flush=True)
+        np.save(os.path.join(WORK, "dbg_mask.npy"), Mk[:, :, 0])
+    mix = lambda key, ch=None: (lambda a, c: a * Mk + c * (1 - Mk))(*(tb._read(img[f"{key}_{l}"])[:, :, ch] if ch is not None else
+                                                                     tb._read(img[f"{key}_{l}"]) for l in ("i", "b")))
+    A = mix("albedo")
+    AO = mix("ao", slice(0, 1))
+    EDGE = mix("edge", slice(0, 1)) * (1 - 0.5 * Mk)          # usure d'arête moitié moins forte sur les petites pièces
+    UP = mix("up", slice(0, 1))
+    EM = np.zeros_like(AO)
+    os.makedirs(mk.CACHE, exist_ok=True)
+    np.savez_compressed(os.path.join(mk.CACHE, f"{name}_passes.npz"), A=A, AO=AO, EDGE=EDGE, UP=UP, EM=EM,
+                        meta=json.dumps(dict(rows=[], regions=k.regions, strip=0.0)))
+    out = tb.compose(k, A, AO, EDGE, UP, g)
+    path = os.path.join(outdir, f"{name}_albedo.png")
+    tb.save_srgb(out, path, g["enc"])
+    for o in (body_src, item_src):
+        bpy.data.objects.remove(o, do_unlink=True)
+    tb.final_material(k, path)
+    return path
+
+
 t0 = time.time()
-png, emit = tb.bake(kit, SIZE, OUT, "rhonda", grade=GRADE)
+png = bake_rh(kit, SIZE, OUT, "rhonda", GRADE)
 print(f"[bake] {time.time() - t0:.0f} s -> {png}", flush=True)
 for o in DECALS:
     bpy.data.objects.remove(o, do_unlink=True)
