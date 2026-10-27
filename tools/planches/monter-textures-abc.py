@@ -1,6 +1,6 @@
-"""Planche A/B/C du test de textures cartoon (python systeme, Pillow).
-  python tools/planches/monter-textures-abc.py [MEILLEURE]   (MEILLEURE = A, B ou C : sert aux planches de daltonisme et de comparaison des persos)
-Sorties dans reports/arenes-v1/style/ : planche-textures-ABC.png, planche-daltonisme.png, planche-persos-comparaison.png
+"""Planche de la direction B (Brawl Stars) : avant rose + deux palettes sans rose B1 / B2 (passe 3) (python systeme, Pillow).
+  python tools/planches/monter-textures-abc.py [MEILLEURE]   (MEILLEURE = B1 ou B2 : sert a la planche de daltonisme)
+Sorties dans reports/arenes-v1/style/ : planche-textures-B.png, planche-daltonisme.png (planche-persos-comparaison.png : ancienne, non regeneree)
 """
 import os, sys, json
 import numpy as np
@@ -14,10 +14,9 @@ def font(sz, bold=False):
         if os.path.exists(f): return ImageFont.truetype(f, sz)
     return ImageFont.load_default()
 BG = (255, 250, 238); INKC = (27, 23, 53)
-COLS = [('AVANT', 'AVANT : textures actuelles (script, bruit fin, nuit sombre)', 'sol gris-vert, joints fins, saleté, ciel violet sombre'),
-        ('A', 'A  Fall Guys', 'aplats, degrade peint doux, coussins arrondis, confettis en relief doux'),
-        ('B', 'B  Brawl Stars', 'trait d\'encre epais, 3 tons nets, etoiles et pois autocollants'),
-        ('C', 'C  Overcooked', 'peinture simple, joints epais, briques x3, rayures et pois a plat')]
+COLS = [('B', 'AVANT : B rose (passe 2)', "margelle, bande d'horizon et nuages roses, sol creme"),
+        ('B1', 'B1  aqua classique', 'sol aqua, joints blancs, margelle sable, ciel bleu nuit vers turquoise'),
+        ('B2', 'B2  aqua + accents chauds', 'memes bases, margelle sable et moutarde, corail, briques plus orangees')]
 
 def im(tag, name, w=None):
     p = os.path.join(REND, tag, name)
@@ -38,11 +37,11 @@ def swatches(tag, w):
     return out
 
 def planche(best):
-    W = 832; gut = 24; pw = 4 * W + 5 * gut
+    W = 832; gut = 24; pw = 3 * W + 4 * gut
     rows = []
     # hauteur : titre 120 + par colonne (1600 reduit 468, 832x384 384, bande 832 reduit 468 + 384, large 468, pastilles 104, mesures 90)
     img = Image.new('RGB', (pw, 3000), BG); d = ImageDraw.Draw(img)
-    d.text((gut, 14), 'BROSKIS · test de textures cartoon sur la piscine · version coloree (R-J) · A / B / C', font=font(40, True), fill=INKC)
+    d.text((gut, 14), 'BROSKIS · piscine · direction B (Brawl Stars) sans rose · avant / B1 / B2', font=font(40, True), fill=INKC)
     d.text((gut, 66), 'Rien de visuel n\'est retenu : test de principe pour que Adem choisisse. Meme lumiere, memes cameras, memes persos (essai R-J : heros #CF4A0A, bots bleus, boss encre + or).', font=font(24), fill=(90, 84, 120))
     y0 = 118; mm = {}
     for i, (tag, title, sub) in enumerate(COLS):
@@ -59,13 +58,13 @@ def planche(best):
         if 'c_normal' in o: t.append('contraste pull/sol : ' + ' · '.join(f'{k} {o["c_" + k]:.1f}' for k in ('normal', 'protan', 'deutan', 'tritan', 'gray')))
         for line in t: d.text((x, y), line, font=font(20, True), fill=INKC); y += 26
         ymax = y
-    img = img.crop((0, 0, pw, ymax + 16)); os.makedirs(STYLE, exist_ok=True); img.save(os.path.join(STYLE, 'planche-textures-ABC.png')); return mm
+    img = img.crop((0, 0, pw, ymax + 16)); os.makedirs(STYLE, exist_ok=True); img.save(os.path.join(STYLE, 'planche-textures-B.png')); return mm
 
 def daltonisme(best):
     """Meilleure direction : vue normale, protan, deutan, tritan, gris ; combat1 et bande."""
     W = 640; gut = 16; names = M.VIEWS; pw = len(names) * W + (len(names) + 1) * gut
     img = Image.new('RGB', (pw, 1300), BG); d = ImageDraw.Draw(img)
-    d.text((gut, 12), f'Simulation du daltonisme, direction {best} (Vienot pour protan et deutan, Machado pour tritan, en RGB lineaire) · rien de visuel n\'est retenu', font=font(30, True), fill=INKC)
+    d.text((gut, 12), f'Simulation du daltonisme, palette {best} (Vienot pour protan et deutan, Machado pour tritan, en RGB lineaire) · rien de visuel n\'est retenu', font=font(30, True), fill=INKC)
     y = 64
     for nm in ('combat1_1600.png', 'bande_1600.png'):
         src = np.asarray(im(best, nm, W), np.float32) / 255
@@ -96,7 +95,7 @@ def comparaison(best):
     img.crop((0, 0, img.width, yend + 10)).save(os.path.join(STYLE, 'planche-persos-comparaison.png'))
 
 if __name__ == '__main__':
-    best = sys.argv[1] if len(sys.argv) > 1 else 'A'
+    best = sys.argv[1] if len(sys.argv) > 1 else 'B1'
     planche(best); daltonisme(best)
     if os.path.exists(os.path.join(REND, best + '_persos_avant', 'combat1_1600.png')): comparaison(best)
     print('ok')
