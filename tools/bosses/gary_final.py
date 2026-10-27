@@ -94,16 +94,16 @@ log("bras : épaule", tuple(round(x, 3) for x in J("upperarm.l")), "main", tuple
 # ======================================================================================= matières peintes (12 au plus)
 # Rampes (ombre, base, lumière) du dossier §4, décalées en teinte. Albédo moyen/clair : le jeu écrase les sombres.
 RG = kit.region
-RG("fur", "fur", ("#8A4A1E", "#BF7232", "#E39C55"), scale=55.0)          # compensé : le moteur (brume rose, émissif bleu) tire le brun vers le saumon
-RG("jersey", "fabric", ("#1E8A62", "#2DAE76", "#6FD6A0"), scale=40.0)   # compensé : le moteur tire la sarcelle vers le bleu
-RG("mustard", "fabric", ("#D08A1E", "#F2B530", "#FFD66A"), scale=45.0)
+RG("fur", "fur", ("#80502C", "#AE7442", "#D8A066"), scale=55.0)          # compensé : le moteur (brume rose, émissif bleu) tire le brun vers le saumon
+RG("jersey", "fabric", ("#1F8C78", "#2EAD8E", "#74D6B6"), scale=40.0)   # compensé : le moteur tire la sarcelle vers le bleu
+RG("mustard", "fabric", ("#D9A21E", "#F6C93A", "#FFE27A"), scale=45.0)
 RG("foam", "foam", ("#C9BFB0", "#F4EEE2", "#FFFFFF"), scale=18.0)
 RG("dark", "paint", ("#3A3F58", "#525873", "#7E86A0"), scale=14.0)
 RG("silver", "metal", ("#8C93A6", "#C3C9D6", "#EEF1F6"), scale=30.0)
 RG("mat", "foam", ("#2F5DB8", "#3F7BE0", "#86B3F2"), scale=10.0)
 RG("orange", "paint", ("#C8521E", "#F07A2A", "#FFAA60"), scale=12.0)
-RG("tail", "leather", ("#7A5238", "#A0714C", "#C99A72"), scale=26.0)
-RG("card", "paint", ("#B07E44", "#D6A764", "#F0CC90"), scale=16.0)
+RG("tail", "leather", ("#6E5040", "#94705A", "#BC9A80"), scale=26.0)
+RG("card", "paint", ("#B88A55", "#D8B07A", "#F0D2A0"), scale=16.0)
 RG("skin", "skin", ("#D08A64", "#F0AE84", "#FAD0AE"), scale=14.0, blush="#F0A08A")
 RG("lens", "paint", ("#FFE9A8", "#FFF4CC", "#FFFFFF"), scale=8.0, emit=True)
 FU, JE, MU, FO, DK, SI, MA, OR, TA, CA, SK, LE = (kit.rid(n) for n in
@@ -1038,7 +1038,7 @@ for s in (1, -1):
     ux = Vector((math.cos(R(-20 * s)), 0, math.sin(R(-20 * s))))
     DECALS.append(gt.Decal("PE DEPT", IMPACT, Vector((0.63 * s, -0.29, 1.70)), ux, (-ux.z, 0, ux.x), 0.42, 0.07, INK, "mustard", dmin=-0.03, dmax=0.05))
 SKIP = set(SMOOTH_ITEMS)
-GRADE_GARY = dict(hue=0.0, sat=1.2, boost=0.95, tint=(1.04, 1.0, 0.90))          # mesuré dans le moteur (captures gary-check) : voir le rapport
+GRADE_GARY = dict(hue=0.0, sat=1.05, boost=0.95, tint=(1.04, 1.0, 0.90))          # mesuré dans le moteur (captures gary-check) : voir le rapport
 png = gt.bake(kit, SIZE, OUT, "gary", extra_sources=[MH.H, GH.H], skip_items=SKIP, decals=DECALS, grade=GRADE_GARY)
 parts = kit.split_groups(max_meshes=8)
 PARTS = {o.name: o for o in parts}
