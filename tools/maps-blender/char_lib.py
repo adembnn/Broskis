@@ -29,12 +29,15 @@ def tinted_char_mat(objs, tint):
     w, h = src.size; px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
     lum = px[..., 0] * 0.2126 + px[..., 1] * 0.7152 + px[..., 2] * 0.0722
     tc = np.array([int(tint.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
-    out = np.clip(lum[..., None] * tc[None, None, :] * 1.5 + 0.35 * tc[None, None, :], 0, 1)
+    q = np.where(lum < 0.30, 0.72, np.where(lum < 0.62, 0.95, 1.2))                  # 3 tons nets (ombre, base, eclat), couleur proche de la teinte demandee
+    out = np.clip(q[..., None] * tc[None, None, :], 0, 1)
     img = bpy.data.images.new(key, w, h, alpha=True); img.colorspace_settings.name = 'sRGB'
     arr = np.dstack([out, np.ones((h, w))]).astype(np.float32); img.pixels.foreach_set(arr.ravel()); img.pack()
     m = bpy.data.materials.new('M_' + key); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     o_ = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); tx = nt.nodes.new('ShaderNodeTexImage')
-    tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.6
+    tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.85
+    for n_ in ('Specular IOR Level', 'Specular'):
+        if n_ in bs.inputs: bs.inputs[n_].default_value = 0.0
     nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
 
 def character(name, tint, height, action='idle', frame=0):

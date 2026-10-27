@@ -5,6 +5,7 @@ Les histoires visuelles (3 indices + 1 question) sont notees dans gym3.py.
 import bpy, math, random
 from mathutils import Vector
 from pool_lib import *
+import pool_lib
 
 PI = math.pi
 OL = 0.035     # contour des accessoires (m) : grille commune piscine / gymnase
@@ -19,11 +20,33 @@ def _tube(self, a, b, r, surf, seg=6, caps=True, r2=None, density=1.0):
 Acc.tube = _tube
 _build0 = Acc.build
 NOINK = ('terrain', 'floor_decals', 'ceiling')
+
+def bake_ink(ob):
+    """Applique les modificateurs (biseau, contour), puis range la coque d'encre dans le materiau props : UV sur la bande d'encre de la case 'rubber'.
+    Resultat : un seul materiau par objet (props), donc un appel de dessin au lieu de deux ; le jeu lit la coque avec le culling des faces arriere."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    old = ob.data; ob.modifiers.clear(); ob.data = me
+    mats = [m for m in old.materials]; ink_idx = next((i for i, m in enumerate(mats) if m and m.name == 'M_ink'), None)
+    if ink_idx is None: return
+    pi = next((i for i, m in enumerate(mats) if m and m.name == 'M_props'), None)
+    if pi is None: me.materials.append(get_mat('props')); pi = len(me.materials) - 1
+    x, y, w, h = pool_lib.LAY['props']['rubber']; W = IMGSIZE.get('props', 1024); u = (x + 0.5 * w) / W; v = 1 - (y + 0.9 * h) / W
+    uvl = me.uv_layers.active
+    for poly in me.polygons:
+        if poly.material_index == ink_idx:
+            poly.material_index = pi
+            for li in poly.loop_indices: uvl.data[li].uv = (u, v)
+    me.materials.pop(index=ink_idx)
+    bpy.data.meshes.remove(old)
+
 def _build(self, name, loc=(0, 0, 0), yaw=0.0, rot=None, coll='Static', kind=None, mass=None, collider=None, bevel=0.0, outline=0.0, smooth=True, parent=None, bseg=2):
     if name in NOINK or coll in ('Fighters', 'Decals'):
         return _build0(self, name, loc, yaw, rot, coll, kind, mass, collider, 0.0, 0.0, smooth, parent, bseg)
-    fine = 0 < outline <= 0.02
-    return _build0(self, name, loc, yaw, rot, coll, kind, mass, collider, 0.0 if (fine or bevel < 0) else (bevel or 0.0), FINE if fine else 0.035, smooth, parent, 1)
+    fine = 0 < outline <= 0.02; ol = 0.0 if outline < 0 else (FINE if fine else 0.035)
+    ob = _build0(self, name, loc, yaw, rot, coll, kind, mass, collider, 0.0 if (fine or bevel < 0 or ol == 0) else (bevel or 0.0), ol, smooth, parent, 1)
+    if ol: bake_ink(ob)
+    return ob
 Acc.build = _build
 
 def rotz(x, y, yaw): return x * math.cos(yaw) - y * math.sin(yaw), x * math.sin(yaw) + y * math.cos(yaw)
@@ -105,7 +128,7 @@ def ball_cart(loc, yaw):
     pos = [(-0.35, -0.12, 0.38), (-0.12, -0.14, 0.38), (0.13, -0.12, 0.38), (0.38, -0.1, 0.38), (-0.36, 0.14, 0.38), (-0.1, 0.12, 0.38), (0.15, 0.14, 0.38), (0.4, 0.12, 0.38),
            (-0.25, 0.0, 0.62), (0.0, -0.02, 0.62), (0.25, 0.0, 0.62), (-0.12, 0.04, 0.84), (0.14, -0.04, 0.84), (0.0, 0.0, 1.05)]
     for p in pos:
-        A.sphere(0.115, (p[0] + rng.uniform(-.02, .02), p[1], p[2]), 'cream', seg=8, rings=6)
+        A.sphere(0.115, (p[0] + rng.uniform(-.02, .02), p[1], p[2]), 'cream', seg=6, rings=4)
     A.torus(0.116, 0.006, (0.0, 0.0, 1.05), lambda a: 'navy', rot=(0, 0, 0), seg=8, rseg=3)
     A.tube((-0.56, -0.3, 1.0), (-0.9, -0.3, 1.3), 0.014, 'steel', seg=5); A.tube((-0.56, 0.3, 1.0), (-0.9, 0.3, 1.3), 0.014, 'steel', seg=5)
     A.tube((-0.9, -0.3, 1.3), (-0.9, 0.3, 1.3), 0.014, 'steel', seg=5)
@@ -233,17 +256,17 @@ def fan_figure(A, x, y, z, yaw, body, hat=None, arms='up', s=1.0, mask=False, mo
     hz = 0.98
     A.sphere((0.3 * s, 0.33 * s, 0.34 * s), R(0.02, 0, hz), 'skin', seg=7, rings=5)
     for sy in (-1, 1):
-        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=6, rings=4); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'rubber', seg=5, rings=3)
-        A.box((0.05 * s, 0.17 * s, 0.045 * s), R(0.28, sy * 0.13, hz + 0.16 + 0.025 * (mood == 0)), 'rubber', rot=(sy * (0.35 if mood == 1 else -0.2 if mood == 0 else 0.0), 0, yaw))
-    if mood == 0: A.sphere((0.06 * s, 0.14 * s, 0.1 * s), R(0.3, 0, hz - 0.14), 'rubber', seg=7, rings=5)
-    elif mood == 1: A.box((0.04 * s, 0.2 * s, 0.04 * s), R(0.3, 0, hz - 0.12), 'rubber', rot=(0.2, 0, yaw))
-    else: A.sphere((0.045 * s, 0.07 * s, 0.07 * s), R(0.3, 0, hz - 0.13), 'rubber', seg=6, rings=4)
+        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=6, rings=4); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'ink', seg=5, rings=3)
+        A.box((0.05 * s, 0.17 * s, 0.045 * s), R(0.28, sy * 0.13, hz + 0.16 + 0.025 * (mood == 0)), 'ink', rot=(sy * (0.35 if mood == 1 else -0.2 if mood == 0 else 0.0), 0, yaw))
+    if mood == 0: A.sphere((0.06 * s, 0.14 * s, 0.1 * s), R(0.3, 0, hz - 0.14), 'ink', seg=7, rings=5)
+    elif mood == 1: A.box((0.04 * s, 0.2 * s, 0.04 * s), R(0.3, 0, hz - 0.12), 'ink', rot=(0.2, 0, yaw))
+    else: A.sphere((0.045 * s, 0.07 * s, 0.07 * s), R(0.3, 0, hz - 0.13), 'ink', seg=6, rings=4)
     A.sphere((0.05 * s, 0.05 * s, 0.07 * s), R(0.32, 0, hz - 0.03), 'skin', seg=6, rings=4)
     if mask: A.box((0.04 * s, 0.4 * s, 0.3 * s), R(0.31, 0, hz + 0.0), 'cream', rot=rot)
     if hat == 'cap': A.box((0.3 * s, 0.34 * s, 0.1 * s), R(0.04, 0, hz + 0.3), 'green', rot=rot); A.box((0.2 * s, 0.26 * s, 0.03 * s), R(0.22, 0, hz + 0.26), 'green', rot=rot)
     elif hat == 'cone': A.cone(0.22 * s, 0.34 * s, R(0.02, 0, hz + 0.44), 'yellow', seg=8, r2=0.03)
     elif hat == 'hair':
-        for k in range(5): A.cone(0.08 * s, 0.2 * s, R(0.0, (k - 2) * 0.1, hz + 0.33), 'rubber', seg=5, r2=0.0)
+        for k in range(5): A.cone(0.08 * s, 0.2 * s, R(0.0, (k - 2) * 0.1, hz + 0.33), 'ink', seg=5, r2=0.0)
 
 def build_bleachers(name='bleachers'):
     """Gradins telescopiques au nord : 5 rangs de 0,45 m, de z = -10,6 a -15,1, marches pleines en bois, garde-corps ; 14 vrais fans et des cartons.
@@ -255,7 +278,7 @@ def build_bleachers(name='bleachers'):
         zc = zf - D / 2                                   # centre du rang (jeu)
         # plateau plein (acier peint + bande marine sur la contremarche), dessus de bois par tuiles
         A.box((L, D, top), (cx, -zc, top / 2), 'steel')
-        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'steel')
+        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'green')
         A.box((L + 0.02, 0.05, 0.12), (cx, -(zf + 0.015), top - 0.08), 'navy')
         for xa in steps_(X0, X1, 1.0)[:-1]:
             A.tilequad([V(xa, -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf - D), top + 0.002), V(xa, -(zf - D), top + 0.002)],
@@ -407,9 +430,9 @@ def nigel(A, loc, yaw):
     A.tube(R(0, -0.3, 1.0), R(0.2, -0.4, 1.35), 0.07, 'navy', seg=6); A.tube(R(0, 0.3, 1.0), R(0.12, 0.35, 0.72), 0.07, 'navy', seg=6)
     A.cone(0.16, 0.42, R(0.4, -0.45, 1.5), 'cream', rot=(0, PI / 2 - 0.3, yaw - 0.3), seg=10, r2=0.05)
     A.sphere((0.3, 0.32, 0.32), R(0, 0, 1.52), 'skin', seg=12, rings=8)
-    A.box((0.07, 0.34, 0.07), R(0.3, 0, 1.46), 'rubber', rot=rot)
-    for sy in (-1, 1): A.sphere(0.04, R(0.28, sy * 0.1, 1.58), 'cream', seg=6, rings=4); A.sphere(0.02, R(0.31, sy * 0.1, 1.58), 'rubber', seg=4, rings=3)
-    for i in range(5): A.cone(0.07, 0.2, R(0.02 * i - 0.04, (i - 2) * 0.1, 1.86), 'rubber', seg=5, r2=0.0)
+    A.box((0.07, 0.34, 0.07), R(0.3, 0, 1.46), 'ink', rot=rot)
+    for sy in (-1, 1): A.sphere(0.04, R(0.28, sy * 0.1, 1.58), 'cream', seg=6, rings=4); A.sphere(0.02, R(0.31, sy * 0.1, 1.58), 'ink', seg=4, rings=3)
+    for i in range(5): A.cone(0.07, 0.2, R(0.02 * i - 0.04, (i - 2) * 0.1, 1.86), 'ink', seg=5, r2=0.0)
 
 # ================================================================== decor : guirlandes, fanions
 def bunting(A, p0, p1, sag, n, cols=('yellow', 'green', 'navy', 'cream')):
