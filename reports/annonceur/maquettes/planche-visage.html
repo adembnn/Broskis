@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Fiche #20 · Nigel à l'écran</title>
+<style>
+@font-face { font-family: "Lilita One"; src: url(lilita-one-latin.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; src: url(nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --p1:#E0452B; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1010px; background: var(--carton); font-family: "Nunito", system-ui, sans-serif; color: var(--encre); padding: 28px 47px 36px; }
+h1 { font: 400 40px "Lilita One"; }
+.lead { font-size: 15px; line-height: 1.45; max-width: 820px; margin: 8px 0 12px; }
+.badge { display: inline-block; background: var(--alerte); border: 3px solid var(--encre); border-radius: 6px; padding: 4px 10px; font: 400 15px "Lilita One"; transform: rotate(-1deg); margin-bottom: 18px; }
+.opt { margin-top: 26px; }
+.opt h2 { font: 400 27px "Lilita One"; display: flex; align-items: center; gap: 12px; }
+.opt h2 b { background: var(--p1); color: #fff; border: 3px solid var(--encre); border-radius: 8px; padding: 0 12px; }
+.reco { white-space: nowrap; font-size: 14px; background: var(--alerte); border: 2px solid var(--encre); border-radius: 5px; padding: 1px 8px; }
+.opt p { font-size: 14px; line-height: 1.4; margin: 6px 0 10px; max-width: 880px; }
+.pc { display: flex; gap: 22px; font-size: 13px; margin-bottom: 10px; }
+.pc span::before { font-weight: 900; margin-right: 5px; }
+.pro::before { content: "+"; color: #2c6e2c; } .con::before { content: "−"; color: #a32a17; }
+/* écran de téléphone en paysage : 915 x 412 (capture du HUD A3) */
+.ph { position: relative; width: 915px; height: 412px; border: 5px solid var(--encre); border-radius: 18px; overflow: hidden; background: #000 center/cover no-repeat; }
+.ph.combat { background-image: url(fond-combat.png); }
+.ph.boss { background-image: url(fond-boss.png); }
+.sk { background: var(--papier); border: 2.5px solid var(--encre); box-shadow: 0 0 0 3px var(--vinyle), 0 0 0 5px var(--encre), 0 4px 0 5px var(--encre); }
+.nigel { display: block; }
+.talk { font: 800 17px/1.2 "Nunito"; }
+.tag { font: 400 11px "Lilita One"; letter-spacing: .5px; color: var(--p1); }
+/* A */
+.A-sticker { position: absolute; left: 168px; bottom: 22px; width: 470px; padding: 8px 14px 8px 10px; display: flex; gap: 12px; align-items: center; border-radius: 12px; }
+.A-sticker .face { width: 70px; height: 70px; flex: none; border-radius: 50%; border: 2.5px solid var(--encre); background: #F5B4A4; overflow: hidden; }
+/* B */
+.B-strip { position: absolute; left: 190px; bottom: 26px; width: 440px; padding: 7px 14px 7px 12px; display: flex; gap: 10px; align-items: center; border-radius: 6px; }
+.B-strip i { font: normal 400 12px "Lilita One"; background: var(--p1); color: #fff; padding: 2px 6px; border-radius: 4px; border: 2px solid var(--encre); }
+.B-strip .talk { font-size: 16px; }
+/* C */
+.shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.38), rgba(0,0,0,.82)); }
+.C-nigel { position: absolute; left: -6px; bottom: -14px; width: 300px; height: 300px; transform: rotate(-3deg); filter: drop-shadow(0 5px 0 rgba(43,29,20,.6)); }
+.C-poster { position: absolute; left: 330px; top: 38px; width: 360px; padding: 12px 14px 12px; transform: rotate(1.5deg); text-align: center; background: var(--papier); border: 3px solid var(--encre); box-shadow: 0 0 0 4px var(--vinyle), 0 0 0 7px var(--encre); }
+.C-poster small { font: 400 12px "Lilita One"; letter-spacing: 1px; }
+.C-poster big { display: block; font: 400 34px/1 "Lilita One"; color: var(--p1); margin: 2px 0; }
+.C-poster em { display: block; font: 800 13px "Nunito"; font-style: normal; }
+.C-line { position: absolute; left: 290px; right: 40px; bottom: 36px; padding: 9px 16px; border-radius: 12px; }
+.C-line .talk { font-size: 19px; }
+.mini { position: absolute; right: 22px; top: 12px; width: 220px; padding: 5px 8px; font: 700 11px/1.3 "Nunito"; }
+.note { font-size: 12px; opacity: .85; margin-top: 8px; }
+.foot { margin-top: 26px; font-size: 13px; line-height: 1.45; max-width: 860px; }
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="nigel" viewBox="0 0 200 200">
+  <path d="M34 200c4-30 26-44 66-44s62 14 66 44z" fill="#6B4A8A" stroke="#2B1D14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M82 158l18 14 18-14-6 22h-24z" fill="#F0E9DC" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 168l-20-9v18zM100 168l20-9v18z" fill="#E0452B" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="100" cy="170" r="5" fill="#E0452B" stroke="#2B1D14" stroke-width="4"/>
+  <ellipse cx="42" cy="92" rx="10" ry="15" fill="#E8B98A" stroke="#2B1D14" stroke-width="5"/>
+  <ellipse cx="158" cy="92" rx="10" ry="15" fill="#E8B98A" stroke="#2B1D14" stroke-width="5"/>
+  <ellipse cx="100" cy="90" rx="58" ry="66" fill="#E8B98A" stroke="#2B1D14" stroke-width="6"/>
+  <path d="M52 52c4-28 34-38 58-32 22 4 36 18 38 34-14-14-40-20-64-14-14 4-24 8-32 12z" fill="#5A3A22" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M66 70q14-12 28-4M108 66q14-8 28 4" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="78" cy="82" r="8" fill="#fff" stroke="#2B1D14" stroke-width="4"/><circle cx="122" cy="82" r="8" fill="#fff" stroke="#2B1D14" stroke-width="4"/>
+  <circle cx="80" cy="84" r="3.5" fill="#2B1D14"/><circle cx="120" cy="84" r="3.5" fill="#2B1D14"/>
+  <path d="M96 88q-8 18 2 22h8" fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="132" rx="19" ry="13" fill="#2B1D14"/>
+  <path d="M100 112c-14-6-26-4-40 6 10 10 28 8 40 0 12 8 30 10 40 0-14-10-26-12-40-6z" fill="#5A3A22" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M42 92c-4 30 10 62 50 66" fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 90c-10-30 4-54 30-62" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="92" cy="158" r="8" fill="#2B1D14"/>
+</symbol></defs></svg>
+
+<h1>Nigel à l'écran : 3 façons</h1>
+<p class="lead">Fiche #20 · le combat sur téléphone en paysage, capture réelle du HUD A3 (joystick à gauche, boutons à droite, liste d'armes en haut à droite, barre de boss en haut au centre). Le sous-titre est obligatoire dans les trois : beaucoup de joueurs mobiles jouent sans le son.</p>
+<div class="badge">Maquette de principe : rien de visuel n'est retenu</div>
+
+<section class="opt">
+  <h2><b>A</b> Sa tête à chaque réplique</h2>
+  <p>Petit portrait rond qui bouge la bouche + le texte, en bas au centre, entre le joystick et les boutons. C'est ce que fait le jeu aujourd'hui (portrait générique), avec Nigel à la place.</p>
+  <div class="pc"><span class="pro">On le reconnaît tout de suite</span><span class="con">70 px sur 412 de haut, posés sur le sol, toutes les 6 s environ</span><span class="con">La tête ne dit rien de plus que le texte</span></div>
+  <div class="ph combat">
+    <div class="A-sticker sk"><div class="face"><svg class="nigel" viewBox="0 0 200 200" width="70" height="70"><use href="#nigel"/></svg></div>
+      <div><div class="tag">NIGEL CRANKSHAFT</div><div class="talk">THE STAPLER! Invented in 1841 to keep sandwiches from ESCAPING!</div></div></div>
+  </div>
+</section>
+
+<section class="opt">
+  <h2><b>B</b> Aucun visage, un bandeau imprimé</h2>
+  <p>Une étiquette de l'imprimerie de Nigel, une ligne, au même endroit. Le visage n'existe que sur les affiches (route, boss). Rien ne cache le terrain.</p>
+  <div class="pc"><span class="pro">Le plus discret, le moins cher</span><span class="con">Nigel devient un texte : on perd l'animateur « de chair » qui faisait réagir au hackathon</span></div>
+  <div class="ph combat">
+    <div class="B-strip sk"><i>NIGEL</i><div class="talk">THE STAPLER! Invented in 1841 to keep sandwiches from ESCAPING!</div></div>
+  </div>
+</section>
+
+<section class="opt">
+  <h2><b>C</b> Bandeau au quotidien, Nigel en grand aux grands moments <span class="reco">ma reco</span></h2>
+  <p>Les répliques de tous les jours passent par le bandeau de B. À six moments seulement (annonce du combat, entrée du boss, K.O. final, victoire, défaite, fin de chapitre) Nigel entre par le côté, grand, avec l'affiche, le jeu ralenti ou en pause courte. Ci-dessous : l'entrée du boss.</p>
+  <div class="pc"><span class="pro">Le visage devient un événement</span><span class="pro">Aucun mètre carré perdu en plein combat</span><span class="con">Une pose de Nigel de plus à dessiner (3 expressions)</span></div>
+  <div class="ph boss">
+    <div class="shade"></div>
+    <svg class="C-nigel nigel" viewBox="0 0 200 200"><use href="#nigel"/></svg>
+    <div class="C-poster"><small>CRANKSHAFT FAMILY WRESTLING PRESENTS</small><big>ONE NIGHT ONLY</big><em>THE MUSKRAT vs. BROSKY</em></div>
+    <div class="C-line sk"><div class="tag">NIGEL CRANKSHAFT</div><div class="talk">Kill the lights! ...Gary? GARY, THE LIGHTS! ...Oh no. That's Gary.</div></div>
+    <div class="mini sk">Aux autres moments : bandeau, comme B</div>
+  </div>
+  <p class="note">Les noms et l'affiche sont de principe (le boss n'est pas choisi, #16). Le dessin de Nigel est un croquis de principe, pas un design.</p>
+</section>
+
+<p class="foot">Hors planche : <b>D</b> Nigel dans sa cabine en caisses de bois, visible au bord de l'arène en 3D (lore A), sans rien d'ajouté au HUD ; peut s'ajouter à B ou C, mais coûte un modèle 3D et une place dans le cadrage de la caméra. <b>E</b> aucune présence visuelle, voix seule : écarté, le sous-titre est nécessaire.</p>
+</body></html>

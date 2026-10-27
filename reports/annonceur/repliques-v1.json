@@ -1,0 +1,893 @@
+{
+ "version": "proposition, rien n'est enregistré",
+ "speaker": "Nigel Crankshaft",
+ "language": "en",
+ "events": [
+  {
+   "id": "fight_intro",
+   "kind": "structural",
+   "maxSeconds": 7.5,
+   "trigger": "Fin du décompte, avant le premier coup. 4 répliques par salle (gym / piscine).",
+   "rule": "Tirée dans les 4 de la salle ; sac mélangé",
+   "lines": [
+    {
+     "id": "fight_intro.gym-1",
+     "text": "LADIES AND BROSKIS! Fire code says one hundred and twelve. We have FOURTEEN. LET US RUMBLE!"
+    },
+    {
+     "id": "fight_intro.gym-2",
+     "text": "Welcome to Millbrook High, home of the Muskrats! The Muskrats are at a different gym."
+    },
+    {
+     "id": "fight_intro.gym-3",
+     "text": "Tonight, live, in front of a crowd I would describe as INTIMATE!"
+    },
+    {
+     "id": "fight_intro.gym-4",
+     "text": "The floor is under renovation, the snack bar is ALMOST open! LET US RUMBLE!"
+    },
+    {
+     "id": "fight_intro.pool-1",
+     "text": "Ladies and Broskis, tonight's show has been cancelled by the county. Which is why we're doing it HERE!"
+    },
+    {
+     "id": "fight_intro.pool-2",
+     "text": "No ring! No referee! No permit! But we DO have a deep end, and it is VERY deep!"
+    },
+    {
+     "id": "fight_intro.pool-3",
+     "text": "Welcome to the Municipal Pool! Closed for the season! If anyone asks, you were at the library!"
+    },
+    {
+     "id": "fight_intro.pool-4",
+     "text": "The pool is empty, the crowd is whispering, and the van is parked around the BACK! Let's go!"
+    }
+   ]
+  },
+  {
+   "id": "fight_intro_first",
+   "kind": "structural",
+   "maxSeconds": 7.5,
+   "trigger": "Premier lancement seulement.",
+   "rule": "Une seule fois dans la vie de la sauvegarde",
+   "lines": [
+    {
+     "id": "fight_intro_first.first-1",
+     "text": "And in the red corner... a kid! Welcome to the show, BROSKY! Please try not to win."
+    },
+    {
+     "id": "fight_intro_first.first-2",
+     "text": "Remember the plan, kid: lose, nicely. We've printed the posters already."
+    }
+   ]
+  },
+  {
+   "id": "first_blood",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Premier coup touché dans le combat, quel que soit le camp.",
+   "rule": "1 fois par combat",
+   "lines": [
+    {
+     "id": "first_blood.fb-1",
+     "text": "FIRST BLOOD! Figure of speech! Nobody is bleeding!"
+    },
+    {
+     "id": "first_blood.fb-2",
+     "text": "First contact! That was NOT in the script, kid!"
+    },
+    {
+     "id": "first_blood.fb-3",
+     "text": "The booked loser lands the first shot!"
+    }
+   ]
+  },
+  {
+   "id": "bot_ko",
+   "kind": "structural",
+   "maxSeconds": 4.2,
+   "trigger": "La barre de vie d'un bot tombe à 0.",
+   "rule": "Sac mélangé ; remplacé par gang_cleared si c'est le dernier bot",
+   "lines": [
+    {
+     "id": "bot_ko.ko-1",
+     "text": "He's DOWN! Somebody check on him! Not me. I'm announcing."
+    },
+    {
+     "id": "bot_ko.ko-2",
+     "text": "One, two, three! DING! I don't have a bell!"
+    },
+    {
+     "id": "bot_ko.ko-3",
+     "text": "And THAT is why we warm up, folks!"
+    },
+    {
+     "id": "bot_ko.ko-4",
+     "text": "Out cold! Please stay put, sir! The van's late!"
+    },
+    {
+     "id": "bot_ko.ko-5",
+     "text": "Down he goes! Sir, you're still getting paid!"
+    }
+   ]
+  },
+  {
+   "id": "gang_cleared",
+   "kind": "structural",
+   "maxSeconds": 4.2,
+   "trigger": "Dernier bot de la bande K.O.",
+   "rule": "Remplace bot_ko pour ce K.O.",
+   "lines": [
+    {
+     "id": "gang_cleared.gc-1",
+     "text": "ALL THREE DOWN! I only booked three! Phew!"
+    },
+    {
+     "id": "gang_cleared.gc-2",
+     "text": "Gang's out! Kid, that's a POP! A real one!"
+    },
+    {
+     "id": "gang_cleared.gc-3",
+     "text": "Nobody left standing except the kid! And me! Mostly me!"
+    }
+   ]
+  },
+  {
+   "id": "weapon_drop",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Un bot K.O. lâche son arme (événement à créer).",
+   "rule": "Jouée seulement si la file est vide juste après bot_ko, sinon sacrifiée",
+   "lines": [
+    {
+     "id": "weapon_drop.wd-1",
+     "text": "That weapon is a FREE AGENT!"
+    },
+    {
+     "id": "weapon_drop.wd-2",
+     "text": "Loose object on the floor! Finders keepers, per the county!"
+    },
+    {
+     "id": "weapon_drop.wd-3",
+     "text": "Property of the venue, now property of WHOEVER IS FASTEST!"
+    },
+    {
+     "id": "weapon_drop.wd-4",
+     "text": "Somebody grab that before the janitor does!"
+    }
+   ]
+  },
+  {
+   "id": "daze",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Événement `daze` (#32) : parade parfaite, coup chargé à fond, coup sur un bot qui attaque. Sur un bot seulement.",
+   "rule": "Délai global ; une chance sur deux de parler si un autre sonnage a eu lieu il y a moins de 10 s",
+   "lines": [
+    {
+     "id": "daze.dz-1",
+     "text": "He's seeing STARS, folks! I had those printed special!"
+    },
+    {
+     "id": "daze.dz-2",
+     "text": "Wobbling! The room is spinning, and honestly, so is mine!"
+    },
+    {
+     "id": "daze.dz-3",
+     "text": "He's DAZED! Hit him while he's thinking!"
+    },
+    {
+     "id": "daze.dz-4",
+     "text": "Look at him go! Like a dropped tray!"
+    }
+   ]
+  },
+  {
+   "id": "parry_perfect",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "`parry:result` grade perfect, joueur.",
+   "rule": "Délai global réduit à 2,5 s ; jamais deux fois d'affilée la même",
+   "lines": [
+    {
+     "id": "parry_perfect.pp-1",
+     "text": "RETURN TO SENDER! No stamp! NO STAMP!"
+    },
+    {
+     "id": "parry_perfect.pp-2",
+     "text": "He sent it back! That's what we call a POP!"
+    },
+    {
+     "id": "parry_perfect.pp-3",
+     "text": "REFUND! The customer wants a refund!"
+    },
+    {
+     "id": "parry_perfect.pp-4",
+     "text": "Caught it, kid! Like you've done this before! Say no."
+    },
+    {
+     "id": "parry_perfect.pp-5",
+     "text": "Handled with care! Fragile! Return to sender!"
+    }
+   ]
+  },
+  {
+   "id": "friendly_fire",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Tir ou coup d'un bot qui blesse un bot (événement à créer).",
+   "rule": "Délai global ; 1 fois par 15 s au plus",
+   "lines": [
+    {
+     "id": "friendly_fire.ff-1",
+     "text": "FRIENDLY FIRE! These two CARPOOL, folks!"
+    },
+    {
+     "id": "friendly_fire.ff-2",
+     "text": "He hit his own buddy! Awkward ride home!"
+    },
+    {
+     "id": "friendly_fire.ff-3",
+     "text": "Team spirit! Everybody's a target!"
+    },
+    {
+     "id": "friendly_fire.ff-4",
+     "text": "Is that allowed? It is now! I just decided!"
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Événement piège (planche qui cède, panier, souffleuse…) qui touche un combattant (#13, #32).",
+   "rule": "Délai global ; 1 fois par 12 s",
+   "lines": [
+    {
+     "id": "trap.tr-1",
+     "text": "That's coming out of the DEPOSIT!"
+    },
+    {
+     "id": "trap.tr-2",
+     "text": "Careful! Tonight the floor is a suggestion!"
+    },
+    {
+     "id": "trap.tr-3",
+     "text": "The venue strikes back! I did warn them, politely!"
+    },
+    {
+     "id": "trap.tr-4",
+     "text": "Whoever rigged that is fired! Oh wait. It was me."
+    }
+   ]
+  },
+  {
+   "id": "low_hp",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Barre de vie du joueur sous 25 %.",
+   "rule": "1 fois par vie",
+   "lines": [
+    {
+     "id": "low_hp.hp-1",
+     "text": "Get UP, kid! The van leaves at ELEVEN!"
+    },
+    {
+     "id": "low_hp.hp-2",
+     "text": "You're looking a little flat, kid! Do the winning thing!"
+    },
+    {
+     "id": "low_hp.hp-3",
+     "text": "Hang in there, kid! The van has snacks!"
+    }
+   ]
+  },
+  {
+   "id": "kickout",
+   "kind": "structural",
+   "maxSeconds": 5,
+   "trigger": "1ᵉʳ des 2 « kick-outs » du joueur (#32).",
+   "rule": "Sac mélangé",
+   "lines": [
+    {
+     "id": "kickout.kick-1",
+     "text": "That's ONE, kid! Nigel counts to two! Nigel is nice that way!"
+    },
+    {
+     "id": "kickout.kick-2",
+     "text": "Down! One! ...two! That's all the numbers I know! GET UP!"
+    },
+    {
+     "id": "kickout.kick-3",
+     "text": "Kid's down! I'd count, but I lost my glasses. GET UP!"
+    }
+   ]
+  },
+  {
+   "id": "defeat",
+   "kind": "structural",
+   "maxSeconds": 5,
+   "trigger": "2ᵉ kick-out du joueur : écran de défaite.",
+   "rule": "Sac mélangé ; jingle (#21) d'abord, la voix 1 s plus tard",
+   "lines": [
+    {
+     "id": "defeat.de-1",
+     "text": "Down for the count, exactly as written! ...Why do I feel bad?"
+    },
+    {
+     "id": "defeat.de-2",
+     "text": "That's what the ten dollars are for, kid!"
+    },
+    {
+     "id": "defeat.de-3",
+     "text": "And the crowd goes... quiet! All fourteen of them! Very quiet!"
+    },
+    {
+     "id": "defeat.de-4",
+     "text": "Lost! Oh, that's wonderful news! For the schedule!"
+    },
+    {
+     "id": "defeat.de-5",
+     "text": "Nobody's watching, kid. Okay, fourteen are. Try again!"
+    }
+   ]
+  },
+  {
+   "id": "retry",
+   "kind": "structural",
+   "maxSeconds": 4,
+   "trigger": "Appui sur RETRY après une défaite.",
+   "rule": "Sac mélangé",
+   "lines": [
+    {
+     "id": "retry.re-1",
+     "text": "Run it back, kid! Same venue, same fourteen people!"
+    },
+    {
+     "id": "retry.re-2",
+     "text": "Take two! I've already printed the poster!"
+    },
+    {
+     "id": "retry.re-3",
+     "text": "Again! The van can wait! It's out of gas!"
+    },
+    {
+     "id": "retry.re-4",
+     "text": "Back in there, kid! Two people demand it!"
+    }
+   ]
+  },
+  {
+   "id": "victory",
+   "kind": "structural",
+   "maxSeconds": 5,
+   "trigger": "Dernier ennemi K.O. : écran de victoire.",
+   "rule": "Sac mélangé ; jingle (#21) d'abord, la voix 1 s plus tard",
+   "lines": [
+    {
+     "id": "victory.vi-1",
+     "text": "A WIN! Kid, you were booked to lose! Reprints are EXPENSIVE!"
+    },
+    {
+     "id": "victory.vi-2",
+     "text": "The crowd is on its feet! Both of them! Thank you!"
+    },
+    {
+     "id": "victory.vi-3",
+     "text": "GOODNIGHT, everybody! Stack your own chairs!"
+    },
+    {
+     "id": "victory.vi-4",
+     "text": "That's a W! Somebody get this kid a sandwich!"
+    },
+    {
+     "id": "victory.vi-5",
+     "text": "Winner! I'll have to write your name on the poster again! BIGGER!"
+    }
+   ]
+  },
+  {
+   "id": "chapter_end",
+   "kind": "structural",
+   "maxSeconds": 5.6,
+   "trigger": "K.O. du boss, écran de fin de chapitre. 2 par chapitre.",
+   "rule": "Une des 2 du chapitre",
+   "lines": [
+    {
+     "id": "chapter_end.ce1-1",
+     "text": "Load the van, kid! Next town, next poster, same fourteen people!"
+    },
+    {
+     "id": "chapter_end.ce1-2",
+     "text": "The gym is yours, kid! For one more minute! Then we load the van!"
+    },
+    {
+     "id": "chapter_end.ce2-1",
+     "text": "The pool is closed. Again! We were never here!"
+    },
+    {
+     "id": "chapter_end.ce2-2",
+     "text": "Kid! Your name is spelled RIGHT on the next poster! I checked twice!"
+    }
+   ]
+  },
+  {
+   "id": "idle",
+   "kind": "reactive",
+   "maxSeconds": 4.2,
+   "trigger": "Aucune entrée pendant 8 s en plein combat.",
+   "rule": "1 fois par 20 s, jamais pendant une charge",
+   "lines": [
+    {
+     "id": "idle.id-1",
+     "text": "Kid? Hello? The crowd is checking their phones!"
+    },
+    {
+     "id": "idle.id-2",
+     "text": "Somebody wake the kid up! Gently!"
+    },
+    {
+     "id": "idle.id-3",
+     "text": "Fourteen people came to watch! Okay, three came to watch!"
+    }
+   ]
+  }
+ ],
+ "pickup": {
+  "kind": "reactive",
+  "maxSeconds": 5.5,
+  "maxSecondsRappel": 4,
+  "lines": [
+   {
+    "id": "pickup.pk01-a",
+    "object": "Rubber duck (Quack Attack)",
+    "text": "The RUBBER DUCK! Invented in 1912 so bathtubs wouldn't feel lonely!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk01-b",
+    "object": "Rubber duck (Quack Attack)",
+    "text": "Another duck! Ducks don't have feelings. Ask the duck.",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk02-a",
+    "object": "Frying pan (Pan of Steel)",
+    "text": "A FRYING PAN! Originally a hat for nervous chefs! Don't look it up!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk02-b",
+    "object": "Frying pan (Pan of Steel)",
+    "text": "The pan again! Still a hat, technically!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk03-a",
+    "object": "Baguette (Crust Buster)",
+    "text": "A BAGUETTE! Invented so soldiers could carry lunch AND reach far things!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk03-b",
+    "object": "Baguette (Crust Buster)",
+    "text": "Bread! Again! This is a lot of bread!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk04-a",
+    "object": "Smartphone (Doom Scroller)",
+    "text": "A PHONE! Scroll too long and it explodes! Doctors confirm!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk04-b",
+    "object": "Smartphone (Doom Scroller)",
+    "text": "Phone's out! Turn it OFF after, folks!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk05-a",
+    "object": "Banana (Boomernana)",
+    "text": "The BANANA. A boomerang that gave up.",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk05-b",
+    "object": "Banana (Boomernana)",
+    "text": "Banana! Rich in potassium and bad decisions!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk06-a",
+    "object": "Office chair (Spin Blocker)",
+    "text": "A DESK CHAIR! Invented for people who wanted to leave slowly!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk06-b",
+    "object": "Office chair (Spin Blocker)",
+    "text": "The chair! Five wheels, zero plans!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk07-a",
+    "object": "Stapler (Crimson Clincher)",
+    "text": "THE STAPLER! Invented in 1841 to keep sandwiches from ESCAPING!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk07-b",
+    "object": "Stapler (Crimson Clincher)",
+    "text": "The stapler again! Another sandwich saved!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk08-a",
+    "object": "Garden gnome (Gnome Wrecker)",
+    "text": "A GARDEN GNOME! Scares off burglars and, according to my uncle, taxes!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk08-b",
+    "object": "Garden gnome (Gnome Wrecker)",
+    "text": "The gnome! He's watching, and he has OPINIONS!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk09-a",
+    "object": "Ref whistle (Ref Whistle)",
+    "text": "A WHISTLE! Blow it and everybody stops! I tried it.",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk09-b",
+    "object": "Ref whistle (Ref Whistle)",
+    "text": "The whistle! Nobody stopped last time either!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk10-a",
+    "object": "Lunch tray (Lunch Tray)",
+    "text": "A LUNCH TRAY! Holds four meals and one grudge!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk10-b",
+    "object": "Lunch tray (Lunch Tray)",
+    "text": "Lunch tray! Please return to the cafeteria after use!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk11-a",
+    "object": "Ball (Air Ball)",
+    "text": "A BASKETBALL! Invented by a man who ran out of buckets!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk11-b",
+    "object": "Ball (Air Ball)",
+    "text": "The ball! Slightly flat, like the Muskrats' season!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk12-a",
+    "object": "Participation trophy",
+    "text": "The PARTICIPATION TROPHY! Everyone gets one! I only brought three!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk12-b",
+    "object": "Participation trophy",
+    "text": "A trophy! You get a trophy! I have one!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk13-a",
+    "object": "Foam (Foam Party)",
+    "text": "FOAM! Safe on all surfaces! Probably! I have not read the label!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk13-b",
+    "object": "Foam (Foam Party)",
+    "text": "More foam! Please do not eat the foam!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk14-a",
+    "object": "Bingo ball (Lucky Number)",
+    "text": "A BINGO BALL! Lucky number seven! It's a nine, it's upside down!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk14-b",
+    "object": "Bingo ball (Lucky Number)",
+    "text": "Bingo! Nobody said bingo, but it's happening!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk15-a",
+    "object": "Receipt (Paid in Full)",
+    "text": "A RECEIPT! Paid in full! A rare sight in this building!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk15-b",
+    "object": "Receipt (Paid in Full)",
+    "text": "Another receipt! The paperwork never ends!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk16-a",
+    "object": "Ladle (Soup's On)",
+    "text": "THE LADLE! Official tool of the soup people! Very loud!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk16-b",
+    "object": "Ladle (Soup's On)",
+    "text": "Soup's on! Soup is not on! Different soup!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk17-a",
+    "object": "Disco ball (Saturday Night)",
+    "text": "A DISCO BALL! Invented in 1977, still shiny, still not allowed!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk17-b",
+    "object": "Disco ball (Saturday Night)",
+    "text": "Disco ball! Every night is Saturday night, folks!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk18-a",
+    "object": "Folding table (Folding Table)",
+    "text": "A FOLDING TABLE! Seats eight, folds into one! Doesn't help the eight!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk18-b",
+    "object": "Folding table (Folding Table)",
+    "text": "The table! It folds, it blocks, it doesn't judge!",
+    "objectToConfirm": true,
+    "bossWeaponPendingChoice": false
+   },
+   {
+    "id": "pickup.pk19-a",
+    "object": "Hubcap (Hubcap Halo, boss)",
+    "text": "A HUBCAP! Wheels wear them to look FORMAL!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": true
+   },
+   {
+    "id": "pickup.pk19-b",
+    "object": "Hubcap (Hubcap Halo, boss)",
+    "text": "The halo! A hat for wheels! I said it!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": true
+   },
+   {
+    "id": "pickup.pk20-a",
+    "object": "Gravy boat (The Gravy Boat, boss)",
+    "text": "The GRAVY BOAT! Smallest ship in the Navy. Crew of NONE!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": true
+   },
+   {
+    "id": "pickup.pk20-b",
+    "object": "Gravy boat (The Gravy Boat, boss)",
+    "text": "The boat! It sinks everything it touches, mostly floors!",
+    "objectToConfirm": false,
+    "bossWeaponPendingChoice": true
+   }
+  ]
+ },
+ "bosses": [
+  {
+   "boss": "Gary the Muskrat (ch. 1, provisoire)",
+   "lines": [
+    {
+     "id": "boss_gary.poster-1",
+     "text": "ONE NIGHT ONLY! The MUSKRAT! He's the mascot! He's furious! He wants his wages!"
+    },
+    {
+     "id": "boss_gary.poster-2",
+     "text": "Kid, I need you to know the Muskrat has not been told you're winning."
+    },
+    {
+     "id": "boss_gary.in-1",
+     "text": "Kill the lights! ...Gary? GARY, THE LIGHTS! ...Oh no. That's Gary. THAT'S the Muskrat! Hit the lights ANYWAY!"
+    },
+    {
+     "id": "boss_gary.in-2",
+     "text": "Ladies and Broskis, the Millbrook Muskrat! Seven feet tall, furious, and he has the keys to the SCOREBOARD!"
+    },
+    {
+     "id": "boss_gary.in-3",
+     "text": "He hasn't been paid since March! Please welcome, THE MUSKRAAAT!"
+    },
+    {
+     "id": "boss_gary.p2-1",
+     "text": "THE HEAD CAME OFF! That's GARY! Hi, Gary!"
+    },
+    {
+     "id": "boss_gary.p2-2",
+     "text": "Is that allowed? That's allowed! I'm making it allowed!"
+    },
+    {
+     "id": "boss_gary.p3-1",
+     "text": "The lights are OUT! That's not part of the show! Yes it is! It is now!"
+    },
+    {
+     "id": "boss_gary.p3-2",
+     "text": "Spotlight! It's following YOU, kid! Smile!"
+    },
+    {
+     "id": "boss_gary.ko-1",
+     "text": "GARY'S DOWN! Gary, you were great! Gary, you're fired! Gary, you're rehired!"
+    },
+    {
+     "id": "boss_gary.ko-2",
+     "text": "The Muskrat has left the building! Somebody call his mother!"
+    },
+    {
+     "id": "boss_gary.ko-3",
+     "text": "Down goes the mascot! The Muskrats will never recover!"
+    }
+   ]
+  },
+  {
+   "boss": "Deputy Dale Purdy (ch. 2, provisoire)",
+   "lines": [
+    {
+     "id": "boss_dale.poster-1",
+     "text": "TONIGHT'S SPECIAL GUEST! The County Deputy! Uninvited! Armed with PAPERWORK!"
+    },
+    {
+     "id": "boss_dale.poster-2",
+     "text": "Kid, the show is cancelled. The Deputy has not been told we're doing it anyway."
+    },
+    {
+     "id": "boss_dale.in-1",
+     "text": "Red and blue lights, folks! That's not the show! That's DEPUTY DALE PURDY!"
+    },
+    {
+     "id": "boss_dale.in-2",
+     "text": "This event is NOT happening! ...Please welcome our special guest, THE LAW!"
+    },
+    {
+     "id": "boss_dale.in-3",
+     "text": "He's got a radar gun and a clipboard! Everyone look relaxed!"
+    },
+    {
+     "id": "boss_dale.p2-1",
+     "text": "Handcuffs! That's two violations and a bad idea!"
+    },
+    {
+     "id": "boss_dale.p2-2",
+     "text": "Jump, kid! Those cuffs are only rated for ONE of you!"
+    },
+    {
+     "id": "boss_dale.p3-1",
+     "text": "He's clocking you, kid! Forty in a twenty!"
+    },
+    {
+     "id": "boss_dale.p3-2",
+     "text": "Radar! Slow down! Go slow! Slower!"
+    },
+    {
+     "id": "boss_dale.ko-1",
+     "text": "DEPUTY DALE IS DOWN! This is NOT on the record!"
+    },
+    {
+     "id": "boss_dale.ko-2",
+     "text": "He's out! Quick, everybody act natural!"
+    },
+    {
+     "id": "boss_dale.ko-3",
+     "text": "Down goes the law! I'm told that's illegal! Don't tell my lawyer!"
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "fichiers": 133,
+  "caracteres": 7229,
+  "mots": 1312,
+  "secondes": 539,
+  "plusLongues": [
+   {
+    "id": "fight_intro.pool-1",
+    "s": 7.1,
+    "w": 18
+   },
+   {
+    "id": "fight_intro.pool-2",
+    "s": 7.1,
+    "w": 18
+   },
+   {
+    "id": "fight_intro.pool-4",
+    "s": 7.1,
+    "w": 18
+   },
+   {
+    "id": "boss_gary.in-1",
+    "s": 7.1,
+    "w": 18
+   },
+   {
+    "id": "boss_gary.in-2",
+    "s": 7.1,
+    "w": 18
+   },
+   {
+    "id": "fight_intro.pool-3",
+    "s": 6.7,
+    "w": 17
+   }
+  ],
+  "parEvenement": {
+   "fight_intro": 8,
+   "fight_intro_first": 2,
+   "first_blood": 3,
+   "bot_ko": 5,
+   "gang_cleared": 3,
+   "weapon_drop": 4,
+   "daze": 4,
+   "parry_perfect": 5,
+   "friendly_fire": 4,
+   "trap": 4,
+   "low_hp": 3,
+   "kickout": 3,
+   "defeat": 5,
+   "retry": 4,
+   "victory": 5,
+   "chapter_end": 4,
+   "idle": 3,
+   "pickup": 40,
+   "boss_gary": 12,
+   "boss_dale": 12
+  },
+  "caracteresBoss": 1516,
+  "caracteresPickup": 2064
+ }
+}
