@@ -85,7 +85,7 @@ def comparaison(best):
     d.text((gut, 12), f'Direction {best} : essai R-J (gauche) contre ancien jeu (droite) · l\'essai n\'est pas une decision', font=font(30, True), fill=INKC)
     y = 62
     for j, (tag, cap) in enumerate((('', 'ESSAI R-J : heros #CF4A0A, bots #1F78C8 #0A5C99 #2B3A9E, boss #2A1F3D + or'), ('_persos_avant', 'AVANT : heros #E0452B, bots jaunes #F7B500'))):
-        x = gut + j * (W + gut); d.text((x, y), cap, font=font(22, True), fill=INKC)
+        x = gut + j * (W + gut); d.text((x, y), cap, font=font(17, True), fill=INKC)
         yy = y + 34
         for nm in ('combat1_1600.png', 'bande_1600.png'):
             img.paste(im(best + tag, nm, W), (x, yy)); yy += int(W * 9 / 16) + 8
