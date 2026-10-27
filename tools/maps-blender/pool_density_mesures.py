@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 import tex_cartoon_mesures as M
 REND = os.path.join(REPO, 'reports', 'arenes-v1', 'style', 'rendus-densite'); STYLE = os.path.join(REPO, 'reports', 'arenes-v1', 'style')
 TAGS = ('AVANT', 'D1', 'D2', 'D3')
-NAMES = {'AVANT': 'AVANT (rendu actuel, style B)', 'D1': 'D1 respire', 'D2': 'D2 fourni', 'D3': 'D3 plein de vie'}
+NAMES = {'AVANT': 'AVANT (rendu actuel, style B)', 'D1': 'D1 respire', 'D2': 'D2 fourni', 'D3': 'D3 plein de vie', 'D3_avant': 'D3 AVANT la passe (ancien D3)', 'D3': 'D3 APRES la passe (sol uni, arbres, maisons, tout cartoon)'}
 
 def luma(img): return img[..., 0] * 0.2126 + img[..., 1] * 0.7152 + img[..., 2] * 0.0722
 
@@ -27,14 +27,14 @@ def detail_share(path, mask_path, r0=18, r1=130, thr=0.22, scale=1.0):
     ring = big & ~small & ~a
     return float((g[ring] > thr).mean() * 100), float((g > thr).mean() * 100)
 
-def main():
+def main(tags=TAGS, outname='mesures-densite'):
     out = {}; L = ['MESURES du lot densite du decor (python pool_density_mesures.py) · piscine, style B · rien de visuel n\'est retenu', '']
     L.append('Definitions : « avant economies » = scene sans les economies de triangles (eco=0) ; « apres » = avec (immeubles du fond en volumes simples sans faces dos au bassin, ciel 24x14, margelle sans biseau,')
     L.append('segments des cylindres, spheres et tubes plafonnes, contours d\'encre <= 3 cm supprimes). Triangles : comptage de pool.py (apres modificateurs, contours inclus, sans les personnages ; plafond R-C : 80 000).')
     L.append('« instances » = objets qui partagent le maillage d\'un autre (le jeu les dessine en InstancedMesh : moins d\'appels de dessin et de memoire, MAIS autant de triangles a l\'ecran).')
     L.append('Les couches D1 < D2 < D3 sont cumulatives (D2 = D1 + couche 2). AVANT = la piscine seule. Les 3 niveaux sont rendus APRES economies ; AVANT est rendu SANS (le rendu actuel).')
     L.append('')
-    for t in TAGS:
+    for t in tags:
         d = os.path.join(REND, t); s0 = json.load(open(os.path.join(d, 'stats_eco0.json'))); s1 = json.load(open(os.path.join(d, 'stats_eco1.json')))
         r = {'tag': t, 'tris_avant': s0['triangles'], 'tris_apres': s1['triangles'], 'props': s1['new_props'], 'instances': s1['new_instances'], 'meshes_uniques': s1['new_unique_meshes'],
              'tris_couche_avant': s0['new_tris_total'], 'tris_couche_apres': s1['new_tris_total'], 'tient_avant': s0['triangles'] <= 80000, 'tient_apres': s1['triangles'] <= 80000,
@@ -61,8 +61,10 @@ def main():
         L.append(f'  couleur : saturation moy {r["sat_moy"]:.0f} % | V moy {r["val_moy"]:.0f} % | familles de teinte {r["familles"]}')
         if r['materiaux']: L.append('  materiaux des objets ajoutes : ' + ', '.join(f'{k} ({v})' for k, v in r['materiaux'].items()) + '  (aucun aplat : seuls les emissifs et le contour d\'encre n\'ont pas d\'image)')
         L.append('')
-    open(os.path.join(STYLE, 'mesures-densite.txt'), 'w', encoding='utf8').write('\n'.join(L) + '\n')
-    json.dump(out, open(os.path.join(STYLE, 'mesures-densite.json'), 'w'), indent=1, default=lambda x: float(x) if hasattr(x, '__float__') else str(x))
+    open(os.path.join(STYLE, outname + '.txt'), 'w', encoding='utf8').write('\n'.join(L) + '\n')
+    json.dump(out, open(os.path.join(STYLE, outname + '.json'), 'w'), indent=1, default=lambda x: float(x) if hasattr(x, '__float__') else str(x))
     print('\n'.join(L))
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    if len(sys.argv) > 2: main(tuple(sys.argv[1:3]), 'mesures-densite-D3')
+    else: main()

@@ -1,7 +1,7 @@
 {
  "z0": {
   "objects": 12,
-  "footprint_m2": 49.1,
+  "footprint_m2": 49.3,
   "free_pct": 86.9,
   "tightest_gaps": [
    [
@@ -10,7 +10,7 @@
     "phys_cover_rings"
    ],
    [
-    2.01,
+    1.96,
     "phys_cover_planter",
     "phys_high_board"
    ],
@@ -28,35 +28,37 @@
   "M_glow_sun": "emissif",
   "M_glow_teal": "emissif",
   "M_glow_warm": "emissif",
+  "M_hs": "texture",
+  "M_glow_win": "emissif",
   "M_city": "texture",
-  "M_glow_win": "emissif"
+  "M_dd": "texture"
  },
  "visible_tris": {
-  "combat1": 44110,
-  "combat3": 44110
+  "combat1": 45972,
+  "combat3": 45972
  },
  "tag": "D3",
  "eco": 1,
- "triangles": 75352,
- "new_objects": 108,
- "new_props": 103,
- "new_instances": 38,
- "new_unique_meshes": 70,
- "new_tris_total": 28706,
- "new_tris_unique": 19772,
+ "triangles": 79738,
+ "new_objects": 133,
+ "new_props": 128,
+ "new_instances": 68,
+ "new_unique_meshes": 65,
+ "new_tris_total": 34366,
+ "new_tris_unique": 20666,
  "tris_by_zone": {
-  "Z1": 11830,
-  "Z0": 2832,
-  "Z2": 14044
+  "Z1": 10518,
+  "Z0": 2656,
+  "Z2": 21192
  },
- "scene_instances": 38,
- "draw_calls_now": 333,
- "draw_calls_merged": 107,
+ "scene_instances": 68,
+ "draw_calls_now": 397,
+ "draw_calls_merged": 109,
  "fits_80k": true,
  "biggest": [
   [
    "static_skyline",
-   7420
+   6138
   ],
   [
    "static_terrain",
@@ -317,34 +319,19 @@
    492
   ],
   [
-   "phys_cover_planter",
-   "D1",
-   480
+   "static_tree_platane_swing",
+   "D3",
+   484
   ],
   [
-   "phys_planter_beach",
-   "D1",
-   480
+   "static_tree_platane_swing.001",
+   "D3",
+   484
   ],
   [
-   "phys_planter_beach.001",
-   "D1",
-   480
-  ],
-  [
-   "phys_planter_beach.002",
-   "D1",
-   480
-  ],
-  [
-   "phys_planter_beach.003",
-   "D1",
-   480
-  ],
-  [
-   "phys_planter_beach.004",
-   "D1",
-   480
+   "static_tree_platane_swing.002",
+   "D3",
+   484
   ],
   [
    "static_billboard2",
@@ -352,19 +339,14 @@
    468
   ],
   [
-   "phys_ring_pile",
-   "D1",
-   400
+   "static_tree_platane",
+   "D3",
+   430
   ],
   [
-   "phys_ring_pile.001",
-   "D1",
-   400
-  ],
-  [
-   "phys_ring_pile.002",
-   "D1",
-   400
+   "static_tree_platane.001",
+   "D3",
+   430
   ],
   [
    "static_tower1",
@@ -382,19 +364,69 @@
    320
   ],
   [
+   "static_tree_arbuste",
+   "D3",
+   314
+  ],
+  [
+   "static_tree_arbuste.001",
+   "D3",
+   314
+  ],
+  [
+   "static_tree_arbuste.002",
+   "D3",
+   314
+  ],
+  [
+   "static_tree_arbuste.003",
+   "D3",
+   314
+  ],
+  [
+   "phys_cover_planter",
+   "D1",
+   304
+  ],
+  [
+   "phys_planter_beach",
+   "D1",
+   304
+  ],
+  [
+   "phys_planter_beach.001",
+   "D1",
+   304
+  ],
+  [
+   "phys_planter_beach.002",
+   "D1",
+   304
+  ],
+  [
+   "phys_planter_beach.003",
+   "D1",
+   304
+  ],
+  [
+   "phys_planter_beach.004",
+   "D1",
+   304
+  ],
+  [
+   "static_tree_palmier",
+   "D3",
+   294
+  ],
+  [
+   "static_tree_palmier.001",
+   "D3",
+   294
+  ],
+  [
    "static_tower0",
    "D2",
    292
-  ],
-  [
-   "static_tree",
-   "D1",
-   290
-  ],
-  [
-   "static_tree.005",
-   "D1",
-   290
   ],
   [
    "static_pylon",
@@ -417,6 +449,21 @@
    264
   ],
   [
+   "phys_ring_pile",
+   "D1",
+   256
+  ],
+  [
+   "phys_ring_pile.001",
+   "D1",
+   256
+  ],
+  [
+   "phys_ring_pile.002",
+   "D1",
+   256
+  ],
+  [
    "static_fan_extra0",
    "D3",
    252
@@ -432,14 +479,19 @@
    252
   ],
   [
-   "static_fan_extra0.003",
-   "D3",
-   252
-  ],
-  [
    "static_beach_ball_giant",
    "D3",
    248
+  ],
+  [
+   "static_tree_sapin",
+   "D3",
+   234
+  ],
+  [
+   "static_tree_sapin.001",
+   "D3",
+   234
   ],
   [
    "static_fan_extra3",
@@ -482,59 +534,9 @@
    220
   ],
   [
-   "static_fan_extra1.003",
-   "D3",
-   220
-  ],
-  [
    "static_fan_extra4",
    "D3",
    220
-  ],
-  [
-   "static_fan_extra4.001",
-   "D3",
-   220
-  ],
-  [
-   "static_fan_extra4.002",
-   "D3",
-   220
-  ],
-  [
-   "static_fan_extra2",
-   "D3",
-   212
-  ],
-  [
-   "static_fan_extra2.001",
-   "D3",
-   212
-  ],
-  [
-   "static_fan_extra2.002",
-   "D3",
-   212
-  ],
-  [
-   "static_fan_extra2.003",
-   "D3",
-   212
-  ],
-  [
-   "phys_cover_boards",
-   "D1",
-   192
-  ],
-  [
-   "phys_high_board",
-   "D1",
-   160
-  ],
-  [
-   "phys_bin_a",
-   "D2",
-   144
   ]
  ],
  "sightline_blockers": {
@@ -542,5 +544,5 @@
   "combat3": [],
   "affiche": []
  },
- "render_seconds": 20
+ "render_seconds": 61
 }

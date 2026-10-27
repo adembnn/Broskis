@@ -1,0 +1,33 @@
+MESURES du lot densite du decor (python pool_density_mesures.py) · piscine, style B · rien de visuel n'est retenu
+
+Definitions : « avant economies » = scene sans les economies de triangles (eco=0) ; « apres » = avec (immeubles du fond en volumes simples sans faces dos au bassin, ciel 24x14, margelle sans biseau,
+segments des cylindres, spheres et tubes plafonnes, contours d'encre <= 3 cm supprimes). Triangles : comptage de pool.py (apres modificateurs, contours inclus, sans les personnages ; plafond R-C : 80 000).
+« instances » = objets qui partagent le maillage d'un autre (le jeu les dessine en InstancedMesh : moins d'appels de dessin et de memoire, MAIS autant de triangles a l'ecran).
+Les couches D1 < D2 < D3 sont cumulatives (D2 = D1 + couche 2). AVANT = la piscine seule. Les 3 niveaux sont rendus APRES economies ; AVANT est rendu SANS (le rendu actuel).
+
+[D3 AVANT la passe (ancien D3)]
+  triangles : AVANT economies 116272 -> APRES economies 72960  (plafond 80 000 : tenu apres, non tenu avant)
+  couche ajoutee seule : 36854 -> 26314 triangles ; par zone apres : {'Z1': 10518, 'Z0': 2656, 'Z2': 13140}
+  props ajoutes : 99 (dont 34 instances d'un maillage deja la ; 70 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 42622
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 113 -> 107 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 325
+  sol de combat : 12 objets au sol (carts et mouette compris), 49.3 m2 de boites englobantes = 86.9 % libre (cible >= 70 %) ; passages les plus etroits [[1.8, 'break_GULLY', 'phys_cover_rings'], [1.96, 'phys_cover_planter', 'phys_high_board'], [2.03, 'phys_cover_mats', 'phys_high_palm']] (cible >= 1,6 m)
+  objets opaques > 1,2 m entre camera et combattants (hors guirlandes, fils et fanions fins) : combat1 [] · combat3 [] · affiche []
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 4.82:1 | protan 6.53:1 | deutan 4.15:1 | tritan 4.86:1 | gray 4.82:1
+  contraste contour d'encre du heros / sol : normal 8.3:1 | protan 9.6:1 | deutan 7.9:1 | tritan 8.3:1 | gray 8.3:1
+  pixels tres detailles : 7.6 % de l'anneau 18-130 px autour du heros (1600 px) ; 12.2 % a 832 px ; 8.7 % de l'image entiere
+  couleur : saturation moy 42 % | V moy 80 % | familles de teinte 4
+  materiaux des objets ajoutes : M_dens (texture), M_ink (emissif), M_props (texture), M_glow_sun (emissif), M_glow_teal (emissif), M_glow_warm (emissif), M_city (texture), M_glow_win (emissif)  (aucun aplat : seuls les emissifs et le contour d'encre n'ont pas d'image)
+
+[D3 APRES la passe (sol uni, arbres, maisons, tout cartoon)]
+  triangles : AVANT economies 115368 -> APRES economies 79738  (plafond 80 000 : tenu apres, non tenu avant)
+  couche ajoutee seule : 39674 -> 34366 triangles ; par zone apres : {'Z1': 10518, 'Z0': 2656, 'Z2': 21192}
+  props ajoutes : 128 (dont 68 instances d'un maillage deja la ; 65 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 45972
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 115 -> 109 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 397
+  sol de combat : 12 objets au sol (carts et mouette compris), 49.3 m2 de boites englobantes = 86.9 % libre (cible >= 70 %) ; passages les plus etroits [[1.8, 'break_GULLY', 'phys_cover_rings'], [1.96, 'phys_cover_planter', 'phys_high_board'], [2.03, 'phys_cover_mats', 'phys_high_palm']] (cible >= 1,6 m)
+  objets opaques > 1,2 m entre camera et combattants (hors guirlandes, fils et fanions fins) : combat1 [] · combat3 [] · affiche []
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 3.96:1 | protan 5.10:1 | deutan 3.49:1 | tritan 4.00:1 | gray 3.96:1
+  contraste contour d'encre du heros / sol : normal 8.0:1 | protan 8.7:1 | deutan 7.6:1 | tritan 8.0:1 | gray 8.0:1
+  pixels tres detailles : 5.4 % de l'anneau 18-130 px autour du heros (1600 px) ; 11.9 % a 832 px ; 6.5 % de l'image entiere
+  couleur : saturation moy 44 % | V moy 79 % | familles de teinte 3
+  materiaux des objets ajoutes : M_dens (texture), M_ink (emissif), M_props (texture), M_glow_sun (emissif), M_glow_teal (emissif), M_glow_warm (emissif), M_hs (texture), M_glow_win (emissif), M_city (texture), M_dd (texture)  (aucun aplat : seuls les emissifs et le contour d'encre n'ont pas d'image)
+
