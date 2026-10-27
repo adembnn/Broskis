@@ -76,8 +76,8 @@ def rwalk(n, rng, start, steps, w=1.9, bias=(0.0, 1.0), jitter=0.35, branch=0.04
 def tile_cell(n, rng, kind):
     """Carrelage de bassin : 2x2 carreaux de 50 cm (128 px), joints de 4 px a peine plus fonces (rien ne grésille au loin)."""
     t = n // 2
-    base = hexc('#A9D0CD') if kind != 'navy' else hexc('#5A7FBF')
-    gbase = hexc('#98BEBB') if kind != 'navy' else hexc('#4B6CA6')
+    base = hexc('#A9D0CD') if kind != 'navy' else hexc('#8FAEE0')
+    gbase = hexc('#98BEBB') if kind != 'navy' else hexc('#7C9BD0')
     yy, xx = np.mgrid[0:n, 0:n]
     ty, tx = yy // t, xx // t
     jit = rng.normal(0, 0.016, (2, 2)); hue = rng.normal(0, 0.008, (2, 2, 3))
@@ -100,7 +100,7 @@ def tile_cell(n, rng, kind):
     if kind == 'c':
         for _ in range(2):
             cr = rwalk(n, rng, (rng.integers(40, 210), rng.integers(6, 30)), 90, w=1.7, bias=(rng.normal(0, 0.4), 1))
-            col = mix(col, hexc('#5C7A7C'), cr * 0.8)
+            col = mix(col, hexc('#7C9A9A'), cr * 0.5)
         cx, cy = rng.integers(0, 2, 2); ch = np.zeros((n, n)); ch[cy * t + 14:cy * t + 46, cx * t + 12:cx * t + 44] = 1
         ch = ch * smooth(fbm(n, 12, 3, rng), 0.45, 0.6)
         col = mix(col, hexc('#8C9A93'), ch * 0.8)
