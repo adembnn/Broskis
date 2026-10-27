@@ -109,10 +109,13 @@ const info = await page.evaluate(async (camMode) => {
     }
   }, 900);
   const clipNames = [...a.actions.keys()];
-  return { height: +H.toFixed(3), playerHeight: +(myBox.max.y - myBox.min.y).toFixed(3), bones: bones.length, extraBones: bones.filter((n) => /^(sec_|face_|acc_)/.test(n)),
+  const perMesh = {}; rig.container.updateMatrixWorld(true); rig.container.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline && o.visible) { o.computeBoundingBox(); const b = o.boundingBox.clone().applyMatrix4(o.matrixWorld); perMesh[o.name] = [+(b.min.y - rig.container.position.y).toFixed(2), +(b.max.y - rig.container.position.y).toFixed(2)]; } });
+  const footY = (() => { const v = new V3(); rig.root.getObjectByName('footl')?.getWorldPosition(v); return +(v.y - rig.container.position.y).toFixed(2); })();
+  return { perMesh, footY, minY: +(box.min.y - rig.container.position.y).toFixed(3), height: +H.toFixed(3), playerHeight: +(myBox.max.y - myBox.min.y).toFixed(3), bones: bones.length, extraBones: bones.filter((n) => /^(sec_|face_|acc_)/.test(n)),
     morph, clips: clipNames, bossScaleExtra: rig.root.getObjectByProperty('type', 'Bone')?.parent?.userData ?? null };
 }, camMode);
-console.log('boss : hauteur', info.height, 'm (joueur', info.playerHeight, ') ·', info.bones, 'os dont', info.extraBones.length, 'extras · clips', info.clips.length, '· morph', JSON.stringify(info.morph));
+console.log('par mesh (bas, haut) :', JSON.stringify(info.perMesh), '· pied gauche', info.footY);
+console.log('boss : bas de la boîte / sol', info.minY, '· ratio boss/joueur', +(info.height / info.playerHeight).toFixed(2), '· hauteur', info.height, 'm (joueur', info.playerHeight, ') ·', info.bones, 'os dont', info.extraBones.length, 'extras · clips', info.clips.length, '· morph', JSON.stringify(info.morph));
 
 // ---- temps gelé dès le début (aucun tir, aucun effet : image propre), puis balayage des clips
 await page.evaluate((fx) => { window.__fast = 1e-6; window.__faceExtra = fx; }, opt('--face-extra', null));
@@ -189,6 +192,7 @@ if (Object.keys(info.morph).length && !args.includes('--no-morph')) {
   const summary = {};
   for (const nm of names) {
     const a = morphDisp[nm]; let mx = 0, moved = 0;
+    if (!a || !base || a.length !== base.length) { summary[nm] = 'mesh caché dans cette phase'; continue; }
     for (let i = 0; i < a.length; i += 3) { const d = Math.hypot(a[i] - base[i], a[i + 1] - base[i + 1], a[i + 2] - base[i + 2]); if (d > mx) mx = d; if (d > 0.005) moved++; }
     summary[nm] = { maxMove: +mx.toFixed(3), movedVertices: moved };
   }
