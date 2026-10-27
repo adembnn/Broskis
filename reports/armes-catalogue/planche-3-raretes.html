@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 3 · raretés</title>
+<link rel="stylesheet" href="commun.css"><script src="data.js"></script>
+<style>
+.cinq { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 24px; }
+.opt { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 16px 16px; box-shadow: 0 5px 0 var(--encre); display: flex; flex-direction: column; }
+.opt.r { outline: 6px solid var(--rouge); outline-offset: 4px; }
+.opt h3 { font: 400 27px var(--titre); line-height: 1.05; min-height: 58px; }
+.opt .p { font-size: 15px; font-weight: 600; line-height: 1.3; min-height: 118px; margin-top: 4px; }
+.tier { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 3px dashed rgba(43,29,20,.4); }
+.tier .petits { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 4px; }
+.tier .legende { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.tier .legende b { font: 400 18px var(--titre); display: block; }
+/* plaque générique : un sticker plat, contour encre 3 px */
+.pl { --s: 130px; position: relative; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2); border: 3px solid var(--encre); background: var(--vinyle); display: grid; place-items: center; box-shadow: 0 3px 0 var(--encre); }
+.pl img { width: 84%; height: 84%; object-fit: contain; }
+.pl.m { --s: 52px; border-width: 2.5px; box-shadow: 0 2px 0 var(--encre); }
+/* option 1 : couleurs plates */
+.o1.t1 { background: #B9B4AB; } .o1.t2 { background: #5B93E0; } .o1.t3 { background: #F7C325; }
+/* option 2 : place à l'affiche */
+.aff { position: absolute; left: -4px; right: -4px; bottom: -14px; text-align: center; font: 400 15px var(--titre); background: var(--encre); color: var(--vinyle); border-radius: 6px; padding: 3px 0 2px; white-space: nowrap; }
+.aff.t2 { font-size: 17px; background: var(--rouge); } .aff.t3 { font-size: 20px; background: var(--alerte); color: var(--encre); border: 2.5px solid var(--encre); }
+.etoiles { position: absolute; top: -12px; right: -8px; display: flex; gap: 1px; font: 400 18px var(--titre); color: var(--alerte); -webkit-text-stroke: 2px var(--encre); paint-order: stroke fill; }
+/* option 3 : marges de découpe */
+.o3.t1 { box-shadow: 0 3px 0 var(--encre); }
+.o3.t2 { box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre), 0 6px 0 8px var(--encre); }
+.o3.t3 { background: var(--alerte); box-shadow: 0 0 0 5px var(--vinyle), 0 0 0 8px var(--encre), 0 0 0 13px var(--vinyle), 0 0 0 16px var(--encre), 0 6px 0 16px var(--encre); }
+.pl.m.o3.t2 { box-shadow: 0 0 0 3px var(--vinyle), 0 0 0 5px var(--encre), 0 4px 0 5px var(--encre); }
+.pl.m.o3.t3 { box-shadow: 0 0 0 3px var(--vinyle), 0 0 0 5px var(--encre), 0 0 0 8px var(--vinyle), 0 0 0 10px var(--encre), 0 4px 0 10px var(--encre); }
+/* option 4 : ruban de fusion */
+.ruban { position: absolute; width: 74%; height: 22%; background: #B8BEC4; border: 2.5px solid var(--encre); top: 6%; right: -14%; transform: rotate(38deg); display: grid; place-items: center; font: 400 12px var(--titre); }
+.ruban.deux { top: 24%; right: -18%; } .ruban.or { background: var(--alerte); }
+.pin { position: absolute; left: -8px; top: -10px; background: var(--encre); color: var(--vinyle); font: 400 13px var(--titre); border-radius: 6px; padding: 2px 6px 1px; }
+/* option 5 : étiquette de prix */
+.px { position: absolute; right: -12px; bottom: -12px; background: var(--vinyle); border: 2.5px solid var(--encre); border-radius: 6px 14px 14px 6px; padding: 3px 9px 2px 17px; font: 400 17px var(--titre); transform: rotate(-8deg); }
+.px::before { content: ""; position: absolute; left: 4px; top: 50%; width: 5px; height: 5px; margin-top: -3px; border-radius: 50%; border: 2px solid var(--encre); background: var(--carton); }
+.pm .pl.m .px { font-size: 12px; padding: 1px 6px 0 13px; right: -9px; bottom: -8px; }
+.cp { font-size: 14.5px; font-weight: 600; line-height: 1.3; margin-top: 12px; border-top: 3px solid var(--encre); padding-top: 8px; }
+.cp b { font: 400 16px var(--titre); }
+</style></head>
+<body>
+<h1 class="titre">3 · Raretés : comment une arme dit « je suis plus forte »</h1>
+<p class="sous">Aucune rareté n'existe dans le code aujourd'hui. Il faut décider ce qu'elle sert : pondérer les coffres, fixer le nombre de copies à fusionner, faire désirer l'arme suivante. La grammaire du jeu (<code>src/ui/styles.ts</code>) interdit « holographie » et « dégradé de rareté » : les 5 pistes sont donc plates, en stickers à contour d'encre. Chaque piste montre les mêmes trois armes (courante : Quack Attack, rare : Crimson Clincher, haut de gamme : Doom Scroller) en grand, puis à la taille réelle du HUD sur téléphone (52 px).</p>
+<span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
+<div class="cinq" id="cinq"></div>
+<p class="pied">Les catégories ont déjà leur code couleur (orange, vert, rose, bleu-vert sur les cartes de la planche 1) : une rareté en couleurs s'y ajouterait. Les trois niveaux de fusion du lore A (Taped, Double Taped, Gold Tape) sont un autre axe que la rareté : un objet a une rareté fixe et un niveau qui monte quand on fusionne ses doublons. Le tableau de répartition proposé pour 20 armes : 8 courantes, 8 rares, 4 haut de gamme (dont les 2 armes de boss).</p>
+<script>
+const E = [['duck', 1, 'Courante', 'tombe des bots'], ['stapler', 2, 'Rare', 'surtout en coffre'], ['phone', 3, 'Haut de gamme', 'coffre ou boss']];
+const O = [
+  { c: 'o1', t: 'Couleurs classiques', p: 'Gris, bleu, or : la convention de tous les jeux de collection. Se lit en une fraction de seconde. Plat, sans reflet.', pl: 'Se lit immédiatement, y compris au pouce. | Ajoute un 2<sup>e</sup> code couleur au-dessus des catégories ; c’est le réflexe de tous les jeux.', fn: (w, t, m) => `<div class="pl ${m} o1 t${t}"><img src="img/${w}.png" alt=""></div>` },
+  { c: 'o2', t: 'La place à l’affiche', p: 'Dans une soirée de catch, l’ordre du programme : Opener, Midcard, Main Event. Le mot change de taille et de couleur, avec 0, 1 ou 2 étoiles.', pl: 'Colle au monde de Nigel et à « booked to lose ». | Du texte sous un objet de 52 px : illisible sur petit téléphone (leçon n°1 des HUD de référence).', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt="">${m ? '' : `<span class="aff t${t}">${['OPENER', 'MIDCARD', 'MAIN EVENT'][t - 1]}</span>`}${t > 1 ? `<span class="etoiles">${'★'.repeat(t - 1)}</span>` : ''}</div>` },
+  { c: 'o3', t: 'Marges de sticker', p: 'Un sticker plus rare a une découpe plus généreuse : 1 contour d’encre, puis marge vinyle + 2<sup>e</sup> contour, puis double marge sur fond jaune. Aucun texte, aucune couleur de code.', pl: 'Tout reste dans la grammaire sticker, ne concurrence pas la couleur des catégories. | Se lit moins vite que la couleur : la différence entre 2 et 3 couches tient à 3 px à 52 px.', fn: (w, t, m) => `<div class="pl ${m} o3 t${t}"><img src="img/${w}.png" alt=""></div>` },
+  { c: 'o4', t: 'Pas de rareté : rubans et épingles', p: 'Toutes les armes ont la même plaque. La force vient du niveau de fusion (ruban gris, double ruban, ruban or) et la provenance reste lisible par une épingle (salle, boss). On joue sur « j’ai fusionné », pas sur « j’ai eu de la chance ».', pl: 'Le plus simple : 0 tableau de rareté, 0 pondération. | Rien ne distingue à la vue d’un coffre ce qui est précieux.', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt=""><span class="ruban ${t === 2 ? 'deux' : t === 3 ? 'or' : ''}" style="${t === 1 ? 'display:none' : ''}">${m ? '' : (t === 2 ? 'TAPED' : 'GOLD TAPE')}</span><span class="pin">${m ? '' : ['HALL', 'GYM', 'BOSS'][t - 1]}</span></div>` },
+  { c: 'o5', t: 'Étiquette de prix', p: 'Chez Nigel tout s’imprime et se vend : la rareté est le prix collé sur l’objet (1, 3, 9). Le prix sert aussi de coût de fusion ou d’achat, donc rareté et monnaie sont le même chiffre.', pl: 'Lie la rareté à la monnaie (fiche #17, pas encore tranchée). | Un chiffre sous le pouce : lisible à 52 px seulement s’il est gros ; dépend d’une décision d’économie qui n’existe pas.', fn: (w, t, m) => `<div class="pl ${m}"><img src="img/${w}.png" alt=""><span class="px">${[1, 3, 9][t - 1]}</span></div>` },
+];
+$('#cinq').innerHTML = O.map((o, i) => `<div class="opt ${i === 2 ? 'r' : ''}"><h3><span style="color:var(--rouge)">${'ABCDE'[i]}</span> · ${o.t}${i === 2 ? ' <span class="reco">ma reco</span>' : ''}</h3><div class="p">${o.p}</div>
+  ${E.map(([w, t, nom, d]) => `<div class="tier"><div>${o.fn(w, t, '')}</div><div class="legende"><b>${nom}</b>${d}<div class="petits pm">${o.fn(w, t, 'm')}</div></div></div>`).join('')}
+  <div class="cp"><b>Pour</b> ${o.pl.split(' | ')[0]}<br><b>Contre</b> ${o.pl.split(' | ')[1]}</div></div>`).join('');
+</script></body></html>
