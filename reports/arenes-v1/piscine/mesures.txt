@@ -24,20 +24,18 @@ plus gros objets (triangles) :
   static_pipes_valve 1928
   move_robot_R 1752
 
-
-
 MESURES SUR LES RENDUS 832x384 (pool_check.py)
-combat1_longueur_832x384.png: heros 2790 px, teinte moyenne 10 deg ; bots jaunes 113 px ; rouge hors combattants 0.42 % ; aqua teinte 168 deg, 3.7 % de l aqua cramé (L>0,93), luminance aqua 0.68 ; lignes d eau luminance 0.31, ecart local avec le carrelage voisin 0.32 ; luminance heros 0.49 contre sol 0.65 (ecart 25 %) ; contour du heros 0.7 px ; bord interieur du heros 0.48 contre fond voisin 0.68 (plus clair : non)
-combat2_mouette_832x384.png: heros 2305 px, teinte moyenne 8 deg ; bots jaunes 2 px ; rouge hors combattants 0.20 % ; aqua teinte 182 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.59 ; lignes d eau luminance 0.28, ecart local avec le carrelage voisin 0.33 ; luminance heros 0.40 contre sol 0.57 (ecart 30 %) ; contour du heros 0.6 px ; bord interieur du heros 0.38 contre fond voisin 0.54 (plus clair : non)
-combat3_gradins_832x384.png: heros 1897 px, teinte moyenne 8 deg ; bots jaunes 99 px ; rouge hors combattants 1.93 % ; aqua teinte 180 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.59 ; lignes d eau luminance 0.26, ecart local avec le carrelage voisin 0.33 ; luminance heros 0.35 contre sol 0.51 (ecart 32 %) ; contour du heros 0.6 px ; bord interieur du heros 0.33 contre fond voisin 0.60 (plus clair : non)
-combat4_coin_est_832x384.png: heros 1706 px, teinte moyenne 9 deg ; bots jaunes 238 px ; rouge hors combattants 0.77 % ; aqua teinte 175 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.59 ; lignes d eau luminance 0.34, ecart local avec le carrelage voisin 0.33 ; luminance heros 0.47 contre sol 0.44 (ecart 7 %) ; contour du heros 0.4 px ; bord interieur du heros 0.47 contre fond voisin 0.65 (plus clair : non)
-TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : 0.83 % (cible < 1,5 %)
+combat1_longueur_832x384.png: heros 2789 px, teinte moyenne 10 deg ; bots jaunes 114 px ; rouge hors combattants 0.53 % ; aqua teinte 168 deg, 8.8 % de l aqua cramé (L>0,93), luminance aqua 0.68 ; lignes d eau luminance 0.31, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.49 contre sol 0.66 (ecart 26 %) ; contour du heros 0.7 px ; bord interieur du heros 0.48 contre fond voisin 0.68 (plus clair : non)
+combat2_mouette_832x384.png: heros 2308 px, teinte moyenne 8 deg ; bots jaunes 2 px ; rouge hors combattants 0.21 % ; aqua teinte 178 deg, 0.3 % de l aqua cramé (L>0,93), luminance aqua 0.60 ; lignes d eau luminance 0.28, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.40 contre sol 0.58 (ecart 31 %) ; contour du heros 0.6 px ; bord interieur du heros 0.38 contre fond voisin 0.56 (plus clair : non)
+combat3_gradins_832x384.png: heros 1931 px, teinte moyenne 8 deg ; bots jaunes 114 px ; rouge hors combattants 2.10 % ; aqua teinte 175 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.60 ; lignes d eau luminance 0.27, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.35 contre sol 0.52 (ecart 32 %) ; contour du heros 0.6 px ; bord interieur du heros 0.33 contre fond voisin 0.61 (plus clair : non)
+combat4_coin_est_832x384.png: heros 1705 px, teinte moyenne 9 deg ; bots jaunes 181 px ; rouge hors combattants 0.80 % ; aqua teinte 173 deg, 2.2 % de l aqua cramé (L>0,93), luminance aqua 0.59 ; lignes d eau luminance 0.23, ecart local avec le carrelage voisin 0.42 ; luminance heros 0.47 contre sol 0.43 (ecart 9 %) ; contour du heros 0.4 px ; bord interieur du heros 0.47 contre fond voisin 0.65 (plus clair : non)
+TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : 0.91 % (cible < 1,5 %)
 
-SURFACES PLATES (blocs 8x8, variation de luminance locale / luminance < 0,035 ; faute si un amas depasse 3 % de l ecran)
-  combat1_longueur_832x384.png: plus grand amas plat 10.9 % (centre x 0.76, y 0.78) ; amas > 3 % : 4
-  combat2_mouette_832x384.png: plus grand amas plat 10.7 % (centre x 0.76, y 0.74) ; amas > 3 % : 4
-  combat3_gradins_832x384.png: plus grand amas plat 7.2 % (centre x 0.17, y 0.70) ; amas > 3 % : 3
-  combat4_coin_est_832x384.png: plus grand amas plat 7.7 % (centre x 0.82, y 0.86) ; amas > 3 % : 3
+SURFACES PLATES (ecart-type de luminance du bloc / luminance moyenne sous 0,035 pour 8 px, 0,03 pour 16 px ; faute si un amas depasse 3 % de l ecran ; le test a 8 px est plus fin que les joints a 50 cm)
+  combat1_longueur_832x384.png: blocs 8 px : plus grand amas 4.9 % (centre x 0.24, y 0.87), amas > 3 % : 4 ; blocs 16 px : plus grand amas 2.0 % (centre x 0.46, y 0.07), amas > 3 % : 0
+  combat2_mouette_832x384.png: blocs 8 px : plus grand amas 8.3 % (centre x 0.78, y 0.77), amas > 3 % : 2 ; blocs 16 px : plus grand amas 1.1 % (centre x 0.55, y 0.87), amas > 3 % : 0
+  combat3_gradins_832x384.png: blocs 8 px : plus grand amas 3.7 % (centre x 0.48, y 0.87), amas > 3 % : 2 ; blocs 16 px : plus grand amas 1.6 % (centre x 0.07, y 0.89), amas > 3 % : 0
+  combat4_coin_est_832x384.png: blocs 8 px : plus grand amas 6.0 % (centre x 0.87, y 0.85), amas > 3 % : 1 ; blocs 16 px : plus grand amas 1.4 % (centre x 0.80, y 0.88), amas > 3 % : 0
 
 AUDIT DES MATERIAUX (pool_check.py sur pool.blend) : 21 materiaux utilises
   M_char_E0452B_knight_texture: image (char_E0452B_knight_texture), 6 objets

@@ -444,7 +444,7 @@ def gravel_b_cell(n, rng):
     return c
 
 def puddle_cell(n, rng):
-    c = hexc('#5B7C8A')[None, None, :] * (0.8 + 0.3 * fbm(n, 4, 4, rng))[..., None]
+    c = hexc('#33444C')[None, None, :] * (0.75 + 0.5 * fbm(n, 4, 4, rng))[..., None]
     yy, xx = np.mgrid[0:n, 0:n]
     for _ in range(5):
         cx, cy = rng.integers(0, n, 2); r = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)

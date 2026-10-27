@@ -119,7 +119,7 @@ def get_mat(key):
     if key in ('terrain',): return img_mat('terrain')
     if key == 'decals': return img_mat('decals', alpha=True)
     if key == 'city': return img_mat('city')
-    if key == 'puddlemat': return img_mat('puddlemat', file='city', rough=0.05, spec=0.9, metallic=0.25)
+    if key == 'puddlemat': return img_mat('puddlemat', file='city', rough=0.05, spec=0.9, metallic=0.6)
     if key == 'decals_glow': return image_glow_mat('decals_glow', 'decals', 2.2)
     if key == 'sky': return image_glow_mat('sky', 'sky', 1.0, alpha=False)
     if key in GLOWS: return glow_mat(key, *GLOWS[key])
