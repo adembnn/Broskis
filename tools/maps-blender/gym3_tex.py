@@ -20,7 +20,7 @@ GREEN = hexc('#2F6E5A'); YEL = hexc('#E3B92E'); BLUE = hexc('#2B5BA0')
 # ================================================================ terrain (cases de 256 px = 1 m)
 def parquet_cell(n, rng, v):
     """Parquet d'erable verni : 16 lames de 6 cm, joints decales, grain, usure de passage, rayures."""
-    base = hexc({'a': '#E1CFA6', 'b': '#DAC59A', 'c': '#DDC9A0'}[v])
+    base = hexc({'a': '#E8D3A2', 'b': '#E0C998', 'c': '#E3CE9E'}[v])
     S = 16; sh = n // S
     yy, xx = np.mgrid[0:n, 0:n]
     row = yy // sh
@@ -59,12 +59,12 @@ def parquet_cell(n, rng, v):
     # vernis : grands reflets doux et usure de passage plus grise
     col *= (0.97 + 0.07 * fbm(n, 2, 3, rng))[..., None]
     wear = smooth(fbm(n, 3, 4, rng), 0.55, 0.78)
-    col = mix(col, col * 0.7 + hexc('#BDB4A2') * 0.3, wear * 0.45)
+    col = mix(col, col * 0.88 + hexc('#CDBF9F') * 0.12, wear * 0.35)
     # rayures et traces de semelles
-    for _ in range(14 if v != 'c' else 26):
+    for _ in range(9 if v != 'c' else 16):
         sx = int(rng.integers(0, n)); sy = int(rng.integers(0, n))
         cr = rwalk(n, rng, (sx, sy), int(rng.integers(8, 36)), w=0.7, bias=(rng.normal(0.5, 0.8), rng.normal(0, 0.4)), jitter=0.2, branch=0.0)
-        col = mix(col, col * 0.45, cr * 0.55)
+        col = mix(col, col * 0.62, cr * 0.5)
     if v == 'c':
         st = smooth(fbm(n, 3, 4, rng), 0.62, 0.74); col = mix(col, col * np.array([0.78, 0.76, 0.72]), st * 0.5)
     col -= speckle(n, rng, 0.05, 0.03)[..., None]
@@ -89,9 +89,9 @@ def brick_cell(n, rng, paint, flake='#8E5C48', kind='cream'):
     col = col * (1 - mortar[..., None]) + mcol[None, None, :] * (0.85 + 0.2 * fbm(n, 8, 3, rng))[..., None] * mortar[..., None]
     # ecailles : la peinture saute et laisse voir la brique (ou l'ancienne couche)
     m = 0.6 * fbm(n, 5, 5, rng) + 0.4 * fbm(n, 22, 3, rng)
-    chips = smooth(m, 0.7, 0.74)
+    chips = smooth(m, 0.78, 0.81)
     under = hexc(flake)[None, None, :] * (0.8 + 0.4 * fbm(n, 12, 3, rng))[..., None]
-    col = mix(col, col * 0.8, smooth(m, 0.67, 0.7) * (1 - chips) * 0.7)
+    col = mix(col, col * 0.85, smooth(m, 0.75, 0.78) * (1 - chips) * 0.6)
     col = mix(col, under, chips * 0.9)
     # coulures verticales et poussiere
     drip = smooth(fbm(n, 5, 4, rng, aniso=(1, 7)), 0.55, 0.8)
@@ -143,7 +143,7 @@ TERRAIN = ['parquet_a', 'parquet_b', 'parquet_c', 'brick', 'brick_green', 'block
 
 def make_terrain(n, rng):
     return {'parquet_a': parquet_cell(n, rng, 'a'), 'parquet_b': parquet_cell(n, rng, 'b'), 'parquet_c': parquet_cell(n, rng, 'c'),
-            'brick': brick_cell(n, rng, '#CFC9B1', '#8E5C48', 'cream'), 'brick_green': brick_cell(n, rng, '#3B7360', '#CFC9B1', 'green'),
+            'brick': brick_cell(n, rng, '#D3CDB7', '#857062', 'cream'), 'brick_green': brick_cell(n, rng, '#3B7360', '#CFC9B1', 'green'),
             'block': block_cell(n, rng), 'canvas': canvas_cell(n, rng)}
 
 # ================================================================ accessoires
@@ -161,7 +161,7 @@ def rubber_cell(n, rng):
 
 def wood_cell(n, rng):
     """Planches de gradins : 4 planches, grain, usure grise, clous."""
-    base = hexc('#A08560'); pl = n // 4
+    base = hexc('#BCA27A'); pl = n // 4
     yy, xx = np.mgrid[0:n, 0:n]; idx = yy // pl
     jit = rng.normal(0, 0.06, 4); g = np.zeros((n, n))
     for i in range(4): g = np.where(idx == i, fbm(n, 2, 4, rng, aniso=(1, 14)), g)
@@ -412,7 +412,7 @@ def d_scuff(rng, n=96):
     for _ in range(int(rng.integers(2, 5))):
         x0 = rng.uniform(10, n - 40); y0 = rng.uniform(10, n - 10); a = rng.uniform(-0.6, 0.6)
         pts = [(x0 + t * 10, y0 + 12 * math.sin(a + t * 0.35) * t * 0.35 - t * 2 * a) for t in range(0, 8)]
-        c.line_poly(pts, rng.uniform(1.8, 3.4), hexc('#1E1B1A'), alpha=0.5)
+        c.line_poly(pts, rng.uniform(1.4, 2.6), hexc('#2A2624'), alpha=0.28)
     return c.a
 
 def d_tape(rng, n=64):
@@ -423,7 +423,7 @@ def d_tape(rng, n=64):
 def d_paint_key(rng, n=128):
     c = Canvas(n, n); c.rect(0, 0, n, n, hexc('#2F6E5A'), r=0)
     wear = smooth(fbm(n, 4, 5, rng), 0.55, 0.78); sp = smooth(fbm(n, 24, 3, rng), 0.7, 0.8)
-    c.a[..., 3] = np.clip(0.80 - 0.38 * wear - 0.22 * sp, 0.18, 1); return c.a
+    c.a[..., 3] = np.clip(0.90 - 0.22 * wear - 0.12 * sp, 0.45, 1); return c.a
 
 def d_line(rng, w=256, h=16, col='#F1E8D0'):
     c = Canvas(w, h); c.rect(0, 0, w, h, hexc(col), r=0)

@@ -114,7 +114,7 @@ def build_terrain():
         D.decal('hazard', (x0 + 4, 10.3, 0.012), 8.0, 0.5, (0, 0, 1), up=(0, 1, 0), off=0.0)
     for nm, x, z in (('tape_a', -2.0, 13.4), ('tape_b', 2.4, 13.9), ('tape_a', 6.0, 14.1), ('tape_b', -6.0, 13.6)):          # marques de repetition de la comedie musicale
         D.decal(nm, (x, -z, STAGE_Y + 0.004), 0.4, 0.4, (0, 0, 1), up=(0, 1, 0), off=0.0)
-    for i in range(70):                                                           # traces de semelles et de balles
+    for i in range(40):                                                           # traces de semelles et de balles
         x = rng.uniform(-17.5, 17.5); z = rng.uniform(-10.2, 12.8)
         if abs(x) < 8.2 and abs(z) < 8.2: continue
         if abs(x) < 16 and z < -10.6: continue
@@ -148,7 +148,7 @@ def build_wall_panels():
 
 def build_wall_dressing():
     """Colonnes entre panneaux, tapis muraux verts, plinthe, portes de secours, fenetres, panneaux de sortie : fusionne en deux objets."""
-    A = Acc(); W = Acc(); rng = random.Random(8)
+    A = Acc(); W = A; rng = random.Random(8)
     for side, ((x0, z0), (x1, z1), nrm, k) in SIDES.items():
         n = Vector((nrm[0], nrm[1], 0))
         for i in range(k + 1):
@@ -212,9 +212,9 @@ def build_ring():
     for k, (p, q, nrm) in sk.items():
         vrun(A, Vector((p.x, p.y, 0)), Vector((q.x, q.y, 0)), 0.0, RING_Y - 0.08, 'navy', nrm, vstep=1.2)
         d = (q - p).normalized()
-        for off in (-4.2, 4.2):
+        for off in (-3.3, 3.3):
             c = (p + q) / 2 + d * off; c = V(c.x + nrm[0] * 0.004, c.y + nrm[1] * 0.004, 0.55)
-            A.decal('sign_skirt', c, 4.6, 1.0, (nrm[0], nrm[1], 0), up=(0, 0, 1), off=0.01)
+            A.decal('sign_skirt', c, 4.4, 0.96, (nrm[0], nrm[1], 0), up=(0, 0, 1), off=0.01)
     # palettes sous le ring (volees au patron du garage voisin), empilees au coin sud-ouest
     for k, (px, py, ang) in enumerate(((-9.1, -7.2, 0.15), (-9.3, -7.0, -0.1), (-9.0, -7.1, 0.3))):
         z0 = 0.075 + k * 0.16
@@ -278,8 +278,8 @@ def build_stage():
     A.cyl(0.9, 0.9, 0.04, (-6.0, -14.3, S + 3.0), 'cream', rot=(math.pi / 2, 0, 0), seg=20); A.cyl(0.92, 0.92, 0.03, (-6.0, -14.33, S + 3.0), 'cardboard', rot=(math.pi / 2, 0, 0), seg=20)
     for dx in (-0.5, 0.5): A.tube((-6.0 + dx, -14.3, S + 3.8), (-6.0 + dx * 0.4, -14.3, S + 4.4), 0.006, 'cream', seg=3)
     for (dx, dz, r) in ((0.3, 0.2, 0.18), (-0.25, -0.3, 0.12), (0.1, -0.1, 0.09)): A.cyl(r, r, 0.045, (-6.0 + dx, -14.3 + 0.0, S + 3.0 + dz), 'yellow', rot=(math.pi / 2, 0, 0), seg=10)
-    A.box((2.4, 0.06, 3.0), (6.8, -14.0, S + 1.5), 'cream'); A.box((0.5, 0.07, 0.6), (6.2, -14.04, S + 1.9), 'navy'); A.box((0.5, 0.07, 0.6), (7.4, -14.04, S + 1.9), 'navy')
-    A.box((0.8, 0.07, 1.4), (6.8, -14.04, S + 0.7), 'green'); A.tube((7.9, -13.6, S), (7.9, -14.0, S + 2.8), 0.04, 'wood', seg=5)
+    A.box((2.4, 0.06, 3.0), (6.8, -14.0, S + 1.5), 'cream'); A.box((0.5, 0.07, 0.6), (6.2, -13.96, S + 1.9), 'navy'); A.box((0.5, 0.07, 0.6), (7.4, -13.96, S + 1.9), 'navy')
+    A.box((0.8, 0.07, 1.4), (6.8, -13.96, S + 0.7), 'green'); A.box((2.5, 0.08, 0.12), (6.8, -13.95, S + 3.0), 'green'); A.tube((7.9, -13.6, S), (7.9, -14.0, S + 2.8), 0.04, 'wood', seg=5)
     A.cyl(0.04, 0.04, 3.2, (-8.6, -14.0, S + 1.6), 'steel', seg=6); A.sphere(0.15, (-8.6, -14.0, S + 3.3), 'glow_warm', seg=8, rings=5)
     return A.build('stage', coll='Stage', kind='static', mass=0, collider='box', smooth=False)
 
@@ -289,7 +289,7 @@ def steps_(a, b, h): return steps(a, b, h)
 TRUSS_X = [-16.5, -11.0, -5.5, 0.0, 5.5, 11.0, 16.5]
 
 def build_roof():
-    A = Acc(); L = Acc()
+    A = Acc(); L = A
     yt, yb = 8.85, 7.5
     for x in TRUSS_X:
         nodes = steps(-HZ + 0.4, HZ - 0.4, 2.0)
@@ -300,7 +300,7 @@ def build_roof():
             else: A.tube(V(x, -za, yb), V(x, -zb, yt), 0.03, 'steel', seg=5)
         for zz in nodes[::2]: A.tube(V(x, -zz, yb), V(x, -zz, yt), 0.025, 'steel', seg=5)
     for z in (-14.0, -7.0, 0.0, 7.0, 14.0): A.tube(V(-HX + 0.3, -z, yt + 0.1), V(HX - 0.3, -z, yt + 0.1), 0.045, 'steel', seg=6)
-    for zc in (-11.0, 11.0): A.cyl(0.42, 0.42, 36.0, (0, -zc, 6.9), 'steel', rot=(0, math.pi / 2, 0), seg=14)       # conduits de ventilation
+    for zc in (-13.4,): A.cyl(0.42, 0.42, 36.0, (0, -zc, 7.0), 'steel', rot=(0, math.pi / 2, 0), seg=14)       # conduit de ventilation (au-dessus des gradins)
     A.cyl(0.07, 0.07, 36.0, (0, 5.0, 8.1), 'yellow', rot=(0, math.pi / 2, 0), seg=8)
     # 12 neons de plafond (1 clignote : verdatre, plus pale) suspendus a deux chaines
     for r, z in enumerate((-9.0, 0.0, 9.0)):
@@ -313,7 +313,7 @@ def build_roof():
         A.polytube([V(x, -z, 8.4), V(x + 0.05, -z + 0.04, 6.0), V(x, -z + 0.02, 3.0), V(x - 0.04, -z, 1.1)], 0.028, 'cardboard', sides=6)
         A.sphere(0.08, V(x - 0.04, -z, 1.0), 'cardboard', seg=6, rings=4)
     ob = A.build('roof', coll='Roof', kind='static', mass=0, collider='none', outline=0.0)
-    lo = L.build('roof_lamps', coll='Roof', kind='static', mass=0, collider='none', outline=0.0)
+    lo = None
     # plafond : panneaux de 2 m, vus d'en dessous
     C = Acc()
     xs = steps(-HX, HX, 2.0); zs = steps(-HZ, HZ, 2.0)
@@ -377,6 +377,23 @@ def build_set_dressing():
         A.box((0.2, 0.3, 0.35), (sx + nx * 0.12, 0, 1.4), 'steel'); A.tube((sx + nx * 0.22, 0, 1.4), (sx + nx * 0.36, 0.14, 1.28), 0.012, 'yellow', seg=4)
         A.cyl(0.06, 0.06, 0.02, (sx + nx * 0.24, 0, 1.48), 'cream', rot=(0, math.pi / 2, 0), seg=8)
         A.polytube([V(sx + nx * 0.18, 0.0, 1.55), V(sx + nx * 0.2, 0.0, 7.0), V(sx + nx * 1.2, 0.0, 8.2), V(sx + nx * 2.5, 0, 8.6)], 0.009, 'rubber', sides=4)
+    # horloge de l'ecole arretee a 7 h 10, panneau d'affichage de liege, gaine electrique et boitiers le long des murs ouest et est
+    for sx, nx, zc in ((-HX, 1, 8.8), (HX, -1, -9.0)):
+        A.cyl(0.4, 0.4, 0.06, (sx + nx * 0.06, -zc, 4.1), 'cream', rot=(0, math.pi / 2, 0), seg=20); A.cyl(0.43, 0.43, 0.04, (sx + nx * 0.05, -zc, 4.1), 'navy', rot=(0, math.pi / 2, 0), seg=20)
+        A.box((0.02, 0.025, 0.3), (sx + nx * 0.1, -zc - 0.1, 4.2), 'rubber', rot=(0.5, 0, 0)); A.box((0.02, 0.02, 0.22), (sx + nx * 0.1, -zc + 0.05, 4.18), 'rubber', rot=(-1.2, 0, 0))
+        for k in range(12):
+            a = k * math.pi / 6; A.box((0.015, 0.02, 0.05), (sx + nx * 0.09, -zc + 0.33 * math.sin(a), 4.1 + 0.33 * math.cos(a)), 'rubber', rot=(a, 0, 0))
+    for sx, nx, zc in ((-HX, 1, -5.0), (HX, -1, 11.5)):
+        A.box((0.06, 2.0, 1.2), (sx + nx * 0.05, -zc, 2.5), 'wood'); A.box((0.05, 1.86, 1.06), (sx + nx * 0.07, -zc, 2.5), 'cardboard')
+        for k in range(7):
+            yy = -zc - 0.75 + (k % 4) * 0.5 + rng.uniform(-0.05, 0.05); zz = 2.2 + (k // 4) * 0.5 + rng.uniform(-0.05, 0.1)
+            A.box((0.012, 0.3, 0.36), (sx + nx * 0.11, yy, zz), ('cream', 'yellow', 'cream', 'navy', 'cream', 'green', 'yellow')[k], rot=(rng.uniform(-0.12, 0.12), 0, 0))
+    for sx, nx in ((-HX, 1), (HX, -1)):
+        A.tube((sx + nx * 0.14, -13.0, 3.3), (sx + nx * 0.14, 13.0, 3.3), 0.03, 'steel', seg=6)
+        for zz in (-10.0, -3.0, 4.0, 11.0):
+            A.box((0.14, 0.2, 0.16), (sx + nx * 0.12, zz, 3.3), 'steel'); A.tube((sx + nx * 0.14, zz, 3.3), (sx + nx * 0.14, zz, 1.3), 0.02, 'steel', seg=5)
+    for sx, nx in ((-HX, 1), (HX, -1)):
+        A.box((0.08, 0.14, 0.2), (sx + nx * 0.06, 6.0 if nx > 0 else -3.0, 1.55), 'yellow'); A.cyl(0.035, 0.035, 0.02, (sx + nx * 0.11, 6.0 if nx > 0 else -3.0, 1.58), 'rubber', rot=(0, math.pi / 2, 0), seg=8)
     # fontaine a eau (mur ouest) et radiateur de fortune
     A.box((0.5, 0.6, 0.18), (-HX + 0.32, -9.8 + 14.2, 0.95), 'steel'); A.box((0.34, 0.5, 0.74), (-HX + 0.3, 4.4, 0.45), 'cream')
     A.tube((-HX + 0.25, 4.4, 1.1), (-HX + 0.5, 4.4, 1.15), 0.012, 'steel', seg=4); A.cyl(0.1, 0.1, 0.03, (-HX + 0.36, 4.4, 1.05), 'steel', seg=8)
@@ -395,15 +412,17 @@ def build_set_dressing():
 # ================================================================== lumieres
 def build_lights(cans):
     w = bpy.data.worlds.get('World') or bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#2C3A4A'); bg.inputs[1].default_value = 0.55
+    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#3A4658'); bg.inputs[1].default_value = 0.8
     for r, z in enumerate((-9.0, 0.0, 9.0)):
         for c, x in enumerate((-13.0, -4.5, 4.5, 13.0)):
             fl = (r == 1 and c == 2)
-            light(f'neon_{r}{c}', 'AREA', G(x, 6.9, z), 220 if not fl else 90, (0.82, 0.96, 0.9), size=2.6, target=G(x, 0, z))
+            light(f'neon_{r}{c}', 'AREA', G(x, 6.9, z), 330 if not fl else 120, (0.97, 0.99, 1.0), size=2.6, target=G(x, 0, z), shadow=False)
     for i, p in enumerate(cans):
-        light(f'par_{i}', 'SPOT', p, 3800, (1.0, 0.86, 0.66), target=V(p.x * 0.15, p.y * 0.15, RING_Y), size=0.25, spot=48, blend=0.6)
-    light('fill_south', 'AREA', G(0, 8.0, -4), 700, (0.78, 0.9, 1.0), size=18, target=G(0, 1, 12))
-    light('fill_north', 'AREA', G(0, 8.0, 7), 600, (0.78, 0.9, 1.0), size=18, target=G(0, 1, -12))
+        light(f'par_{i}', 'SPOT', p, 2300, (1.0, 0.86, 0.68), target=V(p.x * 0.15, p.y * 0.15, RING_Y), size=0.25, spot=48, blend=0.6)
+    light('fill_south', 'AREA', G(0, 8.0, -4), 900, (0.9, 0.95, 1.0), size=18, target=G(0, 1, 12), shadow=False)
+    light('fill_north', 'AREA', G(0, 8.0, 7), 800, (0.9, 0.95, 1.0), size=18, target=G(0, 1, -12), shadow=False)
+    light('fill_east', 'AREA', G(14, 7.0, 0), 700, (0.95, 0.97, 1.0), size=14, target=G(-6, 1, 0), shadow=False)
+    light('fill_west', 'AREA', G(-14, 7.0, 0), 700, (0.95, 0.97, 1.0), size=14, target=G(6, 1, 0), shadow=False)
     light('stage_wash', 'SPOT', G(0, 6.0, 8.0), 2600, (1.0, 0.8, 0.62), target=G(0, 1.2, 14.0), size=0.6, spot=70, blend=0.8)
     light('stands_wash', 'SPOT', G(0, 6.4, -4.0), 2200, (1.0, 0.9, 0.78), target=G(0, 1.0, -12.5), size=0.6, spot=75, blend=0.8)
 
@@ -440,7 +459,7 @@ def build_props():
 def build_scene():
     clear(); bpy.context.scene.unit_settings.system = 'METRIC'
     build_terrain(); build_wall_panels()
-    A, W = build_wall_dressing(); A.build('wall_dressing', coll='Static', kind='static', mass=0, collider='box', outline=0.0); W.build('windows', coll='Static', kind='static', mass=0, collider='none', outline=0.0)
+    A, W = build_wall_dressing(); A.build('wall_dressing', coll='Static', kind='static', mass=0, collider='box', outline=0.0)
     build_ring(); build_stage(); build_roof()
     cans = build_rig(); build_set_dressing()
     b = build_bleachers('bleachers'); build_fans(b)
@@ -452,6 +471,20 @@ def set_hidden(names_prefix, hide):
         if any(o.name.startswith(p) or p in o.name for p in names_prefix): o.hide_render = hide
 
 HERO = (0.0, RING_Y, -4.0)
+CAMLINES = []
+
+def check_view(nm, P, O, cp):
+    """La camera du jeu reste dans la salle, et rien d'autre que les combattants n'est touche par les rayons camera -> tete et torse des deux combattants."""
+    inside = abs(cp.x) < HX - 0.2 and abs(cp.z) < HZ - 0.2 and cp.y < 7.2
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    res = []
+    for who, T in (('heros', P), ('adversaire', O)):
+        for hn, hh in (('torse', 1.0), ('tete', 1.5)):
+            o = G(*cp); tgt = G(T[0], T[1] + hh, T[2]); d = tgt - o; dist = d.length; d.normalize()
+            hit, loc, nrm, idx, ob, mat = bpy.context.scene.ray_cast(dg, o, d, distance=dist - 0.02)
+            res.append(f'{who}/{hn} : ' + ('degage' if (not hit or ob.name in ('hero', 'bot_charger', 'bot_heavy', 'bot_shooter')) else f'masque par {ob.name} a {loc.z:.2f} m de haut'))
+    CAMLINES.append(f'camera {nm} : ({cp.x:.1f}, {cp.y:.1f}, {cp.z:.1f}) {"dans la salle" if inside else "HORS DE LA SALLE"} ; ' + ' ; '.join(res))
+
 
 def main():
     build_scene()
@@ -464,14 +497,14 @@ def main():
         ('combat1_ring', (0.0, RING_Y, -4.0), (-1.2, RING_Y, 4.4)),
         ('combat2_est', (11.4, 0.0, 0.6), (8.6, 0.0, -1.6)),
         ('combat3_couloir', (-10.6, 0.0, -9.2), (-4.2, 0.0, -9.6)),
-        ('combat4_scene', (2.6, 0.0, 9.0), (0.4, STAGE_Y, 13.4)),
+        ('combat4_scene', (7.4, 0.0, 11.6), (1.0, STAGE_Y, 13.6)),
     ]
     camlog = []
     for nm, P, O in shots:
         if SHOTS and nm not in SHOTS and 'all' not in SHOTS: continue
         heavy.hide_render = shooter.hide_render = True
         place(hero, P, (O[0], O[2])); place(charger, O, (P[0], P[2]))
-        cp, aim = game_cam_pos(P, O); camlog.append((nm, cp))
+        cp, aim = game_cam_pos(P, O); camlog.append((nm, cp)); check_view(nm, P, O, cp)
         for (W_, H_, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
             if FAST and suf == '': continue
             c = game_cam('cam_' + nm + suf, P, O, W_, H_)
@@ -479,18 +512,19 @@ def main():
     if not SHOTS or 'affiche' in SHOTS or 'all' in SHOTS:
         heavy.hide_render = shooter.hide_render = False
         place(hero, HERO, (0, 10)); place(charger, (-5, 0, 10.5), (0, -4)); place(heavy, (5, 0, 10.5), (0, -4)); place(shooter, (0, STAGE_Y, 13.5), (0, -4))
-        set_hidden(['wallpanel_S', 'wallpanel_E', 'ceiling'], True)
-        wide = make_cam('cam_wide', G(33, 17.0, 24.0), G(-2.0, 1.2, 0.0), 1600, 900, 40)
+        set_hidden(['ceiling'], True)
+        wide = make_cam('cam_wide', G(17.6, 6.5, -14.4), G(-2.0, 0.8, 4.5), 1600, 900, 64)
         render(wide, os.path.join(OUT, 'affiche.png'), 1600, 900)
         if not FAST:
             set_hidden(['roof', 'ring_rig', 'wallpanel_', 'ceiling', 'bunting'], True)
-            top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 20
+            top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, 0); top.data.clip_start = 20
             render(top, os.path.join(OUT, 'dessus.png'), 1600, 900)
             set_hidden(['roof', 'ring_rig', 'wallpanel_', 'ceiling'], False)
             for h in (hero, charger, heavy, shooter): h.hide_render = True
-            close = [('gros_plan_juges', G(-3.4, 1.7, 5.4), G(0.0, 0.9, 9.4), 38),
+            close = [('gros_plan_juges', G(-4.6, 1.5, 8.9), G(0.4, 0.85, 9.5), 42),
                      ('gros_plan_gradins', G(-5.0, 2.4, -7.2), G(-2.0, 1.9, -12.0), 40),
-                     ('gros_plan_coin_gary', G(-12.5, 1.6, 2.0), G(-17.4, 1.1, 3.4), 42)]
+                     ('gros_plan_coin_gary', G(-11.0, 1.9, -0.6), G(-17.0, 0.9, 0.4), 58),
+                     ('gros_plan_ring', G(11.5, 1.6, 4.0), G(8.2, 0.9, 6.3), 46)]
             for nm, loc, look, fov in close:
                 render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'{nm}.png'), 1600, 900)
     json.dump({'cams': {n: [round(c.x, 2), round(c.y, 2), round(c.z, 2)] for n, c in camlog}}, open(os.path.join(OUT, 'cameras.json'), 'w'))
@@ -521,8 +555,10 @@ def write_measures(tris, per):
     stat = [o for o in objs if o.name.startswith('static_') and not o.name.startswith('static_wallpanel')]
     panels = [o for o in objs if o.name.startswith('static_wallpanel')]
     smat = {m.name for o in stat for m in o.data.materials if m}
-    dcalls = len(smat) + len(panels) + sum(len([m for m in o.data.materials if m]) for o in fam_dyn.values())
-    lines.append(f'appels de dessin, modele jeu (statiques fusionnes par materiau {len(smat)}, panneaux de mur {len(panels)}, familles mobiles {len(fam_dyn)} avec leurs materiaux) : {dcalls}  (budget 60)')
+    dyn_calls = sum(len([m for m in o.data.materials if m]) for o in fam_dyn.values())
+    merged = len(smat) + dyn_calls
+    lines.append(f'appels de dessin, modele jeu : statiques fusionnes par materiau ({len(smat)}) + familles mobiles ({len(fam_dyn)} familles, instances identiques regroupees, {dyn_calls} appels) + panneaux de mur '
+                 f'fusionnes en un maillage (le fondu se pilote par un attribut de sommet) = {merged}  (budget 60) ; si les {len(panels)} panneaux restent des maillages separes : {merged + len(panels) - 0}')
     pw = max(o.get('panel_width', 0) for o in panels)
     lines.append(f'plus large panneau de mur : {pw:.2f} m (limite 7)')
     bad = []
@@ -531,6 +567,7 @@ def write_measures(tris, per):
         hs = max(o.dimensions) / 2
         if (abs(gx) >= 18 or abs(gz) >= 15 or hs > 1.5) and not o.name.startswith('move_bleachers'): bad.append(f'{o.name} ({gx:.1f}, {gz:.1f}, demi-taille {hs:.2f})')
     lines.append('objets mobiles hors |x|<18, |z|<15 ou de demi-taille > 1,5 m (hors gradins, exempts) : ' + (', '.join(bad) if bad else 'aucun'))
+    lines += CAMLINES
     lines.append('objets physiques nommes : ' + ', '.join(sorted(o.name for o in dyn)))
     lines.append('plus gros objets (triangles) :'); lines += [f'  {k} {v}' for k, v in sorted(per.items(), key=lambda kv: -kv[1])[:14]]
     open(os.path.join(OUT, 'mesures.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')
