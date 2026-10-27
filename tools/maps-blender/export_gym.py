@@ -46,6 +46,11 @@ for s in list(bpy.data.scenes):
 bpy.context.window.scene = bpy.data.scenes['Gym']
 scene = bpy.context.scene
 
+# Réparations des pièces interactives (position comptée deux fois, gradin mobile en tronçons) : gym_fix.py
+sys.path.insert(0, HERE)
+import gym_fix
+gym_fix.apply(scene)
+
 # ---------------------------------------------------------------- cleanup
 doom = [o for o in scene.objects if o.type in ('CAMERA', 'LIGHT')
         or 'Fighters' in [c.name for c in o.users_collection]]
