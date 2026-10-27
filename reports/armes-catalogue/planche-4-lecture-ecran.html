@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 4 · lecture à l'écran</title>
+<link rel="stylesheet" href="commun.css"><script src="data.js"></script>
+<style>
+.ligne { display: grid; grid-template-columns: 915px 1fr; gap: 36px; margin-top: 30px; align-items: start; }
+.ligne.r .tel { outline: 6px solid var(--rouge); outline-offset: 6px; }
+/* téléphone : 915 x 412 dp = écran paysage d'un Galaxy A55, à l'échelle 1 */
+.tel { position: relative; width: 915px; height: 412px; border: 5px solid var(--encre); border-radius: 22px; overflow: hidden; background: url(../maquettes-hud/fond-bande.png) center / cover; box-shadow: 0 6px 0 var(--encre); }
+.tel > * { position: absolute; }
+.joy { left: 36px; top: 262px; width: 118px; height: 118px; border-radius: 50%; background: rgba(43,29,20,.22); border: 3px solid rgba(240,233,220,.7); }
+.joy i { position: absolute; left: 34px; top: 34px; width: 50px; height: 50px; border-radius: 50%; background: rgba(240,233,220,.85); border: 2.5px solid var(--encre); }
+.bt { border-radius: 50%; border: 3px solid var(--vinyle); box-shadow: 0 0 0 2.5px var(--encre); }
+.tir { right: 36px; top: 296px; width: 84px; height: 84px; background: var(--rouge); }
+.saut { right: 140px; top: 332px; width: 56px; height: 56px; background: var(--bleu); }
+.para { right: 112px; top: 250px; width: 56px; height: 56px; background: #3E6E77; }
+.hautg { left: 24px; top: 16px; display: flex; gap: 8px; }
+.hautg b { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--encre); background: var(--p1, #F5B4A4); }
+.hautg b.b { background: #B2CCF4; }
+.pct { font: 400 22px var(--titre); color: var(--vinyle); -webkit-text-stroke: 4px var(--encre); paint-order: stroke fill; }
+/* armes du monde : portées par les bots, ou posées au sol */
+.mond { width: 84px; height: 84px; transform: translate(-50%, -50%); }
+.mond img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sol { width: 62px; height: 62px; transform: translate(-50%, -50%); }
+.sol::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -10px; height: 12px; border-radius: 50%; background: rgba(43,29,20,.35); z-index: -1; }
+.sol img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ping { width: 74px; height: 74px; border: 4px dashed var(--alerte); border-radius: 50%; transform: translate(-50%, -50%); }
+.ping.ico { width: 40px; height: 40px; border: 3px solid var(--encre); background: var(--alerte); border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; font: 400 22px var(--titre); }
+/* liste d'armes, en haut à droite : en main d'abord, plus grande, cerclée de rouge */
+.liste { right: 22px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.it { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
+.it.main { width: 72px; height: 72px; } .it.main::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid var(--rouge); background: rgba(240,233,220,.55); }
+.it img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.it.main img { width: 82%; height: 82%; }
+.it.fin img { filter: drop-shadow(2.5px 0 0 var(--encre)) drop-shadow(-2.5px 0 0 var(--encre)) drop-shadow(0 2.5px 0 var(--encre)) drop-shadow(0 -2.5px 0 var(--encre)); }
+/* B : plaque à la forme de la catégorie + pastille de trait */
+.shp { position: relative; width: 100%; height: 100%; background: var(--encre); display: grid; place-items: center; }
+.shp .in { position: absolute; inset: 3px; background: var(--k); }
+.shp img { position: relative; width: 76%; height: 76%; }
+.shape-blaster, .shape-blaster .in { clip-path: polygon(0 14%, 64% 14%, 100% 50%, 64% 86%, 0 86%); }
+.shape-grenade, .shape-grenade .in { clip-path: circle(50%); }
+.shape-throwable, .shape-throwable .in { clip-path: inset(0 round 24%); }
+.shape-shield, .shape-shield .in { clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 100%, 0 52%); }
+.shape-blaster .in { clip-path: polygon(0 14%, 64% 14%, 100% 50%, 64% 86%, 0 86%); }
+.tp { position: absolute; left: -7px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--encre); color: var(--alerte); display: grid; place-items: center; font-size: 14px; z-index: 3; }
+.it.main .tp { width: 26px; height: 26px; font-size: 17px; }
+/* C : contour de la couleur de la catégorie, sur l'objet lui-même */
+.cc-blaster { --c: var(--blaster); } .cc-grenade { --c: var(--grenade); } .cc-throwable { --c: var(--throwable); } .cc-shield { --c: var(--shield); }
+.ct img { filter: drop-shadow(3px 0 0 var(--c)) drop-shadow(-3px 0 0 var(--c)) drop-shadow(0 3px 0 var(--c)) drop-shadow(0 -3px 0 var(--c)) drop-shadow(1.5px 1.5px 0 var(--encre)); }
+.notes h3 { font: 400 40px var(--titre); } .notes .p { font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 8px; max-width: 880px; }
+.notes .cp { font-size: 17px; font-weight: 600; line-height: 1.35; margin-top: 14px; border-top: 3px solid var(--encre); padding-top: 10px; max-width: 880px; } .cp b { font: 400 20px var(--titre); }
+.zoom { display: flex; gap: 30px; align-items: flex-end; margin-top: 16px; background: rgba(240,233,220,.5); border: 3px solid var(--encre); border-radius: 14px; padding: 14px 20px; width: max-content; }
+.zoom .it { width: 124px; height: 124px; } .zoom .it.main { width: 150px; height: 150px; }
+.zoom small { display: block; font: 400 15px var(--titre); text-align: center; margin-top: 8px; }
+</style></head>
+<body>
+<h1 class="titre">4 · Comment une arme se lit sur un petit téléphone</h1>
+<p class="sous">Écran de Galaxy A55 en paysage, à l'échelle 1 : 915 × 412 dp; HUD d'après la fiche #4 (liste d'objets seuls en haut à droite, l'arme en main plus grande cerclée de rouge). Trois endroits où l'arme doit se reconnaître sans lire : dans la liste, <b>dans la main d'un bot</b> (c'est ainsi qu'on reconnaît Charger, Shooter, Heavy, fiche #14) et <b>posée au sol</b> après un K.O. (cercle jaune pointillé : l’arme à ramasser ; le ramassage lui-même suit la fiche #4, un appui sur l’icône au-dessus de FIRE). La même scène, trois traitements. Décor, personnage et boutons sont des placeholders du hackathon.</p>
+<span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
+<div id="lignes"></div>
+<p class="pied">Lecture faite à 52 px (liste) et 84 px (bot) sans zoom. Les armes en main de la liste (canard, poêle, banane) sont les mêmes que sur la planche e1 de la fiche #4 ; les armes tenues par les bots (gnome, baguette, chaise) rappellent les types : lancer / tir / bouclier.</p>
+<script>
+const byId = Object.fromEntries(W.map((w) => [w.id, w]));
+const shell = (id, mode, cls = '') => {
+  const w = byId[id];
+  if (mode === 'B') return `<div class="${cls}"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat})"><div class="in"></div><img src="img/${id}.png" alt=""></div><span class="tp">${gl(w.tr)}</span></div>`;
+  return `<img src="img/${id}.png" alt="">`;
+};
+function item(id, mode, extra = '') { const w = byId[id]; return `<div class="it ${extra} ${mode === 'A' ? 'fin' : ''} ${mode === 'C' ? 'ct cc-' + w.cat : ''}">${mode === 'B' ? `<div style="position:relative;width:100%;height:100%"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat})"><div class="in"></div><img src="img/${id}.png" alt=""></div><span class="tp">${gl(w.tr)}</span></div>` : `<img src="img/${id}.png" alt="">`}</div>`; }
+function monde(id, mode, st, cls) { const w = byId[id]; return `<div class="${cls} ${mode === 'C' ? 'ct cc-' + w.cat : ''}" style="${st}">${mode === 'B' ? `<div style="position:relative;width:100%;height:100%"><div class="shp shape-${w.cat}" style="--k:var(--${w.cat});opacity:.95"><div class="in"></div><img src="img/${id}.png" alt=""></div></div>` : `<img src="img/${id}.png" alt="" style="${mode === 'A' ? 'filter:drop-shadow(2.5px 0 0 #2B1D14) drop-shadow(-2.5px 0 0 #2B1D14) drop-shadow(0 2.5px 0 #2B1D14) drop-shadow(0 -2.5px 0 #2B1D14)' : ''}">`}</div>`; }
+function tel(mode) {
+  return `<div class="tel">
+    <div class="hautg"><b></b><b class="b"></b><b class="b"></b><b class="b"></b></div>
+    ${monde('pan', mode, 'left:130px;top:232px;', 'mond')}${monde('baguette', mode, 'left:440px;top:148px;', 'mond')}${monde('gnome', mode, 'left:545px;top:178px;', 'mond')}
+    <span class="pct" style="left:100px;top:156px">18%</span><span class="pct" style="left:420px;top:92px">47%</span><span class="pct" style="left:530px;top:112px">112%</span>
+    ${monde('stapler', mode, 'left:330px;top:318px;', 'sol')}<div class="ping" style="left:330px;top:318px"></div>
+    <div class="liste">${item('duck', mode, 'main')}${item('pan', mode)}${item('banana', mode)}</div>
+    <div class="joy"><i></i></div><div class="bt tir"></div><div class="bt saut"></div><div class="bt para"></div></div>`;
+}
+const L = [
+  { m: 'A', t: 'L’objet seul, contour d’encre', p: 'Le choix déjà fait pour la liste (fiche #4, e1), étendu au monde. L’objet reconnaît l’arme par sa silhouette : un pistolet-baguette, une chaise, un canard. Rien d’autre ne s’ajoute : la catégorie se devine à la forme, la rareté à la marge de sticker (planche 3).', pour: 'Zéro code à apprendre, rien qui encombre le HUD. | Un bouclier et un lancer qui se ressemblent (poêle, plateau) se confondent à 52 px ; le trait ne se lit pas du tout avant le premier coup.' },
+  { m: 'B', t: 'Plaque à la forme de la catégorie, pastille de trait', p: 'Chaque arme vit dans une plaque : flèche pour le tir, rond pour la grenade, carré arrondi pour le lancer, écu pour le bouclier, avec la couleur de la catégorie et le glyphe du trait en pastille. Catégorie et trait se lisent d’un coup d’œil, même si l’objet est inconnu.', pour: 'Réponse complète à la question « qu’est-ce que ça fait ». | Plus de bruit dans le HUD : 3 plaques et 3 pastilles dans le coin, et l’objet rapetisse dans sa plaque (planche de la fiche #4 : « l’arme montre l’objet »). Les glyphes de trait sont à apprendre.' },
+  { m: 'C', t: 'Contour de la couleur de la catégorie, sur l’objet', p: 'Pas de plaque : l’objet reste un grand sticker, mais son contour prend la couleur de sa catégorie (orange, vert, rose, bleu-vert). La même couleur sert dans la liste, dans la main du bot et sur l’arme au sol. Le trait se dit par un détail du modèle, pas par une pastille.', pour: 'Garde l’objet grand et la grammaire sticker ; la couleur se voit de loin, sur un bot comme sur une arme posée. Un contour par coque inversée est l’option peu chère de R14 (à confirmer sur le jeu avant de s’engager). | Un code couleur à apprendre (4 teintes) et le trait n’est pas lisible.' },
+];
+document.getElementById('lignes').innerHTML = L.map((o, i) => `<div class="ligne ${i === 2 ? 'r' : ''}">${tel(o.m)}<div class="notes"><h3><span style="color:var(--rouge)">${o.m}</span> · ${o.t}${i === 2 ? ' <span class="reco">ma reco</span>' : ''}</h3><div class="p">${o.p}</div>
+  <div class="zoom">${['duck', 'pan', 'banana'].map((id, k) => `<div>${item(id, o.m, k === 0 ? 'main' : '')}<small>${k === 0 ? 'en main' : 'en réserve'}</small></div>`).join('')}</div>
+  <div class="cp"><b>Pour</b> ${o.pour.split(' | ')[0]}<br><b>Contre</b> ${o.pour.split(' | ')[1]}</div></div></div>`).join('');
+</script></body></html>

@@ -1,0 +1,41 @@
+/* Planches de la fiche #15 (armes). Mention obligatoire : rien de visuel n'est retenu, ce sont des maquettes de principe. */
+@font-face { font-family: "Lilita One"; src: url(../maquettes-hud/assets/lilita-one-latin.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url(../maquettes-hud/assets/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+:root {
+  --encre: #2B1D14; --vinyle: #F0E9DC; --papier: #F3E3C3; --carton: #C49A6C; --alerte: #F7C325;
+  --rouge: #E0452B; --bleu: #2F7DE1;
+  --blaster: #D98A3D; --grenade: #7A8F4A; --throwable: #B0506E; --shield: #3E6E77;
+  --titre: "Lilita One", "Arial Rounded MT Bold", sans-serif; --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 2000px; background: var(--carton); color: var(--encre); font-family: var(--texte); font-weight: 700; padding: 40px 48px 56px; }
+.titre { font-family: var(--titre); font-weight: 400; line-height: 1; }
+h1 { font: 400 54px var(--titre); }
+h2 { font: 400 36px var(--titre); }
+.sous { font-size: 20px; font-weight: 600; max-width: 1500px; margin-top: 10px; line-height: 1.35; }
+.mention { display: inline-block; margin-top: 14px; background: var(--alerte); border: 3px solid var(--encre); border-radius: 8px; padding: 6px 14px; font: 400 18px var(--titre); transform: rotate(-1deg); }
+.reco { background: var(--rouge); color: var(--vinyle); border: 3px solid var(--encre); border-radius: 8px; padding: 3px 12px; font: 400 18px var(--titre); display: inline-block; vertical-align: middle; margin-left: 12px; transform: rotate(2deg); }
+.colonnes { display: grid; gap: 28px; margin-top: 26px; }
+.col { background: var(--papier); border: 4px solid var(--encre); border-radius: 18px; padding: 22px 24px 24px; box-shadow: 0 6px 0 var(--encre); }
+.col > .tete { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.lettre { font: 400 64px var(--titre); color: var(--rouge); -webkit-text-stroke: 3px var(--encre); paint-order: stroke fill; }
+.col p, .note { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.rang { margin-top: 14px; }
+.rang > .lib { font: 400 17px var(--titre); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; opacity: .8; }
+.grille { display: grid; gap: 8px; }
+.carte { position: relative; background: var(--vinyle); border: 3px solid var(--encre); border-radius: 12px; padding: 6px 6px 5px; text-align: center; overflow: hidden; }
+.carte::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--k); }
+.carte img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; margin-top: 4px; }
+.carte .n { font: 400 15px var(--titre); line-height: 1.05; margin-top: 2px; }
+.carte .m { font-size: 12px; font-weight: 800; opacity: .75; }
+.carte.ph { background: repeating-linear-gradient(135deg, #E9D5AA 0 8px, #EEDDB7 8px 16px); border-style: dashed; }
+.carte.ph .vide { aspect-ratio: 1; display: grid; place-items: center; font: 400 15px var(--titre); opacity: .55; margin-top: 4px; }
+.carte.inconnue { background: transparent; border-style: dashed; opacity: .6; }
+.carte.inconnue .vide { aspect-ratio: 1; display: grid; place-items: center; font: 400 38px var(--titre); }
+.cat-blaster { --k: var(--blaster); } .cat-grenade { --k: var(--grenade); } .cat-throwable { --k: var(--throwable); } .cat-shield { --k: var(--shield); }
+.puce { display: inline-block; font: 400 13px var(--titre); background: var(--encre); color: var(--vinyle); border-radius: 20px; padding: 2px 8px 1px; vertical-align: middle; }
+.chiffres { margin-top: 18px; border-top: 3px dashed var(--encre); padding-top: 12px; display: grid; gap: 6px; font-size: 17px; }
+.chiffres b { font: 400 26px var(--titre); }
+.petit { font-size: 14px; font-weight: 600; opacity: .8; line-height: 1.3; margin-top: 8px; }
+.pied { margin-top: 28px; font-size: 16px; font-weight: 600; opacity: .85; max-width: 1700px; line-height: 1.35; }
+.gl { width: 1em; height: 1em; vertical-align: -.12em; }
