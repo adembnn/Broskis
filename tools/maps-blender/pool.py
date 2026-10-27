@@ -18,6 +18,7 @@ import pool_props; importlib.reload(pool_props)
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PASS = next((a for a in argv if a.isdigit()), '1')
+PFX = 'p%s_' % PASS if PASS != '3' else ''
 FAST = '--fast' in argv
 OUT = os.path.join(REPO, 'reports', 'arenes-v1', 'piscine'); os.makedirs(OUT, exist_ok=True)
 
@@ -161,8 +162,9 @@ def build_lights():
     s.rotation_euler = (math.radians(55), math.radians(8), math.radians(-35))
     # projecteurs de chantier loues par Nigel (chauds) : deux mats aux coins, visent le bassin
     for nm, loc in (('flood_A', G(-15.5, 4.3, -9.8) + Vector((0.6, 0, 0))), ('flood_B', G(15.5, 4.3, 9.8) - Vector((0.6, 0, 0)))):
-        light(nm, 'SPOT', loc, 21000, (1.0, 0.74, 0.42), target=G(0, -0.9, 0), size=0.8, spot=80, blend=0.8)
+        light(nm, 'SPOT', loc, 21000, (1.0, 0.82, 0.62), target=G(0, -0.9, 0), size=0.8, spot=80, blend=0.8)
     light('flood_C', 'SPOT', G(-18.3, 3.6, 0.0), 6000, (1.0, 0.72, 0.4), target=G(-8, -0.5, 0), size=0.5, spot=90, blend=0.9)   # lampe du snack
+    light('bulbs', 'POINT', G(0, 2.6, 11.4), 500, (1.0, 0.72, 0.4), size=0.5)
     light('fill', 'AREA', (0, 0, 14), 330, (0.55, 0.7, 1.0), target=(0, 0, 0), size=30)
     # contre-jour cyan des projecteurs encastres du bassin
     for nm, loc in (('pool_W', G(-12.2, -0.35, 0)), ('pool_E', G(12.2, -0.6, 0)), ('pool_N', G(0, -0.8, 7.2)), ('pool_S', G(0, -0.8, -7.2))):
@@ -206,7 +208,7 @@ def setup_render(W, H, samples=48):
     sc.render.engine = 'BLENDER_EEVEE'
     sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'; sc.render.film_transparent = False
-    sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.35
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.2
     try:
         sc.eevee.taa_render_samples = samples
         sc.eevee.use_raytracing = False
@@ -219,12 +221,11 @@ def render(cam, path, W, H):
 def sky_and_moon():
     """Etoiles (petits quads emissifs) et lune (disque emissif) : de la geometrie, pas un shader de ciel."""
     A = Acc(); rng = random.Random(5)
-    for i in range(160):
+    for i in range(140):
         az = rng.uniform(0, 2 * math.pi); el = rng.uniform(0.18, 1.2); r = 150
         p = Vector((r * math.cos(el) * math.cos(az), r * math.cos(el) * math.sin(az), r * math.sin(el)))
-        sz = rng.uniform(0.5, 1.1)
-        A.poly([p + Vector((-sz, 0, -sz)), p + Vector((sz, 0, -sz)), p + Vector((sz, 0, sz)), p + Vector((-sz, 0, sz))], 'glow_white', double=True)
-    A.sphere(5.0, Vector((-60, -110, 90)), 'glow_white', seg=16, rings=10)
+        sz = rng.uniform(0.3, 0.7)
+        A.box((sz, sz, sz), p, 'glow_white', rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
     A.build('sky', coll='Static', kind='static', smooth=False)
 
 def place(ob, P, face):
@@ -252,21 +253,21 @@ def main():
         for (W, H, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
             if FAST and suf: continue
             c = game_cam('cam_' + nm + suf, P, O, W, H)
-            render(c, os.path.join(OUT, f'p{PASS}_{nm}{suf}.png'), W, H)
+            render(c, os.path.join(OUT, f'{PFX}{nm}{suf}.png'), W, H)
     # plan de la bande : joueur, Charger, Heavy, Shooter aux points du plan R-H
     bot2.hide_render = bot3.hide_render = False
     place(hero, (-9, fy(-9), 0), (9, 0)); place(bot, (9, -1.2, -5), (-9, 0)); place(bot2, (11, -1.2, 3), (-9, 0)); place(bot3, (15, 0, 5), (-9, 0))
     wide = make_cam('cam_wide', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40)
-    render(wide, os.path.join(OUT, f'p{PASS}_affiche.png'), 1600, 900)
+    render(wide, os.path.join(OUT, f'{PFX}affiche.png'), 1600, 900)
     if not FAST:
         top = make_cam('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 30
-        render(top, os.path.join(OUT, f'p{PASS}_dessus.png'), 1600, 900)
+        render(top, os.path.join(OUT, f'{PFX}dessus.png'), 1600, 900)
         for h in (hero, bot, bot2, bot3): h.hide_render = True
         close = [('gros_plan_mouette', G(1.2, 1.1, 3.4), G(5, -0.1, 0.0), 40),
                  ('gros_plan_chariot', G(-3.6, 0.9, 6.2), G(-6, 0.1, 3.5), 40),
                  ('gros_plan_panneau_nigel', G(5.4, 1.45, 7.2), G(3.2, 1.2, 10.92), 36)]
         for nm, loc, look, fov in close:
-            render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'p{PASS}_{nm}.png'), 1600, 900)
+            render(make_cam('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(OUT, f'{PFX}{nm}.png'), 1600, 900)
     write_measures(tris, per)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'pool.blend'))
 

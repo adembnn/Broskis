@@ -72,7 +72,7 @@ def ink_mat():
 
 GLOWS = {'glow_warm': ('#FFD9A0', 7.0), 'glow_cyan': ('#9FF4FF', 6.0), 'glow_white': ('#FFF6E6', 5.0),
          'glow_red': ('#FF5A3A', 5.0), 'glow_win': ('#FFD58A', 2.2)}
-SOLIDS = {'fighter_red': '#E0452B', 'fighter_orange': '#F08A20', 'fighter_skin': '#F1C9A0', 'fighter_dark': '#2B1D14',
+SOLIDS = {'fighter_red': '#E0452B', 'fighter_orange': '#F5A31F', 'fighter_skin': '#F1C9A0', 'fighter_dark': '#2B1D14',
           'fighter_cream': '#F3E3C3', 'fighter_boss': '#6A3FA0'}
 
 def resolve(surf):

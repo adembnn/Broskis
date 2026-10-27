@@ -63,8 +63,7 @@ def gully(loc, yaw):
     A.polytube([V(0.45, 0, 1.55), V(0.9, 0.5, 1.8), V(1.6, 1.0, 0.9), V(1.9, 1.1, 0.08)], 0.016, 'rubber', sides=5)
     A.box((0.34, 0.18, 0.05), (1.9, 1.1, 0.025), 'red'); A.tube((1.9, 1.1, 0.05), (1.9, 1.1, 0.62), 0.035, 'steel', seg=6); A.tube((1.78, 1.1, 0.68), (2.02, 1.1, 0.68), 0.02, 'steel', seg=5)
     o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.02)
-    D = Acc(); D.decal('gull_tag', (0.15, -0.74, 0.8), 0.78, 0.27, (0, -1, 0), double=False)
-    D.decal('gull_tag', (0.15, 0.74, 0.8), 0.78, 0.27, (0, 1, 0), double=False)
+    D = Acc(); D.decal('gull_tag', (-0.86, 0.0, 0.62), 0.62, 0.22, (-1, 0, 0), double=False)
     D.build('GULLY_tag', coll='Decals', parent=o)
     return o
 
@@ -272,6 +271,16 @@ def nigel(loc, yaw):
     return A.build('nigel', loc=loc, yaw=yaw, coll='Static', kind='static', bevel=0.02, outline=OL, bseg=1)
 
 # ================================================================== decor fixe, fusionne par zone
+def bulbs(A, p0, p1, sag, n):
+    p0, p1 = Vector(p0), Vector(p1)
+    pts = []
+    for i in range(n * 2 + 1):
+        t = i / (n * 2); q = p0.lerp(p1, t); q.z -= sag * 4 * t * (1 - t); pts.append(q)
+    A.polytube(pts, 0.01, 'rubber', sides=4)
+    for i in range(n):
+        t = (i + 0.5) / n; q = p0.lerp(p1, t); q.z -= sag * 4 * t * (1 - t) + 0.07
+        A.sphere(0.06, q, 'glow_warm', seg=6, rings=4)
+
 def bunting(A, p0, p1, sag, n, cols=('red', 'yellow', 'teal', 'white', 'orange')):
     p0, p1 = Vector(p0), Vector(p1); pts = []
     for i in range(n * 2 + 1):
@@ -537,6 +546,10 @@ def build_bunting():
     bunting(A, V(-11.0, -11.9, 2.4), V(11.0, -11.9, 2.4), 0.9, 40)
     bunting(A, V(-3.4, -8.9, 3.1), V(2.0, -11.0, 2.2), 0.4, 12)
     A.build('bunting', coll='Static', kind='static', outline=0.0)
+    B = Acc()
+    bulbs(B, V(-11.0, -11.8, 2.9), V(11.0, -11.8, 2.9), 0.7, 22)
+    bulbs(B, V(-22.4, -3.6, 3.2), V(-22.4, 3.6, 3.2), 0.3, 8)
+    B.build('bulb_string', coll='Static', kind='static', outline=0.0)
 
 
 def shower(loc, yaw):

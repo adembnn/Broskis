@@ -1,6 +1,6 @@
-MESURES piscine passe 2
-triangles (apres modificateurs, contours inclus, sans les mannequins) : 62150  (budget R-C : 80 000)
-objets de scene : 61 ; par type : {'static': 27, 'phys': 27, 'break': 1, 'move': 2}
+MESURES piscine passe 3
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 64460  (budget R-C : 80 000)
+objets de scene : 62 ; par type : {'static': 28, 'phys': 27, 'break': 1, 'move': 2}
 materiaux utilises (8) : M_decals, M_glow_cyan, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_terrain
   dont textures (images 1024) : ['M_decals', 'M_props', 'M_terrain']
 textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
@@ -18,5 +18,10 @@ plus gros objets (triangles) :
   static_pipes_valve 1928
   move_robot_R 1752
   phys_K1_cart 1736
+  static_sky 1680
   phys_mop_bucket 1672
-  phys_K2_cart 1352
+
+CONTRASTE ET SATURATION (pool_check.py, sur les rendus finaux)
+combat1_longueur_832x384.png: heros 2447 px (0.8 % de l image), luminance heros 0.37 contre sol du tiers bas 0.87 (ecart 58 %) ; contre l anneau voisin 0.53 (pollue par l ombre du heros), saturation heros 0.75, saturation moyenne du sol (tiers bas) 0.13, du decor lointain (haut) 0.51
+combat2_mouette_832x384.png: heros 3441 px (1.1 % de l image), luminance heros 0.47 contre sol du tiers bas 0.73 (ecart 35 %) ; contre l anneau voisin 0.47 (pollue par l ombre du heros), saturation heros 0.73, saturation moyenne du sol (tiers bas) 0.16, du decor lointain (haut) 0.28
+combat3_gradins_832x384.png: heros 6377 px (2.0 % de l image), luminance heros 0.38 contre sol du tiers bas 0.62 (ecart 39 %) ; contre l anneau voisin 0.44 (pollue par l ombre du heros), saturation heros 0.77, saturation moyenne du sol (tiers bas) 0.17, du decor lointain (haut) 0.36

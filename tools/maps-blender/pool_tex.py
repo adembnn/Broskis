@@ -59,7 +59,7 @@ def mult(img, f): return img * f[..., None]
 def speckle(n, rng, amt, dens=0.08):
     return (rng.random((n, n)) < dens) * rng.random((n, n)) * amt
 
-def rwalk(n, rng, start, steps, w=1.5, bias=(0.0, 1.0), jitter=0.9, branch=0.05):
+def rwalk(n, rng, start, steps, w=1.9, bias=(0.0, 1.0), jitter=0.35, branch=0.04):
     """Fissure : marche aleatoire dessinee dans un masque (n,n), avec branches."""
     m = np.zeros((n, n)); yy, xx = np.mgrid[0:n, 0:n]
     pts = [(start, np.array(bias, float), steps)]
@@ -110,7 +110,7 @@ def tile_cell(n, rng, kind):
         col = mix(col, hexc('#7E9C6C') * 0.9, alg * 0.55)
     if kind == 'c':
         for _ in range(2):
-            cr = rwalk(n, rng, (rng.integers(40, 210), rng.integers(10, 40)), 55, w=1.3, bias=(rng.normal(0, 0.4), 1))
+            cr = rwalk(n, rng, (rng.integers(40, 210), rng.integers(6, 30)), 90, w=1.5, bias=(rng.normal(0, 0.4), 1))
             col = mix(col, hexc('#4C6468'), cr * 0.85)
         # un carreau ebreche
         cx, cy = rng.integers(0, 4, 2); ch = np.zeros((n, n)); ch[cy * t + 8:cy * t + 24, cx * t + 6:cx * t + 22] = 1
@@ -576,7 +576,7 @@ def d_poster_nigel(rng, w=320, h=460):
     c.text('TUESDAY', F_MARKER, 62, w / 2, 20, hexc('#C23B2A'), anchor='c', jitter=rng)
     c.text('NIGHT', F_MARKER, 40, w / 2, 76, INK, anchor='c', jitter=rng)
     # Nigel : tete ronde, cheveux en pic, moustache, micro
-    cx, cy = w / 2, 215
+    cx, cy = w / 2, 232
     c.disk(cx, cy + 62, 74, 62, hexc('#6E3AA8'))                 # veston violet vif
     c.poly([(cx - 20, cy + 36), (cx, cy + 90), (cx + 20, cy + 36)], hexc('#F4F1E8'))   # chemise
     c.poly([(cx - 4, cy + 44), (cx + 4, cy + 44), (cx + 8, cy + 96), (cx, cy + 108), (cx - 8, cy + 96)], hexc('#C23B2A'))  # cravate
@@ -594,11 +594,11 @@ def d_poster_nigel(rng, w=320, h=460):
     # micro a fil
     c.seg((cx + 52, cy + 66), (cx + 96, cy + 18), 7, hexc('#5A5A60'))
     c.disk(cx + 100, cy + 12, 13, 13, hexc('#9AA0A8'))
-    c.line_poly([(cx + 52, cy + 66), (cx + 60, cy + 150), (cx + 100, cy + 190), (cx + 130, cy + 160)], 3, INK, wob=0.8, rng=rng)
+    c.line_poly([(cx + 52, cy + 66), (cx + 70, cy + 100), (cx + 110, cy + 112)], 3, INK, wob=0.8, rng=rng)
     # texte bas
-    c.text('BOOKED TO LOSE', F_MARKER, 34, w / 2, 352, INK, anchor='c', jitter=rng)
-    c.text('14 SEATS', F_MARKER, 30, w / 2, 394, hexc('#C23B2A'), anchor='c', rot=-3, jitter=rng)
-    c.text('BYO FAN', F_MARKER, 22, w / 2, 428, INK, anchor='c', jitter=rng)
+    c.text('BOOKED TO LOSE', F_MARKER, 34, w / 2, 340, INK, anchor='c', jitter=rng)
+    c.text('14 SEATS', F_MARKER, 30, w / 2, 372, hexc('#C23B2A'), anchor='c', rot=-3, jitter=rng)
+    c.text('BYO FAN', F_MARKER, 22, w / 2, 408, INK, anchor='c', jitter=rng)
     # scotch aux coins
     for (tx, ty, ang) in ((18, 12, -35), (w - 18, 12, 35), (18, h - 12, 35), (w - 18, h - 12, -35)):
         c.rect(tx - 20, ty - 7, tx + 20, ty + 7, hexc('#EAD69A'), alpha=0.7)
