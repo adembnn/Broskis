@@ -123,6 +123,21 @@ const REGLES = {
     crit: () => chaine(M[0], M[1] - 28, 2, 45) + chaine(R[0], R[1] - 28, 4, 12) + tag(R[0], R[1] + 28, 'LAST HIT!', 'var(--or)', 17),
     ko: () => chaine(M[0], M[1] - 28, 2, 45) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
 };
+const dazeStars = (x, y) => etoile(x - 18, y + 14, 22) + etoile(x + 20, y + 6, 22) + etoile(x + 2, y - 12, 22);
+Object.assign(REGLES, {
+  H1: { nom: 'Une seule barre, sonnage déclenché par un événement', court: '',
+    mid: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 60) + hp(J[0], J[1], 70, 'joueur'),
+    crit: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 60) + dazeStars(R[0], R[1] - 16) + tag(R[0], R[1] + 24, 'DAZED · PARRIED!', 'var(--or)', 15) + hp(J[0], J[1], 70, 'joueur'),
+    ko: () => hp(M[0], M[1] + 4, 55) + hp(J[0], J[1], 70, 'joueur') + hp(KOP[0], KOP[1] - 10, 0) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26) + tag(KOP[0] + 60, KOP[1] - 30, '×2', 'var(--orange)', 24), fond: 'ko' },
+  H2: { nom: 'Deux jauges : vie + sonnage', court: '',
+    mid: () => hp(...L, 90) + arc(L[0], L[1] - 26, 15) + hp(M[0], M[1] + 4, 55) + arc(M[0], M[1] - 24, 50) + hp(R[0], R[1] + 4, 60) + arc(R[0], R[1] - 24, 80, 'var(--orange)') + hp(J[0], J[1], 70, 'joueur') + arc(J[0], J[1] - 26, 30, 'var(--rouge)', 72),
+    crit: () => hp(...L, 90) + arc(L[0], L[1] - 26, 15) + hp(M[0], M[1] + 4, 55) + arc(M[0], M[1] - 24, 50) + hp(R[0], R[1] + 4, 60) + arc(R[0], R[1] - 24, 100) + dazeStars(R[0], R[1] - 4) + tag(R[0], R[1] + 24, 'DAZED', 'var(--or)', 16) + hp(J[0], J[1], 70, 'joueur') + arc(J[0], J[1] - 26, 30, 'var(--rouge)', 72),
+    ko: () => hp(M[0], M[1] + 4, 55) + arc(M[0], M[1] - 24, 50) + hp(J[0], J[1], 70, 'joueur') + arc(J[0], J[1] - 26, 30, 'var(--rouge)', 72) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+  H3: { nom: 'Sonnage au gros coup (sans jauge de plus)', court: '',
+    mid: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 60) + hp(J[0], J[1], 70, 'joueur'),
+    crit: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 22) + tag(R[0] + 4, R[1] - 24, '-38 CRUSH!', 'var(--or)', 17) + dazeStars(R[0], R[1] - 10) + hp(J[0], J[1], 70, 'joueur'),
+    ko: () => hp(M[0], M[1] + 4, 55) + hp(J[0], J[1], 70, 'joueur') + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+});
 const frame = (id, etat, scale) => {
   const r = REGLES[id], ko = (etat === 'ko') || (etat === 'crit' && r.fond === 'ko');
   const w = 915 * scale, h = 412 * scale;
@@ -145,6 +160,15 @@ for (const id of 'ABCDEFG') {
 }
 h += '</div>';
 document.getElementById('app').innerHTML = h;
+if (location.hash === '#hybride') {
+  const rows = [['H1', 'Une barre', 'le sonnage arrive sur un événement : parade parfaite, coup chargé à fond, bot touché en pleine attaque. Étourdi 2 s, dégâts ×2.'], ['H2', 'Deux jauges', 'une barre de vie + un arc de sonnage sur chaque combattant.'], ['H3', 'Gros coup', 'une seule barre ; un coup qui retire plus d\'un tiers de la barre étourdit.']];
+  let t = '<div class="grille g3"><div></div><div class="titre-col">1 · Combat en cours<small>ce qu\'on lit sur chaque bot</small></div><div class="titre-col">2 · Le sonnage se déclenche<small>le bot est étourdi, sans défense</small></div><div class="titre-col">3 · Le coup de grâce<small>la barre tombe à 0 : K.O.</small></div>';
+  for (const [id, n, s] of rows) {
+    t += `<div class="ligne"><b style="background:var(--encre);color:var(--or);border-radius:8px;padding:0 8px">${id}</b> ${n}<small>${s}</small></div>`;
+    for (const e of ['mid', 'crit', 'ko']) t += `<div>${frame(id, e, .46)}</div>`;
+  }
+  document.getElementById('app').innerHTML = t + '</div>';
+}
 if (location.hash === '#top3') {
   const rows = [['A', 'Barre de vie', 'la référence'], ['C', 'Sonnage', 'étourdi puis coup de grâce'], ['D', 'Compte de 3', 'barre de vie + compte']];
   let t = '<div class="grille g3"><div></div><div class="titre-col">1 · Combat en cours<small>3 bots, tout se lit d\'un coup d\'œil ?</small></div><div class="titre-col">2 · Le moment clé<small>ce qui change juste avant le K.O.</small></div><div class="titre-col">3 · Le K.O.<small>la sortie du bot</small></div>';
