@@ -23,6 +23,7 @@ import { buildUndergroundDef } from './underground';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
 import { instantiate } from './loader';
+import { applyDecoVariant } from './decoStyle';
 import { flatMat, hazardMaterial, hazardRect, worldStripeUVs, type Grade } from './materials';
 import { archipelTokens, cuisineTokens, galionTokens, gymTokens, undergroundTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
 import { applySurface } from './surfaces';
@@ -513,6 +514,7 @@ async function buildVisual(build: PropBuild, map: LoadedMap, grade: Grade, shado
   if (build.kind === 'model' && build.graded === false) grade = {};
   if (build.kind === 'model') {
     obj = await instantiate(build.url, build.node, grade, shadows);
+    if (obj && build.url.endsWith('/gym.glb')) applyDecoVariant(obj); // lot style #13 : ?deco=A|B|C (temporaire)
     for (const name of build.hide ?? []) { const n = obj?.getObjectByName(name); if (n) n.visible = false; }
   } else obj = buildProcedural(build, map.mapPalette, grade);
   if (!obj) obj = buildProcedural({ kind: 'procedural', shape: 'giantFallback' }, map.mapPalette, grade);

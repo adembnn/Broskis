@@ -193,7 +193,7 @@ export const maps = {
     // tube néon au-dessus du ring : le ring est l'endroit le plus éclairé de la salle
     principale: { type: 'spot', couleur: '#FFF4DE', intensite: 1.7, position: [0, 16, 4], angle: 0.55, penombre: 0.3, decroissance: 0 },
     pratique: { couleur: '#F7C325', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.3 }, // gyrophare, à 0 tant que rien ne bouge
-    decor: { saturation: 0.5, teinte: '#EFE7DA' },
+    decor: { saturation: 0.95, teinte: '#FFFFFF', vignette: 0.7 }, // lot style #13 : ne plus délaver l'image (avant 0.5 + teinte kraft), vignette plus douce (défaut 1.2)
   },
   underground: { // salle clandestine du chapitre 2 : sous-sol resserré, éclairage de fortune, matières sobres
     palette: {

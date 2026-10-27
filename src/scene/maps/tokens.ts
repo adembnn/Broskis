@@ -15,7 +15,7 @@ export const rendu = artTokens.rendu as {
 export interface MapPalette { fond: string; sol: string; matiere: string; accent: string; lumiere: string }
 export interface MapLightDirectional { type: 'directionnelle'; couleur: string; intensite: number; position: [number, number, number] }
 export interface MapLightSpot { type: 'spot'; couleur: string; intensite: number; position: [number, number, number]; angle: number; penombre: number; decroissance: number }
-export interface MapDecorGrade { saturation: number; teinte: string }
+export interface MapDecorGrade { saturation: number; teinte: string; vignette?: number }
 
 export interface ArchipelTokens {
   palette: MapPalette;

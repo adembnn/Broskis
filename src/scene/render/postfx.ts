@@ -117,6 +117,7 @@ export function installPostFx(ctx: Ctx): PostFx {
     if (m.decor) {
       colorGradePass.uniforms.tintColor.value.set(m.decor.teinte || '#ffffff');
       colorGradePass.uniforms.saturation.value = m.decor.saturation ?? 1.0;
+      colorGradePass.uniforms.vignetteDarkness.value = m.decor.vignette ?? 1.2;
     }
   }
 
