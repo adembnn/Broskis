@@ -97,7 +97,7 @@ RG = kit.region
 RG("fur", "fur", ("#94603F", "#B98250", "#DDAA70"), scale=55.0)
 RG("jersey", "fabric", ("#2F8C7C", "#3FAE8F", "#7FD3B4"), scale=40.0)
 RG("mustard", "fabric", ("#D69A3A", "#F2C24E", "#FCE39A"), scale=45.0)
-RG("foam", "foam", ("#C9B49A", "#F2DDB4", "#FBF6EA"), scale=18.0)
+RG("foam", "foam", ("#CFC8BE", "#F3EEE4", "#FFFDF8"), scale=18.0)
 RG("dark", "paint", ("#4A4F68", "#646A80", "#9097A6"), scale=14.0)
 RG("silver", "metal", ("#9097A6", "#C8CDD6", "#EEF0F3"), scale=30.0)
 RG("mat", "foam", ("#3B66B0", "#4F86D6", "#8FB6EC"), scale=10.0)
@@ -183,17 +183,17 @@ for s, sd in ((1, "l"), (-1, "r")):
 b("hips", (0, 0.03, 0.50), (0.50, 0.46, 0.27), FU)
 # --- jambes : cuisses de fourrure, genoux, chaussettes moutarde, pieds palmés énormes
 for s, sd in ((1, "l"), (-1, "r")):
-    x = 0.20 * s
-    lb(f"leg_{sd}", [(x, 0.0, 0.52), (x, -0.01, 0.40), (x, 0.0, 0.29)], [0.26, 0.245, 0.215], FU)
-    b(f"leg_{sd}", (x, -0.015, 0.29), (0.215, 0.21, 0.19), FU)                       # genou
-    lb(f"leg_{sd}", [(x, 0.01, 0.25), (x, 0.02, 0.17), (x, 0.02, 0.10)], [0.195, 0.19, 0.185], MU)   # chaussette
-    b(f"foot_{sd}", (x * 1.05, -0.12, 0.085), (0.26, 0.37, 0.10), FU)                # pied
-    b(f"foot_{sd}", (x * 1.05, 0.08, 0.10), (0.20, 0.17, 0.10), FU)                  # talon de mousse
+    x = 0.235 * s
+    lb(f"leg_{sd}", [(x, 0.0, 0.52), (x, -0.01, 0.40), (x, 0.0, 0.29)], [0.25, 0.21, 0.195], FU)
+    b(f"leg_{sd}", (x, -0.015, 0.29), (0.195, 0.20, 0.18), FU)                       # genou
+    lb(f"leg_{sd}", [(x, 0.01, 0.25), (x, 0.02, 0.17), (x, 0.02, 0.10)], [0.18, 0.175, 0.17], MU)   # chaussette
+    b(f"foot_{sd}", (x * 1.07, -0.12, 0.085), (0.20, 0.37, 0.10), FU)                # pied
+    b(f"foot_{sd}", (x * 1.07, 0.08, 0.10), (0.17, 0.17, 0.10), FU)                  # talon de mousse
     for j in range(5):                                                                 # 5 orteils frangés
-        tx = x * 1.05 + (j - 2) * 0.098
+        tx = x * 1.07 + (j - 2) * 0.078
         lb(f"toe_{sd}", [(tx, -0.36, 0.085), (tx * 1.0 + (j - 2) * 0.012, -0.47, 0.07), (tx + (j - 2) * 0.02, -0.535, 0.055)],
            [0.062, 0.058, 0.04], FU, sides=14, per_seg=4)
-    b(f"toe_{sd}", (x * 1.05, -0.43, 0.035), (0.25, 0.085, 0.028), SK)               # palmure rose
+    b(f"toe_{sd}", (x * 1.07, -0.43, 0.035), (0.19, 0.085, 0.028), SK)               # palmure rose
 # --- bras : avant-bras qui s'épaissit vers la main, poignet moutarde, gants de mousse à 4 doigts (poing gauche ×1,45)
 for s, sd, g in ((1, "l", 1.45), (-1, "r", 1.0)):
     E, W, Hh, He = J(f"lowerarm.{sd}"), J(f"wrist.{sd}"), J(f"hand.{sd}"), TL(f"hand.{sd}")
@@ -222,7 +222,7 @@ C.limb([(-0.42, -0.36, 0.48), (-0.15, -0.50, 0.44), (0.15, -0.50, 0.44), (0.42, 
 for s in (1, -1):
     C.limb([(0.36 * s, -0.38, 1.05), (0.50 * s, -0.30, 1.12), (0.60 * s, -0.22, 1.18)], [0.03, 0.035, 0.025], JE)      # pli du poitrail
     for zz in (0.215, 0.135):
-        C.torus((0.20 * s, 0.015, zz), (0, 0, 1), 0.198, 0.012, MU, segs=28, sides=6)                                 # côtes de la chaussette
+        C.torus((0.235 * s, 0.015, zz), (0, 0, 1), 0.18, 0.011, MU, segs=28, sides=6)                                 # côtes de la chaussette
 
 # ======================================================================================= TÊTE DE MASCOTTE (corps lisse à part : groupe p1_mhead)
 HC = Vector((0, -0.28, 1.58))          # centre du crâne de mousse
@@ -248,7 +248,8 @@ MC = MH.cut
 MC.limb([HC + Vector((-0.17, -0.47, -0.23)), HC + Vector((0, -0.56, -0.235)), HC + Vector((0.17, -0.47, -0.23))], [0.025] * 3, FU)   # commissure
 
 # ======================================================================================= TÊTE DE GARY (phase 2, à l'intérieur de la mascotte)
-GC = Vector((0, -0.25, 1.53))
+GOFF = Vector((3.6, 0, 0))          # la tête de Gary est construite et cuite À CÔTÉ (sinon la mascotte l'occulte : AO noir), puis replacée
+GC = Vector((0, -0.25, 1.53)) + GOFF
 GH = Body("ghead")
 gb = GH.blob
 gb("ghead", GC + Vector((0, 0, 0.02)), (0.215, 0.205, 0.245), SK)               # crâne
@@ -317,7 +318,7 @@ if STAGE == "body":
     VIEWS = ((0, 6), (35, 8), (90, 6), (180, 8))
     print("[sheet]", clay_set([B.L, MH.L], os.path.join(PREV, "body"), VIEWS, (0, 0, 1.0), 6.2))
     print("[sheet]", clay_set([MH.L], os.path.join(PREV, "mhead"), ((0, 4), (35, 8), (90, 4)), (0, -0.4, 1.5), 2.6, size=(500, 500)))
-    print("[sheet]", clay_set([GH.L], os.path.join(PREV, "ghead"), ((0, 4), (35, 8), (90, 4)), (0, -0.25, 1.53), 1.6, size=(400, 400)))
+    print("[sheet]", clay_set([GH.L], os.path.join(PREV, "ghead"), ((0, 4), (35, 8), (90, 4)), tuple(GC), 1.6, size=(400, 400)))
     os._exit(0)
 
 # ======================================================================================= RIG : os supplémentaires (rig_full)
@@ -378,7 +379,7 @@ rf.add_accessory_bone(arm, "pump", "acc_cannon", (-1.06, -0.03, CAN_Z), (-0.96, 
 NEEDLE_C = Vector((-1.30, -0.165, 0.99))
 rf.add_accessory_bone(arm, "needle", "acc_cannon", tuple(NEEDLE_C), tuple(NEEDLE_C + Vector((0, 0, 0.05))))
 GCAP_C = GC + Vector((0, 0, 0.15))
-rf.add_accessory_bone(arm, "gcap", "head", tuple(GCAP_C), tuple(GCAP_C + Vector((0, 0, 0.12))))
+rf.add_accessory_bone(arm, "gcap", "head", tuple(GCAP_C - GOFF), tuple(GCAP_C - GOFF + Vector((0, 0, 0.12))))
 FLAIL_TOP = Vector((1.74, 0.0, 1.17))
 rf.add_chain_points(arm, "flail", "hand.l", [tuple(FLAIL_TOP + Vector((0, 0, -0.16 * k))) for k in range(4)], freq=1.4, zeta=0.12, gravity=9.0, limit_deg=80)
 rf.verify_base_untouched(arm, SNAP)
@@ -510,21 +511,21 @@ for s, sd in ((1, "l"), (-1, "r")):
 TT("tapis")
 # ---------------------------------------------------------------- bas du corps : chaussettes, patch de genou, griffes, talons de baskets
 for s, sd in ((1, "l"), (-1, "r")):
-    x = 0.20 * s
+    x = 0.235 * s
     with bound(None):
-        kit.band(ell(x, 0.015, 0.175, 0.195, 0.195, 18), 0.035, 0.014, "jersey", closed=True, off=-0.004, spacing=0.09, profile="flat")    # rayure de chaussette
+        kit.band(ell(x, 0.015, 0.175, 0.18, 0.18, 18), 0.035, 0.014, "jersey", closed=True, off=-0.004, spacing=0.09, profile="flat")    # rayure de chaussette
     with bound({f"toes.{sd}": 1.0}):
         for j in range(5):
-            tx = x * 1.05 + (j - 2) * 0.098 + (j - 2) * 0.02
+            tx = x * 1.07 + (j - 2) * 0.078 + (j - 2) * 0.02
             it = item()
             D.cylinder((tx, -0.575, 0.05), (0.0, -1.0, -0.25), 0.032, 0.09, FO, sides=6, item=it, r2=0.004)       # griffes crème
     with bound({f"foot.{sd}": 1.0}):
         it = item()
-        obox((x * 1.05, 0.215, 0.085), (1, 0, 0), (0, 1, 0), (0.20, 0.10, 0.12), FO, it, bevel=0.03)             # talon de la vraie basket
+        obox((x * 1.07, 0.215, 0.085), (1, 0, 0), (0, 1, 0), (0.20, 0.10, 0.12), FO, it, bevel=0.03)             # talon de la vraie basket
         it = item()
-        obox((x * 1.05, 0.22, 0.022), (1, 0, 0), (0, 1, 0), (0.22, 0.12, 0.04), DK, it, bevel=0.01)              # semelle
+        obox((x * 1.07, 0.22, 0.022), (1, 0, 0), (0, 1, 0), (0.22, 0.12, 0.04), DK, it, bevel=0.01)              # semelle
 with bound(None):
-    kit.plate((0.20, -0.22, 0.31), (0.17, 0.14, 0.025), "jersey", bevel=0.01, rot=(0, 0, R(8)))               # rapiéçage du genou gauche
+    kit.plate((0.235, -0.22, 0.31), (0.17, 0.14, 0.025), "jersey", bevel=0.01, rot=(0, 0, R(8)))               # rapiéçage du genou gauche
     kit.stitches([(0.13, -0.23, 0.38), (0.27, -0.23, 0.39), (0.28, -0.23, 0.24), (0.13, -0.23, 0.24), (0.13, -0.23, 0.38)], "dark", gap=0.04)
 TT("jambes")
 # ---------------------------------------------------------------- ceinture : gradateur à LED, rouleaux de gaffer, mousqueton de clés
@@ -555,7 +556,7 @@ with bound({"upperarm.l": 0.8, "chest": 0.2}):
         it = item()
         D.torus((0.90 + dx, 0.02, 1.31), (1, 0.15, 0.1), rr, 0.04, OR, segs=18, sides=6, item=it)
 with bound(None):
-    cord_path = [(0.82, 0.20, 1.48), (0.50, 0.56, 1.30), (0.10, 0.70, 1.02), (-0.30, 0.60, 0.76), (-0.48, 0.40, 0.56)]
+    cord_path = [(0.82, 0.20, 1.48), (0.62, 0.48, 1.12), (0.46, 0.50, 0.78), (0.10, 0.52, 0.585), (-0.48, 0.40, 0.585)]
     pp = [sn(p) for p in cord_path]
     it = item()
     D.limb([loc + nrm * 0.035 for loc, nrm in pp] + [CORD_TOP], [0.035] * 6, OR, sides=8, per_seg=4, item=it)
@@ -760,25 +761,28 @@ SMOOTH_ITEMS = {MH_ITEM: MH, GH_ITEM: GH}
 kit.surf = mk.Surface(MH.H)
 EYE = {}
 for s, sd in ((1, "l"), (-1, "r")):
-    loc, nrm = kit.surf.snap(HC + Vector((0.16 * s, -0.42, 0.07)))
-    EYE[s] = loc - nrm * 0.02
+    loc, nrm = kit.surf.snap(HC + Vector((0.165 * s, -0.42, 0.07)))
+    EYE[s] = loc - nrm * 0.025
     with bound({"head": 1.0}):
         it = item("p1_mhead")
-        D.blob(EYE[s], (0.105, 0.075, 0.12), FO, sub=2, item=it)                                                     # œil de plastique bombé
+        D.blob(EYE[s], (0.13, 0.085, 0.145), FO, sub=2, item=it)                                                     # œil de plastique bombé
     with bound({f"face_eye_{sd}": 1.0}):
         it = item("p1_mhead")
-        off = Vector((0.035, -0.06, -0.01)) if s > 0 else Vector((0.0, -0.06, 0.045))                                # pupilles qui regardent ailleurs
-        D.blob(EYE[s] + off, (0.042, 0.024, 0.048), DK, sub=1, item=it)
+        off = Vector((0.045, -0.07, -0.015)) if s > 0 else Vector((0.0, -0.07, 0.05))                                # pupilles qui regardent ailleurs
+        D.blob(EYE[s] + off, (0.056, 0.026, 0.062), DK, sub=2, item=it)
     with bound({f"face_lid_up_{sd}": 1.0}):
         it = item("p1_mhead")
-        D.blob(EYE[s] + Vector((0, -0.006, 0.05)), (0.112, 0.08, 0.07), TA, sub=2, item=it)                       # paupière baissée à moitié (il boude)
+        D.blob(EYE[s] + Vector((0, -0.004, 0.068)), (0.138, 0.092, 0.085), TA, sub=2, item=it)                       # paupière baissée à moitié (il boude)
     with bound({"head": 1.0}):
         kit.band([HC + Vector((0.05 * s, -0.36, 0.30)), HC + Vector((0.16 * s, -0.34, 0.345)), HC + Vector((0.28 * s, -0.25, 0.30))],
                  0.045, 0.022, "tail", group="p1_mhead", spacing=0.035)                                               # sourcils d'origine, gentils
     with bound({f"face_brow_{sd}": 1.0}):
-        for k, (zi, zo, xi) in enumerate(((0.16, 0.30, 0.035), (0.19, 0.27, 0.06))):                                 # gaffer argent collé en V (colère)
-            kit.band([HC + Vector((xi * s, -0.47, zi)), HC + Vector((0.165 * s, -0.43, (zi + zo) / 2 + 0.01)), HC + Vector((0.30 * s, -0.33, zo))],
-                     0.085, 0.012, "silver", group="p1_mhead", profile="flat", off=0.004 + k * 0.007, spacing=0.035)
+        fn_ = Vector((0.28 * s, -0.88, 0.38)).normalized()
+        for k, (ang, dx, dz, ln) in enumerate(((27, 0.0, 0.0, 0.36), (17, 0.025, 0.035, 0.30))):                       # gaffer argent collé en V (colère)
+            it = item("p1_mhead")
+            xd = Vector((s * math.cos(R(ang)), 0, math.sin(R(ang))))
+            xd = (xd - fn_ * xd.dot(fn_)).normalized()
+            obox(EYE[s] + Vector((-0.01 * s + dx * s, -0.075 - 0.008 * k, 0.125 + dz)), xd, fn_, (ln, 0.016, 0.095 - 0.01 * k), SI, it, bevel=0.004)
 with bound({"head": 1.0}):
     it = item("p1_mhead")
     D.blob(HC + Vector((-0.03, -0.80, -0.055)), (0.03, 0.018, 0.02), FO, sub=2, item=it)                             # reflet du nez
@@ -842,10 +846,282 @@ TT("tête Gary")
 kit.det.swatch_flag = False
 
 mesh = kit.assemble()
+for o in (MH.L, GH.L):
+    o.hide_render = True
 log("assemblé :", kit._tris(mesh), "tris")
 NL = len(B.L.data.vertices) if False else None
+if STAGE in ("detail", "dbg2"):
+    me = mesh.data
+    itm = np.zeros(len(me.vertices))
+    me.attributes["item"].data.foreach_get("value", itm)
+    grp = np.zeros(len(me.vertices))
+    me.attributes["grp"].data.foreach_get("value", grp)
+    S0 = mk.Surface(B.H)
+    for it in np.unique(itm):
+        if it < 0:
+            continue
+        idx = np.where(itm == it)[0]
+        cen = sum((me.vertices[i].co for i in idx), Vector()) / len(idx)
+        loc, _ = S0.snap(cen)
+        if (loc - cen).length > 0.25 and int(grp[idx[0]]) == kit.groups["body"] and "sec_truss_01" not in BIND.get(int(it), {}) \
+                and not any(k.startswith("acc_par") for k in BIND.get(int(it), {})):
+            print("[loin]", int(it), tuple(round(x, 2) for x in cen), BIND.get(int(it)), flush=True)
 if STAGE == "detail":
     VIEWS = ((0, 6), (35, 8), (90, 6), (180, 8))
     print("[sheet]", clay_set([mesh], os.path.join(PREV, "detail"), VIEWS, (0, 0, 1.1), 6.6))
     print("[sheet]", clay_set([mesh], os.path.join(PREV, "detail_head"), ((0, 4), (30, 10), (90, 4)), (0, -0.5, 1.55), 2.8, size=(560, 560)))
     os._exit(0)
+
+
+# ======================================================================================= PEAU : poids par chaînes d'os
+def sstep(a, b_, x):
+    t = max(0.0, min(1.0, (x - a) / (b_ - a)))
+    return t * t * (3 - 2 * t)
+
+
+TORSO = ["hips", "spine", "chest"]
+
+
+def body_w(co, pt):
+    x, y, z = co
+    ax = abs(x)
+    sd = "l" if x > 0 else "r"
+    if pt == "torso":
+        w = chain_weights(co, TORSO)
+        f = sstep(0.50, 0.86, ax) * sstep(1.02, 1.22, z) * 0.55                    # le haut des flancs suit un peu l'épaule
+        if f > 0:
+            w = {k: v * (1 - f) for k, v in w.items()}
+            w[f"upperarm.{sd}"] = f
+        nk = sstep(1.36, 1.46, z) * sstep(0.34, 0.18, math.hypot(x, (y + 0.10) * 1.1)) * 0.45   # col : suit un peu la tête
+        if nk > 0:
+            w = {k: v * (1 - nk) for k, v in w.items()}
+            w["head"] = w.get("head", 0) + nk
+        bl = sstep(-0.15, -0.40, y) * sstep(0.45, 0.62, z) * sstep(1.10, 0.95, z) * 0.6   # ventre qui respire
+        if bl > 0:
+            w = {k: v * (1 - bl) for k, v in w.items()}
+            w["acc_belly"] = bl
+        return w
+    if pt.startswith("sh_"):
+        f = sstep(0.52, 0.98, ax)
+        w = {"chest": 1 - f, f"upperarm.{sd}": f}
+        if ax > 0.98:
+            w = chain_weights(co, [f"upperarm.{sd}", f"lowerarm.{sd}"])
+        return w
+    if pt.startswith("arm_"):
+        return chain_weights(co, [f"upperarm.{sd}", f"lowerarm.{sd}", f"wrist.{sd}", f"hand.{sd}"])
+    if pt.startswith("glove_"):
+        return chain_weights(co, [f"wrist.{sd}", f"hand.{sd}"])
+    if pt == "hips":
+        f = sstep(0.10, 0.22, ax) * sstep(0.46, 0.30, z)
+        return {"hips": 1 - f, f"upperleg.{sd}": f} if f > 0 else {"hips": 1.0}
+    if pt.startswith("leg_"):
+        return chain_weights(co, [f"upperleg.{sd}", f"lowerleg.{sd}", f"foot.{sd}"], root="hips", root_len=0.12)
+    if pt.startswith("foot_"):
+        return chain_weights(co, [f"lowerleg.{sd}", f"foot.{sd}", f"toes.{sd}"])
+    if pt.startswith("toe_"):
+        return chain_weights(co, [f"foot.{sd}", f"toes.{sd}"])
+    if pt == "tail":
+        return chain_weights(co, CH["tail"]["bones"], root="hips", root_len=0.16)
+    return {"hips": 1.0}
+
+
+def skin_all(mesh, nL, smooth_passes=3):
+    me = mesh.data
+    n = len(me.vertices)
+    bones = [b.name for b in arm.data.bones]
+    bi = {b: i for i, b in enumerate(bones)}
+    W = np.zeros((n, len(bones)), dtype=np.float32)
+    co = [v.co.copy() for v in me.vertices]
+    for i in range(nL):
+        for k, w in body_w(co[i], B.lpart[i]).items():
+            W[i, bi[k]] += w
+    adj = kit._adjacency(mesh)
+    for _ in range(smooth_passes):                       # lissage topologique (corps seulement) : articulations douces
+        W2 = W.copy()
+        for i in range(nL):
+            nb = [j for j in adj[i] if j < nL]
+            if nb:
+                W2[i] = W[i] * 0.5 + W[nb].mean(axis=0) * 0.5
+        W = W2
+    itm = np.zeros(n)
+    me.attributes["item"].data.foreach_get("value", itm)
+    kd = KDTree(nL)
+    for i in range(nL):
+        kd.insert(co[i], i)
+    kd.balance()
+    for d, wd in VW.items():
+        i = nL + d
+        W[i] = 0
+        for k, w in wd.items():
+            W[i, bi[k]] += w
+    for it in np.unique(itm):
+        if it < 0:
+            continue
+        sel = [i for i in np.where(itm == it)[0] if (i - nL) not in VW]
+        if not sel:
+            continue
+        if int(it) in BIND:
+            W[sel] = 0
+            for k, w in BIND[int(it)].items():
+                W[sel, bi[k]] = w
+        else:                                             # pièce rigide : moyenne des poids de la peau dessous
+            near = [kd.find(co[i])[1] for i in sel]
+            W[sel] = W[near].mean(axis=0)
+    top = np.argsort(-W, axis=1)[:, 4:]
+    np.put_along_axis(W, top, 0.0, axis=1)
+    s_ = W.sum(axis=1, keepdims=True)
+    bad = int((s_[:, 0] < 1e-6).sum())
+    s_[s_ == 0] = 1.0
+    W /= s_
+    mesh.vertex_groups.clear()
+    used = np.nonzero(W.sum(axis=0) > 0)[0]
+    groups = {j: mesh.vertex_groups.new(name=bones[j]) for j in used}
+    for i in range(n):
+        for j in np.nonzero(W[i] > 1e-4)[0]:
+            groups[j].add([i], float(W[i, j]), "REPLACE")
+    mesh.parent = arm
+    mesh.matrix_parent_inverse = Matrix.Identity(4)
+    am = mesh.modifiers.new("Armature", "ARMATURE")
+    am.object = arm
+    kit.weights, kit.bone_names = W, bones
+    log(f"poids : {len(used)} os utilisés, {bad} sommets sans poids")
+    return W
+
+
+NLB = len(B.lpart)
+skin_all(mesh, NLB)
+STRETCH = ["idle", "run", "throw", "hit", "death", "cheer", "jump", "Melee_Unarmed_Attack_Punch_A", "Melee_Unarmed_Attack_Kick",
+           "Melee_2H_Attack_Spin", "Melee_1H_Attack_Chop", "Melee_Block_Hit", "Death_B", "Hit_B", "Dodge_Left", "Crouching", "Throw", "Interact"]
+if STAGE == "dbg":
+    me = mesh.data
+    P0 = mk._deformed(mesh)
+    mk.pose_to(arm, "run", 19)
+    P = mk._deformed(mesh)
+    E = np.array([e.vertices[:] for e in me.edges])
+    r0 = np.linalg.norm(P0[E[:, 0]] - P0[E[:, 1]], axis=1)
+    r1 = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
+    bad = np.where(r1 / np.maximum(r0, 1e-6) > 2.5)[0]
+    itm = np.zeros(len(me.vertices))
+    me.attributes["item"].data.foreach_get("value", itm)
+    reg = np.zeros(len(me.vertices))
+    me.attributes["region"].data.foreach_get("value", reg)
+    seen = {}
+    for e in bad[:4000]:
+        a = E[e, 0]
+        key = (int(itm[a]), int(reg[a]))
+        if key not in seen:
+            v = me.vertices[a]
+            seen[key] = (tuple(round(x, 2) for x in v.co), [(mesh.vertex_groups[g.group].name, round(g.weight, 2)) for g in v.groups], a)
+    for k, v in seen.items():
+        print("[dbg]", k, v, flush=True)
+    os._exit(0)
+if STAGE == "skin":
+    import preview
+    res = mk.stretch_test(arm, [mesh], STRETCH, frames=5)
+    poses = [(c, r["frame"]) for c, r in res.items() if c in ("idle", "run", "throw", "death", "cheer", "Melee_Unarmed_Attack_Punch_A",
+                                                            "Melee_2H_Attack_Spin", "Death_B", "Crouching", "Hit_B", "Melee_Block_Hit", "jump")]
+    print("[sheet]", preview.pose_sheet(arm, [mesh], poses, os.path.join(PREV, "poses_clay"), target=(0, 0, 1.25), dist=8.5))
+    os._exit(0)
+STRETCH_RES = mk.stretch_test(arm, [mesh], STRETCH, frames=5)
+
+# ======================================================================================= TEXTURE : atlas peint + textes
+import gary_tex as gt
+FD = r"C:\Windows\Fonts"
+MARKER, BLOCK, IMPACT, INKF = (os.path.join(FD, f) for f in ("segoeprb.ttf", "ariblk.ttf", "impact.ttf", "Inkfree.ttf"))
+INK = "#35304A"
+tf = SIGN_F["tilt"]
+upF = Vector((0, -math.sin(tf), math.cos(tf)))
+tbk = SIGN_B["tilt"]
+upB = Vector((0, -math.sin(tbk), math.cos(tbk)))
+DECALS = [
+    gt.Decal("UNPAID", MARKER, SIGNF_C + upF * 0.08, (1, 0, 0), upF, 0.88, 0.25, INK, "card", dmin=0.0, dmax=0.06),
+    gt.Decal("SINCE MARCH", MARKER, SIGNF_C - upF * 0.13, (1, 0, 0), upF, 0.84, 0.14, INK, "card", dmin=0.0, dmax=0.06),
+    gt.Decal("PAY ME,", MARKER, SIGNB_C + upB * 0.085, (-1, 0, 0), upB, 0.62, 0.17, INK, "card", dmin=0.0, dmax=0.06),
+    gt.Decal("NIGEL", MARKER, SIGNB_C - upB * 0.10, (-1, 0, 0), upB, 0.56, 0.17, INK, "card", dmin=0.0, dmax=0.06),
+    gt.Decal("00", BLOCK, (0, 0.42, 0.84), (-1, 0, 0), (0, 0, 1), 0.60, 0.34, "#FBF6EA", "jersey", dmin=-0.25, dmax=0.30,
+             outline="#F2C24E", outline_px=7),
+    gt.Decal("STAFF", IMPACT, GCAP_C + Vector((0, -0.20, 0.02)), (1, 0, 0), (0, 0, 1), 0.17, 0.065, "#FBF6EA", "mat", dmin=-0.06, dmax=0.12),
+    gt.Decal("PROPERTY OF MILLBROOK PE", INKF, (-1.62, -0.16, CAN_Z), (1, 0, 0), (0, 0, 1), 0.68, 0.075, INK, "foam", dmin=-0.07, dmax=0.06),
+]
+for s in (1, -1):
+    ux = Vector((math.cos(R(-20 * s)), 0, math.sin(R(-20 * s))))
+    DECALS.append(gt.Decal("PE DEPT", IMPACT, Vector((0.63 * s, -0.29, 1.70)), ux, (-ux.z, 0, ux.x), 0.42, 0.07, INK, "mustard", dmin=-0.03, dmax=0.05))
+SKIP = set(SMOOTH_ITEMS)
+png = gt.bake(kit, SIZE, OUT, "gary", extra_sources=[MH.H, GH.H], skip_items=SKIP, decals=DECALS)
+parts = kit.split_groups(max_meshes=8)
+PARTS = {o.name: o for o in parts}
+log("meshes :", {k: kit._tris(o) for k, o in PARTS.items()})
+gmesh = PARTS["Gary_p2_ghead"]
+gmesh.data.transform(Matrix.Translation(-GOFF))           # la tête de Gary rentre dans la mascotte
+gmesh.data.update()
+GCR = GC - GOFF
+# ---- shape keys : les 9 formes du visage sur la tête de Gary (phase 2) ; squash / dent sur la tête de mascotte
+LM = {"eye_l": GCR + Vector((0.085, -0.20, 0.05)), "eye_r": GCR + Vector((-0.085, -0.20, 0.05)), "mouth": GCR + Vector((0, -0.205, -0.12)),
+      "brow_l": GCR + Vector((0.085, -0.21, 0.125)), "brow_r": GCR + Vector((-0.085, -0.21, 0.125)), "r": 0.24}
+rf.add_face_shapes(gmesh, LM, arm=arm, amplitude=1.7)
+mh = PARTS["Gary_p1_mhead"]
+mh.shape_key_add(name="Basis", from_mix=False)
+base = [v.co.copy() for v in mh.data.vertices]
+sq = mh.shape_key_add(name="squash", from_mix=False)
+foot = Vector((HC.x, HC.y, 1.24))
+for i, co in enumerate(base):
+    r_ = co - foot
+    sq.data[i].co = foot + Vector((r_.x * 1.14, r_.y * 1.10, r_.z * 0.78))
+dn = mh.shape_key_add(name="dent", from_mix=False)
+DC = HC + Vector((0.30, -0.10, 0.12))
+for i, co in enumerate(base):
+    g_ = math.exp(-(((co - DC).length / 0.20) ** 2))
+    dn.data[i].co = co + (HC - co).normalized() * 0.10 * g_
+m = rf.meta(arm)
+m["shapes"][mh.name] = ["squash", "dent"]
+rf.save_meta(arm, m)
+log("formes :", rf.meta(arm)["shapes"])
+
+
+# ---- aperçus Eevee texturés (phase 1 : groupes p2 cachés ; puis phase 2)
+def tex_views(prefix, show, views, target, dist, size=(620, 760)):
+    import preview
+    cam = preview._scene(*size, bg=(0.86, 0.80, 0.70))
+    keep = {}
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH":
+            keep[o] = o.hide_render
+            o.hide_render = o.name not in show
+    paths = []
+    for i, (az, el) in enumerate(views):
+        preview.aim(cam, target, az, el, dist)
+        p = f"{prefix}_{i}.png"
+        bpy.context.scene.render.filepath = p
+        bpy.ops.render.render(write_still=True)
+        paths.append(p)
+    for o, h in keep.items():
+        o.hide_render = h
+    return paths
+
+
+P1 = ["Gary_body", "Gary_p1_mhead", "Gary_p1_parL", "Gary_cannon"]
+P2 = ["Gary_body", "Gary_p2_ghead", "Gary_p2_flail", "Gary_cannon"]
+FIN = os.path.join(mk.REPO, "reports", "bosses", "final", "gary")
+os.makedirs(FIN, exist_ok=True)
+pv = tex_views(os.path.join(PREV, "tex_p1"), P1, ((0, 6), (35, 10), (180, 8)), (0, 0, 1.15), 7.4)
+pv2 = tex_views(os.path.join(PREV, "tex_p2"), P2, ((20, 6),), (0, 0, 1.15), 7.4)
+pvf = tex_views(os.path.join(PREV, "tex_face"), P1, ((15, 6),), (0, -0.5, 1.6), 3.2, size=(700, 600))
+pvg = tex_views(os.path.join(PREV, "tex_gface"), ["Gary_p2_ghead", "Gary_body"], ((15, 4),), (0, -0.3, 1.55), 1.9, size=(500, 500))
+import preview
+preview.sheet(pv + pv2, os.path.join(PREV, "tex_sheet.png"), 4)
+log("aperçus :", pv, pv2, pvf, pvg)
+# ---- nettoyage, .blend de travail (non commité) pour l'étape d'animation
+for o in list(bpy.context.scene.objects):
+    if o.type == "MESH" and o.name not in PARTS:
+        bpy.data.objects.remove(o, do_unlink=True)
+for a in list(bpy.data.actions):
+    if a.name not in kit.base_actions:
+        bpy.data.actions.remove(a)
+for o in PARTS.values():
+    o.data.materials.clear()
+    o.data.materials.append(kit.atlas_material)
+BLEND = os.path.join(PREV, "gary_skinned.blend")
+bpy.ops.wm.save_as_mainfile(filepath=BLEND)
+json.dump(dict(stretch=STRETCH_RES, tris={k: kit._tris(o) for k, o in PARTS.items()}), open(os.path.join(PREV, "gary_model_report.json"), "w"), indent=1, default=str)
+log("modèle sauvé ->", BLEND)
+os._exit(0)
