@@ -1,0 +1,215 @@
+{
+ "bossScale": 1.7208,
+ "bones": 73,
+ "clips": [
+  "backpedal",
+  "block",
+  "carve_rim",
+  "carve_rim_r",
+  "cast",
+  "castLong",
+  "cheer",
+  "cheering",
+  "death",
+  "deathB",
+  "disco_dizzy",
+  "disco_lap",
+  "dodge",
+  "dodgeF",
+  "drop_in_antic",
+  "drop_in_bail",
+  "drop_in_go",
+  "drop_in_hit",
+  "drop_in_travel",
+  "face_angry",
+  "face_dazed",
+  "face_effort",
+  "face_laugh",
+  "face_neutral",
+  "face_pain",
+  "face_shout",
+  "face_smirk",
+  "face_surprise",
+  "glide",
+  "glide_back",
+  "glide_slow",
+  "hip_check",
+  "hip_check_antic",
+  "hit",
+  "hitB",
+  "hit_heavy",
+  "hit_light",
+  "idle",
+  "idle_roll",
+  "idle_taunt",
+  "intro",
+  "jump",
+  "jumpAir",
+  "jumpLand",
+  "jumpStart",
+  "ko",
+  "lace_check",
+  "parried_spin",
+  "phase_transition",
+  "raise",
+  "rental_antic",
+  "rental_throw",
+  "run",
+  "spawnAir",
+  "strafeL",
+  "strafeR",
+  "stun_bail",
+  "stunned",
+  "throw",
+  "turn_pivot",
+  "victory_taunt",
+  "walk"
+ ],
+ "marks": {
+  "idle_roll": {
+   "duree_s": 4.0
+  },
+  "glide": {
+   "duree_s": 1.2
+  },
+  "carve_rim": {
+   "duree_s": 1.6
+  },
+  "carve_rim_r": {
+   "duree_s": 1.6
+  },
+  "glide_back": {
+   "duree_s": 1.333
+  },
+  "glide_slow": {
+   "duree_s": 1.6
+  },
+  "drop_in_antic": {
+   "frein": 7,
+   "pret": 33,
+   "duree_s": 1.1
+  },
+  "drop_in_go": {
+   "depart": 5,
+   "duree_s": 0.167
+  },
+  "drop_in_travel": {
+   "duree_s": 0.4
+  },
+  "drop_in_hit": {
+   "impact": 3,
+   "duree_s": 0.3
+  },
+  "drop_in_bail": {
+   "mur": 4,
+   "au_sol": 24,
+   "duree_s": 0.8
+  },
+  "stun_bail": {
+   "duree_s": 1.8
+  },
+  "hip_check_antic": {
+   "armee": 18,
+   "duree_s": 0.9
+  },
+  "hip_check": {
+   "impact": 2,
+   "duree_s": 0.2
+  },
+  "parried_spin": {
+   "duree_s": 1.6
+  },
+  "rental_antic": {
+   "arrache": 8,
+   "duree_s": 1.0
+  },
+  "rental_throw": {
+   "lacher": 3,
+   "duree_s": 0.267
+  },
+  "lace_check": {
+   "duree_s": 1.5
+  },
+  "hit_light": {
+   "duree_s": 0.367
+  },
+  "hit_heavy": {
+   "duree_s": 0.7
+  },
+  "stunned": {
+   "duree_s": 1.5
+  },
+  "disco_lap": {
+   "duree_s": 2.6
+  },
+  "disco_dizzy": {
+   "duree_s": 1.5
+  },
+  "victory_taunt": {
+   "duree_s": 3.0
+  },
+  "idle_taunt": {
+   "pointe": 80,
+   "duree_s": 3.2
+  },
+  "turn_pivot": {
+   "duree_s": 0.4
+  },
+  "phase_transition": {
+   "coup": 4,
+   "arrache": 9,
+   "lance": 21,
+   "lunettes": 39,
+   "freins": 57,
+   "duree_s": 2.4
+  },
+  "ko": {
+   "patin_part": 32,
+   "ko": 66,
+   "duree_s": 2.2
+  },
+  "intro": {
+   "atterrit": 26,
+   "frein": 118,
+   "pointe": 160,
+   "duree_s": 6.0
+  }
+ },
+ "aliases": {
+  "idle": "idle_roll",
+  "run": "glide",
+  "walk": "glide_slow",
+  "strafeL": "carve_rim",
+  "strafeR": "carve_rim_r",
+  "backpedal": "glide_back",
+  "hit": "hit_light",
+  "hitB": "hit_heavy",
+  "death": "ko",
+  "deathB": "ko",
+  "cheer": "victory_taunt",
+  "cheering": "victory_taunt",
+  "spawnAir": "intro"
+ },
+ "chains": [
+  "puff",
+  "hoop_l",
+  "hoop_r",
+  "rentf",
+  "rentb",
+  "lacel",
+  "lacer"
+ ],
+ "shapes": {
+  "Rhonda_head": [
+   "blink",
+   "mouthA",
+   "mouthE",
+   "mouthO",
+   "mouthOpen",
+   "smirk",
+   "angry",
+   "dazed",
+   "pain"
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "idle": {
+  "pinch": 0.0,
+  "stretch": 0.47826816579963083,
+  "inter": 0,
+  "frame": 19,
+  "score": 57.0
+ },
+ "run": {
+  "pinch": 2.0137606981037086,
+  "stretch": 1.2418190971639538,
+  "inter": 0,
+  "frame": 19,
+  "score": 388.0
+ },
+ "throw": {
+  "pinch": 0.0,
+  "stretch": 0.46987749622419867,
+  "inter": 0,
+  "frame": 33,
+  "score": 56.0
+ },
+ "hit": {
+  "pinch": 0.0,
+  "stretch": 0.46987749622419867,
+  "inter": 0,
+  "frame": 16,
+  "score": 56.0
+ },
+ "death": {
+  "pinch": 0.0,
+  "stretch": 1.3005537841919785,
+  "inter": 0,
+  "frame": 5,
+  "score": 155.0
+ },
+ "cheer": {
+  "pinch": 0.0,
+  "stretch": 0.46987749622419867,
+  "inter": 0,
+  "frame": 40,
+  "score": 56.0
+ },
+ "jump": {
+  "pinch": 0.0,
+  "stretch": 0.4447054874979023,
+  "inter": 0,
+  "frame": 21,
+  "score": 53.0
+ },
+ "Melee_Unarmed_Attack_Punch_A": {
+  "pinch": 0.0,
+  "stretch": 1.2669911058902499,
+  "inter": 6,
+  "frame": 14,
+  "score": 152.2
+ },
+ "Melee_Unarmed_Attack_Kick": {
+  "pinch": 0.0,
+  "stretch": 1.2418190971639538,
+  "inter": 0,
+  "frame": 11,
+  "score": 148.0
+ },
+ "Melee_2H_Attack_Spin": {
+  "pinch": 0.0,
+  "stretch": 0.847457627118644,
+  "inter": 0,
+  "frame": 29,
+  "score": 101.0
+ },
+ "Melee_1H_Attack_Chop": {
+  "pinch": 0.0,
+  "stretch": 0.6712535660345695,
+  "inter": 0,
+  "frame": 13,
+  "score": 80.0
+ },
+ "Melee_Block_Hit": {
+  "pinch": 0.0,
+  "stretch": 0.18459473065950663,
+  "inter": 0,
+  "frame": 26,
+  "score": 22.0
+ },
+ "Death_B": {
+  "pinch": 0.0,
+  "stretch": 1.7284779325390167,
+  "inter": 0,
+  "frame": 47,
+  "score": 206.0
+ },
+ "Hit_B": {
+  "pinch": 0.0,
+  "stretch": 0.9481456620238295,
+  "inter": 11,
+  "frame": 5,
+  "score": 115.2
+ },
+ "Dodge_Left": {
+  "pinch": 0.0,
+  "stretch": 0.46987749622419867,
+  "inter": 0,
+  "frame": 0,
+  "score": 56.0
+ },
+ "Crouching": {
+  "pinch": 0.0,
+  "stretch": 2.0976673938580297,
+  "inter": 0,
+  "frame": 19,
+  "score": 250.0
+ },
+ "Throw": {
+  "pinch": 0.0,
+  "stretch": 0.6712535660345695,
+  "inter": 4,
+  "frame": 8,
+  "score": 80.8
+ },
+ "Interact": {
+  "pinch": 0.0,
+  "stretch": 0.5034401745259272,
+  "inter": 0,
+  "frame": 16,
+  "score": 60.0
+ }
+}
