@@ -64,12 +64,13 @@ export interface GymTokens {
   decor: MapDecorGrade;
 }
 
-const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; gym: GymTokens };
+const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; gym: GymTokens; underground: GymTokens };
 
 export function archipelTokens(): ArchipelTokens { return mapsToken.archipel; }
 export function galionTokens(): GalionTokens { return mapsToken.galion; }
 export function cuisineTokens(): CuisineTokens { return mapsToken.cuisine; }
 export function gymTokens(): GymTokens { return mapsToken.gym; }
+export function undergroundTokens(): GymTokens { return mapsToken.underground; }
 
 // ---------------------------------------------------------------------------
 // Lot LMAP3 : revêtements et variations (valeurs VISUELLES du plateau, propres à ce lot ; le ciel, le

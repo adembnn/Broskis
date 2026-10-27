@@ -1,4 +1,4 @@
-// Vignettes des 3 arènes (lot LUX) : petites affiches en SVG peintes avec la palette de CHAQUE map (tokens.js →
+// Vignettes des arènes (lot LUX) : petites affiches en SVG peintes avec la palette de CHAQUE map (tokens.js →
 // maps.*), donc toujours cohérentes avec le rendu 3D, sans capture ni rendu hors écran. Deux pions P1/P2 donnent
 // l'échelle et rappellent qu'on s'y bat à deux.
 import { joueurs, maps, ui } from '../art/tokens.js';
@@ -106,7 +106,23 @@ function gym(): string {
     pawns(146, 140, 182, 132);
 }
 
-const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine, gym };
+function underground(): string {
+  const m = maps.underground;
+  const { fond, sol, matiere, accent, lumiere } = m.palette;
+  return sky('sky-underground', m.ciel) +
+    // sous-sol serré, maçonnerie apparente et lampes improvisées
+    `<path d="M0 38h320v80H0z" fill="${matiere}" stroke="${INK}" stroke-width="2"/>` +
+    `<path d="M0 55h320M0 76h320M0 97h320M44 38v17m44 0v21m48-38v17m44 4v17m48-38v17m44 4v17m44 0v21" stroke="${fond}" stroke-width="2" opacity=".8"/>` +
+    `<path d="M151 0v23m-12 0h24l-4 9h-16z" fill="${lumiere}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<path d="M0 116h320v64H0z" fill="${sol}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M0 129h320M18 150h54m176-14h54" stroke="${VINYL}" stroke-width="2" opacity=".45"/>` +
+    `<path d="M38 105h32v20H38zm212-10h34v21h-34z" fill="${accent}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M99 112v-15m0 7 9-5m-9 5-8-5m-4 14h24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` +
+    `<path d="M18 180V64h14v116m256 0V64h14v116" fill="none" stroke="${fond}" stroke-width="5"/>` +
+    pawns(135, 136, 185, 136);
+}
+
+const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine, gym, underground };
 
 export function mapThumbSvg(id: MapId): string {
   return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]()}</svg>`;

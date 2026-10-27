@@ -66,6 +66,10 @@ const MAP_PATHS: Record<MapId, string> = {
   gym:
     '<rect x="7" y="7" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
     '<path d="M4.5 4.5h15v15h-15zM7 4.5V7m10-2.5V7M7 17v2.5m10-2.5v2.5M4.5 7H7m10 0h2.5M4.5 17H7m10 0h2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.6"/>',
+  // salle étroite en sous-sol, lampe suspendue et aucun ring
+  underground:
+    '<path d="M4 20V7h16v13M2.5 20h19M8 7V4h8v3M12 4V2m-2 0h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M7 13h3v4H7zm7-1h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.4"/>',
 };
 
 export function mapIconSvg(id: MapId): string {

@@ -19,11 +19,12 @@ import { buildArchipelDef } from './archipel';
 import { buildCuisineDef } from './cuisine';
 import { buildGalionDef } from './galion';
 import { buildGymDef } from './gym';
+import { buildUndergroundDef } from './underground';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
 import { instantiate } from './loader';
 import { flatMat, hazardMaterial, hazardRect, worldStripeUVs, type Grade } from './materials';
-import { archipelTokens, cuisineTokens, galionTokens, gymTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
+import { archipelTokens, cuisineTokens, galionTokens, gymTokens, undergroundTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
 import { applySurface } from './surfaces';
 import type {
   BackdropSpec, ColliderSpec, GroundPiece, MapDef, OneWaySpec, PropBuild, PropKind, PropSpec, VisualPart,
@@ -74,6 +75,16 @@ interface PropRuntime {
   launchIdx: number;
 }
 
+interface GymSetPieceRuntime {
+  id: string;
+  kind: 'phys' | 'break' | 'move';
+  holder: THREE.Group;
+  body: RAPIER.RigidBody;
+  collider: RAPIER.Collider;
+  mass: number;
+  activated: boolean;
+}
+
 interface OneWayRuntime { spec: OneWaySpec; collider: RAPIER.Collider; above: [boolean, boolean] }
 
 interface Transient { mesh: THREE.Object3D; body: RAPIER.RigidBody; expiresAt: number }
@@ -89,6 +100,7 @@ interface LoadedMap {
   tileMesh: THREE.InstancedMesh | null;
   tiles: TileRuntime[];
   props: Map<string, PropRuntime>;
+  gymSetPieces: Map<string, GymSetPieceRuntime>;
   triggerByCollider: Map<number, string>;
   groundColliders: Set<number>;
   platforms: OneWayRuntime[];
@@ -117,6 +129,7 @@ function tokensFor(mapId: MapId) {
   if (mapId === 'galion') return galionTokens();
   if (mapId === 'cuisine') return cuisineTokens();
   if (mapId === 'gym') return gymTokens();
+  if (mapId === 'underground') return undergroundTokens();
   return archipelTokens();
 }
 
@@ -124,6 +137,7 @@ function pickBuilder(mapId: MapId): () => MapDef {
   if (mapId === 'galion') return buildGalionDef;
   if (mapId === 'cuisine') return buildCuisineDef;
   if (mapId === 'gym') return buildGymDef;
+  if (mapId === 'underground') return buildUndergroundDef;
   return buildArchipelDef;
 }
 
@@ -775,27 +789,85 @@ async function buildVisuals(ctx: Ctx, map: LoadedMap) {
   if (map.def.id === 'archipel') await buildCatapult(map);
   else if (map.def.id === 'galion') buildSea(map);
   else if (map.def.id === 'cuisine') buildSponge(map);
-  else if (map.def.id === 'gym') addGymPropColliders(ctx, map);
+  else if (map.def.id === 'gym' || map.def.id === 'underground') addTaggedPropColliders(ctx, map);
   void ctx;
 }
 
-// Gymnase (fiche #13) : la salle vient d'un GLB ; chaque nœud phys_/break_/move_ reçoit un collider
-// fixe à sa bounding box (milestone A — les corps dynamiques arrivent au milestone B).
-function addGymPropColliders(ctx: Ctx, map: LoadedMap) {
+// Les accessoires marqués dans les GLB des arènes ont un collider fixe au départ.
+// Au premier tir, le corps physique et son visuel bougent ensemble jusqu'à la fin de la manche.
+function addTaggedPropColliders(ctx: Ctx, map: LoadedMap) {
   const arena = map.group.getObjectByName('arena');
   if (!arena) return;
   const R = ctx.physics.RAPIER;
   const box = new THREE.Box3(); const c = new THREE.Vector3(); const s = new THREE.Vector3();
+  const taggedName = /^(phys|break|move)_/;
+  arena.updateMatrixWorld(true);
+  const candidates: { object: THREE.Object3D; kind: GymSetPieceRuntime['kind'] }[] = [];
   arena.traverse((o) => {
-    if (!/^(phys|break|move)_/.test(o.name)) return;
-    box.setFromObject(o);
-    if (box.isEmpty()) return;
-    box.getCenter(c); box.getSize(s);
-    const body = makeBody(ctx, [c.x, c.y, c.z]);
-    const col = ctx.physics.world.createCollider(
-      R.ColliderDesc.cuboid(Math.max(0.05, s.x / 2), Math.max(0.05, s.y / 2), Math.max(0.05, s.z / 2)).setFriction(0.8), body);
-    map.groundColliders.add(col.handle);
+    const match = taggedName.exec(o.name);
+    if (!match) return;
+    // Certains exports répètent le tag sur les meshes enfants d'un EMPTY déjà tagué : un seul
+    // corps doit couvrir tout le groupe, sinon les colliders se superposent et les pièces se séparent.
+    let parent = o.parent;
+    while (parent && parent !== arena) {
+      if (taggedName.test(parent.name)) return;
+      parent = parent.parent;
+    }
+    candidates.push({ object: o, kind: match[1] as GymSetPieceRuntime['kind'] });
   });
+  for (const { object: o, kind } of candidates) {
+    box.setFromObject(o, true);
+    if (box.isEmpty()) continue;
+    box.getCenter(c); box.getSize(s);
+    const mass = Math.max(0.1, Number(o.userData.mass) || 10);
+    const shape = String(o.userData.collider || 'box').toLowerCase();
+    let hull: RAPIER.ColliderDesc | null = null;
+    if (shape === 'convex') {
+      const points: number[] = [];
+      const vertex = new THREE.Vector3();
+      o.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const position = mesh.geometry.getAttribute('position');
+        if (!position) return;
+        const stride = Math.max(1, Math.ceil(position.count / 256));
+        for (let i = 0; i < position.count; i += stride) {
+          vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).sub(c);
+          points.push(vertex.x, vertex.y, vertex.z);
+        }
+      });
+      if (points.length >= 12) hull = R.ColliderDesc.convexHull(new Float32Array(points));
+    }
+    const desc = hull ?? (shape === 'sphere'
+      ? R.ColliderDesc.ball(Math.max(0.05, Math.max(s.x, s.y, s.z) / 2))
+      : shape === 'cylinder'
+        ? R.ColliderDesc.cylinder(Math.max(0.05, s.y / 2), Math.max(0.05, Math.max(s.x, s.z) / 2))
+        : R.ColliderDesc.cuboid(Math.max(0.05, s.x / 2), Math.max(0.05, s.y / 2), Math.max(0.05, s.z / 2)));
+    const body = makeBody(ctx, [c.x, c.y, c.z]);
+    const col = ctx.physics.world.createCollider(desc.setFriction(0.8), body);
+    map.groundColliders.add(col.handle);
+    const holder = new THREE.Group();
+    holder.position.copy(c);
+    map.group.attach(holder);
+    holder.attach(o);
+    const id = `${map.def.id}:${o.name}`;
+    map.gymSetPieces.set(id, { id, kind, holder, body, collider: col, mass, activated: false });
+    map.triggerByCollider.set(col.handle, id);
+  }
+}
+
+function activateGymSetPiece(ctx: Ctx, map: LoadedMap, piece: GymSetPieceRuntime, direction: Vector3Like) {
+  if (piece.activated) return;
+  piece.activated = true;
+  map.triggerByCollider.delete(piece.collider.handle);
+  piece.body.setBodyType(ctx.physics.RAPIER.RigidBodyType.Dynamic, true);
+  piece.body.setLinearDamping(0.35);
+  piece.body.setAngularDamping(1.1);
+  piece.collider.setMass(piece.mass);
+  const kick = piece.kind === 'break' ? 3.2 : 2.4;
+  piece.body.setLinvel({ x: direction.x * kick, y: piece.kind === 'break' ? 2.6 : 1.2, z: direction.z * kick }, true);
+  piece.body.setAngvel({ x: direction.z * 2, y: direction.x * 1.2, z: -direction.x * 2 }, true);
+  ctx.bus.emit('prop:triggered', { propId: piece.id, kind: piece.kind });
 }
 
 // ---------------------------------------------------------------------------
@@ -1051,7 +1123,13 @@ function simulateProjectile(ctx: Ctx, map: LoadedMap, from: Vec3, vel: Vec3) {
       if (hit) {
         const id = map.triggerByCollider.get(hit.collider.handle);
         const prop = id ? map.props.get(id) : undefined;
-        if (id && prop && !already.has(id)) { already.add(id); triggerProp(ctx, map, prop); triggered++; }
+        const gymPiece = id ? map.gymSetPieces.get(id) : undefined;
+        if (id && !already.has(id)) {
+          already.add(id);
+          if (prop) triggerProp(ctx, map, prop);
+          else if (gymPiece) activateGymSetPiece(ctx, map, gymPiece, { x: dx / dist, y: dy / dist, z: dz / dist });
+          triggered++;
+        }
       }
     }
     pos.x = next.x; pos.y = next.y; pos.z = next.z;
@@ -1295,7 +1373,7 @@ function loadMap(ctx: Ctx, mapId: MapId) {
   const map: LoadedMap = {
     def, group, deckGroup, deckBody: null, mapPalette: tk.palette,
     backGrade: { saturation: tk.decor.saturation, tint: tk.decor.teinte },
-    tileMesh: null, tiles: [], props: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
+    tileMesh: null, tiles: [], props: new Map(), gymSetPieces: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
     platforms: [], transient: [], ringLevel: Math.max(0, ...def.tiles.map((t) => t.ring)), hazard: null, tilt: 0,
     catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [], bridge: null,
   };
@@ -1374,6 +1452,14 @@ function tick(ctx: Ctx, dt: number) {
         break;
       }
     }
+  }
+
+  for (const piece of map.gymSetPieces.values()) {
+    if (!piece.activated) continue;
+    const tr = piece.body.translation();
+    const rot = piece.body.rotation();
+    piece.holder.position.set(tr.x, tr.y, tr.z);
+    piece.holder.quaternion.set(rot.x, rot.y, rot.z, rot.w);
   }
 
   for (let i = map.transient.length - 1; i >= 0; i--) {

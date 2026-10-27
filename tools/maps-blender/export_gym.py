@@ -1,18 +1,43 @@
-"""Export gym.blend scene 'Gym' -> public/assets/arenas/gym.glb (issue #13).
+"""Export a Blender Gym scene to public/assets/arenas/gym.glb (issue #13).
 Headless, re-runnable. Vertex-coloured: every face gets its material's base_hex in COLOR_0,
 then ALL static geometry merges into ONE mesh 'static_world' with ONE shared white material.
 phys_/break_/move_ roots -> one mesh each, same vertex-colour trick, same shared material,
 custom props (mass, collider) kept. Output: 1 draw call per node, engine-side MeshToonMaterial
 with vertexColors:true.
-"""
-import bpy, os, sys
-from mathutils import Vector
 
-HERE = os.path.dirname(__file__)
-SRC = os.path.join(HERE, 'gym.blend')
+Usage (arguments after Blender's `--`):
+  blender --background --python export_gym.py -- [destination.glb]
+blender --background --python tools/maps-blender/export_gym.py -- --source tools/maps-blender/gym-mcp-copy-2026-10-27.blend [destination.glb]
+
+Without --source, the saved ticket copy is preferred when present; otherwise the canonical
+gym.blend beside this script remains the default. A positional destination remains supported.
+"""
+import argparse
+import bpy
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORKING_COPY = os.path.join(HERE, 'gym-mcp-copy-2026-10-27.blend')
+DEFAULT_SRC = WORKING_COPY if os.path.isfile(WORKING_COPY) else os.path.join(HERE, 'gym.blend')
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-DST = argv[0] if argv else os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'assets', 'arenas', 'gym.glb'))
+parser = argparse.ArgumentParser(description='Export the Millbrook Gym Blender scene as GLB.')
+parser.add_argument('--source', default=DEFAULT_SRC,
+                    help='source .blend file (default: saved ticket copy when present, else gym.blend)')
+parser.add_argument('destination', nargs='?',
+                    default=os.path.join(HERE, '..', '..', 'public', 'assets', 'arenas', 'gym.glb'),
+                    help='destination .glb (default: public/assets/arenas/gym.glb)')
+args = parser.parse_args(argv)
+SRC = os.path.abspath(args.source)
+DST = os.path.abspath(args.destination)
 REPORT = os.path.join(HERE, 'out', 'export-report.txt')
+
+if not os.path.isfile(SRC):
+    raise FileNotFoundError(f'Blender source file not found: {SRC}')
+if os.path.normcase(SRC) == os.path.normcase(DST):
+    raise ValueError('Destination must not overwrite the source .blend file.')
+if not DST.lower().endswith('.glb'):
+    raise ValueError(f'Destination must be a .glb file: {DST}')
 
 bpy.ops.wm.open_mainfile(filepath=SRC)
 for s in list(bpy.data.scenes):
@@ -63,7 +88,9 @@ for o in list(scene.objects):
 white = bpy.data.materials.new('M_white')
 white.use_nodes = True
 nt = white.node_tree
-p = nt.nodes.get('Principled BSDF')
+p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+if p is None:
+    p = nt.nodes.new('ShaderNodeBsdfPrincipled')
 vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'COLOR_0'
 nt.links.new(vc.outputs['Color'], p.inputs['Base Color'])
 p.inputs['Roughness'].default_value = 1.0
@@ -129,6 +156,7 @@ for o in scene.objects:
 bpy.ops.export_scene.gltf(filepath=DST, export_format='GLB', export_extras=True,
                         export_yup=True, export_apply=True, use_selection=True)
 size = os.path.getsize(DST) // 1024
+os.makedirs(os.path.dirname(REPORT), exist_ok=True)
 with open(REPORT, 'w') as f:
     f.write(rep + f'glb: {size} KiB\n')
 print('EXPORTED', DST, size, 'KiB')

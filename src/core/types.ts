@@ -14,8 +14,8 @@ export const CATEGORIES: readonly Category[] = ['blaster', 'grenade', 'throwable
 export type Trait = 'bouncy' | 'sticky' | 'explosive' | 'heavy' | 'healing' | 'split' | 'slippery' | 'loud';
 export const TRAITS: readonly Trait[] = ['bouncy', 'sticky', 'explosive', 'heavy', 'healing', 'split', 'slippery', 'loud'];
 
-export type MapId = 'archipel' | 'galion' | 'cuisine' | 'gym';
-export const MAPS: readonly MapId[] = ['archipel', 'galion', 'cuisine', 'gym'];
+export type MapId = 'archipel' | 'galion' | 'cuisine' | 'gym' | 'underground';
+export const MAPS: readonly MapId[] = ['archipel', 'galion', 'cuisine', 'gym', 'underground'];
 
 /** Temps réel (plan/PIVOT-TEMPS-REEL.md) : un match = `countdown` (READY? 3-2-1 GO!) → `fight` → `ko` → `end`.
  * Les phases de tour (`turn-intro`, `move`, `aim`, `resolve`, `snap-time`) ne sont plus utilisées en match. */

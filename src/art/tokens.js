@@ -195,4 +195,22 @@ export const maps = {
     pratique: { couleur: '#F7C325', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.3 }, // gyrophare, à 0 tant que rien ne bouge
     decor: { saturation: 0.5, teinte: '#EFE7DA' },
   },
+  underground: { // salle clandestine du chapitre 2 : sous-sol resserré, éclairage de fortune, matières sobres
+    palette: {
+      fond: '#242322',      // béton sombre et murs de sous-sol
+      sol: '#716252',       // dalle usée, assez claire pour garder les combattants lisibles
+      matiere: '#49413B',   // maçonnerie, métal peint et mobilier improvisé
+      accent: '#A17A52',    // kraft des caisses de récupération
+      lumiere: '#DDBB72',   // ampoule chaude de fortune
+      joueur: '#E0452B',
+      adversaire: '#2F7DE1',
+      vinyle: '#D8CDBB',
+    },
+    ciel: { haut: '#181716', horizon: '#242322', bas: '#121110' },
+    brouillard: { couleur: '#242322', debut: 24, fin: 90 },
+    hemi: { ciel: '#81796F', sol: '#37312C', intensite: 0.55 },
+    principale: { type: 'spot', couleur: '#FFE2AC', intensite: 1.45, position: [0, 5.2, -1], angle: 0.82, penombre: 0.4, decroissance: 0 },
+    pratique: { couleur: '#DDBB72', intensite: 1.1, portee: 7, decroissance: 1.8, vacillement: 0.18 },
+    decor: { saturation: 0.4, teinte: '#D6CFC2' },
+  },
 };

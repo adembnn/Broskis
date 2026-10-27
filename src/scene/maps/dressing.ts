@@ -1,4 +1,4 @@
-// Lot LDECOR : habillage des 3 arènes (décor d'ambiance HORS du plateau, instancié). Complète le `fond()` de
+// Lot LDECOR : habillage des arènes (décor d'ambiance HORS du plateau, instancié). Complète le `fond()` de
 // chaque map (LMAP2) sans y toucher : engine.ts concatène `dressing(id)` à `def.backdrop`.
 // Règles LMAP2 respectées : rien entre la caméra (côté +Z, vue de 3/4 haute) et le plateau, rien dans le
 // volume jouable (|x| < 12, |z| < 8, y > -6) ; tout est « graded » (teinte/brume de la map) sauf mention.
@@ -91,5 +91,5 @@ export function dressing(id: MapId): BackdropSpec[] {
   if (id === 'archipel') return archipel();
   if (id === 'galion') return galion();
   if (id === 'cuisine') return cuisine();
-  return []; // gym : tout le décor est dans gym.ts (gradins, fans, murs)
+  return []; // gym et underground fournissent directement leurs murs et éléments de salle
 }

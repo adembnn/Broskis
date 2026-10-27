@@ -1,5 +1,5 @@
-// Choix de l'arène (lot LUX) : 3 grandes vignettes peintes aux couleurs de chaque map (mapThumbs.ts), nom, danger
-// en une ligne. Un clic = on y va (un seul appel à l'action). Clavier : 1 2 3.
+// Choix de l'arène : vignettes peintes aux couleurs de chaque map (mapThumbs.ts), nom et accroche.
+// Un clic = on y va (un seul appel à l'action). Le clavier choisit les neuf premières arènes.
 import type { MapId } from '../core/types';
 import { preloadMap, PRIO } from '../core/preload';
 import { clear, el, menuScreen } from './dom';
@@ -41,7 +41,7 @@ export function runMapSelect(screenLayer: HTMLElement): Promise<MapId> {
 
   return new Promise((resolve) => {
     const onKey = (e: KeyboardEvent) => {
-      const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code);
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9'].indexOf(e.code);
       if (i >= 0 && ARENES[i]) {
         preloadMap(ARENES[i].id, PRIO.chosen);
         pick(ARENES[i].id);

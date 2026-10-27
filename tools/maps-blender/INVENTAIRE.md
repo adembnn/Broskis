@@ -1,4 +1,4 @@
-# Free-pack inventory for the gym (issue #13)
+# Free-pack inventory reviewed for ticket #13
 
 Contact sheets: `tools/maps-blender/out/sheet-<pack>.png` (local, gitignored).
 
@@ -17,4 +17,4 @@ Gym coverage: **match-scoreboard** (592, 4.8 m tall — scale down), **ball-cart
 - **reodesuxz Low Poly Sports Pack**: licence amber anyway ("do not redistribute the files", no explicit game carve-out) — skipped.
 
 ## Verdict
-Polyfork school+stadium covers ~90 % of the prop list in ONE material/scale family (mergeable to ~1 draw call). Missing for the gym: wrestling ring (ours anyway), indoor telescopic bleachers, roof trusses, hanging hoops, banners/posters.
+Neither external pack was imported. The two current arena sources are built from project-native Blender geometry so their scale, palette, collision tags, and GLB export stay consistent. The pack inventory remains here as a sourcing reference if the art direction later calls for higher-detail school assets.
