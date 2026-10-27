@@ -41,7 +41,7 @@ A group of 3 bots fought at the same time, able to hurt each other.
 _Avoid_: band, wave, squad
 
 **Bot type**:
-The fixed behaviour of a gang bot: Charger, Shooter or Heavy. Read from the weapon it holds, oversized, plus its body proportions; the costume comes from the venue.
+The fixed behaviour of a gang bot: Charger, Shooter, Heavy or Lobber. Read from the weapon it holds, oversized, plus its body proportions; the costume comes from the venue.
 _Avoid_: class, archetype, family
 
 **Charger**:
@@ -53,6 +53,9 @@ Fragile bot that keeps its distance and shows a red aim line before each shot; h
 **Heavy**:
 Slow, heavy bot that holds a shield and stands between the player and the Shooter.
 
+**Lobber**:
+Bot that stays behind the Heavy and shows a red circle on the floor before each throw; holds a grenade, so grenades can drop on K.O. (behaviour still to be detailed in #14).
+
 **Boss**:
 A dedicated entity with its own attacks and phases, fought alone at the end of a chapter.
 _Avoid_: elite bot, big bot
@@ -60,6 +63,13 @@ _Avoid_: elite bot, big bot
 **Weapon**:
 A real-world object a fighter shoots or charges; one bot drops its weapon on K.O.
 _Avoid_: item, power-up, object card
+
+**Rarity**:
+One of four tiers of a weapon, Common, Rare, Epic or Legendary (about 8 / 6 / 4 / 2 of 20), shown by colour, shine and an aura when the weapon lies on the floor. Fusion level is a separate axis.
+_Avoid_: grade, quality
+
+**Weapon category**:
+What a weapon does: blaster (burst of 3), grenade (lobbed arc with splash), throwable (straight shot that bounces) or shield. Shown by the shape of the weapon's plate; colour shows rarity and a small glyph shows the trait.
 
 ## Moves
 
