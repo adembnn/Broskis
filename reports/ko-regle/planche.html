@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BROSKIS · règle de K.O. (#32) · maquettes de principe</title>
+<style>
+@font-face { font-family: "Lilita One"; src: url(../maquettes-hud/assets/lilita-one-latin.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; src: url(../maquettes-hud/assets/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --or:#F7C325; --rouge:#E0452B; --bleu:#2F7DE1; --vert:#7CBF3A; --orange:#EA792A; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--carton); font-family: "Nunito", sans-serif; color: var(--encre); padding: 28px 32px 36px; width: 1500px; }
+h1 { font: 400 34px "Lilita One"; margin-bottom: 4px; }
+.sous { font-weight: 700; font-size: 15px; margin-bottom: 18px; }
+.avert { display: inline-block; background: var(--encre); color: var(--papier); font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 8px; margin-bottom: 20px; }
+.grille { display: grid; gap: 22px 26px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: 130px repeat(3, 1fr); align-items: start; }
+.cell h2 { font: 400 22px "Lilita One"; margin-bottom: 6px; display: flex; align-items: baseline; gap: 10px; }
+.cell h2 b { background: var(--encre); color: var(--or); border-radius: 8px; padding: 2px 10px; font-size: 20px; }
+.cadre { border: 4px solid var(--encre); border-radius: 12px; overflow: hidden; box-shadow: 0 5px 0 var(--encre); position: relative; }
+.note { background: var(--papier); border: 3px solid var(--encre); border-radius: 12px; padding: 9px 13px; font-size: 14px; line-height: 1.32; margin-top: 10px; }
+.note b { color: #A32A17; }
+.ligne { font: 400 24px "Lilita One"; align-self: center; line-height: 1.05; }
+.ligne small { display: block; font: 700 13px "Nunito"; margin-top: 6px; }
+.titre-col { font: 400 21px "Lilita One"; margin-bottom: 4px; }
+.titre-col small { font: 700 13px "Nunito"; display: block; }
+
+/* ---- scène 915x412 ---- */
+.scene { width: 915px; height: 412px; position: relative; background: center / cover no-repeat; transform-origin: 0 0; font-family: "Lilita One"; }
+.s-bande { background-image: url(../maquettes-hud/fond-bande.png); } .s-ko { background-image: url(../maquettes-hud/fond-ko.png); }
+.abs { position: absolute; }
+.contour { -webkit-text-stroke: 7px var(--encre); paint-order: stroke fill; }
+/* barre de vie */
+.hp { position: absolute; width: 64px; height: 13px; border: 3px solid var(--encre); border-radius: 8px; background: #46352a; overflow: hidden; transform: translate(-50%,0); }
+.hp i { display: block; height: 100%; border-radius: 5px; }
+.hp.joueur { width: 84px; height: 16px; }
+.hp::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 15px, rgba(43,29,20,.55) 15px 17px); }
+/* bulles % */
+.pct { position: absolute; transform: translate(-50%,0); background: var(--bleu); color: #fff; border: 3px solid var(--encre); border-radius: 14px; padding: 3px 8px 2px; font-size: 21px; box-shadow: 0 3px 0 var(--encre); }
+.pct.j1 { background: var(--rouge); } .pct small { font-size: 12px; } .pct.chaud { background: var(--orange); }
+/* étiquettes */
+.tag { position: absolute; transform: translate(-50%,0); font-size: 17px; color: var(--or); letter-spacing: .5px; white-space: nowrap; }
+.big { position: absolute; transform: translate(-50%,-50%); font-size: 70px; color: var(--or); white-space: nowrap; }
+.mini { position: absolute; transform: translate(-50%,0); font: 800 12px "Nunito"; background: var(--papier); border: 2px solid var(--encre); border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
+.etoile { position: absolute; width: 38px; height: 38px; transform: translate(-50%,-50%); }
+.etoile svg, .ico svg { width: 100%; height: 100%; display: block; }
+.fleche { position: absolute; transform: translate(-50%,0); }
+.rot { transform: translate(-50%,0) rotate(-14deg); }
+.bandeau { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font-size: 110px; color: var(--or); transform: rotate(-4deg); }
+.fond-assombri { position: absolute; inset: 0; background: rgba(43,29,20,.18); }
+.jauge-svg { position: absolute; transform: translate(-50%,0); }
+</style>
+</head>
+<body>
+<h1>Règle de K.O. · fiche #32</h1>
+<div class="sous">Sans chute hors de la map, qu'est-ce qui met un combattant K.O. ? Mêmes bots, même arène, sept règles.</div>
+<div class="avert">MAQUETTES DE PRINCIPE · rien de visuel n'est retenu (décors, persos et boutons sont des placeholders)</div>
+<div id="app"></div>
+
+<script>
+// ---------- briques ----------
+const STAR = '<svg viewBox="0 0 40 40"><path d="M20 1l4 11 11-5-5 11 9 5-11 3 3 12-9-8-7 10-1-12-12 1 8-9-8-8 12 0z" fill="#F7C325" stroke="#2B1D14" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 13l2 5 5-1-3 4 3 4-5-1-2 5-2-5-5 1 3-4-3-4 5 1z" fill="#F0E9DC"/></svg>';
+const mini = (s) => '<svg viewBox="0 0 24 24"><path d="' + s + '" fill="none" stroke="#2B1D14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const hpCol = (p) => p > 55 ? 'var(--vert)' : p > 28 ? 'var(--or)' : 'var(--rouge)';
+const hp = (x, y, p, cls = '') => `<div class="hp ${cls}" style="left:${x}px;top:${y}px"><i style="width:${p}%;background:${hpCol(p)}"></i></div>`;
+const pct = (x, y, v, cls = '') => `<div class="pct ${cls}" style="left:${x}px;top:${y}px">${v}<small>%</small></div>`;
+const tag = (x, y, t, c = 'var(--or)', s = 17) => `<div class="tag contour" style="left:${x}px;top:${y}px;color:${c};font-size:${s}px">${t}</div>`;
+const mini_ = (x, y, t) => `<div class="mini" style="left:${x}px;top:${y}px">${t}</div>`;
+const etoile = (x, y, s = 38) => `<div class="etoile" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px">${STAR}</div>`;
+const big = (x, y, t, s = 70, c = 'var(--or)') => `<div class="big contour" style="left:${x}px;top:${y}px;font-size:${s}px;color:${c}">${t}</div>`;
+// jauge de sonnage : demi-cercle au-dessus de la tête
+function arc(x, y, p, col = 'var(--or)', w = 54) {
+  const r = 22, L = Math.PI * r;
+  return `<svg class="jauge-svg" style="left:${x}px;top:${y}px" width="${w}" height="34" viewBox="0 0 54 34">
+    <path d="M5 29 A22 22 0 0 1 49 29" fill="none" stroke="#2B1D14" stroke-width="12" stroke-linecap="round"/>
+    <path d="M5 29 A22 22 0 0 1 49 29" fill="none" stroke="#46352a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M5 29 A22 22 0 0 1 49 29" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L * p / 100} ${L}"/></svg>`;
+}
+// pièces de costume : rondelles de mousse
+function pieces(x, y, n, tot = 3) {
+  let s = '';
+  for (let i = 0; i < tot; i++) {
+    const on = i < n;
+    s += `<span style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 2px;border:3px solid var(--encre);background:${on ? 'var(--or)' : 'transparent'};opacity:${on ? 1 : .55};${on ? '' : 'border-style:dashed'}"></span>`;
+  }
+  return `<div class="abs" style="left:${x}px;top:${y}px;transform:translate(-50%,0);white-space:nowrap">${s}</div>`;
+}
+const chaine = (x, y, n, t) => `<div class="abs" style="left:${x}px;top:${y}px;transform:translate(-50%,0)"><div class="contour" style="font-size:38px;color:var(--or);line-height:1">×${n}</div><div style="width:62px;height:9px;border:2.5px solid var(--encre);border-radius:6px;background:#46352a;margin-top:2px;overflow:hidden"><i style="display:block;height:100%;width:${t}%;background:var(--orange)"></i></div></div>`;
+
+// positions des têtes (images 915x412)
+const L = [125, 205], M = [452, 120], R = [522, 135], J = [385, 225], KOP = [492, 230];
+
+// ---------- règles ----------
+// états : mid = combat en cours · crit = le moment clé · ko = la sortie
+const REGLES = {
+  A: { nom: 'Barre de vie', court: 'Chaque coup retire des points ; 0 = K.O. Le recul ne fait que pousser.',
+    mid: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 25) + hp(J[0], J[1], 70, 'joueur'),
+    crit: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 8) + tag(R[0], R[1] - 22, '-18') + hp(J[0], J[1], 70, 'joueur'),
+    ko: () => hp(M[0], M[1] + 4, 55) + hp(J[0], J[1], 70, 'joueur') + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26) , fond: 'ko' },
+  B: { nom: '% + K.O. par la force du coup', court: 'On garde les bulles % : au-delà d\'un seuil, un coup chargé envoie le bot valser (K.O.).',
+    mid: () => pct(L[0], L[1] - 10, 18) + pct(M[0], M[1] - 2, 47) + pct(R[0], R[1] - 2, 112, 'chaud') + pct(J[0], J[1] - 14, 58, 'j1'),
+    crit: () => pct(L[0], L[1] - 10, 18) + pct(M[0], M[1] - 2, 47) + pct(R[0], R[1] - 2, 131, 'chaud') + mini_(R[0], R[1] + 30, 'next big hit = K.O.') + pct(J[0], J[1] - 14, 58, 'j1'),
+    ko: () => pct(M[0], M[1] - 2, 47) + pct(J[0], J[1] - 14, 58, 'j1') + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+  C: { nom: 'Jauge de sonnage', court: 'Chaque coup remplit un arc ; plein = étourdi, défenseless ; le coup suivant = K.O.',
+    mid: () => arc(L[0], L[1] - 24, 20) + arc(M[0], M[1] - 22, 55) + arc(R[0], R[1] - 22, 88, 'var(--orange)') + arc(J[0], J[1] - 24, 35, 'var(--rouge)', 72),
+    crit: () => arc(L[0], L[1] - 24, 20) + arc(M[0], M[1] - 22, 55) + arc(R[0], R[1] - 22, 100) + etoile(R[0] - 18, R[1] - 4, 22) + etoile(R[0] + 20, R[1] - 12, 22) + etoile(R[0] + 2, R[1] - 30, 22) + tag(R[0], R[1] + 30, 'DAZED', 'var(--or)', 18) + arc(J[0], J[1] - 24, 35, 'var(--rouge)', 72),
+    ko: () => arc(M[0], M[1] - 22, 55) + arc(J[0], J[1] - 24, 35, 'var(--rouge)', 72) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+  D: { nom: 'Compte de 3 (pinfall)', court: 'Barre de vie ; à 0 le bot est à terre, Nigel compte. Fin du compte = K.O. ; le joueur peut se relever.',
+    mid: () => hp(...L, 90) + hp(M[0], M[1] + 4, 55) + hp(R[0], R[1] + 4, 25) + hp(J[0], J[1], 70, 'joueur'),
+    crit: () => hp(M[0], M[1] + 4, 55) + hp(J[0], J[1], 70, 'joueur') + hp(KOP[0], KOP[1] - 10, 0) + big(KOP[0], KOP[1] - 62, '2', 74) + mini_(KOP[0] + 62, KOP[1] - 70, 'NIGEL: "TWO!"'), fond: 'ko',
+    ko: () => hp(M[0], M[1] + 4, 55) + hp(J[0], J[1], 70, 'joueur') + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 62, 'THREE! K.O.', 'var(--or)', 24), fond: 'ko' },
+  E: { nom: 'K.O. par choc (mur, décor, autre bot)', court: '% comme avant, mais on n\'est K.O. que si le recul vous écrase contre un mur, un décor ou un autre bot.',
+    mid: () => pct(L[0], L[1] - 10, 18) + pct(M[0], M[1] - 2, 47) + pct(R[0], R[1] - 2, 112, 'chaud') + pct(J[0], J[1] - 14, 58, 'j1')
+      + '<div class="abs" style="left:540px;top:150px;width:110px;height:6px;background:var(--or);border:2px solid var(--encre);border-radius:4px;transform:rotate(-8deg)"></div>' + tag(600, 120, 'SPLAT!', 'var(--or)', 22),
+    crit: () => pct(M[0], M[1] - 2, 47) + pct(R[0], R[1] - 2, 131, 'chaud') + '<div class="abs" style="left:548px;top:158px;width:60px;height:6px;background:var(--or);border:2px solid var(--encre);border-radius:4px;transform:rotate(-8deg)"></div>' + tag(590, 128, 'WALL HIT +30', 'var(--or)', 16) + pct(J[0], J[1] - 14, 58, 'j1'),
+    ko: () => pct(M[0], M[1] - 2, 47) + pct(J[0], J[1] - 14, 58, 'j1') + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+  F: { nom: 'Costume en pièces', court: 'Pas de barre : la protection se voit sur le corps (rondelles de mousse qui sautent). 0 pièce, un coup = K.O.',
+    mid: () => pieces(L[0], L[1] - 12, 3) + pieces(M[0], M[1] - 4, 2) + pieces(R[0], R[1] - 4, 1) + pieces(J[0], J[1] - 14, 3),
+    crit: () => pieces(L[0], L[1] - 12, 3) + pieces(M[0], M[1] - 4, 2) + pieces(R[0], R[1] - 4, 0) + tag(R[0], R[1] + 24, 'BARE!', 'var(--or)', 17) + pieces(J[0], J[1] - 14, 3),
+    ko: () => pieces(M[0], M[1] - 4, 2) + pieces(J[0], J[1] - 14, 3) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+  G: { nom: 'K.O. par enchaînement', court: 'Pas de réserve : N coups dans une fenêtre de temps = K.O. ; la fenêtre se referme si on traîne.',
+    mid: () => chaine(L[0], L[1] - 32, 1, 70) + chaine(M[0], M[1] - 28, 2, 45) + chaine(R[0], R[1] - 28, 3, 30) + '<div class="mini" style="left:450px;top:30px">K.O. = 4 hits in 3 s</div>',
+    crit: () => chaine(M[0], M[1] - 28, 2, 45) + chaine(R[0], R[1] - 28, 4, 12) + tag(R[0], R[1] + 28, 'LAST HIT!', 'var(--or)', 17),
+    ko: () => chaine(M[0], M[1] - 28, 2, 45) + etoile(KOP[0], KOP[1] - 10, 46) + tag(KOP[0], KOP[1] - 52, 'K.O.!', 'var(--or)', 26), fond: 'ko' },
+};
+const frame = (id, etat, scale) => {
+  const r = REGLES[id], ko = (etat === 'ko') || (etat === 'crit' && r.fond === 'ko');
+  const w = 915 * scale, h = 412 * scale;
+  return `<div class="cadre" style="width:${w}px;height:${h}px"><div class="scene ${ko ? 's-ko' : 's-bande'}" style="transform:scale(${scale})">${r[etat]()}</div></div>`;
+};
+
+// ---------- planche 1 : les 7 règles ----------
+const NOTES = {
+  A: 'Le réflexe : lu par tout le monde, mais un cran trop « jeu mobile de base ». Le recul n\'a plus d\'enjeu que le placement.',
+  B: 'Garde % et formules, tout le code d\'éjection survit. Mais un % ne se lit pas en pleine bagarre, et K.O. sans bord est abstrait.',
+  C: 'Lie la règle à la parade (parade parfaite = gros sonnage) et donne un moment de « coup de grâce ». Une seule jauge à lire.',
+  D: 'Thème catch pur : Nigel compte, le K.O. se joue. Ajoute une phase à lire (le compte), utile pour l\'animateur.',
+  E: 'Le plus « physique » et le plus drôle (bot qui percute un autre bot), mais le K.O. dépend du décor : imprévisible.',
+  F: 'Lisible sur le corps sans UI ; comique. Mais 3 pièces = peu de finesse pour doser armes et boss.',
+  G: 'Récompense l\'agressivité. Mais nos armes ont 1,2 à 4 s de recharge : on ne peut pas enchaîner. À écarter.',
+};
+let h = '<div class="grille g2">';
+for (const id of 'ABCDEFG') {
+  h += `<div class="cell"><h2><b>${id}</b>${REGLES[id].nom}</h2>${frame(id, 'mid', .7)}<div class="note"><b>${REGLES[id].court}</b> ${NOTES[id]}</div></div>`;
+}
+h += '</div>';
+document.getElementById('app').innerHTML = h;
+if (location.hash === '#top3') {
+  const rows = [['A', 'Barre de vie', 'la référence'], ['C', 'Sonnage', 'étourdi puis coup de grâce'], ['D', 'Compte de 3', 'barre de vie + compte']];
+  let t = '<div class="grille g3"><div></div><div class="titre-col">1 · Combat en cours<small>3 bots, tout se lit d\'un coup d\'œil ?</small></div><div class="titre-col">2 · Le moment clé<small>ce qui change juste avant le K.O.</small></div><div class="titre-col">3 · Le K.O.<small>la sortie du bot</small></div>';
+  for (const [id, n, s] of rows) {
+    t += `<div class="ligne"><b style="background:var(--encre);color:var(--or);border-radius:8px;padding:0 8px">${id}</b> ${n}<small>${s}</small></div>`;
+    for (const e of ['mid', 'crit', 'ko']) t += `<div>${frame(id, e, .46)}</div>`;
+  }
+  document.getElementById('app').innerHTML = t + '</div>';
+}
+</script>
+</body>
+</html>
