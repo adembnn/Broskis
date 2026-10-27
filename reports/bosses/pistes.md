@@ -1,6 +1,6 @@
 # Fiche #16 · Les 2 boss de la v1 : pistes, règles communes, recommandation
 
-Décision débloquée : qui sont les 2 boss (un par chapitre), avec quelles attaques et quelles phases. Entrées lues : lore A (`reports/bible/02-lore-A.md`), R9 à R12, fiches #2, #3, #10, #13, #14, #32. Rien ici n'est tranché : Adem choisit. Planches : `planche-ch1-casting.png`, `planche-ch2-casting.png`, `planche-ch1-combat.png`, `planche-ch1-affiches.png` (sources : `outil/`). Toutes portent « rien de visuel n'est retenu ».
+Décision débloquée : qui sont les 2 boss (un par chapitre), avec quelles attaques et quelles phases. Entrées lues : lore A (`reports/bible/02-lore-A.md`), R9 à R12, fiches #2, #3, #10, #13, #14, #32. Rien ici n'est tranché : Adem choisit. Les premières planches en dessins 2D ont été rejetées par Adem (« atroces ») et supprimées : un boss se montre en **modèle 3D** (Blender, rig KayKit du jeu, vérifié dans le vrai moteur sur téléphone). Modèles : `assets-src/bosses/`, scripts `tools/bosses/`, planche `planche-gary-3d.png`. Rien de visuel n'est retenu.
 
 ## Ce qui est déjà acquis
 - Un boss est une entité dédiée (attaques, phases), seul en face de toi, après 4 combats de bande. Son arme est gagnée. Une affiche l'annonce. Ton : Nigel hurle devant 14 personnes, taquin et sûr pour 13+ (ni physique, ni alcool, ni tabac).
@@ -11,8 +11,8 @@ Décision débloquée : qui sont les 2 boss (un par chapitre), avec quelles atta
 1. **Alerte posée au sol d'abord** : disque, ligne ou ombre. Sur un écran de 832×384 le boss fait 60 à 110 px, mais une zone au sol se lit toujours (planche combat).
 2. **Une seule alerte à la fois**, 0,9 à 1,2 s pour un boss (0,4 s pour un bot, #14). Forme + couleur, jamais la couleur seule.
 3. **Une clé par serrure** (Punch-Out) : chaque attaque a une réponse (parer, sauter, contourner) et finit sur une **fenêtre de 1,5 à 2 s** où le boss est étourdi et prend le double.
-4. **Trois phases**, dont une **fausse victoire** vers 50 % : le boss se transforme ou change de règle, Nigel commente. Le boss n'est jamais projeté hors de l'arène : un coup le fait broncher, pas voler.
-5. **Durée visée** 90 à 150 s par tentative. Après une défaite, retour au combat en moins de 2 s.
+4. **Deux phases** (Adem, 2026-10-27) : à 50 % le boss se transforme ou change de règle (fausse victoire), Nigel commente. Le boss n'est jamais projeté hors de l'arène : un coup le fait broncher, pas voler.
+5. **Durée visée** 90 à 150 s par tentative. Après une défaite, retour en moins de 2 s **au début de la phase atteinte** (Adem, 2026-10-27).
 6. **L'arme du boss tombe à son K.O.**, comme celle des bots, et reste débloquée pour de bon (la route montre l'arme suivante grisée, #17).
 7. **L'entrée en 4 temps (6 s)** : affiche scotchée (« ??? », nom du joueur mal écrit : BROSKY au chapitre 1) · déchirure et silhouette noire dans les lumières qui s'éteignent · carte de nom · combat (planche affiches).
 
@@ -42,3 +42,7 @@ Décision débloquée : qui sont les 2 boss (un par chapitre), avec quelles atta
 
 ## Dépendances ouvertes
 #32 (règle de K.O. : barre de vie ou autre), #13 (arène du chapitre 2), #15 (catégories d'armes : T-Shirt Cannon = tir en éventail, Radar Gun = effet de statut), #22 (entité boss dans le moteur), #20 (répliques de Nigel à enregistrer par boss).
+
+## Décisions d'Adem du 2026-10-27
+2 phases par boss · reprise au début de la phase atteinte · l'arme du boss tombe à son K.O. et se débloque pour de bon · plus de générateur d'images payant : tout se modélise (Blender) · les boss respectent le lore et doivent être animables à 100 % (donc construits sur le squelette KayKit Rig_Medium du jeu).
+Finalistes modélisés en 3D (choix du boss de chaque chapitre encore à faire) : chapitre 1 = Big Bill Tornado (lore) et Gary the Muskrat ; chapitre 2 = Captain Keelhaul (lore) et Rink Rat Rhonda (lore, chapitre 5 remonté : la piscine vidée est un bol de skate).
