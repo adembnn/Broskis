@@ -75,7 +75,7 @@ if (args.includes('--no-team-tint')) {
 const info = await page.evaluate(async (camMode) => {
   const F = window.__fighters, rig = F.rigs[1], a = rig.animator;
   const V3 = rig.container.position.constructor;
-  const boxOf = (c) => { let bx = null; c.updateMatrixWorld(true); c.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline) { o.computeBoundingBox(); const b = o.boundingBox.clone().applyMatrix4(o.matrixWorld); bx = bx ? bx.union(b) : b; } }); return bx; };
+  const boxOf = (c) => { let bx = null; c.updateMatrixWorld(true); c.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline && o.visible) { o.computeBoundingBox(); const b = o.boundingBox.clone().applyMatrix4(o.matrixWorld); bx = bx ? bx.union(b) : b; } }); return bx; };
   const box = boxOf(rig.container), myBox = boxOf(F.rigs[0].container);
   const bones = []; const morph = {};
   rig.root.traverse((o) => {
@@ -169,7 +169,7 @@ if (!args.includes('--no-face')) for (const c of (opt('--face-on', 'hit,cheer,bo
 
 // test direct des morph targets : chaque forme à 1, visage en gros plan (les clips sont arrêtés)
 if (Object.keys(info.morph).length && !args.includes('--no-morph')) {
-  const names = Object.values(info.morph)[0];
+  const names = [...new Set(Object.values(info.morph).flat())];
   const mfiles = []; const morphDisp = {};
   const shellInfo = await page.evaluate(() => { const r = window.__fighters.rigs[1]; const out = []; r.root.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && !o.userData.isOutline) { for (const c of o.children) if (c.userData.isOutline) out.push({ mesh: o.name, shellSharesInfluences: c.morphTargetInfluences === o.morphTargetInfluences, shellHasInfluences: !!c.morphTargetInfluences }); } }); return out; });
   console.log('coques de contour et morph :', JSON.stringify(shellInfo));
@@ -181,7 +181,7 @@ if (Object.keys(info.morph).length && !args.includes('--no-morph')) {
     const f = `${OUT}/morph-${nm}.png`;
     await page.screenshot({ path: f });
     mfiles.push(f);
-    morphDisp[nm] = await page.evaluate(() => { const r = window.__fighters.rigs[1]; let res = null; r.root.traverse((o) => { if (o.isSkinnedMesh && o.morphTargetDictionary && !o.userData.isOutline) { const V = r.container.position.constructor; const v = new V(); const arr = []; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v); arr.push(v.x, v.y, v.z); } res = arr; } }); return res; });
+    morphDisp[nm] = await page.evaluate((nm) => { const r = window.__fighters.rigs[1]; let res = null; r.root.traverse((o) => { if (o.isSkinnedMesh && o.morphTargetDictionary && !o.userData.isOutline && o.visible && (nm === 'neutre' || nm in o.morphTargetDictionary)) { const V = r.container.position.constructor; const v = new V(); const arr = []; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v); arr.push(v.x, v.y, v.z); } res = arr; } }); return res; }, nm);
   }
   sheets.push({ name: 'morph', files: mfiles, dur: 0 });
   // déplacement réel des sommets (skinning + morph appliqués par three) par rapport à « neutre »

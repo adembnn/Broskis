@@ -18,6 +18,12 @@ const extra = ['--blend', join(tmp, 'gary_prev', 'gary_skinned.blend'), '--out',
 if (opt('--scale')) extra.push('--scale', opt('--scale'));
 if (a.includes('--quick')) extra.push('--quick');
 run(blender, ['--background', '--python', 'tools/bosses/gary_anim.py', '--', ...extra]);
-run(process.execPath, ['tools/assets/optimise.mjs', raw, join(tmp, 'opt'), '--texture', '1024']);
-copyFileSync(join(tmp, 'opt', 'gary.glb'), 'public/assets/bosses/gary.glb');
+// allègement : pistes au repos retirées clip par clip, clips du perso inutiles pour un boss retirés, atlas en WebP, puis meshopt
+const DROP = 'cast,castLong,raise,throw,block,dodge,dodgeF,spawnAir,cheering,jump';
+run(process.execPath, ['tools/bosses/glb-strip-rest.mjs', raw, join(tmp, 'gary_s.glb'), '--drop', DROP]);
+{ const r = spawnSync(`npx -y @gltf-transform/cli@4 webp "${join(tmp, 'gary_s.glb')}" "${join(tmp, 'gary.glb.webp.glb')}" --quality 92`, { shell: true, stdio: 'inherit' }); if (r.status !== 0) process.exit(1); }
+mkdirSync(join(tmp, 'opt'), { recursive: true });
+copyFileSync(join(tmp, 'gary.glb.webp.glb'), join(tmp, 'opt', 'gary_in.glb'));
+run(process.execPath, ['tools/assets/optimise.mjs', join(tmp, 'opt', 'gary_in.glb'), join(tmp, 'opt2'), '--texture', '1024']);
+copyFileSync(join(tmp, 'opt2', 'gary_in.glb'), 'public/assets/bosses/gary.glb');
 console.log('=> public/assets/bosses/gary.glb', Math.round(statSync('public/assets/bosses/gary.glb').size / 1024), 'Ko');
