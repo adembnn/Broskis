@@ -3,7 +3,7 @@ Lancer : python tools/maps-blender/pool_check.py
 Mesures : rouge reserve au heros, teinte du heros, bots, ecart ligne d'eau / carrelage, carrelage cramé, teinte de l'aqua,
 contraste en niveaux de gris, epaisseur du contour, bord eclaire (rim).
 """
-import os
+import os, sys, json, subprocess, tempfile
 import numpy as np
 from PIL import Image
 
@@ -29,7 +29,59 @@ def dil(m, k):
 
 def ero(m, k): return ~dil(~m, k)
 
+BLENDER = 'C:/Program Files/Blender Foundation/Blender 5.0/blender.exe'
+AUDIT_PY = """
+import bpy, json
+used = {}
+for o in bpy.data.objects:
+    if o.type != 'MESH': continue
+    for m in o.data.materials:
+        if m: used.setdefault(m.name, set()).add(o.name)
+res = []
+for name, objs in sorted(used.items()):
+    m = bpy.data.materials[name]; nodes = list(m.node_tree.nodes) if m.use_nodes else []
+    imgs = sorted({n.image.name for n in nodes if n.type == 'TEX_IMAGE' and n.image})
+    prin = any(n.type == 'BSDF_PRINCIPLED' for n in nodes); emi = any(n.type == 'EMISSION' for n in nodes)
+    res.append([name, 'image' if imgs else ('emissif' if emi and not prin else 'aplat'), imgs, len(objs)])
+print('AUDITJSON' + json.dumps(res))
+"""
+
+def audit_materials():
+    """Liste chaque materiau de pool.blend : seuls les emissifs (lampes, fenetres, hublots, etoiles, balises) et le contour peuvent ne pas avoir d'image."""
+    blend = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pool.blend')
+    f = os.path.join(tempfile.gettempdir(), 'pool_audit.py'); open(f, 'w').write(AUDIT_PY)
+    out = subprocess.run([BLENDER, '-b', blend, '--python', f], capture_output=True, text=True).stdout
+    res = json.loads([l for l in out.splitlines() if l.startswith('AUDITJSON')][0][9:])
+    allowed = lambda n: n.startswith('M_glow_') or n == 'M_ink'
+    L = ['', f'AUDIT DES MATERIAUX (pool_check.py sur pool.blend) : {len(res)} materiaux utilises']
+    bad = 0
+    for name, kind, imgs, nobj in res:
+        ok = kind == 'image' or (kind == 'emissif' and allowed(name))
+        if not ok: bad += 1
+        L.append(f'  {name}: {kind}' + (f' ({", ".join(imgs)})' if imgs else '') + f', {nobj} objets' + ('' if ok else '  <-- FAUTE : aplat sans image'))
+    L.append(f'RESULTAT : {bad} materiau non emissif sans image (cible 0) ' + ('OK' if bad == 0 else 'ECHEC'))
+    return L
+
+def flat_regions(a, blk=8, thr=0.035):
+    """Surfaces plates : blocs de 8x8 dont l'ecart-type de luminance, rapporte a la luminance moyenne, est sous le seuil ; amas connexes en % de l'ecran."""
+    L = lum(a); h, w = L.shape; bh, bw = h // blk, w // blk
+    B = L[:bh * blk, :bw * blk].reshape(bh, blk, bw, blk).swapaxes(1, 2).reshape(bh, bw, -1)
+    rel = B.std(axis=2) / (B.mean(axis=2) + 0.04)
+    flat = rel < thr; seen = np.zeros_like(flat); regs = []
+    for y in range(bh):
+        for x in range(bw):
+            if flat[y, x] and not seen[y, x]:
+                st = [(y, x)]; seen[y, x] = True; n = 0; sx = sy = 0
+                while st:
+                    cy, cx = st.pop(); n += 1; sx += cx; sy += cy
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < bh and 0 <= nx < bw and flat[ny, nx] and not seen[ny, nx]: seen[ny, nx] = True; st.append((ny, nx))
+                regs.append((n * blk * blk / (h * w), sx / n / bw, sy / n / bh))
+    return sorted(regs, reverse=True)
+
 lines = ['', 'MESURES SUR LES RENDUS 832x384 (pool_check.py)']
+flat_lines = ['', 'SURFACES PLATES (blocs 8x8, variation de luminance locale / luminance < 0,035 ; faute si un amas depasse 3 % de l ecran)']
 tot_nonfight = 0; tot_red = 0
 for f in sorted(os.listdir(OUT)):
     if not (f.startswith('combat') and f.endswith('_832x384.png')): continue
@@ -62,6 +114,9 @@ for f in sorted(os.listdir(OUT)):
                  f'lignes d eau luminance {ll:.2f}, ecart local avec le carrelage voisin {ldiff:.2f} ; luminance heros {lh:.2f} contre sol {gray_floor:.2f} (ecart {100 * abs(lh - gray_floor) / max(gray_floor, 1e-6):.0f} %) ; '
                  f'contour du heros {thick:.1f} px ; bord interieur du heros {ein:.2f} contre fond voisin {eout:.2f} (plus clair : {"oui" if ein > eout else "non"})')
     g = Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')); g.save(os.path.join(OUT, f.replace('.png', '_gris.png')))
+    regs = flat_regions(a); big = [r for r in regs if r[0] > 0.03]
+    flat_lines.append(f'  {f}: plus grand amas plat {100 * regs[0][0] if regs else 0:.1f} % (centre x {regs[0][1]:.2f}, y {regs[0][2]:.2f}) ; amas > 3 % : {len(big)}' if regs else f'  {f}: aucun amas plat')
 lines.append(f'TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : {100 * tot_red / max(tot_nonfight, 1):.2f} % (cible < 1,5 %)')
+lines += flat_lines + audit_materials()
 with open(os.path.join(OUT, 'mesures.txt'), 'a', encoding='utf8') as fh: fh.write('\n'.join(lines) + '\n')
 print('\n'.join(lines))

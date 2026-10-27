@@ -487,70 +487,135 @@ def build_dressing():
         A.cyl(0.1, 0.1, 0.03, pos, 'glow_cyan', rot=rot, seg=10)
     A.build('pool_fittings', coll='Static', kind='static', bevel=0, outline=0.02)
 
+def building(A, cx, cy, w, d, h, ang, rng, kind, lit=0.4, front_door=False):
+    """Immeuble texture : modules de facade de 4 m (mur, fenetre a cadre, bande de balcon), rez-de-chaussee a rideau et porte,
+    toit (tuiles ou bitume), gouttiere, cheminee, antenne ; quelques fenetres allumees (emissif)."""
+    fac = ['fac_brick', 'fac_plaster', 'fac_block', 'fac_stucco'][kind % 4]
+    nz = max(1, int(round(h / 4))); h = nz * 4.0
+    ca, sa = math.cos(ang), math.sin(ang)
+    def T(lx, ly, lz): return V(cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, lz)
+    # faces : (normale locale, longueur, origine locale du bord gauche vu de l'exterieur, direction droite locale)
+    faces = [((0, -1), w, (-w / 2, -d / 2), (1, 0)), ((1, 0), d, (w / 2, -d / 2), (0, 1)), ((0, 1), w, (w / 2, d / 2), (-1, 0)), ((-1, 0), d, (-w / 2, d / 2), (0, -1))]
+    for fi, (n, L, o, r) in enumerate(faces):
+        nm = int(math.ceil(L / 4.0 - 1e-6))
+        for fl in range(nz):
+            for m in range(nm):
+                u0 = m * 4.0; u1 = min(L, u0 + 4.0); uf = (u1 - u0) / 4.0
+                cell = 'shutter' if (fl == 0 and fi == 0 and m == 0 and front_door) else fac
+                p0 = T(o[0] + r[0] * u0, o[1] + r[1] * u0, fl * 4.0); p1 = T(o[0] + r[0] * u1, o[1] + r[1] * u1, fl * 4.0)
+                A.quad_uv([p0, p1, V(p1.x, p1.y, fl * 4.0 + 4.0), V(p0.x, p0.y, fl * 4.0 + 4.0)], cell, [(0, 1), (uf, 1), (uf, 0), (0, 0)])
+                if uf >= 0.99 and cell != 'shutter' and rng.random() < lit:
+                    c = T(o[0] + r[0] * (u0 + 2.0), o[1] + r[1] * (u0 + 2.0), fl * 4.0 + 2.2); nl = T(n[0] * 0.03, n[1] * 0.03, 0) - T(0, 0, 0)
+                    t1 = V(r[0] * ca - r[1] * sa, r[0] * sa + r[1] * ca, 0)
+                    cc = c + nl
+                    A.poly([cc - t1 * 0.62 - V(0, 0, 0.7), cc + t1 * 0.62 - V(0, 0, 0.7), cc + t1 * 0.62 + V(0, 0, 0.7), cc - t1 * 0.62 + V(0, 0, 0.7)], 'glow_win', double=False)
+    # toit, parapet (beton), gouttiere, cheminee, antenne
+    roof = 'roof_tiles' if kind % 2 else 'roof_tar'
+    A.tilequad([T(-w / 2, -d / 2, h), T(w / 2, -d / 2, h), T(w / 2, d / 2, h), T(-w / 2, d / 2, h)], roof, 1.0, 1.0, 0, False)
+    for (lx, ly, sx, sy) in ((0, -d / 2, w, 0.25), (0, d / 2, w, 0.25), (-w / 2, 0, 0.25, d), (w / 2, 0, 0.25, d)):
+        p = T(lx, ly, h + 0.3); A.box((sx, sy, 0.6), p, 'concrete_b', rot=(0, 0, ang))
+    A.box((w + 0.1, 0.18, 0.14), T(0, -d / 2 - 0.12, h - 0.2), 'galv', rot=(0, 0, ang))          # gouttiere
+    A.tube(T(w / 2 + 0.05, -d / 2 - 0.1, h - 0.2), T(w / 2 + 0.05, -d / 2 - 0.1, 0.1), 0.06, 'galv', seg=5)  # descente
+    if rng.random() < 0.7: A.box((0.9, 0.9, 1.8), T(rng.uniform(-w / 3, w / 3), rng.uniform(-d / 4, d / 4), h + 0.9), 'roof_tiles', rot=(0, 0, ang))
+    if rng.random() < 0.6:
+        p = T(rng.uniform(-w / 3, w / 3), 0, h + 0.6)
+        A.tube(p, p + V(0, 0, 3.4), 0.05, 'pole', seg=4); A.tube(p + V(-0.6, 0, 3.0), p + V(0.6, 0, 3.0), 0.03, 'pole', seg=4); A.tube(p + V(-0.4, 0, 2.5), p + V(0.4, 0, 2.5), 0.03, 'pole', seg=4)
+
+def car(A, loc, yaw, body):
+    x, y, z = loc; ca, sa = math.cos(yaw), math.sin(yaw)
+    def T(lx, ly, lz): return V(x + lx * ca - ly * sa, y + lx * sa + ly * ca, z + lz)
+    r = (0, 0, yaw)
+    A.box((4.3, 1.8, 0.7), T(0, 0, 0.62), body, rot=r); A.box((2.3, 1.64, 0.62), T(-0.2, 0, 1.28), 'rubber', rot=r); A.box((2.2, 1.7, 0.08), T(-0.2, 0, 1.62), body, rot=r)
+    for sx in (-1.3, 1.3):
+        for sy in (-0.9, 0.9): A.cyl(0.33, 0.33, 0.24, T(sx, sy, 0.33), 'rubber', rot=(PI / 2, 0, yaw), seg=8)
+    for sy in (-0.6, 0.6): A.box((0.05, 0.3, 0.16), T(2.17, sy, 0.7), 'glow_white', rot=r)
+
+def van(A, loc, yaw):
+    """La camionnette de Nigel : fourgon blanc a bande bleue, drap de la tournee sur le flanc."""
+    x, y, z = loc; ca, sa = math.cos(yaw), math.sin(yaw)
+    def T(lx, ly, lz): return V(x + lx * ca - ly * sa, y + lx * sa + ly * ca, z + lz)
+    r = (0, 0, yaw)
+    A.box((5.0, 2.0, 1.9), T(0, 0, 1.3), 'white', rot=r); A.box((1.5, 1.96, 1.3), T(3.2, 0, 1.0), 'white', rot=r); A.box((0.1, 1.9, 0.6), T(3.95, 0, 1.4), 'rubber', rot=r)
+    A.box((5.02, 2.02, 0.3), T(0, 0, 1.0), 'blue', rot=r)
+    for sx in (-1.6, 3.0):
+        for sy in (-1.0, 1.0): A.cyl(0.38, 0.38, 0.26, T(sx, sy, 0.38), 'rubber', rot=(PI / 2, 0, yaw), seg=8)
+    for sy in (-0.7, 0.7): A.box((0.05, 0.3, 0.18), T(3.98, sy, 0.6), 'glow_white', rot=r)
+    return T
+
 def build_backdrop():
-    """Hors jeu : sols exterieurs textures (trottoir, route, gravier, herbe, flaques), skyline, chateau d'eau, grue, lampadaires, nuages."""
-    T = Acc(); A = Acc(); W = Acc(); rng = random.Random(7)
+    """Hors jeu, tout texture : sols (trottoir, route, parking, gravier, herbe, chemin de terre), haies, immeubles a facades, voitures,
+    camionnette de Nigel, chateau d'eau, grue, lampadaires en metal peint ecaille. Le ciel est un dome peint (voir pool.py)."""
+    T = Acc(); A = Acc(); rng = random.Random(7)
     def rect(x0, x1, y0, y1, surf, step=3.0, z=-0.02):
         xs = steps(x0, x1, step); ys = steps(y0, y1, step)
         for xa, xb in zip(xs[:-1], xs[1:]):
             for ya, yb in zip(ys[:-1], ys[1:]):
                 sf = surf if isinstance(surf, str) else rng.choice(surf)
-                T.tilequad([V(xa, ya, z), V(xb, ya, z), V(xb, yb, z), V(xa, yb, z)], sf, min(1, (xb - xa) / 1.0), min(1, (yb - ya) / 1.0), rng.randint(0, 3), rng.random() < .5)
-    # cote sud : trottoir, bordure, route, herbe ; cote nord : herbe ; est : parking de gravier ; ouest : herbe
-    rect(-70, 70, 11, 13.5, ['concrete_a', 'concrete_b'], 2.0)
-    rect(-70, 70, 13.5, 22, 'asphalt', 3.0)
-    rect(-70, 70, 22, 60, 'grass', 6.0)
-    rect(-70, 70, -70, -11, 'grass', 6.0)
-    rect(17.5, 70, -11, 11, 'gravel', 3.0)
-    rect(-70, -22.5, -11, 11, 'grass', 6.0)
-    for (x0, x1, y0, y1) in ((-170, -70, -170, 170), (70, 170, -170, 170), (-70, 70, -170, -70), (-70, 70, 60, 170)): rect(x0, x1, y0, y1, 'grass', 20.0)
+                T.tilequad([V(xa, ya, z), V(xb, ya, z), V(xb, yb, z), V(xa, yb, z)], sf, 1.0, 1.0, rng.randint(0, 3), rng.random() < .5)
+    rect(-70, 70, 11, 13.5, ['cobble', 'concrete_a', 'cobble'], 2.0)
+    rect(-70, 70, 13.5, 22, ['asphalt', 'asphalt_b', 'asphalt', 'asphalt_b'], 3.0)
+    rect(-70, 70, 22, 60, ['grass', 'grass_b', 'grass_b'], 6.0)
+    rect(-70, 70, -70, -11, ['grass', 'grass_b', 'grass_b'], 6.0)
+    rect(17.5, 70, -11, 11, ['asphalt_b', 'asphalt'], 3.0)                        # parking de l'est
+    rect(-70, -22.5, -11, 11, ['grass_b', 'grass'], 6.0)
+    for (x0, x1, y0, y1) in ((-170, -70, -170, 170), (70, 170, -170, 170), (-70, 70, -170, -70), (-70, 70, 60, 170)): rect(x0, x1, y0, y1, ['grass', 'grass_b'], 20.0)
     rect(-22.5, -17.5, -11, -3.6, 'concrete_dark', 3.0); rect(-22.5, -17.5, 3.6, 11, 'concrete_dark', 3.0)
+    # chemin de terre qui serpente dans l'herbe, du coin nord-ouest vers l'horizon
+    pts = [(-19, -12), (-26, -17), (-32, -25), (-44, -31), (-58, -34), (-80, -45)]
+    for (xa, ya), (xb, yb) in zip(pts[:-1], pts[1:]):
+        dx, dy = xb - xa, yb - ya; L = math.hypot(dx, dy); nx, ny = -dy / L * 1.2, dx / L * 1.2
+        T.tilequad([V(xa - nx, ya - ny, 0.0), V(xb - nx, yb - ny, 0.0), V(xb + nx, yb + ny, 0.0), V(xa + nx, ya + ny, 0.0)], 'dirt', 1.0, 1.0, 0, False)
     T.build('ground_outer', coll='Terrain', kind='static', smooth=False)
-    # bordure, ligne mediane pointillee, passage pieton
+    # bordure, ligne mediane pointillee, passage pieton, places de parking
     A.box((140, 0.25, 0.14), (0, 13.5, 0.0), 'concrete_a')
     for x in range(-68, 70, 6): A.box((2.6, 0.16, 0.012), (x, 17.5, 0.004), 'white')
     for k in range(7): A.box((0.5, 5.0, 0.012), (-30 + k * 0.9, 17.5, 0.004), 'white')
-    # flaques de rue : miroirs a lampadaires
+    for k in range(8): A.box((0.12, 5.0, 0.012), (20 + k * 3.0, 6.0, 0.004), 'white'); A.box((0.12, 5.0, 0.012), (20 + k * 3.0, -6.0, 0.004), 'white')
     for (x, y, rx, ry) in ((-14, 15.2, 3.2, 1.2), (6, 19.6, 4.0, 1.4), (24, 15.0, 3.0, 1.1), (-34, 19.0, 3.4, 1.2)):
-        n = 18; W.poly([V(x + rx * math.cos(2 * PI * i / n) * (1 + 0.08 * math.sin(5 * i)), y + ry * math.sin(2 * PI * i / n), 0.004) for i in range(n)], 'puddle')
-    # skyline : immeubles bas a l'est (la lune se leve derriere), plus hauts au nord, sud et ouest
-    for i in range(46):
-        ang = 2 * PI * i / 46 + rng.uniform(-0.03, 0.03); r = rng.uniform(95, 135)
+        n = 18; A.poly([V(x + rx * math.cos(2 * PI * i / n) * (1 + 0.08 * math.sin(5 * i)), y + ry * math.sin(2 * PI * i / n), 0.004) for i in range(n)], 'puddle')
+    # haies sur le bord de la route, derriere le trottoir et le long du parking
+    for x in range(-66, 70, 3):
+        if abs(x) < 8: continue
+        A.box((3.0, 1.1, 1.3), (x, 22.6, 0.65), 'hedge')
+    for y in range(-34, 36, 3): A.box((1.1, 3.0, 1.2), (-31, y, 0.6), 'hedge')
+    # voitures et camionnette de Nigel au parking de l'est
+    car(A, V(25.0, 3.4, 0.0), 1.57, 'blue'); car(A, V(31.0, -3.5, 0.0), -1.57, 'white'); car(A, V(37.0, 3.2, 0.0), 1.57, 'teal'); car(A, V(-8.0, 19.4, 0.0), 0.0, 'white')
+    van(A, V(28.0, -9.5, 0.0), 0.2)
+    # immeubles : rangee mitoyenne de l'autre cote de la route, deux rangees au nord, puis une couronne basse a l'est
+    kind = 0
+    for i, x in enumerate(range(-48, 52, 9)):
+        building(A, x, 31.0, 8.0, 9.0, [8, 12, 8, 12, 12][i % 5], 0.0, rng, i, lit=0.5, front_door=True); kind += 1
+    for i, x in enumerate(range(-50, 54, 11)):
+        building(A, x, -34.0, 9.0, 8.0, [8, 12, 16, 8][i % 4], PI, rng, i + 1, lit=0.45)
+    for i, x in enumerate(range(-46, 56, 16)):
+        building(A, x, -52.0, 12.0, 10.0, [16, 20, 12][i % 3], PI, rng, i + 2, lit=0.4)
+    for i in range(26):
+        ang = 2 * PI * i / 26 + rng.uniform(-0.04, 0.04); r = rng.uniform(100, 132)
         x, y = r * math.cos(ang), r * math.sin(ang)
+        if abs(y) < 62 and abs(x) < 60: continue
         east = math.cos(ang) > 0.55
-        h = rng.uniform(5, 9) if east else rng.uniform(10, 32); w = rng.uniform(8, 18); d = rng.uniform(8, 14)
-        A.box((d, w, h), (x, y, h / 2), 'plaster_b' if i % 3 else 'concrete_a', rot=(0, 0, ang))
-        for wi in range(int(h // 4)):
-            for wj in range(int(w // 4)):
-                if rng.random() < 0.5:
-                    off = Vector((math.cos(ang), math.sin(ang), 0)) * (-d / 2 - 0.12); side = Vector((-math.sin(ang), math.cos(ang), 0)) * (-w / 2 + 2.2 + wj * 4)
-                    A.box((0.2, 1.5, 1.7), (x + off.x + side.x, y + off.y + side.y, 2.4 + wi * 4), 'glow_win', rot=(0, 0, ang))
-        if i % 9 == 4: A.tube((x, y, h), (x, y, h + 9), 0.15, 'steel', seg=5); A.sphere(0.4, (x, y, h + 9.3), 'glow_red', seg=6, rings=4)
+        h = rng.choice([4, 8]) if east else rng.choice([8, 12, 16, 20])
+        building(A, x, y, rng.uniform(9, 14), rng.uniform(8, 11), h, ang - PI / 2, rng, i, lit=0.4)
     # chateau d'eau (nord-ouest) et grue de chantier (nord-est)
     wx, wy = -62.0, -78.0
     for sx in (-3, 3):
-        for sy in (-3, 3): A.tube((wx + sx, wy + sy, 0), (wx + sx * 0.7, wy + sy * 0.7, 22), 0.4, 'galv', seg=6)
-    A.cyl(6.2, 6.2, 8.0, (wx, wy, 26), 'galv', seg=14); A.cone(6.4, 3.5, (wx, wy, 31.7), 'galv', seg=14, r2=0.3); A.cyl(6.4, 6.4, 0.5, (wx, wy, 22), 'steel', seg=14)
+        for sy in (-3, 3): A.tube((wx + sx, wy + sy, 0), (wx + sx * 0.7, wy + sy * 0.7, 22), 0.4, 'pole', seg=6)
+    A.cyl(6.2, 6.2, 8.0, (wx, wy, 26), 'tank', seg=14); A.cone(6.4, 3.5, (wx, wy, 31.7), 'tank', seg=14, r2=0.3); A.cyl(6.4, 6.4, 0.5, (wx, wy, 22), 'pole', seg=14)
+    for k in range(4): A.tube((wx + 4 * math.cos(k * PI / 2), wy + 4 * math.sin(k * PI / 2), 22.2), (wx + 6.2 * math.cos(k * PI / 2), wy + 6.2 * math.sin(k * PI / 2), 26), 0.1, 'pole', seg=4)
     cx, cy = 58.0, -82.0
     A.tube((cx, cy, 0), (cx, cy, 44), 0.8, 'yellow', seg=6)
     A.tube((cx - 22, cy, 44), (cx + 14, cy, 44), 0.5, 'yellow', seg=6); A.tube((cx, cy, 44), (cx, cy, 50), 0.4, 'yellow', seg=6)
-    A.tube((cx, cy, 50), (cx - 22, cy, 44.2), 0.12, 'steel', seg=4); A.tube((cx, cy, 50), (cx + 14, cy, 44.2), 0.12, 'steel', seg=4)
-    A.box((3, 3, 3), (cx + 13, cy, 42), 'steel'); A.tube((cx - 18, cy, 44), (cx - 18, cy, 36), 0.08, 'steel', seg=4); A.box((2.4, 2.4, 1.6), (cx - 18, cy, 35.2), 'cardboard')
+    A.tube((cx, cy, 50), (cx - 22, cy, 44.2), 0.12, 'pole', seg=4); A.tube((cx, cy, 50), (cx + 14, cy, 44.2), 0.12, 'pole', seg=4)
+    for k in range(8): A.tube((cx - 0.6, cy, 4 + k * 5), (cx + 0.6, cy, 7 + k * 5), 0.1, 'pole', seg=4)
+    A.box((3, 3, 3), (cx + 13, cy, 42), 'galv'); A.tube((cx - 18, cy, 44), (cx - 18, cy, 36), 0.08, 'pole', seg=4); A.box((2.4, 2.4, 1.6), (cx - 18, cy, 35.2), 'cardboard')
     A.sphere(0.5, (cx, cy, 50.5), 'glow_red', seg=6, rings=4)
-    # lampadaires de la rue (sud), tetes chaudes
+    # lampadaires de la rue (metal peint ecaille), tetes chaudes
     for x in (-40, -22, -4, 14, 32, 50):
-        A.tube((x, 14.6, 0), (x, 14.6, 7.0), 0.1, 'galv', seg=6); A.tube((x, 14.6, 7.0), (x + 0.0, 13.1, 7.5), 0.07, 'galv', seg=5)
-        A.box((0.8, 0.45, 0.16), (x, 12.9, 7.5), 'steel'); A.box((0.7, 0.36, 0.05), (x, 12.9, 7.4), 'glow_warm')
+        A.tube((x, 14.6, 0), (x, 14.6, 7.0), 0.1, 'pole', seg=6); A.tube((x, 14.6, 7.0), (x + 0.0, 13.1, 7.5), 0.07, 'pole', seg=5)
+        A.box((0.8, 0.45, 0.16), (x, 12.9, 7.5), 'pole'); A.box((0.7, 0.36, 0.05), (x, 12.9, 7.4), 'glow_warm')
     for x in (-50, -30, 30, 50):
-        A.tube((x, -26, 0), (x, -26, 7.0), 0.1, 'galv', seg=6); A.box((0.8, 0.45, 0.16), (x, -26.6, 7.2), 'steel'); A.box((0.7, 0.36, 0.05), (x, -26.6, 7.1), 'glow_warm')
-    # nuages : paquets d'ellipsoides emissifs tres sombres, plus clairs que le ciel
-    for i in range(13):
-        ang = rng.uniform(0, 2 * PI); r = rng.uniform(190, 230); el = rng.uniform(0.12, 0.6)
-        c = Vector((r * math.cos(ang), r * math.sin(ang), r * math.sin(el)))
-        for k in range(6):
-            W.sphere((rng.uniform(7, 15), rng.uniform(5, 9), rng.uniform(3, 6.5)), c + Vector((rng.uniform(-24, 24), rng.uniform(-6, 6), rng.uniform(-3, 5))), 'glow_cloud', rot=(0, 0, ang + 1.57 + rng.uniform(-.4, .4)), seg=7, rings=4)
+        A.tube((x, -26, 0), (x, -26, 7.0), 0.1, 'pole', seg=6); A.box((0.8, 0.45, 0.16), (x, -26.6, 7.2), 'pole'); A.box((0.7, 0.36, 0.05), (x, -26.6, 7.1), 'glow_warm')
     A.build('skyline', coll='Static', kind='static', smooth=False)
-    W.build('street_puddles_clouds', coll='Static', kind='static', smooth=True)
 
 def build_leaves_and_decals():
     """Feuilles mortes, fissures et taches : decalques minces poses sur le sol (0 appel de dessin en plus dans le jeu)."""

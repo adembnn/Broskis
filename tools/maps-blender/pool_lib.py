@@ -23,16 +23,17 @@ def srgb(h):
 
 # ------------------------------------------------------------------ materiaux
 MATS = {}
-IMGSIZE = {'terrain': 1024, 'props': 1024, 'decals': 1024}
+IMGSIZE = {'terrain': 1024, 'props': 1024, 'decals': 1024, 'city': 1024, 'puddlemat': 1024, 'decals_glow': 1024, 'sky': 1024}
 
-def img_mat(key, alpha=False, rough=0.88, spec=0.18):
+def img_mat(key, alpha=False, rough=0.88, spec=0.18, file=None, metallic=0.0):
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new('M_' + key); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
     tx = nt.nodes.new('ShaderNodeTexImage')
-    tx.image = bpy.data.images.load(os.path.join(TEX, key + '.png')); tx.interpolation = 'Linear'
+    tx.image = bpy.data.images.load(os.path.join(TEX, (file or key) + '.png')); tx.interpolation = 'Linear'
     bs.inputs['Roughness'].default_value = rough
+    if metallic: bs.inputs['Metallic'].default_value = metallic
     for n in ('Specular IOR Level', 'Specular'):
         if n in bs.inputs: bs.inputs[n].default_value = spec
     nt.links.new(tx.outputs['Color'], bs.inputs['Base Color'])
@@ -51,27 +52,21 @@ def solid_mat(key, hexcol, rough=0.7):
     bs.inputs['Base Color'].default_value = srgb(hexcol); bs.inputs['Roughness'].default_value = rough
     nt.links.new(bs.outputs[0], out.inputs[0]); MATS[key] = m; return m
 
-def puddle_mat():
-    """Flaque : couleur unie sombre, rugosite 0,05 (miroir), reflete la guirlande."""
-    if 'puddle' in MATS: return MATS['puddle']
-    m = solid_mat('puddle', '#9CC4D2', rough=0.05)
-    bs = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
-    bs.inputs['Metallic'].default_value = 0.85
-    for nm in ('Specular IOR Level', 'Specular'):
-        if nm in bs.inputs: bs.inputs[nm].default_value = 0.9
-    return m
-
-def ghost_mat():
-    """Audace « eau fantome » (rendu comparatif seulement) : lignes d'eau cyan translucides."""
-    if 'ghost' in MATS: return MATS['ghost']
-    m = bpy.data.materials.new('M_ghost'); m.use_nodes = True
+def image_glow_mat(key, file, strength=2.2, alpha=True):
+    """Emissif a image (lune, ciel) : l'image porte la couleur, l'emission la fait briller."""
+    if key in MATS: return MATS[key]
+    m = bpy.data.materials.new('M_' + key); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
-    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
-    em.inputs['Color'].default_value = srgb('#3FD8E0'); em.inputs['Strength'].default_value = 3.0; mx.inputs[0].default_value = 0.55
-    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-    try: m.surface_render_method = 'BLENDED'
-    except Exception: pass
-    MATS['ghost'] = m; return m
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); tx = nt.nodes.new('ShaderNodeTexImage')
+    tx.image = bpy.data.images.load(os.path.join(TEX, file + '.png')); tx.interpolation = 'Linear'; em.inputs['Strength'].default_value = strength
+    nt.links.new(tx.outputs['Color'], em.inputs['Color'])
+    if alpha:
+        tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
+        nt.links.new(tx.outputs['Alpha'], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+        try: m.surface_render_method = 'BLENDED'
+        except Exception: pass
+    else: nt.links.new(em.outputs[0], out.inputs[0])
+    MATS[key] = m; return m
 
 def glow_mat(key, hexcol, strength=6.0):
     if key in MATS: return MATS[key]
@@ -93,16 +88,17 @@ def ink_mat():
     MATS['ink'] = m; return m
 
 GLOWS = {'glow_warm': ('#FFC46B', 8.0), 'glow_cyan': ('#3FD8E0', 6.0), 'glow_white': ('#FFF6E6', 6.0),
-         'glow_red': ('#FF5A3A', 5.0), 'glow_win': ('#FFD58A', 2.4), 'glow_cloud': ('#3B4D88', 0.85), 'glow_moon': ('#F3E2AE', 1.0), 'glow_moon2': ('#CDBA86', 1.0)}
+         'glow_red': ('#FF5A3A', 5.0), 'glow_win': ('#FFD58A', 2.4)}
 ALIAS = {'red': 'blue', 'navy': 'blue', 'fabric_red': 'fabric_teal', 'tile_e': 'tile_b', 'navy_b': 'navy', 'concrete_d': 'concrete_c'}
-SPECIAL = {'puddle', 'ghost'}
-SOLIDS = {'fighter_red': '#E0452B', 'fighter_orange': '#F7B500', 'fighter_skin': '#F1C9A0', 'fighter_dark': '#2B1D14',
-          'fighter_cream': '#F3E3C3', 'fighter_boss': '#6A3FA0'}
+SPECIAL = set()
+SOLIDS = {}
 
 def resolve(surf):
     """nom de surface -> (cle de materiau, rect pixel (x,y,w,h) ou None)."""
     surf = ALIAS.get(surf, surf)
-    for sheet in ('props', 'terrain', 'decals'):
+    if surf == 'puddle': return 'puddlemat', LAY['city']['puddle']
+    if surf == 'moon_glow': return 'decals_glow', LAY['decals']['moon']
+    for sheet in ('props', 'terrain', 'city', 'decals'):
         if surf in LAY[sheet]: return sheet, LAY[sheet][surf]
     if surf in SPECIAL: return surf, None
     if surf in GLOWS: return surf, None
@@ -113,8 +109,10 @@ def get_mat(key):
     if key == 'props': return img_mat('props', alpha=True)
     if key in ('terrain',): return img_mat('terrain')
     if key == 'decals': return img_mat('decals', alpha=True)
-    if key == 'puddle': return puddle_mat()
-    if key == 'ghost': return ghost_mat()
+    if key == 'city': return img_mat('city')
+    if key == 'puddlemat': return img_mat('puddlemat', file='city', rough=0.05, spec=0.9, metallic=0.25)
+    if key == 'decals_glow': return image_glow_mat('decals_glow', 'decals', 2.2)
+    if key == 'sky': return image_glow_mat('sky', 'sky', 1.0, alpha=False)
     if key in GLOWS: return glow_mat(key, *GLOWS[key])
     if key in SOLIDS: return solid_mat(key, SOLIDS[key])
     raise KeyError(key)
@@ -269,7 +267,7 @@ class Acc:
         base = [(u + 0.5, v + 0.5) for u, v in c]
         # partie de case utilisee si le quad est plus petit qu'1 m
         uvs = [(bu * u_len, bv * v_len) for bu, bv in base]
-        uvs = [(0.004 + u * 0.992, 0.004 + v * 0.992) for u, v in uvs]
+        uvs = [(0.014 + u * 0.972, 0.014 + v * 0.972) for u, v in uvs]
         return self.quad_uv(pts, surf, uvs)
 
     # -------- sortie
