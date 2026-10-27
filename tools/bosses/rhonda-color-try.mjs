@@ -12,7 +12,7 @@ const g = ['--enc', '--boost', '--hue', '--sat', '--lift', '--shade', '--hi'].fl
 const sh = (cmd, args) => { const r = spawnSync(cmd, args, { stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status ?? 1); };
 sh(blender, ['--background', '--python', 'tools/bosses/rhonda_final.py', '--', '--stage', 'regrade', '--variant', ...g]);
 const C = 'tools/bosses/_cache/rhonda';
-sh(process.execPath, ['tools/bosses/glb-swap-texture.mjs', `${C}/rhonda.glb`, `${C}/rhonda_albedo.png`, `${C}/try/rhonda_try.glb`]);
+sh(process.execPath, ['tools/bosses/glb-swap-texture-rhonda.mjs', `${C}/rhonda.glb`, `${C}/rhonda_albedo.png`, `${C}/try/rhonda_try.glb`]);
 sh(process.execPath, ['tools/assets/optimise.mjs', `${C}/try/rhonda_try.glb`, `${C}/try/opt`, '--texture', '1024']);
 copyFileSync(`${C}/try/opt/rhonda_try.glb`, 'public/assets/bosses/rhonda_try.glb');
 sh(process.execPath, ['tools/bosses/rhonda-check.mjs', 'rhonda', '--glb', '/assets/bosses/rhonda_try.glb', '--port', '5342', '--tag', 'try-' + tag,
