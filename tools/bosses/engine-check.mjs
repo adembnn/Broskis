@@ -12,6 +12,11 @@ mkdirSync(OUT, { recursive: true });
 const pi = process.argv.indexOf('--port');
 const PORT = pi > 0 ? process.argv[pi + 1] : '5321';
 const url = `http://localhost:${PORT}`;
+// --dist : distance caméra-boss (4.2 par défaut, pour un boss à l'échelle du héros ; ~9 pour un boss x2,2) ; --h : hauteur de visée
+const di = process.argv.indexOf('--dist');
+const DIST = di > 0 ? Number(process.argv[di + 1]) : 4.2;
+const hi = process.argv.indexOf('--h');
+const HH = hi > 0 ? Number(process.argv[hi + 1]) : 1.1;
 const up = async () => { try { return (await fetch(url)).ok; } catch { return false; } };
 let server;
 if (!(await up())) {
@@ -34,19 +39,38 @@ await page.evaluate(async (nom) => {
   window.gameHooks.startMatch({ fighters: [PERSOS[0], boss], vsAI: true, difficulty: 'medium', seed: 11 });
 }, nom);
 await page.waitForFunction(() => window.gameState?.phase === 'fight', null, { timeout: 60000 });
-await page.evaluate(() => {
+await page.evaluate(({ DIST, HH }) => {
   const ctx = window.ctx, T = ctx.three;
   ctx.loop.addSystem('bossCam', () => {
     const me = ctx.state.players[0].pos, foe = ctx.state.players[1].pos;
     const dx = foe[0] - me[0], dz = foe[2] - me[2], l = Math.hypot(dx, dz) || 1;
-    T.cameras[0].position.set(foe[0] - dx / l * 4.2 - dz / l * 1.3, foe[1] + 1.5, foe[2] - dz / l * 4.2 + dx / l * 1.3);
-    T.cameras[0].lookAt(foe[0], foe[1] + 1.1, foe[2]);
+    T.cameras[0].position.set(foe[0] - dx / l * DIST - dz / l * DIST * 0.31, foe[1] + HH * 1.36, foe[2] - dz / l * DIST + dx / l * DIST * 0.31);
+    T.cameras[0].lookAt(foe[0], foe[1] + HH, foe[2]);
   }, 900);
-});
+}, { DIST, HH });
 for (let i = 0; i < 6; i++) {
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${OUT}/frame-${i}.png` });
 }
+// mesures du boss dans la scène réelle : meshes visibles (≈ appels de dessin), triangles, textures (mémoire GPU estimée)
+const mesure = await page.evaluate(() => {
+  const scene = window.ctx.three.scene;
+  let boss = null;
+  scene.traverse((o) => { if (o.name && o.name.startsWith('fighter-boss-')) boss = o; });
+  if (!boss) return null;
+  let meshes = 0, tris = 0, shells = 0; const tex = new Set(); const mats = new Set();
+  boss.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    meshes++;
+    if (o.userData?.isOutline) shells++;
+    const idx = o.geometry.index; tris += (idx ? idx.count : o.geometry.attributes.position.count) / 3;
+    const m = o.material; if (m) { mats.add(m.uuid); if (m.map) tex.add(m.map); }
+  });
+  let vram = 0; for (const t of tex) { const im = t.image; if (im?.width) vram += im.width * im.height * 4 * 1.33; }
+  const info = window.ctx.three.renderer?.info?.render;
+  return { meshesVisibles: meshes, dontCoques: shells, triangles: Math.round(tris), materiaux: mats.size, textures: tex.size, vramMo: +(vram / 1048576).toFixed(1), sceneAppels: info?.calls, sceneTriangles: info?.triangles };
+});
+console.log('mesures boss :', JSON.stringify(mesure));
 console.log('erreurs console :', errs.length ? errs.slice(0, 5) : 'aucune');
 await browser.close();
 server?.kill();
