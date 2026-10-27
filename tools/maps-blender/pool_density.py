@@ -8,6 +8,7 @@ Lancer (depuis ce dossier) :
   blender -b --factory-startup --python pool_density.py -- top D2                    # vue de dessus de controle (hors depot)
 Sorties : reports/arenes-v1/style/rendus-densite/<niveau>/{combat1,combat3,affiche}_{1600,832x384}.png, masque_heros.png, stats_eco<0|1>.json
 « eco » = les economies de triangles (immeubles du fond en volumes simples sans faces dos au bassin, ciel et margelle simplifies, cylindres et spheres plafonnes).
+Option pal=B1 (defaut) ou pal=B2 : palette des textures de la piscine (tex-cartoon-test/<pal>).
 Convention des niveaux : D1 = AVANT + couche 1 ; D2 = D1 + couche 2 ; D3 = D2 + couche 3. AVANT = scene du style B sans couche.
 """
 import bpy, bmesh, os, sys, json, math, random, time, shutil
@@ -29,6 +30,8 @@ def load_src(fname):
     path = os.path.join(HERE, fname); src = open(path, encoding='utf8').read().rsplit('\nmain()', 1)[0]
     ns = {'__file__': path, '__name__': fname[:-3] + '_exec'}; exec(compile(src, fname, 'exec'), ns); return ns
 T = load_src('tex_cartoon_test.py')
+PAL_NAME = next((a.split('=')[1] for a in argv if a.startswith('pal=')), 'B1')      # palette sans rose de tex_cartoon_test (B1 aqua classique ou B2 accents chauds)
+T['use_palette'](PAL_NAME)
 Cv, tones, INK, cov, zone, fillsd = T['Cv'], T['tones'], T['INK'], T['cov'], T['zone'], T['fillsd']
 disc, star, rect, pill, diag_stripes, sd_rbox, hexc, H0 = T['disc'], T['star'], T['rect'], T['pill'], T['diag_stripes'], T['sd_rbox'], T['hexc'], T['H']
 CELL = 256
@@ -233,7 +236,7 @@ def strip_thin_outlines():
 # ------------------------------------------------------------------ preparation de la scene (identique a render_set de tex_cartoon_test pour le style B)
 def prepare(ns, eco):
     import pool_lib
-    tex = os.path.join(TEXOUT, 'B')
+    tex = os.path.join(TEXOUT, PAL_NAME)
     pool_lib.TEX = tex; pool_lib.LAY.clear(); pool_lib.LAY.update(json.load(open(os.path.join(tex, 'layout.json'))))
     pool_lib.ALIAS.pop('plaster_b', None); pool_lib.ALIAS.pop('gravel', None); pool_lib.ALIAS.pop('navy', None); pool_lib.ALIAS['plaster_b'] = 'plaster_a'
     if not hasattr(pool_lib, '_orig_tq_call'): pool_lib._orig_tq_call = pool_lib.Acc.tilequad
@@ -264,7 +267,7 @@ def layers(level):
     mk(D.ring_stack(), 'cover_rings', -0.2, 2.8, 0.3, kind='phys', mass=30, zone='Z0', level=lv)
     mk(D.board_bin(), 'cover_boards', 2.7, -5.4, -0.2, kind='phys', mass=35, zone='Z0', level=lv)
     mk(D.mat_stack(), 'cover_mats', 12.0, 2.0, 0.2, kind='phys', mass=40, zone='Z0', level=lv)
-    mk(D.barrier(), 'cover_barrier', 9.0, 5.0, 1.2, kind='phys', mass=80, zone='Z0', level=lv)
+    mk(D.barrier(), 'cover_barrier', 7.0, 5.9, 0.2, kind='phys', mass=80, zone='Z0', level=lv)
     mk(D.planter(), 'cover_planter', -0.6, -3.0, 0.1, kind='phys', mass=25, zone='Z0', level=lv)
     mk(D.crate_cube(), 'cover_crate', 11.4, -6.2, 0.3, kind='phys', mass=20, zone='Z0', level=lv)
     mk(D.palm_pot(), 'high_palm', 11.8, 6.3, 0.0, kind='phys', mass=60, zone='Z0', level=lv)
@@ -404,9 +407,31 @@ def level_stats(ns, level):
     for o in objs: shared[o.data.name] = shared.get(o.data.name, 0) + 1
     scene_inst = sum(v - 1 for v in shared.values() if v > 1)
     vis = visible_tris(objs, per)
-    return dict(visible_tris=vis, tag=level, eco=ECO, triangles=tris, new_objects=len(new), new_props=len(new_props), new_instances=inst, new_unique_meshes=len(uniq), new_tris_total=sum(zt.values()), new_tris_unique=uniq_tris,
+    kinds = {}
+    for o in new:
+        for m in o.data.materials:
+            if not m or m.name in kinds: continue
+            nodes = m.node_tree.nodes if m.node_tree else []
+            kinds[m.name] = 'texture' if any(n.type == 'TEX_IMAGE' for n in nodes) else ('emissif' if any(n.type == 'EMISSION' for n in nodes) else 'aplat')
+    return dict(z0=z0_occupancy(), new_materials=kinds, visible_tris=vis, tag=level, eco=ECO, triangles=tris, new_objects=len(new), new_props=len(new_props), new_instances=inst, new_unique_meshes=len(uniq), new_tris_total=sum(zt.values()), new_tris_unique=uniq_tris,
                 tris_by_zone=zt, scene_instances=scene_inst, draw_calls_now=calls_now, draw_calls_merged=calls_merged, fits_80k=bool(tris <= 80000),
                 biggest=sorted(per.items(), key=lambda kv: -kv[1])[:45], new_list=sorted([(o.name, o['level'], per.get(o.name, 0)) for o in new], key=lambda r: -r[2])[:60])
+
+def z0_occupancy():
+    """Sol de combat (bassin 25 x 15 m = 375 m2) : surface au sol des objets poses dedans (boites englobantes, existants compris) et plus petit passage entre deux d'entre eux."""
+    rects = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or o.name.split('_')[0] not in ('phys', 'break', 'move'): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0, y1 = min(v.y for v in bb), max(v.y for v in bb); zt = max(v.z for v in bb)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        if abs(cx) <= 12.4 and abs(cy) <= 7.4 and zt > 0.35 - 1.2: rects.append((o.name, x0, x1, y0, y1))
+    area = sum((r[2] - r[1]) * (r[4] - r[3]) for r in rects); gaps = []
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            a, b = rects[i], rects[j]; dx = max(a[1] - b[2], b[1] - a[2], 0); dy = max(a[3] - b[4], b[3] - a[4], 0); gaps.append((math.hypot(dx, dy), a[0], b[0]))
+    gaps.sort()
+    return dict(objects=len(rects), footprint_m2=round(area, 1), free_pct=round(100 * (1 - area / 375.0), 1), tightest_gaps=[(round(g, 2), a, b) for g, a, b in gaps[:3]])
 
 # ------------------------------------------------------------------ verification des lignes de vue (> 1,2 m entre camera et combat)
 def blockers(cam_loc, targets, level):

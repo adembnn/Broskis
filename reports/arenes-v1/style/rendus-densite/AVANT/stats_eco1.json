@@ -1,0 +1,226 @@
+{
+ "z0": {
+  "objects": 4,
+  "footprint_m2": 23.6,
+  "free_pct": 93.7,
+  "tightest_gaps": [
+   [
+    2.13,
+    "break_GULLY",
+    "move_robot_R"
+   ],
+   [
+    5.58,
+    "phys_K1_cart",
+    "phys_K2_cart"
+   ],
+   [
+    7.71,
+    "break_GULLY",
+    "phys_K2_cart"
+   ]
+  ]
+ },
+ "new_materials": {},
+ "visible_tris": {
+  "combat1": 31850,
+  "combat3": 31850
+ },
+ "tag": "AVANT",
+ "eco": 1,
+ "triangles": 46646,
+ "new_objects": 0,
+ "new_props": 0,
+ "new_instances": 0,
+ "new_unique_meshes": 0,
+ "new_tris_total": 0,
+ "new_tris_unique": 0,
+ "tris_by_zone": {},
+ "scene_instances": 0,
+ "draw_calls_now": 112,
+ "draw_calls_merged": 64,
+ "fits_80k": true,
+ "biggest": [
+  [
+   "static_skyline",
+   7420
+  ],
+  [
+   "static_terrain",
+   2294
+  ],
+  [
+   "static_ground_outer",
+   2258
+  ],
+  [
+   "static_fans_real",
+   2196
+  ],
+  [
+   "static_nigel",
+   1960
+  ],
+  [
+   "static_bulb_string",
+   1872
+  ],
+  [
+   "static_pipes_valve",
+   1624
+  ],
+  [
+   "phys_pa_nigel",
+   1568
+  ],
+  [
+   "move_robot_R",
+   1336
+  ],
+  [
+   "phys_K1_cart",
+   1248
+  ],
+  [
+   "static_bunting",
+   1224
+  ],
+  [
+   "static_pool_fittings",
+   1136
+  ],
+  [
+   "phys_mop_bucket",
+   1088
+  ],
+  [
+   "phys_chlorine",
+   1064
+  ],
+  [
+   "phys_chlorine2",
+   1064
+  ],
+  [
+   "break_GULLY",
+   1050
+  ],
+  [
+   "static_coping",
+   984
+  ],
+  [
+   "static_snack_dressing",
+   960
+  ],
+  [
+   "static_fence",
+   952
+  ],
+  [
+   "static_tower5m",
+   872
+  ],
+  [
+   "phys_lane_reel",
+   848
+  ],
+  [
+   "phys_K2_cart",
+   824
+  ],
+  [
+   "static_fence_posts",
+   820
+  ],
+  [
+   "phys_bin1",
+   784
+  ],
+  [
+   "phys_bin2",
+   784
+  ],
+  [
+   "move_diving_board_S",
+   768
+  ],
+  [
+   "static_skydome",
+   624
+  ],
+  [
+   "phys_lifeguard_chair_L",
+   560
+  ],
+  [
+   "phys_nigel_table",
+   560
+  ],
+  [
+   "static_tarp_pile",
+   512
+  ],
+  [
+   "static_lane_line_floats",
+   440
+  ],
+  [
+   "static_pool_ladder",
+   380
+  ],
+  [
+   "static_pool_ladder.001",
+   380
+  ],
+  [
+   "phys_chair0",
+   368
+  ],
+  [
+   "phys_chair1",
+   368
+  ],
+  [
+   "phys_chair2",
+   368
+  ],
+  [
+   "static_flood_A_mast",
+   320
+  ],
+  [
+   "static_flood_B_mast",
+   320
+  ],
+  [
+   "phys_cooler",
+   264
+  ],
+  [
+   "phys_buoy_post",
+   224
+  ],
+  [
+   "static_beach_shower",
+   192
+  ],
+  [
+   "phys_easel",
+   184
+  ],
+  [
+   "static_stands",
+   184
+  ],
+  [
+   "phys_cone0",
+   168
+  ],
+  [
+   "phys_cone1",
+   168
+  ]
+ ],
+ "new_list": []
+}

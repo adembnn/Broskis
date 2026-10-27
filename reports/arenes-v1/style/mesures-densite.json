@@ -1,0 +1,295 @@
+{
+ "AVANT": {
+  "tag": "AVANT",
+  "tris_avant": 79418,
+  "tris_apres": 46646,
+  "props": 0,
+  "instances": 0,
+  "meshes_uniques": 0,
+  "tris_couche_avant": 0,
+  "tris_couche_apres": 0,
+  "tient_avant": true,
+  "tient_apres": true,
+  "zones": {},
+  "appels_avant": 70,
+  "appels_apres": 64,
+  "appels_sans_fusion": 112,
+  "visible_combat1": 31850,
+  "z0": {
+   "objects": 4,
+   "footprint_m2": 23.6,
+   "free_pct": 93.7,
+   "tightest_gaps": [
+    [
+     2.13,
+     "break_GULLY",
+     "move_robot_R"
+    ],
+    [
+     5.58,
+     "phys_K1_cart",
+     "phys_K2_cart"
+    ],
+    [
+     7.71,
+     "break_GULLY",
+     "phys_K2_cart"
+    ]
+   ]
+  },
+  "blockers": null,
+  "materiaux": {},
+  "contraste": {
+   "normal": 4.03626646496792,
+   "protan": 5.493035733968816,
+   "deutan": 3.4457487137042735,
+   "tritan": 4.0804543874545,
+   "gray": 4.03626646496792
+  },
+  "contour": {
+   "normal": 7.816987854958055,
+   "protan": 8.390118037559873,
+   "deutan": 7.509332484560013,
+   "tritan": 7.857206484959553,
+   "gray": 7.816987854958055
+  },
+  "sat_moy": 44.59783434867859,
+  "val_moy": 78.8668692111969,
+  "familles": 3,
+  "detail_anneau": 7.289909477535699,
+  "detail_image": 6.5164583333333335,
+  "detail_anneau_832": 10.548334913817147
+ },
+ "D1": {
+  "tag": "D1",
+  "tris_avant": 89898,
+  "tris_apres": 55550,
+  "props": 43,
+  "instances": 18,
+  "meshes_uniques": 26,
+  "tris_couche_avant": 10480,
+  "tris_couche_apres": 8904,
+  "tient_avant": false,
+  "tient_apres": true,
+  "zones": {
+   "Z1": 3488,
+   "Z0": 2832,
+   "Z2": 2584
+  },
+  "appels_avant": 96,
+  "appels_apres": 90,
+  "appels_sans_fusion": 186,
+  "visible_combat1": 36394,
+  "z0": {
+   "objects": 12,
+   "footprint_m2": 49.1,
+   "free_pct": 86.9,
+   "tightest_gaps": [
+    [
+     1.8,
+     "break_GULLY",
+     "phys_cover_rings"
+    ],
+    [
+     2.01,
+     "phys_cover_planter",
+     "phys_high_board"
+    ],
+    [
+     2.03,
+     "phys_cover_mats",
+     "phys_high_palm"
+    ]
+   ]
+  },
+  "blockers": {
+   "combat1": [],
+   "combat3": [],
+   "affiche": []
+  },
+  "materiaux": {
+   "M_props": "texture",
+   "M_dens": "texture",
+   "M_ink": "emissif",
+   "M_glow_warm": "emissif",
+   "M_city": "texture",
+   "M_glow_win": "emissif"
+  },
+  "contraste": {
+   "normal": 3.9615541317990655,
+   "protan": 5.402446859532631,
+   "deutan": 3.395124085270023,
+   "tritan": 4.0013354618354775,
+   "gray": 3.961554131799065
+  },
+  "contour": {
+   "normal": 7.788621148991827,
+   "protan": 8.360830751555552,
+   "deutan": 7.49325611420771,
+   "tritan": 7.784825561490567,
+   "gray": 7.788621148991826
+  },
+  "sat_moy": 43.730705976486206,
+  "val_moy": 75.27821063995361,
+  "familles": 3,
+  "detail_anneau": 7.6041245931240935,
+  "detail_image": 6.747361111111111,
+  "detail_anneau_832": 11.954035811903832
+ },
+ "D2": {
+  "tag": "D2",
+  "tris_avant": 103126,
+  "tris_apres": 66762,
+  "props": 85,
+  "instances": 30,
+  "meshes_uniques": 58,
+  "tris_couche_avant": 23708,
+  "tris_couche_apres": 20116,
+  "tient_avant": false,
+  "tient_apres": true,
+  "zones": {
+   "Z1": 10508,
+   "Z0": 2832,
+   "Z2": 6776
+  },
+  "appels_avant": 113,
+  "appels_apres": 107,
+  "appels_sans_fusion": 280,
+  "visible_combat1": 41750,
+  "z0": {
+   "objects": 12,
+   "footprint_m2": 49.1,
+   "free_pct": 86.9,
+   "tightest_gaps": [
+    [
+     1.8,
+     "break_GULLY",
+     "phys_cover_rings"
+    ],
+    [
+     2.01,
+     "phys_cover_planter",
+     "phys_high_board"
+    ],
+    [
+     2.03,
+     "phys_cover_mats",
+     "phys_high_palm"
+    ]
+   ]
+  },
+  "blockers": {
+   "combat1": [],
+   "combat3": [],
+   "affiche": []
+  },
+  "materiaux": {
+   "M_dens": "texture",
+   "M_ink": "emissif",
+   "M_props": "texture",
+   "M_glow_sun": "emissif",
+   "M_glow_teal": "emissif",
+   "M_glow_warm": "emissif",
+   "M_city": "texture",
+   "M_glow_win": "emissif"
+  },
+  "contraste": {
+   "normal": 3.9764006158962966,
+   "protan": 5.421913981890204,
+   "deutan": 3.4099849691340576,
+   "tritan": 4.027161466636949,
+   "gray": 3.976400615896296
+  },
+  "contour": {
+   "normal": 7.568201553126251,
+   "protan": 8.24716018222229,
+   "deutan": 7.263013829509619,
+   "tritan": 7.601132074667329,
+   "gray": 7.568201553126249
+  },
+  "sat_moy": 42.901745438575745,
+  "val_moy": 74.44389462471008,
+  "familles": 3,
+  "detail_anneau": 7.479982893392573,
+  "detail_image": 7.036597222222222,
+  "detail_anneau_832": 11.820159535895575
+ },
+ "D3": {
+  "tag": "D3",
+  "tris_avant": 118024,
+  "tris_apres": 77024,
+  "props": 108,
+  "instances": 43,
+  "meshes_uniques": 71,
+  "tris_couche_avant": 38606,
+  "tris_couche_apres": 30378,
+  "tient_avant": false,
+  "tient_apres": true,
+  "zones": {
+   "Z1": 12646,
+   "Z0": 2832,
+   "Z2": 14900
+  },
+  "appels_avant": 113,
+  "appels_apres": 107,
+  "appels_sans_fusion": 342,
+  "visible_combat1": 44966,
+  "z0": {
+   "objects": 12,
+   "footprint_m2": 49.1,
+   "free_pct": 86.9,
+   "tightest_gaps": [
+    [
+     1.8,
+     "break_GULLY",
+     "phys_cover_rings"
+    ],
+    [
+     2.01,
+     "phys_cover_planter",
+     "phys_high_board"
+    ],
+    [
+     2.03,
+     "phys_cover_mats",
+     "phys_high_palm"
+    ]
+   ]
+  },
+  "blockers": {
+   "combat1": [],
+   "combat3": [],
+   "affiche": []
+  },
+  "materiaux": {
+   "M_dens": "texture",
+   "M_ink": "emissif",
+   "M_props": "texture",
+   "M_glow_sun": "emissif",
+   "M_glow_teal": "emissif",
+   "M_glow_warm": "emissif",
+   "M_city": "texture",
+   "M_glow_win": "emissif"
+  },
+  "contraste": {
+   "normal": 4.819052478139245,
+   "protan": 6.540921980540588,
+   "deutan": 4.159591440701517,
+   "tritan": 4.862157509218706,
+   "gray": 4.819052478139246
+  },
+  "contour": {
+   "normal": 8.257646278145177,
+   "protan": 9.566751636601946,
+   "deutan": 7.906733091442912,
+   "tritan": 8.267413983119841,
+   "gray": 8.257646278145177
+  },
+  "sat_moy": 41.768914461135864,
+  "val_moy": 79.43270802497864,
+  "familles": 3,
+  "detail_anneau": 7.807859535745681,
+  "detail_image": 8.764097222222222,
+  "detail_anneau_832": 12.232944720254364
+ }
+}
