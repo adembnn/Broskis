@@ -61,3 +61,5 @@ reports/planches-monde/img/
 /reports/perf/
 tools/bosses/_cache/
 *.blend1
+__pycache__/
+*.pyc
