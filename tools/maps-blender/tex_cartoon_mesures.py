@@ -118,11 +118,11 @@ def main():
     L.append('1. TEXTURES (feuilles terrain / city / props, cases des surfaces retexturees)')
     lay0 = json.load(open(os.path.join(SRC, 'layout.json')))
     L += tex_measures('AVANT (actuel)', SRC, lay0)
-    for S in 'ABC':
+    for S in ('A', 'B', 'C', 'B1', 'B2'):
         d = os.path.join(TEXOUT, S)
         if os.path.exists(os.path.join(d, 'terrain.png')): L += tex_measures(S, d, json.load(open(os.path.join(d, 'layout.json'))))
     L += ['', '2. RENDUS combat1 1600x900 (camera de jeu) : couleurs et contraste heros / sol (WCAG : (L1+0,05)/(L2+0,05), pull du heros hors contour)',
-          '   cibles R-J : saturation moy 40-55 %, V moy >= 55 %, S>60 % : 15-30 %, V<30 % <= 20 %, <= 4 familles de teinte ; contraste heros/sol >= 3:1 dans les 4 vues']
+          '   cibles (Adem, passe 3) : saturation moy 45-55 %, S>60 % : 15-30 %, pas de rose ni de violet, >= 4 familles de teinte (hors rose et violet) ; contraste heros/sol >= 3:1 dans les 4 vues']
     for tag in sorted(os.listdir(REND)):
         d = os.path.join(REND, tag)
         if not os.path.isdir(d) or not os.path.exists(os.path.join(d, 'combat1_1600.png')): continue

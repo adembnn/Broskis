@@ -17,9 +17,17 @@ MESURES du test de textures cartoon (python tex_cartoon_mesures.py)
     bassin : carreaux, lignes, margelle    couleurs dominantes (>=3 %)  5 (>=1 % :  7) | saturation moy   34 % | HF mediane 0.56/255 | pixels bruites hors contours  4.2 %
     facades : briques, fenetres, toits     couleurs dominantes (>=3 %) 10 (>=1 % : 14) | saturation moy   63 % | HF mediane 0.57/255 | pixels bruites hors contours  2.6 %
     plage de beton et grillage             couleurs dominantes (>=3 %)  8 (>=1 % :  9) | saturation moy   49 % | HF mediane 0.77/255 | pixels bruites hors contours  0.5 %
+  [B1]
+    bassin : carreaux, lignes, margelle    couleurs dominantes (>=3 %)  8 (>=1 % : 15) | saturation moy   42 % | HF mediane 0.74/255 | pixels bruites hors contours  8.4 %
+    facades : briques, fenetres, toits     couleurs dominantes (>=3 %)  9 (>=1 % : 17) | saturation moy   61 % | HF mediane 0.87/255 | pixels bruites hors contours  5.3 %
+    plage de beton et grillage             couleurs dominantes (>=3 %)  7 (>=1 % :  7) | saturation moy   35 % | HF mediane 0.70/255 | pixels bruites hors contours  0.3 %
+  [B2]
+    bassin : carreaux, lignes, margelle    couleurs dominantes (>=3 %)  8 (>=1 % : 15) | saturation moy   51 % | HF mediane 0.57/255 | pixels bruites hors contours  8.3 %
+    facades : briques, fenetres, toits     couleurs dominantes (>=3 %) 10 (>=1 % : 16) | saturation moy   62 % | HF mediane 0.87/255 | pixels bruites hors contours  5.5 %
+    plage de beton et grillage             couleurs dominantes (>=3 %)  7 (>=1 % :  7) | saturation moy   38 % | HF mediane 0.61/255 | pixels bruites hors contours  0.1 %
 
 2. RENDUS combat1 1600x900 (camera de jeu) : couleurs et contraste heros / sol (WCAG : (L1+0,05)/(L2+0,05), pull du heros hors contour)
-   cibles R-J : saturation moy 40-55 %, V moy >= 55 %, S>60 % : 15-30 %, V<30 % <= 20 %, <= 4 familles de teinte ; contraste heros/sol >= 3:1 dans les 4 vues
+   cibles (Adem, passe 3) : saturation moy 45-55 %, S>60 % : 15-30 %, pas de rose ni de violet, >= 4 familles de teinte (hors rose et violet) ; contraste heros/sol >= 3:1 dans les 4 vues
   [A] sat moy 33 % | V moy 80 % | S>60 % : 15 % | V<30 % : 3 % | familles de teinte 5 (30-60:27%, 180-210:16%, 210-240:15%, 300-330:9%, 330-360:14%) | plus grosse 27 %
       contraste pull heros / sol : normal 4.19:1 | protan 5.50:1 | deutan 3.73:1 | tritan 4.19:1 | gray 4.19:1   (Y pull / sol normal : 0.15 / 0.79)
       contraste contour d'encre / sol : normal 8.6:1 | protan 8.7:1 | deutan 8.5:1 | tritan 8.5:1 | gray 8.6:1
@@ -36,6 +44,14 @@ MESURES du test de textures cartoon (python tex_cartoon_mesures.py)
       contraste pull heros / sol : normal 3.90:1 | protan 5.07:1 | deutan 3.47:1 | tritan 3.87:1 | gray 3.90:1   (Y pull / sol normal : 0.15 / 0.72)
       contraste contour d'encre / sol : normal 8.3:1 | protan 8.5:1 | deutan 8.2:1 | tritan 8.2:1 | gray 8.3:1
       pull rgb [188, 68, 10] ; sol rgb [231, 221, 183]
+  [B1] sat moy 45 % | V moy 79 % | S>60 % : 19 % | V<30 % : 4 % | familles de teinte 3 (30-60:19%, 180-210:59%, 210-240:9%) | plus grosse 59 %
+      contraste pull heros / sol : normal 4.02:1 | protan 5.48:1 | deutan 3.44:1 | tritan 4.06:1 | gray 4.02:1   (Y pull / sol normal : 0.13 / 0.68)
+      contraste contour d'encre / sol : normal 7.7:1 | protan 8.3:1 | deutan 7.3:1 | tritan 7.7:1 | gray 7.7:1
+      pull rgb [175, 67, 11] ; sol rgb [140, 226, 255]
+  [B2] sat moy 46 % | V moy 79 % | S>60 % : 21 % | V<30 % : 4 % | familles de teinte 4 (0-30:8%, 30-60:20%, 180-210:58%, 210-240:9%) | plus grosse 58 %
+      contraste pull heros / sol : normal 3.87:1 | protan 5.30:1 | deutan 3.32:1 | tritan 3.90:1 | gray 3.87:1   (Y pull / sol normal : 0.13 / 0.65)
+      contraste contour d'encre / sol : normal 7.5:1 | protan 8.1:1 | deutan 7.2:1 | tritan 7.5:1 | gray 7.5:1
+      pull rgb [175, 67, 11] ; sol rgb [139, 222, 255]
   [C] sat moy 34 % | V moy 80 % | S>60 % : 17 % | V<30 % : 3 % | familles de teinte 4 (30-60:34%, 180-210:15%, 210-240:14%, 330-360:13%) | plus grosse 34 %
       contraste pull heros / sol : normal 4.19:1 | protan 5.57:1 | deutan 3.73:1 | tritan 4.19:1 | gray 4.19:1   (Y pull / sol normal : 0.15 / 0.80)
       contraste contour d'encre / sol : normal 8.9:1 | protan 9.2:1 | deutan 8.8:1 | tritan 8.8:1 | gray 8.9:1

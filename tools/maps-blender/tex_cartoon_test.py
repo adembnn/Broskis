@@ -1,4 +1,9 @@
-"""Test de textures cartoon pour la piscine (ticket #13) : 3 directions sur le MEME morceau de scene, meme lumiere, memes cameras.
+"""PASSE 3 (decision d'Adem : on garde la direction B, mais « c'est pas cense etre rose une piscine ») : le script ne construit plus que B1 et B2, deux palettes
+SANS ROSE NI VIOLET, joyeuses et credibles pour une piscine municipale la nuit (aqua clair, joints blancs, lignes de nage bleu franc a tirets, margelle sable, beton gris chaud,
+herbe verte, ciel bleu profond -> turquoise sombre, briques chaudes, fenetres jaunes). B1 = aqua classique ; B2 = memes bases, accents chauds (moutarde, corail) plus marques.
+Les anciens A et C (et l'ancien B rose, rendu sous rendus-textures/B) restent dans le depot comme historique ; leurs branches de code ci-dessous ne sont plus lancees.
+
+Historique, passe 1-2 : test de textures cartoon pour la piscine (ticket #13) : 3 directions sur le MEME morceau de scene, meme lumiere, memes cameras.
   A = « Fall Guys »    aplats satures, degrade peint doux, formes enormes et arrondies, lumiere/ombre peintes
   B = « Brawl Stars »  trait d'encre epais integre, 3 tons nets (base, ombre teintee, eclat), motifs autocollants
   C = « Overcooked »   peinture simple, joints epais dessines (briques x3, carreaux de 1 m), rayures et pois en gros
@@ -27,7 +32,7 @@ SRC = os.path.join(HERE, 'pool-tex')
 TEXOUT = os.path.join(HERE, 'tex-cartoon-test')
 RENDOUT = os.path.join(REPO, 'reports', 'arenes-v1', 'style', 'rendus-textures')
 CELL = 256
-STYLES = ('A', 'B', 'C')
+STYLES = ('B1', 'B2')
 
 # ================================================================== outils de dessin (numpy pur, aucun bruit fin)
 def hexc(h):
@@ -94,13 +99,40 @@ class Cv:
 def lerp3(a, b, t):
     return a[None, None, :] * (1 - t[..., None]) + b[None, None, :] * t[..., None]
 
-# ================================================================== teintes (rapport R-J : <= 4 familles de teinte, pas de violet comme famille)
-# familles : creme/jaune (sol, accents chauds), turquoise (couloirs, murs du bassin), rose (margelle, plage), bleu nuit (fond, ciel).
-# Voies d'acteurs reservees (essai valide par Adem) : heros orange vermillon #CF4A0A, bots bleus, boss encre + or : le decor n'y entre pas.
-H = dict(cream='#F6E4B0', cream2='#EEDBA2', teal='#2FB5B0', tealL='#7ED6CF', tealD='#146F6D', pink='#F29BC3', rose='#EE7FAA', hot='#FF6FA5',
-         yellow='#FFC93C', yellowL='#FFD166', navy='#2B2F7F', navyD='#1E2A78', plum='#8E2A55', white='#FFFFFF', hatch='#FFC400')
+# ================================================================== teintes : deux palettes B1 / B2, sans rose ni violet (consigne d'Adem + rapport R-J : >= 4 familles de teinte)
+# familles : aqua/cyan (bassin), bleu (lignes de nage, ciel), sable/jaune/ocre (margelle, accents), vert (herbe), orange-brique (facades, accents corail).
+# Voies d'acteurs reservees (essai valide par Adem) : heros orange vermillon #CF4A0A, bots bleus, boss encre + or : le decor n'y entre pas
+# (les briques sont plus brunes et moins saturees que le heros ; le corail n'apparait que sur de petits accents clairs).
+PAL = {}
+PAL['B1'] = dict(
+    floor='#7EDCEE', floor2='#76D8EC', joint='#BDEEF8',                           # carrelage aqua clair, joints blancs
+    teal='#1FB5C9', tealL='#8FE0E8', tealD='#0E7C95',                              # murs du bassin : cyan moyen
+    cream='#FBF1D0', sand='#EDC36E', sandD='#E0AB52', mustard='#F2B01E', yellow='#FFC93C', yellowL='#FFD166', white='#FFFFFF',
+    coral='#FF6F5B', blue='#1E64D8', blueL='#5AA8EA', navy='#1B2A6B', navyD='#14215E',
+    conc='#DCC58E', conc2='#D2BA82', concD='#8E857A',                              # plage de beton : gris chaud clair
+    green='#3DB04B', greenD='#2C8C3E',
+    brick='#D05A27', ochre='#E8A02E', blockc='#F0D18A', terra='#DE7A38', rust='#A8472A', dirt='#C98A3F', cobble='#B5603A',
+    frame='#FFF1CF', slab='#EBCB8B', glass0='#FFD25E', glass1='#FFB62E', glassHi='#FFF3B8',
+    hatch='#F2B01E', fabric='#FF6F5B', fabric2='#F2B01E', door='#FFC93C', woodc='#F2B01E', cloud='#5FB4CF',
+    sky=('#12206A', '#1A3585', '#1B4AA0', '#13709A', '#0E7A95'),
+    copeA=('sand', 'cream'), copeB=('sandD', 'cream'),
+    tconf={'a': ('blueL', 'white', 'yellowL'), 'b': ('white', 'blueL', 'yellowL'), 'c': ('yellowL', 'white', 'blueL'), 'd': ('blueL', 'white', 'yellowL')},
+    cconf={'a': ('white', 'yellowL', 'tealL'), 'b': ('white', 'sand', 'yellowL'), 'c': ('white', 'yellowL', 'tealL')})
+PAL['B2'] = dict(PAL['B1'])
+PAL['B2'].update(
+    floor='#74DAEC', conc='#E2C78C', conc2='#D8BB80', green='#52B848', greenD='#3A9440',
+    brick='#D65F26', ochre='#F0A92E', blockc='#F4D68C', terra='#E47A30', door='#FF6F5B', hatch='#FF6F5B', fabric='#FF6F5B', fabric2='#F2B01E', woodc='#F2B01E',
+    copeA=('sand', 'mustard'), copeB=('mustard', 'cream'),
+    tconf={'a': ('mustard', 'white', 'blueL'), 'b': ('coral', 'white', 'mustard'), 'c': ('mustard', 'white', 'blueL'), 'd': ('blueL', 'coral', 'mustard')},
+    cconf={'a': ('white', 'mustard', 'tealL'), 'b': ('white', 'coral', 'yellowL'), 'c': ('white', 'mustard', 'coral')})
+H = {}; PROP_COL = {}
+def use_palette(name):
+    H.clear(); H.update(PAL[name]); PROP_COL.clear()
+    PROP_COL.update({'wood': (H['woodc'], 'flat'), 'steel': ('#BFE6E3', 'flat'), 'yellow': (H['yellow'], 'flat'), 'white': ('#F7F3E6', 'flat'), 'blue': ('#2F6FD0', 'flat'),
+                     'teal': (H['teal'], 'flat'), 'orange': (H['hatch'], 'flat'), 'rubber': (H['navy'], 'flat'), 'fabric': (H['fabric'], 'stripes'), 'fabric_teal': (H['teal'], 'stripes'),
+                     'vinyl': (H['tealD'], 'flat'), 'vinyl_grey': ('#BFE6E3', 'flat'), 'cardboard': ('#F3E0A8', 'flat'), 'galv': ('#CFEAE7', 'flat')})
 INK = hexc('#1B1735')           # encre de R-J (jamais du noir)
-ZONES = {'near': (0.5, (0.78, 0.74, 0.76)), 'floor': (0.45, (0.90, 0.88, 0.84)), 'far': (0.22, (0.82, 0.80, 0.92))}
+ZONES = {'near': (0.5, (0.78, 0.74, 0.76)), 'floor': (0.22, (0.80, 0.90, 0.97)), 'far': (0.22, (0.80, 0.76, 0.80))}
 _Z = {'lift': 0.5, 'shade': np.array([0.68, 0.58, 0.92], np.float32)}
 def zone(z): _Z['lift'] = ZONES[z][0]; _Z['shade'] = np.array(ZONES[z][1], np.float32)
 
@@ -147,14 +179,12 @@ def diag_stripes(c, S, region, col, P=84, w=34, off=0.0):
         c.paint(cov(d, 2.4 if S == 'A' else 1.0) * region, base)
 
 # ================================================================== cases du terrain (1 case = 256 px = 1 m)
-TILE_HUE = {'a': 'cream', 'b': 'cream2', 'c': 'cream2', 'd': 'cream'}        # sol : creme clair, ecart entre carreaux tres faible
-TILE_CONF = {'a': ('pink', 'tealL', 'yellowL'), 'b': ('tealL', 'pink', 'yellowL'), 'c': ('yellowL', 'pink', 'tealL'), 'd': ('tealL', 'pink', 'yellowL')}   # confettis peints a faible contraste
-CON_HUE = {'a': 'pink', 'b': 'rose', 'c': 'teal'}                              # plage : plus sombre que le sol, famille rose et turquoise
-CON_CONF = {'a': ('white', 'yellowL', 'tealL'), 'b': ('white', 'pink', 'yellowL'), 'c': ('white', 'pink', 'yellowL')}
+TILE_HUE = {'a': 'floor', 'b': 'floor2', 'c': 'floor2', 'd': 'floor'}        # sol : aqua clair, ecart entre carreaux tres faible
+CON_HUE = {'a': 'conc', 'b': 'conc2', 'c': 'conc'}                              # plage : gris chaud, plus sombre que le sol
 
 def slab_cell(S, kind, rng, tab='tile', n=CELL):
     """Un carreau (ou une dalle) de 1 m dans sa case : le joint tombe sur le bord (3,6 px rognes par le mappage UV). Motif de confettis peints."""
-    con = tab in ('concrete', 'walltile'); hue = H['teal'] if tab == 'walltile' else H[(CON_HUE if con else TILE_HUE)[kind]]; conf = [H[x] for x in (CON_CONF if con else TILE_CONF)[kind]]
+    con = tab in ('concrete', 'walltile'); hue = H['teal'] if tab == 'walltile' else H[(CON_HUE if con else TILE_HUE)[kind]]; conf = [H[x] for x in (H['cconf'] if con else H['tconf'])[kind]]
     hi, base, sh = tones(hue); c = Cv(n); xx, yy = c.xx, c.yy
     j = {'A': 9, 'B': 7 if not con else 6, 'C': 9}[S] + (3.6 if S != 'A' else 0)
     if S == 'A':
@@ -164,7 +194,7 @@ def slab_cell(S, kind, rng, tab='tile', n=CELL):
         c.img = c.img * (1 - m[..., None]) + pill_ * m[..., None]
         face = m
     elif S == 'B':
-        inkc = base * (0.5 if not con else 0.4) + INK * (0.5 if not con else 0.6); c.fill(inkc); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 22)); c.paint(face, base)
+        joint = base * 0.66 if (con and tab != 'walltile') else _c(H['joint']); c.fill(joint); face = cov(sd_rbox(xx, yy, j, j, n - j, n - j, 22)); c.paint(face, base)
         bv = 16 if not con else 12
         inner = cov(sd_rbox(xx, yy, j + bv * 0.7, j + bv * 0.7, n - j - bv, n - j - bv, 12)); ring = face * (1 - inner); tl = cov(((xx + yy) - n) * 0.707)
         c.paint(ring * tl, hi); c.paint(ring * (1 - tl), sh)
@@ -186,15 +216,15 @@ def slab_cell(S, kind, rng, tab='tile', n=CELL):
 def strip_img(S, kind, rng, n=CELL):
     """Lignes de nage : bande de 0,25 m (62 px) tout en haut de la case ('h') ou, pour les barres en T, tout a gauche ('v' = transposee).
     L'information « ligne » n'est PAS que la couleur : tirets bleu nuit tous les 25 cm (pilules en A, losanges cernes en B, rectangles en C)."""
-    c = Cv(n); y0, y1 = 3.6, 65.8; cy = (y0 + y1) / 2; hi, base, sh = tones(H['tealL']); nav = H['navy']
+    c = Cv(n); y0, y1 = 3.6, 65.8; cy = (y0 + y1) / 2; hi, base, sh = tones(H['floor']); nav = H['navy']; bhi, bbase, bsh = tones(H['blue'])
     if S == 'A':
         c.fill(base); c.vgrad(hi * 0.5 + base * 0.5, base * 0.85 + sh * 0.15, y0, y1)
         c.paint(cov((31.1 - 4) - np.abs(c.yy - cy), 3.0), _c(nav), 0.85)
         for k in range(4): pill(c, 'A', 10 + 64 * k, cy - 9, 54 + 64 * k, cy + 9, nav)
     elif S == 'B':
-        c.fill(base); band = lambda a, b: cov(np.maximum(a - c.yy, c.yy - b))
-        c.paint(band(y0 + 36, y1 - 8), sh); c.paint(cov((31.1 - 8) - np.abs(c.yy - cy)), INK)
-        for k in range(4): diamond(c, 'B', 32 + 64 * k, cy, 13, nav, ink_w=3.0)
+        c.fill(base); ay = np.abs(c.yy - cy); c.paint(cov(ay - 27.5), INK); inside = cov(ay - 21.0)
+        c.paint(inside, bbase); c.paint(inside * cov(c.yy - (cy - 7)), bhi); c.paint(inside * cov((cy + 10) - c.yy), bsh)
+        for k in range(4): diamond(c, 'B', 32 + 64 * k, cy, 10.5, H['white'], ink_w=2.6)
     else:
         c.fill(base); c.paint(cov((31.1 - 5) - np.abs(c.yy - cy)), _c(nav))
         for k in range(4): rect(c, 'C', 12 + 64 * k, cy - 8, 52 + 64 * k, cy + 8, nav, r=2)
@@ -203,7 +233,7 @@ def strip_img(S, kind, rng, n=CELL):
 
 def coping_cell(S, kind, rng, n=CELL):
     """Margelle : les UV des boites tirent une bande de v au hasard, donc rayures VERTICALES (bonbon) : 4 bandes de 25 cm, rose et blanc."""
-    cols = ('pink', 'cream') if kind == 'a' else ('tealL', 'cream'); c = Cv(n); xx = c.xx
+    cols = H['copeA'] if kind == 'a' else H['copeB']; c = Cv(n); xx = c.xx
     band = np.floor(xx / 64).astype(int) % 2; u = xx % 64
     for b, hx in enumerate(cols):
         hi, base, sh = tones(H[hx]); m = (band == b).astype(np.float32)
@@ -220,7 +250,7 @@ def coping_cell(S, kind, rng, n=CELL):
     return c.img
 
 def concrete_dark_cell(S, n=CELL):
-    c = Cv(n); c.fill(_c(H['plum'])); return c.img
+    c = Cv(n); c.fill(_c(H['concD'])); return c.img
 
 def plaster_cell(S, rng, n=CELL):
     """Local technique : turquoise + grosses etoiles et pois peints."""
@@ -228,7 +258,7 @@ def plaster_cell(S, rng, n=CELL):
     if S == 'A': c.vgrad(hi * 0.4 + base * 0.6, base * 0.8 + sh * 0.2)
     elif S == 'B': c.fill(base); c.paint(cov(c.yy - 36), hi); c.paint(cov(206 - c.yy), sh)
     else: c.fill(base)
-    star(c, S, 76, 112, 40, H['yellowL']); disc(c, S, 176, 76, 26, H['white']); disc(c, S, 168, 178, 18, H['pink'])
+    star(c, S, 76, 112, 40, H['yellowL']); disc(c, S, 176, 76, 26, H['white']); disc(c, S, 168, 178, 18, H['coral'])
     return c.img
 
 def ground_cell(S, hexcol, motif, rng, n=CELL):
@@ -242,8 +272,8 @@ def ground_cell(S, hexcol, motif, rng, n=CELL):
     elif motif == 'dots':
         for k in range(5): disc(c, S, rng.uniform(30, 226), rng.uniform(30, 226), rng.uniform(14, 24), pale, ink_w=3.0)
     elif motif == 'flowers':
-        for k, hx in enumerate(('yellowL', 'pink', 'white', 'yellowL', 'pink', 'tealL')):
-            x, y = rng.uniform(26, 230), rng.uniform(26, 230); disc(c, S, x, y, 15, H[hx], ink_w=3.0); disc(c, S, x, y, 5, H['yellowL'] if hx != 'yellowL' else H['pink'], ink_w=0.0)
+        for k, hx in enumerate(('yellowL', 'coral', 'white', 'yellowL', 'coral', 'tealL')):
+            x, y = rng.uniform(26, 230), rng.uniform(26, 230); disc(c, S, x, y, 15, H[hx], ink_w=3.0); disc(c, S, x, y, 5, H['yellowL'] if hx != 'yellowL' else H['coral'], ink_w=0.0)
     elif motif == 'stars':
         for k in range(3): star(c, S, 50 + 76 * k + rng.uniform(-8, 8), 70 + 70 * (k % 2) + rng.uniform(-10, 10), 30, pale, ink_w=3.0)
     elif motif == 'bricks':
@@ -251,17 +281,13 @@ def ground_cell(S, hexcol, motif, rng, n=CELL):
         for r_ in range(4):
             off = 32 * (r_ % 2)
             for q in range(-1, 3):
-                x0 = q * 128 + off + 5; col = (hexcol, H['plum'], H['tealD'], H['navyD'])[(q + r_) % 4]
+                x0 = q * 128 + off + 5; col = (hexcol, H['rust'], H['ochre'], H['brick'])[(q + r_) % 4]
                 rect(c, S if S != 'A' else 'C', x0, r_ * 64 + 5, x0 + 118, r_ * 64 + 59, col, r=14, ink_w=3.0)
     elif motif == 'blobs':
-        for k, (x, y, r) in enumerate(((60, 70, 54), (170, 60, 46), (120, 160, 60), (200, 190, 40), (50, 200, 42))): disc(c, S, x, y, r, H['teal'] if k % 2 else hexcol, ink_w=3.0)
+        for k, (x, y, r) in enumerate(((60, 70, 54), (170, 60, 46), (120, 160, 60), (200, 190, 40), (50, 200, 42))): disc(c, S, x, y, r, H['green'] if k % 2 else hexcol, ink_w=3.0)
     return c.img
 
-# ================================================================== accessoires (feuille props) : aplats joyeux, aucun gris sale
-PROP_COL = {'wood': (H['yellow'], 'flat'), 'steel': ('#BFE6E3', 'flat'), 'yellow': (H['yellow'], 'flat'), 'white': ('#F7F3E6', 'flat'), 'blue': ('#2F6FD0', 'flat'),
-            'teal': (H['teal'], 'flat'), 'orange': (H['hatch'], 'flat'), 'rubber': (H['navy'], 'flat'), 'fabric': (H['hot'], 'stripes'), 'fabric_teal': (H['teal'], 'stripes'),
-            'vinyl': (H['tealD'], 'flat'), 'vinyl_grey': ('#BFE6E3', 'flat'), 'cardboard': ('#F3E0A8', 'flat'), 'galv': ('#CFEAE7', 'flat')}
-
+# ================================================================== accessoires (feuille props) : aplats joyeux, aucun gris sale (PROP_COL : voir use_palette)
 def prop_cell(S, key, n=CELL):
     hexcol, mode = PROP_COL[key]; c = Cv(n); hi, base, sh = tones(hexcol)
     if S == 'A': c.vgrad(hi * 0.4 + base * 0.6, base * 0.8 + sh * 0.2)
@@ -287,10 +313,10 @@ def chainlink_cell(S, n=CELL):
     return np.dstack([col, alpha]).astype(np.float32)
 
 # ================================================================== facades (module de 4 x 4 m = 256 px) et toits
-WALL_HUE = {'brick': 'navy', 'plaster': 'tealD', 'block': 'plum', 'stucco': 'navyD'}   # fond sombre et sature (Y <= 0,15), 3 familles
+WALL_HUE = {'brick': 'brick', 'plaster': 'ochre', 'block': 'blockc', 'stucco': 'terra'}   # briques chaudes, ocre, creme, terre cuite
 
 def brick_pat(S, K, rng, n=CELL):
-    """Briques (roses) / parpaings (lilas). A : coussins x3 a degrade ; B : briques cernees d'encre, 3 tons ; C : briques x3, joints creme epais."""
+    """Briques / parpaings. A : coussins x3 a degrade ; B : briques cernees d'encre, 3 tons ; C : briques x3, joints creme epais."""
     nc, nr = ({'A': (3, 6), 'B': (4, 8), 'C': (3, 7)} if K == 'brick' else {'A': (2, 4), 'B': (2, 5), 'C': (2, 4)})[S]
     bw, bh = n / nc, n / nr; hi, base, sh = tones(H[WALL_HUE[K]]); c = Cv(n); xx, yy = c.xx, c.yy
     row = np.floor(yy / bh); off = (row % 2) * (bw / 2); X = xx + off; ci = np.floor(X / bw); u = X - ci * bw; v = yy - row * bh
@@ -309,17 +335,17 @@ def brick_pat(S, K, rng, n=CELL):
     return c.img
 
 def flat_wall(S, K, rng, n=CELL):
-    """Crepi (bleu ciel) et stuc (jaune beurre) : aplat + motif peint (etoiles ou pois, jamais de taches grises)."""
+    """Crepi (ocre) et stuc (terre cuite) : aplat + motif peint (etoiles ou pois, jamais de taches grises)."""
     hi, base, sh = tones(H[WALL_HUE[K]]); c = Cv(n)
     if S == 'A': c.vgrad(hi * 0.4 + base * 0.6, base * 0.82 + sh * 0.18)
     elif S == 'B': c.fill(base); c.paint(cov(c.yy - 40), hi); c.paint(cov(214 - c.yy), sh); c.rbox(-4, 196, n + 4, 204, 0, INK)
     else: c.fill(base)
-    if K == 'plaster': star(c, S, 214, 44, 22, H['yellowL'], ink_w=3.0); star(c, S, 36, 206, 18, H['pink'], ink_w=3.0)
-    else: disc(c, S, 40, 40, 16, H['pink'], ink_w=3.0); disc(c, S, 214, 190, 20, H['tealL'], ink_w=3.0)
+    if K == 'plaster': star(c, S, 214, 44, 22, H['yellowL'], ink_w=3.0); star(c, S, 36, 206, 18, H['coral'], ink_w=3.0)
+    else: disc(c, S, 40, 40, 16, H['coral'], ink_w=3.0); disc(c, S, 214, 190, 20, H['tealL'], ink_w=3.0)
     return c.img
 
 def facade_cell(S, K, rng, n=CELL):
-    P = dict(frame=H['pink'], g0=_c('#141A52'), g1=_c('#0C1038'), slab=_c('#F4B6D2'), rail=_c(H['teal']))
+    P = dict(frame=H['frame'], g0=_c(H['glass0']), g1=_c(H['glass1']), slab=_c(H['slab']), rail=_c(H['teal']))
     wall = brick_pat(S, K, rng) if K in ('brick', 'block') else flat_wall(S, K, rng)
     c = Cv(n); c.img = wall.copy(); frame = _c(P['frame']); g0, g1 = P['g0'], P['g1']
     if S == 'A':
@@ -332,14 +358,14 @@ def facade_cell(S, K, rng, n=CELL):
     elif S == 'B':
         c.rbox(62, 168, 194, 190, 6, INK); c.rbox(67, 172, 189, 186, 3, frame); c.rbox(72, 52, 184, 178, 14, INK); c.rbox(77, 57, 179, 173, 10, frame)
         c.rbox(84, 64, 172, 166, 8, INK); c.rbox(90, 70, 166, 160, 5, g0)
-        gh = _c('#3B4DB8'); c.poly([(94, 160), (112, 160), (148, 70), (130, 70)], gh); c.poly([(118, 160), (126, 160), (156, 70), (150, 70)], gh)
+        gh = _c(H['glassHi']); c.poly([(94, 160), (112, 160), (148, 70), (130, 70)], gh); c.poly([(118, 160), (126, 160), (156, 70), (150, 70)], gh)
         c.rbox(124, 66, 132, 164, 0, INK); c.rbox(88, 108, 168, 116, 0, INK)
         c.rbox(-4, 226, n + 4, n + 6, 0, INK); c.rbox(-4, 231, n + 4, n + 6, 0, P['slab'])
         for bx in range(20, n, 56): c.rbox(bx, 204, bx + 12, 228, 3, INK)
         c.rbox(-4, 198, n + 4, 208, 0, INK)
     else:
         c.rbox(64, 170, 192, 186, 3, frame * 0.88); c.rbox(64, 166, 192, 180, 3, frame); c.rbox(76, 56, 180, 174, 5, frame); c.rbox(86, 66, 170, 164, 2, g0)
-        c.poly([(94, 164), (112, 164), (146, 66), (128, 66)], _c('#3B4DB8'), 0.7)
+        c.poly([(94, 164), (112, 164), (146, 66), (128, 66)], _c(H['glassHi']), 0.7)
         c.rbox(123, 66, 133, 164, 0, frame); c.rbox(86, 109, 170, 119, 0, frame)
         c.rbox(0, 230, n, n, 0, P['slab']); c.rbox(0, 224, n, 232, 0, P['slab'] * 0.8)
         for bx in range(14, n, 48): c.rbox(bx, 206, bx + 12, 226, 0, P['rail'])
@@ -347,7 +373,7 @@ def facade_cell(S, K, rng, n=CELL):
     return c.img
 
 def roof_tiles_cell(S, rng, n=CELL):
-    hi, base, sh = tones(H['plum']); c = Cv(n); yy, xx = c.yy, c.xx; rows = 5; bh = n / rows; row = np.floor(yy / bh); v = yy - row * bh
+    hi, base, sh = tones(H['rust']); c = Cv(n); yy, xx = c.yy, c.xx; rows = 5; bh = n / rows; row = np.floor(yy / bh); v = yy - row * bh
     if S == 'A':
         mor = sh * 0.9; c.fill(mor); u = (xx + (row % 2) * n / 6) % (n / 3)
         m = 1 - sstep(sd_rbox(u, v, 0, 0, n / 3, bh, bh * 0.45), -9, 4); c.img = mor[None, None, :] * (1 - m[..., None]) + lerp3(hi * 0.4 + base * 0.6, base * 0.85 + sh * 0.15, sstep(v / bh, 0, 1)) * m[..., None]
@@ -369,23 +395,23 @@ def roof_tar_cell(S, rng, n=CELL):
     return c.img
 
 def shutter_cell(S, rng, n=CELL):
-    """Rez-de-chaussee : mur de briques roses, rideau vert-citron a rainures epaisses, porte bleue."""
-    c = Cv(n); c.img = brick_pat(S, 'brick', rng).copy(); s0, s1 = tones(H['teal'])[1], tones(H['teal'])[2]; door = tones(H['yellow'])[1]
+    """Rez-de-chaussee : mur de briques, rideau cyan a rainures epaisses, porte jaune (B1) ou corail (B2)."""
+    c = Cv(n); c.img = brick_pat(S, 'brick', rng).copy(); s0, s1 = tones(H['teal'])[1], tones(H['teal'])[2]; door = tones(H['door'])[1]
     if S == 'B': c.rbox(10, 56, 144, n + 8, 4, INK); c.rbox(15, 61, 139, n + 8, 2, s0)
     else: c.rbox(14, 60, 140, n + 6, 6 if S == 'A' else 2, s0)
     for y in range(78, n, 28): c.rbox(14, y, 140, y + 8, 0, INK if S == 'B' else s1)
     if S == 'B': c.rbox(146, 62, 236, n + 8, 4, INK); c.rbox(151, 67, 231, n + 8, 2, door)
     else: c.rbox(150, 70, 232, n + 6, 6 if S == 'A' else 2, door)
     c.rbox(160, 84, 222, 156, 4 if S == 'A' else 0, door * 0.78); c.rbox(212, 172, 224, 184, 6, _c(H['navyD']))
-    c.rbox(140, 38, 240, 62, 0 if S != 'A' else 8, INK if S == 'B' else _c(H['pink']))
+    c.rbox(140, 38, 240, 62, 0 if S != 'A' else 8, INK if S == 'B' else _c(H['coral']))
     return c.img
 
 # ================================================================== ciel colore (commun a A, B, C)
 def sky_img(W=4096, H_=2048):
-    """Ciel de la « nuit coloree » : bleu nuit plat, bande d'horizon rose plate (R-J : pas de degrade), etoiles a 5 branches et nuages ronds. Equirectangulaire (haut = zenith).
+    """Ciel de la nuit : bleu profond au zenith, degrade vers un turquoise sombre a l'horizon, etoiles a 5 branches, quelques nuages bleutes. Equirectangulaire (haut = zenith).
     4096 x 2048 : la camera de jeu ne voit que ~40 degres de ciel, une texture plus petite rend les etoiles floues."""
     img = np.zeros((H_, W, 3), np.float32); k = W / 2048
-    stops = [(90, '#1E2A78'), (26, '#1E2A78'), (25.9, '#2B2F7F'), (3.2, '#2B2F7F'), (3.1, '#FF8FA3'), (-90, '#FF8FA3')]
+    sk = H['sky']; stops = [(90, sk[0]), (40, sk[1]), (12, sk[2]), (3, sk[3]), (-90, sk[4])]
     el = (0.5 - (np.arange(H_) + 0.5) / H_) * 180
     for i_ in range(H_):
         e = el[i_]
@@ -403,7 +429,7 @@ def sky_img(W=4096, H_=2048):
     for q in range(9):
         x = (q + rng.uniform(0, 1)) / 9 * W; y = (0.5 - rng.uniform(3.4, 9) / 180) * H_
         for (dx, dy, r) in ((0, 0, 26), (36, 6, 20), (-36, 8, 18), (12, -16, 20)):
-            r = r * k; local(x + dx * k, y + dy * k, r, lambda w, cx=x + dx * k, cy=y + dy * k, r=r: np.hypot(w.xx - cx, w.yy - cy) - r, '#FFC2CF', 0.95)
+            r = r * k; local(x + dx * k, y + dy * k, r, lambda w, cx=x + dx * k, cy=y + dy * k, r=r: np.hypot(w.xx - cx, w.yy - cy) - r, H['cloud'], 0.9)
     return img
 
 # ================================================================== assemblage des feuilles
@@ -424,9 +450,10 @@ def put(sheet, rect_, cell):
     if cell.shape[2] == 3: cell = np.dstack([cell, np.ones(cell.shape[:2], np.float32)])
     sheet[y:y + h, x:x + w] = cell
 
-def make_set(S, sky=None):
-    out = os.path.join(TEXOUT, S); os.makedirs(out, exist_ok=True)
-    rng = np.random.default_rng({'A': 101, 'B': 202, 'C': 303}[S])
+def make_set(V, sky=None):
+    use_palette(V); S = 'B'      # B1 et B2 : meme style (direction B), palettes differentes
+    out = os.path.join(TEXOUT, V); os.makedirs(out, exist_ok=True)
+    rng = np.random.default_rng({'B1': 202, 'B2': 303}[V])
     lay = json.load(open(os.path.join(SRC, 'layout.json')))
     T, Pr, Ci = (read_png(os.path.join(SRC, f'{k}.png')) for k in ('terrain', 'props', 'city'))
     L = lay['terrain']
@@ -440,9 +467,9 @@ def make_set(S, sky=None):
     lay['terrain']['wall_t'] = list(L['gravel'])
     put(T, L['coping_a'], coping_cell(S, 'a', rng)); put(T, L['coping_b'], coping_cell(S, 'b', rng)); put(T, L['plaster_a'], plaster_cell(S, rng))
     zone('far')
-    put(T, L['asphalt'], ground_cell(S, H['navyD'], 'stars', rng)); put(T, L['grass'], ground_cell(S, H['tealD'], 'stripes', rng))
-    for k, (hx, mo) in {'grass_b': (H['tealD'], 'flowers'), 'dirt': (H['plum'], 'dots'), 'asphalt_b': (H['navy'], 'stars'), 'gravel_b': (H['navyD'], 'dots'),
-                        'cobble': (H['plum'], 'bricks'), 'pole': (H['teal'], 'stripes'), 'hedge': (H['tealD'], 'blobs'), 'tank': (H['teal'], 'stripes')}.items():
+    put(T, L['asphalt'], ground_cell(S, H['navyD'], 'stars', rng)); put(T, L['grass'], ground_cell(S, H['green'], 'stripes', rng))
+    for k, (hx, mo) in {'grass_b': (H['green'], 'flowers'), 'dirt': (H['dirt'], 'dots'), 'asphalt_b': (H['navy'], 'stars'), 'gravel_b': (H['navyD'], 'dots'),
+                        'cobble': (H['cobble'], 'bricks'), 'pole': (H['teal'], 'stripes'), 'hedge': (H['greenD'], 'blobs'), 'tank': (H['teal'], 'stripes')}.items():
         put(Ci, lay['city'][k], ground_cell(S, hx, mo, rng))
     zone('near')
     c_ = Cv(CELL); c_.fill(_c(H['tealL'])); put(Ci, lay['city']['puddle'], c_.img)      # flaques de la rue : aplat turquoise clair (miroir conserve)
@@ -455,7 +482,8 @@ def make_set(S, sky=None):
     put(Ci, LC['roof_tiles'], roof_tiles_cell(S, rng)); put(Ci, LC['roof_tar'], roof_tar_cell(S, rng)); put(Ci, LC['shutter'], shutter_cell(S, rng))
     for k, a in (('terrain', T), ('props', Pr), ('city', Ci)): save_png(os.path.join(out, k + '.png'), a)
     save_png(os.path.join(out, 'sky.png'), sky if sky is not None else sky_img())
-    shutil.copyfile(os.path.join(SRC, 'decals.png'), os.path.join(out, 'decals.png'))        # panneaux et affiches : inchanges
+    D = read_png(os.path.join(SRC, 'decals.png')); x, y, w, h = lay['decals']['moon']; mo = D[y:y + h, x:x + w]       # panneaux et affiches : inchanges ; la lune devient jaune franc
+    mo[..., :3] = np.clip(mo[..., :3] * np.array([1.0, 0.84, 0.38], np.float32), 0, 1); D[y:y + h, x:x + w] = mo; save_png(os.path.join(out, 'decals.png'), D)
     json.dump(lay, open(os.path.join(out, 'layout.json'), 'w'), indent=1)
     return out
 
@@ -492,7 +520,7 @@ def char_mat_v2(ns, objs, tint):
     nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
 
 def light_v2(ns):
-    """Lumiere haute, chaude (soleil rose-dore) contre froide (ciel bleu-violet), au lieu du clair-obscur nocturne. Identique pour A, B et C."""
+    """Lumiere haute, chaude (soleil dore) contre froide (ciel bleu), au lieu du clair-obscur nocturne. Identique pour A, B et C."""
     srgb = ns['srgb']; w = bpy.context.scene.world; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = srgb('#C9D6FF'); bg.inputs[1].default_value = 0.9
     O = bpy.data.objects
     def setl(n, e=None, col=None):
@@ -588,10 +616,9 @@ def main():
         for k in ('sun', 'flood', 'warm', 'cool', 'expo'):
             if a.startswith(k + '='): LV[k] = float(a.split('=')[1])
     if mode in ('tex', 'all'):
-        sky = sky_img()
-        for S in STYLES: print('textures', S, make_set(S, sky))
+        for V in STYLES: use_palette(V); print('textures', V, make_set(V, sky_img()))
     if mode in ('render', 'all'):
-        names = [a for a in argv[1:] if a in ('AVANT', 'A', 'B', 'C')] or ['AVANT', 'A', 'B', 'C']
+        names = [a for a in argv[1:] if a in ('AVANT', 'A', 'B', 'C', 'B1', 'B2')] or ['B1', 'B2']
         chars = 'old' if 'persos=old' in argv else None
         ns = load_pool()
         for S in names:
