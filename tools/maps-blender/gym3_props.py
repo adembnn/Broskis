@@ -7,8 +7,24 @@ from mathutils import Vector
 from pool_lib import *
 
 PI = math.pi
-OL = 0.014     # contour des accessoires (m)
+OL = 0.035     # contour des accessoires (m) : grille commune piscine / gymnase
+FINE = 0.02    # contour des elements fins (cordes, filets, guirlandes)
 def V(x, y, z): return Vector((x, y, z))
+
+# ---- style trapu (grille commune) : les tubes fins sont epaissis, tout volume recoit un biseau et un contour d'encre (0,035 m ; 0,02 m si fin)
+_tube0 = Acc.tube
+def _tube(self, a, b, r, surf, seg=6, caps=True, r2=None, density=1.0):
+    k = 2.3 if r < 0.03 else 1.5 if r < 0.07 else 1.0
+    return _tube0(self, a, b, r * k, surf, seg=seg, caps=caps, r2=None if r2 is None else r2 * k, density=density)
+Acc.tube = _tube
+_build0 = Acc.build
+NOINK = ('terrain', 'floor_decals', 'ceiling')
+def _build(self, name, loc=(0, 0, 0), yaw=0.0, rot=None, coll='Static', kind=None, mass=None, collider=None, bevel=0.0, outline=0.0, smooth=True, parent=None, bseg=2):
+    if name in NOINK or coll in ('Fighters', 'Decals'):
+        return _build0(self, name, loc, yaw, rot, coll, kind, mass, collider, 0.0, 0.0, smooth, parent, bseg)
+    fine = 0 < outline <= 0.02
+    return _build0(self, name, loc, yaw, rot, coll, kind, mass, collider, 0.0 if (fine or bevel < 0) else (bevel or 0.0), FINE if fine else 0.035, smooth, parent, 1)
+Acc.build = _build
 
 def rotz(x, y, yaw): return x * math.cos(yaw) - y * math.sin(yaw), x * math.sin(yaw) + y * math.cos(yaw)
 
@@ -86,8 +102,6 @@ def ball_cart(loc, yaw):
     for z in (0.6, 0.95, 1.2):
         for sy in (-1, 1): A.tube((-0.56, sy * 0.28, z), (0.56, sy * 0.28, z), 0.01, 'steel', seg=4)
         for sx in (-1, 1): A.tube((sx * 0.56, -0.28, z), (sx * 0.56, 0.28, z), 0.01, 'steel', seg=4)
-    for k in range(16):
-        A.tube((-0.56 + k * 0.075, -0.28, 0.24), (-0.56 + k * 0.075, -0.28, 1.2), 0.005, 'steel', seg=3)
     pos = [(-0.35, -0.12, 0.38), (-0.12, -0.14, 0.38), (0.13, -0.12, 0.38), (0.38, -0.1, 0.38), (-0.36, 0.14, 0.38), (-0.1, 0.12, 0.38), (0.15, 0.14, 0.38), (0.4, 0.12, 0.38),
            (-0.25, 0.0, 0.62), (0.0, -0.02, 0.62), (0.25, 0.0, 0.62), (-0.12, 0.04, 0.84), (0.14, -0.04, 0.84), (0.0, 0.0, 1.05)]
     for p in pos:
@@ -125,7 +139,7 @@ def soda_machine(loc, yaw):
     A.box((0.02, 0.2, 0.08), (0.45, -0.25, 1.16), 'yellow')
     for k, (px, py) in enumerate(((0.62, 0.2), (0.7, -0.25), (0.66, 0.5))):
         A.cyl(0.032, 0.032, 0.12, (px, py, 0.032), 'navy' if k != 1 else 'green', rot=(PI / 2, 0, 0.7 * k), seg=8)
-    return A.build('soda', loc=loc, yaw=yaw, coll='Break', kind='break', mass=130, collider='box', outline=OL)
+    return A.build('soda', loc=loc, yaw=yaw, coll='Break', kind='break', mass=130, collider='box', outline=OL, bevel=0.05)
 
 def crates(loc, yaw):
     """Caisses de merch de Nigel : une pile de 3, celle du haut de travers. Pictogramme d'assiette fendue (fragile)."""
@@ -139,7 +153,7 @@ def crates(loc, yaw):
     crate(V(0.78, -0.2, 0.2), (0.55, 0.45, 0.4), (0, 0, -0.35))
     A.decal('crate_sign', (0.405, 0.0, 0.25), 0.3, 0.3, (1, 0, 0), up=(0, 0, 1))
     A.decal('crate_sign', (0.455, 0.12, 0.7), 0.28, 0.28, (math.cos(0.12), math.sin(0.12), 0), up=(0, 0, 1))
-    return A.build('crates', loc=loc, yaw=yaw, coll='Break', kind='break', mass=60, collider='box', outline=OL)
+    return A.build('crates', loc=loc, yaw=yaw, coll='Break', kind='break', mass=60, collider='box', outline=OL, bevel=0.05)
 
 def janitor_ladder(loc, yaw):
     """Echelle de Gary, ouverte : seau, thermos, radio de poche, serpilliere. Gary est hors cadre."""
@@ -201,29 +215,35 @@ def hoop(name, loc, yaw, tilt=1.15):
 # ================================================================== gradins (mobile), fans
 FAN_COLS = ['green', 'navy', 'cream', 'yellow', 'steel', 'wood', 'green', 'navy', 'cream', 'steel', 'yellow', 'wood', 'green', 'navy']
 
-def fan_figure(A, x, y, z, yaw, body, hat=None, arms='up', s=1.0, mask=False):
-    """Vrai fan assis, de profil trois quarts : grosse tete, bras en l'air ou croises. Origine = assise."""
+def fan_figure(A, x, y, z, yaw, body, hat=None, arms='up', s=1.0, mask=False, mood=0):
+    """Vrai fan assis, trapu et caricatural : tete enorme, yeux ronds, bouche ouverte, bras en l'air ou croises. Origine = assise."""
     def R(px, py, pz):
         a, b = rotz(px * s, py * s, yaw); return V(x + a, y + b, z + pz * s)
     rot = (0, 0, yaw)
     for sy in (-1, 1):
-        A.box((0.34 * s, 0.14 * s, 0.14 * s), R(0.18, sy * 0.1, 0.07), 'steel', rot=rot)      # cuisses
-        A.box((0.13 * s, 0.13 * s, 0.4 * s), R(0.36, sy * 0.1, -0.12), 'rubber', rot=rot)     # jambes
-    A.box((0.26 * s, 0.4 * s, 0.46 * s), R(-0.02, 0, 0.32), body, rot=rot)
+        A.box((0.4 * s, 0.18 * s, 0.18 * s), R(0.2, sy * 0.12, 0.09), 'rubber', rot=rot)
+        A.box((0.18 * s, 0.18 * s, 0.4 * s), R(0.4, sy * 0.12, -0.12), 'rubber', rot=rot)
+    A.box((0.34 * s, 0.5 * s, 0.52 * s), R(-0.02, 0, 0.34), body, rot=rot)
     for sy in (-1, 1):
         if arms == 'up':
-            A.tube(R(0.0, sy * 0.24, 0.45), R(0.12, sy * 0.3, 0.88), 0.05 * s, body, seg=5)
-            A.sphere((0.07 * s, 0.07 * s, 0.07 * s), R(0.13, sy * 0.31, 0.93), 'skin', seg=6, rings=4)
+            A.tube(R(0.0, sy * 0.3, 0.5), R(0.12, sy * 0.38, 0.98), 0.075 * s, body, seg=6)
+            A.sphere((0.1 * s, 0.1 * s, 0.1 * s), R(0.13, sy * 0.39, 1.05), 'skin', seg=6, rings=4)
         else:
-            A.tube(R(0.0, sy * 0.24, 0.45), R(0.2, sy * 0.14, 0.3), 0.05 * s, body, seg=5)
-    A.sphere((0.2 * s, 0.21 * s, 0.22 * s), R(0.02, 0, 0.78), 'skin', seg=9, rings=6)
-    for sy in (-1, 1): A.box((0.04 * s, 0.04 * s, 0.06 * s), R(0.2, sy * 0.08, 0.82), 'rubber', rot=rot)
-    A.box((0.05 * s, 0.1 * s, 0.025 * s), R(0.2, 0, 0.7), 'rubber', rot=rot)
-    if mask: A.box((0.03 * s, 0.34 * s, 0.26 * s), R(0.2, 0, 0.8), 'cream', rot=rot)
-    if hat == 'cap': A.box((0.26 * s, 0.26 * s, 0.07 * s), R(0.03, 0, 0.99), 'green', rot=rot); A.box((0.14 * s, 0.2 * s, 0.02 * s), R(0.18, 0, 0.96), 'green', rot=rot)
-    elif hat == 'cone': A.cone(0.18 * s, 0.26 * s, R(0.02, 0, 1.06), 'yellow', seg=8, r2=0.02)
+            A.tube(R(0.0, sy * 0.3, 0.5), R(0.25, sy * 0.16, 0.32), 0.075 * s, body, seg=6)
+    hz = 0.98
+    A.sphere((0.3 * s, 0.33 * s, 0.34 * s), R(0.02, 0, hz), 'skin', seg=7, rings=5)
+    for sy in (-1, 1):
+        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=6, rings=4); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'rubber', seg=5, rings=3)
+        A.box((0.05 * s, 0.17 * s, 0.045 * s), R(0.28, sy * 0.13, hz + 0.16 + 0.025 * (mood == 0)), 'rubber', rot=(sy * (0.35 if mood == 1 else -0.2 if mood == 0 else 0.0), 0, yaw))
+    if mood == 0: A.sphere((0.06 * s, 0.14 * s, 0.1 * s), R(0.3, 0, hz - 0.14), 'rubber', seg=7, rings=5)
+    elif mood == 1: A.box((0.04 * s, 0.2 * s, 0.04 * s), R(0.3, 0, hz - 0.12), 'rubber', rot=(0.2, 0, yaw))
+    else: A.sphere((0.045 * s, 0.07 * s, 0.07 * s), R(0.3, 0, hz - 0.13), 'rubber', seg=6, rings=4)
+    A.sphere((0.05 * s, 0.05 * s, 0.07 * s), R(0.32, 0, hz - 0.03), 'skin', seg=6, rings=4)
+    if mask: A.box((0.04 * s, 0.4 * s, 0.3 * s), R(0.31, 0, hz + 0.0), 'cream', rot=rot)
+    if hat == 'cap': A.box((0.3 * s, 0.34 * s, 0.1 * s), R(0.04, 0, hz + 0.3), 'green', rot=rot); A.box((0.2 * s, 0.26 * s, 0.03 * s), R(0.22, 0, hz + 0.26), 'green', rot=rot)
+    elif hat == 'cone': A.cone(0.22 * s, 0.34 * s, R(0.02, 0, hz + 0.44), 'yellow', seg=8, r2=0.03)
     elif hat == 'hair':
-        for k in range(5): A.cone(0.06 * s, 0.14 * s, R(0.0, (k - 2) * 0.08, 0.99), 'rubber', seg=5, r2=0.0)
+        for k in range(5): A.cone(0.08 * s, 0.2 * s, R(0.0, (k - 2) * 0.1, hz + 0.33), 'rubber', seg=5, r2=0.0)
 
 def build_bleachers(name='bleachers'):
     """Gradins telescopiques au nord : 5 rangs de 0,45 m, de z = -10,6 a -15,1, marches pleines en bois, garde-corps ; 14 vrais fans et des cartons.
@@ -235,13 +255,13 @@ def build_bleachers(name='bleachers'):
         zc = zf - D / 2                                   # centre du rang (jeu)
         # plateau plein (acier peint + bande marine sur la contremarche), dessus de bois par tuiles
         A.box((L, D, top), (cx, -zc, top / 2), 'steel')
-        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'cream')
-        A.box((L + 0.02, 0.05, 0.06), (cx, -(zf + 0.015), top - 0.05), 'navy')
+        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'steel')
+        A.box((L + 0.02, 0.05, 0.12), (cx, -(zf + 0.015), top - 0.08), 'navy')
         for xa in steps_(X0, X1, 1.0)[:-1]:
             A.tilequad([V(xa, -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf - D), top + 0.002), V(xa, -(zf - D), top + 0.002)],
                        'wood', min(1.0, X1 - xa), D, RNG.randint(0, 1) * 2, False)
         # banc : planche posee sur le plateau, a l'arriere
-        A.box((L - 0.2, 0.3, 0.05), (cx, -(zf - D + 0.28), top + 0.42), 'wood')
+        A.box((L - 0.2, 0.34, 0.1), (cx, -(zf - D + 0.28), top + 0.4), 'wood')
         for xx in range(-15, 16, 3):
             A.box((0.05, 0.05, 0.4), (xx, -(zf - D + 0.28), top + 0.2), 'steel')
     for sx in (X0, X1):
@@ -272,18 +292,18 @@ def build_fans(parent, rng_seed=14):
     for k, (i, x) in enumerate(real_pick):
         sx, sy, sz = seat(i, x)
         fan_figure(F, sx, sy, sz, -PI / 2 + rng.uniform(-0.25, 0.25), FAN_COLS[k % len(FAN_COLS)], hat=('cap' if k % 5 == 0 else 'cone' if k % 7 == 3 else 'hair' if k % 4 == 1 else None),
-                   arms=('up' if k % 3 != 0 else 'fold'), s=1.05, mask=(k % 6 == 2))
+                   arms=('up' if k % 3 != 0 else 'fold'), s=1.1, mask=(k % 6 == 2), mood=k % 3)
     faces = ['fan_a', 'fan_b', 'fan_c']; used = []
     for (i, x) in slots:
         if abs(x) > 12.2: continue
-        if any(i == ui and abs(x - ux) < 1.0 for ui, ux in used + real_pick): continue
+        if any(i == ui and abs(x - ux) < 1.4 for ui, ux in used + real_pick): continue
         used.append((i, x))
-        if len(used) > 26: break
+        if len(used) > 22: break
         sx, sy, sz = seat(i, x)
         z0 = sz + 0.0
-        C.box((0.62, 0.035, 0.98), (sx, sy - 0.0, z0 + 0.38), 'cardboard', rot=(0, 0, rng.uniform(-0.1, 0.1)))
+        C.box((0.8, 0.07, 1.25), (sx, sy - 0.0, z0 + 0.5), 'cardboard', rot=(0, 0, rng.uniform(-0.1, 0.1)))
         C.tube((sx, sy - 0.02, z0 - 0.1), (sx, sy - 0.02, z0 + 0.2), 0.012, 'wood', seg=4)
-        C.decal(faces[len(used) % 3], (sx, sy - 0.0185, z0 + 0.4), 0.58, 0.9, (0, -1, 0), up=(0, 0, 1))
+        C.decal(faces[len(used) % 3], (sx, sy - 0.037, z0 + 0.52), 0.74, 1.14, (0, -1, 0), up=(0, 0, 1))
     # pancarte BROSKY #1
     sx, sy, sz = seat(2, -3.2)
     C.tube((sx, sy, sz + 0.1), (sx, sy, sz + 1.55), 0.02, 'wood', seg=5); C.decal('fansign_brosky', (sx, sy - 0.02, sz + 1.5), 0.62, 0.4, (0, -1, 0), up=(0, 0, 1))
@@ -362,7 +382,7 @@ def seesaw(loc, yaw):
     A.cyl(0.2, 0.2, 1.1, (0, 0, 0.2), 'navy', rot=(PI / 2, 0, 0), seg=14); A.cyl(0.205, 0.205, 0.04, (0, 0.5, 0.2), 'cream', rot=(PI / 2, 0, 0), seg=14); A.cyl(0.205, 0.205, 0.04, (0, -0.5, 0.2), 'cream', rot=(PI / 2, 0, 0), seg=14)
     A.box((0.28, 2.6, 0.04), (0, 0, 0.44), 'wood', rot=(0.07, 0, 0)); A.box((0.3, 2.62, 0.03), (0, 0, 0.405), 'steel', rot=(0.07, 0, 0))
     for sy in (-1, 1): A.box((0.3, 0.06, 0.1), (0, sy * 1.3, 0.38 + sy * 0.09), 'yellow')
-    return A.build('seesaw', loc=loc, yaw=yaw, coll='Move', kind='move', mass=35, collider='box', outline=OL)
+    return A.build('seesaw', loc=loc, yaw=yaw, coll='Move', kind='move', mass=35, collider='box', outline=OL, bevel=0.04)
 
 def springboard(loc, yaw):
     """Tremplin de gym (trampette) devant un caisson de saut. Avant = +x."""
@@ -373,7 +393,7 @@ def springboard(loc, yaw):
         for k in range(3): A.tube((-0.3 + k * 0.1, sy * 0.42, 0.14), (-0.3 + k * 0.1, sy * 0.42, 0.28 - 0.0 * k), 0.012, 'steel', seg=4)
     A.box((0.9, 0.9, 0.18), (1.1, 0, 0.09), 'green'); A.box((0.88, 0.88, 0.18), (1.1, 0, 0.27), 'navy')
     A.box((0.86, 0.86, 0.18), (1.1, 0, 0.45), 'green'); A.box((0.9, 0.9, 0.06), (1.1, 0, 0.57), 'wood')
-    return A.build('springboard', loc=loc, yaw=yaw, coll='Move', kind='move', mass=60, collider='box', outline=OL)
+    return A.build('springboard', loc=loc, yaw=yaw, coll='Move', kind='move', mass=60, collider='box', outline=OL, bevel=0.05)
 
 # ================================================================== personnages immobiles
 def nigel(A, loc, yaw):
@@ -401,7 +421,7 @@ def bunting(A, p0, p1, sag, n, cols=('yellow', 'green', 'navy', 'cream')):
     d = (p1 - p0); d.z = 0; d.normalize()
     for i in range(n):
         t = (i + 0.5) / n; p = p0.lerp(p1, t); p.z -= sag * 4 * t * (1 - t)
-        A.poly([p - d * 0.1, p + d * 0.1, p + V(0, 0, -0.24)], cols[i % len(cols)], double=True)
+        A.poly([p - d * 0.22, p + d * 0.22, p + V(0, 0, -0.5)], cols[i % len(cols)], double=True)
 
 def string_lights(A, p0, p1, sag, n):
     p0, p1 = Vector(p0), Vector(p1); pts = []
@@ -410,4 +430,4 @@ def string_lights(A, p0, p1, sag, n):
     A.polytube(pts, 0.008, 'rubber', sides=4)
     for i in range(n):
         t = (i + 0.5) / n; q = p0.lerp(p1, t); q.z -= sag * 4 * t * (1 - t) + 0.07
-        A.sphere(0.055, q, 'glow_warm', seg=6, rings=4)
+        A.sphere(0.11, q, 'glow_warm', seg=6, rings=4)

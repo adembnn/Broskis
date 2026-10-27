@@ -74,6 +74,43 @@ def paint_cell(n, rng, hexcol, primer='#6B625A', chip=0.7, streak=True, rust=Tru
     col -= speckle(n, rng, 0.08, 0.04)[..., None]
     return col
 
+# ---------------------------------------------------------------- peinture a la main : paliers de ton (toon), coups de pinceau, grands ecaillements
+def blur(a, k=2):
+    """Flou de boite separable, avec raccord periodique (pour garder les cases de terrain raccordables)."""
+    out = a.astype(float)
+    for ax in (0, 1):
+        acc = np.zeros_like(out)
+        for d in range(-k, k + 1): acc += np.roll(out, d, ax)
+        out = acc / (2 * k + 1)
+    return out
+
+def toon(col, levels=4, soft=0.12, keep=0.35):
+    """Palier de luminance : quantifie le ton en `levels` marches adoucies (aspect peint, sans bruit fin), en gardant la teinte. keep = part du ton d'origine conservee."""
+    lum = np.maximum(col.mean(axis=2), 1e-4)
+    t = lum * levels; i = np.floor(t); f = t - i
+    lq = (i + smooth(f, 0.5 - soft, 0.5 + soft)) / levels
+    lq = np.clip(lq + 0.5 / levels * 0.0, 0.02, 1.2)
+    new = lq * (1 - keep) + lum * keep
+    return np.clip(col * (new / lum)[..., None], 0, 1)
+
+def strokes(n, rng, base=3, aniso=(1, 9)):
+    """Coups de pinceau : bruit etire, raccordable, entre 0 et 1."""
+    return fbm(n, base, 3, rng, aniso=aniso)
+
+def paint_flat(n, rng, hexcol, primer='#6B625A', chip=0.74, rust=False, levels=4, streak=0.10):
+    """Peinture epaisse a la main : ton franc, grands coups de pinceau, gros ecaillements qui montrent l'apprêt, rien de fin."""
+    c = hexc(hexcol)
+    col = c[None, None, :] * (0.96 + 0.08 * fbm(n, 2, 2, rng))[..., None]
+    col = col * (1 - streak + streak * 2 * strokes(n, rng, 2, (1, 7)))[..., None]
+    m = fbm(n, 3, 3, rng)
+    chips = smooth(m, chip, chip + 0.025)
+    pcol = hexc(primer)[None, None, :] * (0.9 + 0.2 * fbm(n, 4, 2, rng))[..., None]
+    if rust: pcol = mix(pcol, hexc('#9A5530'), smooth(fbm(n, 4, 3, rng), 0.55, 0.7) * 0.7)
+    edge = smooth(m, chip - 0.03, chip) * (1 - chips)
+    col = mix(col, col * 0.72, edge * 0.8)
+    col = mix(col, pcol, chips)
+    return toon(blur(col, 1), levels, 0.14, 0.4)
+
 # ---------------------------------------------------------------- police de traits (lettres en courbes)
 # grille : x 0..3 (largeur), y 0 (haut) .. 5 (bas). Chaque glyphe = liste de polylignes.
 def _rot180(g, w): return [[(w - x, 5 - y) for x, y in s] for s in g]

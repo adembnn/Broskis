@@ -57,8 +57,20 @@ for f in sorted(os.listdir(OUT)):
                 if cnt > best: best = cnt; bbox = (min(jj) * bs, min(ii) * bs, max(jj) * bs, max(ii) * bs)
     pct = 100 * best * bs * bs / (w * h)
     lines.append(f'AUDIT APLATS {f} : plus grande zone plate (ecart-type local < {FLAT_STD}) {pct:.1f} % de l ecran {"(OK, limite 3 %)" if pct <= 3 else "(TROP GRANDE, limite 3 %) boite " + str(bbox)}')
-    hero = (r > 0.55) & (g < 0.42) & (b < 0.35) & (r - g > 0.3)
-    bot = (r > 0.72) & (g > 0.45) & (g < 0.80) & (b < 0.38) & (r - b > 0.4) & ~hero
+    # grille commune piscine / gymnase : valeurs, saturation, familles chaude et froide, tiers haut
+    mx_ = a.max(axis=2); mn_ = a.min(axis=2); Sat = np.where(mx_ > 0, (mx_ - mn_) / np.maximum(mx_, 1e-6), 0)
+    hue = np.zeros((h, w)); d_ = np.maximum(mx_ - mn_, 1e-6)
+    hue = np.where(mx_ == r, ((g - b) / d_) % 6, np.where(mx_ == g, (b - r) / d_ + 2, (r - g) / d_ + 4)) * 60
+    colored = Sat > 0.15
+    cool = colored & (hue >= 150) & (hue <= 270); warm = colored & ((hue <= 70) | (hue >= 330))
+    heroM = (Sat > 0.42) & (r > 0.28) & ((hue <= 14) | (hue >= 350)) & (r - g > 0.18)
+    redor = (Sat > 0.5) & (mx_ > 0.3) & ((hue <= 40) | (hue >= 345)) & ~dilate(heroM, 6)
+    gridl = (f'GRILLE {f} : luminance moyenne {L.mean():.2f} (cible 0,40-0,55) ; 95e centile {np.percentile(L, 95):.2f} (cible <= 0,75) ; saturation moyenne {Sat.mean():.2f} (cible 0,22-0,35) ; '
+             f'froid {100 * cool.sum() / max(colored.sum(), 1):.0f} % des pixels colores (cible >= 70) ; chaud {100 * warm.sum() / (w * h):.1f} % de l ecran (cible <= 10) ; rouge/orange hors heros {100 * redor.sum() / (w * h):.2f} % ; '
+             f'ecart-type de luminance du tiers haut {L[:h // 3].std():.3f} (cible <= 0,08)')
+    lines.append(gridl)
+    hero = (Sat > 0.42) & (r > 0.28) & ((hue <= 14) | (hue >= 350)) & (r - g > 0.18)
+    bot = (Sat > 0.55) & (r > 0.4) & (hue >= 38) & (hue <= 58) & ~hero
     res = []
     for name, m in (('heros', hero), ('bot', bot)):
         n = int(m.sum())
