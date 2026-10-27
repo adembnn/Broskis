@@ -126,7 +126,7 @@ def block_cell(n, rng):
 def canvas_cell(n, rng):
     """Toile du ring : coton tendu gris clair, trame fine, salissures, traces de pas, couture de feutre."""
     yy, xx = np.mgrid[0:n, 0:n]
-    base = hexc('#D6D9D6')
+    base = hexc('#C4CACD')
     weave = 0.025 * (((xx // 2) + (yy // 2)) % 2) + 0.02 * fbm(n, 64, 1, rng)
     col = base[None, None, :] * (0.95 + 0.08 * fbm(n, 3, 4, rng) + weave)[..., None]
     st = smooth(fbm(n, 4, 5, rng), 0.58, 0.8)
@@ -134,8 +134,15 @@ def canvas_cell(n, rng):
     for _ in range(10):
         cr = rwalk(n, rng, (int(rng.integers(0, n)), int(rng.integers(0, n))), int(rng.integers(10, 30)), w=1.5, bias=(rng.normal(0, 1), rng.normal(0, 1)), jitter=0.5, branch=0.0)
         col = mix(col, hexc('#8E93A0'), cr * 0.22)
-    seam = (np.abs(yy - n // 2) < 1.2).astype(float) * 0.5
-    col = col * (1 - 0.08 * seam[..., None])
+    # bandes de toile cousues (25 cm) en alternance sombre/claire, joints de tuile, grosses salissures
+    band = ((xx * 4) // n) % 2
+    col = col * (1 - 0.07 * band[..., None])
+    edge = np.minimum(np.minimum(xx, n - xx), np.minimum(yy, n - yy)).astype(float)
+    col = col * (1 - 0.18 * (1 - smooth(edge, 0.5, 3.0)))[..., None]
+    seam = (np.abs(yy - n // 2) < 1.5).astype(float)
+    col = col * (1 - 0.15 * seam[..., None])
+    big = smooth(fbm(n, 2, 4, rng), 0.45, 0.65)
+    col = mix(col, col * np.array([0.8, 0.82, 0.86]), big * 0.55)
     col -= speckle(n, rng, 0.05, 0.05)[..., None]
     return np.clip(col, 0, 1)
 
@@ -365,7 +372,7 @@ def d_fanface(rng, kind, w=150, h=230):
     c.poly([(8, 230), (12, 150), (cx - 24, 138), (cx + 24, 138), (w - 12, 150), (w - 8, 230)], shirt)
     c.over(np.ones((h, w)) * 0.0, (0, 0, 0), 0)
     # desature le carton (les fans sont du decor, pas des combattants)
-    g = c.a[..., :3].mean(axis=2, keepdims=True); c.a[..., :3] = c.a[..., :3] * 0.55 + g * 0.45
+    g = c.a[..., :3].mean(axis=2, keepdims=True); c.a[..., :3] = c.a[..., :3] * 0.4 + g * 0.6
     finish(c, rng, 0.3); return c.a
 
 def d_fansign(rng, w=170, h=110):
@@ -421,9 +428,9 @@ def d_tape(rng, n=64):
     return c.a
 
 def d_paint_key(rng, n=128):
-    c = Canvas(n, n); c.rect(0, 0, n, n, hexc('#2F6E5A'), r=0)
+    c = Canvas(n, n); c.rect(0, 0, n, n, hexc('#8FC4A2'), r=0)
     wear = smooth(fbm(n, 4, 5, rng), 0.55, 0.78); sp = smooth(fbm(n, 24, 3, rng), 0.7, 0.8)
-    c.a[..., 3] = np.clip(0.90 - 0.22 * wear - 0.12 * sp, 0.45, 1); return c.a
+    c.a[..., 3] = np.clip(0.60 - 0.22 * wear - 0.12 * sp, 0.25, 1); return c.a
 
 def d_line(rng, w=256, h=16, col='#F1E8D0'):
     c = Canvas(w, h); c.rect(0, 0, w, h, hexc(col), r=0)
@@ -466,6 +473,25 @@ def d_soda_front(rng, w=140, h=260):
     c.disk(w - 30, 236, 9, 9, hexc('#DDB62C')); c.rect(20, 226, 60, 244, hexc('#25292E'), r=2)
     finish(c, rng, 0.6); return c.a
 
+def d_window(rng, w=124, h=96):
+    """Vue de nuit par les fenetres hautes : ciel de crepuscule, immeubles lointains aux fenetres allumees, arbres, croisillons."""
+    c = Canvas(w, h)
+    yy = np.arange(h)[:, None] / h
+    sky = np.ones((h, w, 3)) * (hexc('#3A5C8E') * (1 - yy[..., None]) + hexc('#8FA9C9') * yy[..., None])
+    sky *= (0.92 + 0.16 * fbm(max(w, h), 3, 4, rng)[:h, :w])[..., None]
+    c.a[..., :3] = sky; c.a[..., 3] = 1
+    for i in range(5):
+        x0 = i * 26 - 6 + rng.uniform(-3, 3); bw = rng.uniform(20, 30); bh = rng.uniform(30, 54)
+        c.rect(x0, h - bh, x0 + bw, h, hexc('#26364E'))
+        for wx in range(int(x0 + 4), int(x0 + bw - 4), 7):
+            for wy in range(int(h - bh + 5), h - 4, 9):
+                if rng.random() < 0.5: c.rect(wx, wy, wx + 3, wy + 5, hexc('#F2D58A'))
+    for i in range(4):
+        cx = rng.uniform(5, w - 5); c.disk(cx, h - 8, 11, 14, hexc('#1E3A3A'))
+    c.rect(0, 0, w, 3, hexc('#2B3340')); c.rect(0, h - 3, w, h, hexc('#2B3340')); c.rect(0, 0, 3, h, hexc('#2B3340')); c.rect(w - 3, 0, w, h, hexc('#2B3340'))
+    c.rect(w / 2 - 1.5, 0, w / 2 + 1.5, h, hexc('#2B3340')); c.rect(0, h / 2 - 1.5, w, h / 2 + 1.5, hexc('#2B3340'))
+    return c.a
+
 def d_cards(rng, n=128):
     c = Canvas(n, n); c.rect(0, 0, n, n, hexc('#8E7A5A'), r=0)
     pal = ['#2F6E5A', '#2A4878', '#E3B92E', '#E8E0C8', '#7A52A8', '#8AA8C0']
@@ -488,7 +514,7 @@ DECALS = [('sign_skirt', d_skirt), ('scoreboard', d_scoreboard), ('poster_nigel'
           ('fansign_brosky', d_fansign), ('curtain', d_curtain), ('valance', d_valance), ('hazard', d_hazard),
           ('scuff_a', d_scuff), ('scuff_b', d_scuff), ('scuff_c', d_scuff), ('scuff_d', d_scuff), ('tape_a', d_tape), ('tape_b', d_tape),
           ('paint_key', d_paint_key), ('line_cream', d_line), ('line_gold', lambda r: d_line(r, col='#D9B44A')), ('exit', d_exit),
-          ('stain_wall', d_stain), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('cards', d_cards), ('crate_sign', d_crate_sign)]
+          ('stain_wall', d_stain), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('cards', d_cards), ('window_night', d_window), ('crate_sign', d_crate_sign)]
 
 SCALE = {'fan_a': 0.7, 'fan_b': 0.7, 'fan_c': 0.7, 'muskrat': 0.85, 'stain_wall': 0.6, 'poster_nigel': 0.85, 'sign_skirt': 0.85, 'board_soldout': 0.85,
          'soda_front': 0.8, 'valance': 0.85, 'scoreboard': 0.9, 'curtain': 0.9}

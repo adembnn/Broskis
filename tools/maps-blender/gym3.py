@@ -12,7 +12,7 @@ from mathutils import Vector, Matrix, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import pool_lib; importlib.reload(pool_lib)
-pool_lib.configure(os.path.join(HERE, 'gym3-tex'), glows={'glow_sky': ('#6F93C8', 1.1), 'glow_flick': ('#A8D8B8', 1.4), 'glow_lens': ('#FFE2B0', 9.0)}, seed=27)
+pool_lib.configure(os.path.join(HERE, 'gym3-tex'), glows={'glow_flick': ('#A8D8B8', 1.4), 'glow_lens': ('#FFE2B0', 9.0)}, seed=27)
 from pool_lib import *
 import gym3_props; importlib.reload(gym3_props)
 from gym3_props import *
@@ -170,7 +170,7 @@ def build_wall_dressing():
             for wi in range(3):
                 t = (pi + (wi + 0.5) / 3) / k; p = wall_pos(side, t) + n * 0.04
                 yaw = math.atan2(d.y, d.x)
-                W.box((1.7, 0.1, 1.2), (p.x, p.y, 8.0), 'steel', rot=(0, 0, yaw)); W.box((1.55, 0.12, 1.05), (p.x + n.x * 0.03, p.y + n.y * 0.03, 8.0), 'glow_sky', rot=(0, 0, yaw))
+                W.box((1.7, 0.1, 1.2), (p.x, p.y, 8.0), 'steel', rot=(0, 0, yaw)); W.decal('window_night', (p.x + n.x * 0.06, p.y + n.y * 0.06, 8.0), 1.55, 1.05, (n.x, n.y, 0), up=(0, 0, 1), off=0.0)
                 W.box((0.05, 0.14, 1.05), (p.x + n.x * 0.04, p.y + n.y * 0.04, 8.0), 'steel', rot=(0, 0, yaw)); W.box((1.55, 0.14, 0.05), (p.x + n.x * 0.04, p.y + n.y * 0.04, 8.0), 'steel', rot=(0, 0, yaw))
     # portes de secours doubles (mur ouest et mur est), barre antipanique, panneau EXIT
     for (sx, zc, nx) in ((-HX, -8.4, 1), (HX, 7.2, -1)):
@@ -210,7 +210,7 @@ def build_ring():
         A.box((sx, sy, 0.16), (cx, cy, RING_Y - 0.06), 'navy')
     sk = {'N': (V(-8, 8, 0), V(8, 8, 0), (0, 1)), 'S': (V(8, -8, 0), V(-8, -8, 0), (0, -1)), 'E': (V(8, 8, 0), V(8, -8, 0), (1, 0)), 'W': (V(-8, -8, 0), V(-8, 8, 0), (-1, 0))}
     for k, (p, q, nrm) in sk.items():
-        vrun(A, Vector((p.x, p.y, 0)), Vector((q.x, q.y, 0)), 0.0, RING_Y - 0.08, 'navy', nrm, vstep=1.2)
+        vrun(A, Vector((p.x, p.y, 0)), Vector((q.x, q.y, 0)), 0.0, RING_Y - 0.08, 'cream', nrm, vstep=1.2)
         d = (q - p).normalized()
         for off in (-3.3, 3.3):
             c = (p + q) / 2 + d * off; c = V(c.x + nrm[0] * 0.004, c.y + nrm[1] * 0.004, 0.55)
@@ -246,6 +246,9 @@ def build_ring():
             for i in range(9):
                 t = i / 8; pts.append(V(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z - 0.05 * 4 * t * (1 - t)))
             R.polytube(pts, 0.026, 'cream', sides=6)
+            for k in range(1, 8):      # cordes enveloppees de bande de toile marine tous les 2 m
+                p = pts[0].lerp(pts[-1], k / 8); p.z = z - 0.05 * 4 * (k / 8) * (1 - k / 8)
+                d = (pts[-1] - pts[0]).normalized(); R.tube(p - d * 0.06, p + d * 0.06, 0.034, 'navy', seg=6)
     ropes = R.build('ring_ropes', coll='Ring', kind='static', mass=0, collider='elastic', outline=0.010)
     return ring, posts, ropes
 
@@ -253,7 +256,8 @@ def build_ring():
 def build_stage():
     A = Acc(); S = STAGE_Y
     # contremarche marine (face nord), bords, marches laterales
-    vrun(A, V(-10.0, -13.0, 0), V(10.0, -13.0, 0), 0.0, S, 'navy', (0, 1), vstep=1.2)
+    vrun(A, V(-10.0, -13.0, 0), V(10.0, -13.0, 0), 0.0, S - 0.12, 'cream', (0, 1), vstep=1.2)
+    A.box((20.0, 0.05, 0.14), (0, -12.99, S - 0.07), 'navy')
     for sx in (-1, 1):
         for k in range(3):
             A.box((0.4, 2.2, 0.4 * (k + 1)), (sx * (10.2 + 0.4 * (2 - k)) , -14.1, 0.2 * (k + 1)), 'wood')
@@ -300,7 +304,7 @@ def build_roof():
             else: A.tube(V(x, -za, yb), V(x, -zb, yt), 0.03, 'steel', seg=5)
         for zz in nodes[::2]: A.tube(V(x, -zz, yb), V(x, -zz, yt), 0.025, 'steel', seg=5)
     for z in (-14.0, -7.0, 0.0, 7.0, 14.0): A.tube(V(-HX + 0.3, -z, yt + 0.1), V(HX - 0.3, -z, yt + 0.1), 0.045, 'steel', seg=6)
-    for zc in (-13.4,): A.cyl(0.42, 0.42, 36.0, (0, -zc, 7.0), 'steel', rot=(0, math.pi / 2, 0), seg=14)       # conduit de ventilation (au-dessus des gradins)
+    for zc in (12.8,): A.cyl(0.42, 0.42, 36.0, (0, -zc, 7.1), 'steel', rot=(0, math.pi / 2, 0), seg=14)       # conduit de ventilation (au-dessus de la scene)
     A.cyl(0.07, 0.07, 36.0, (0, 5.0, 8.1), 'yellow', rot=(0, math.pi / 2, 0), seg=8)
     # 12 neons de plafond (1 clignote : verdatre, plus pale) suspendus a deux chaines
     for r, z in enumerate((-9.0, 0.0, 9.0)):
@@ -377,6 +381,17 @@ def build_set_dressing():
         A.box((0.2, 0.3, 0.35), (sx + nx * 0.12, 0, 1.4), 'steel'); A.tube((sx + nx * 0.22, 0, 1.4), (sx + nx * 0.36, 0.14, 1.28), 0.012, 'yellow', seg=4)
         A.cyl(0.06, 0.06, 0.02, (sx + nx * 0.24, 0, 1.48), 'cream', rot=(0, math.pi / 2, 0), seg=8)
         A.polytube([V(sx + nx * 0.18, 0.0, 1.55), V(sx + nx * 0.2, 0.0, 7.0), V(sx + nx * 1.2, 0.0, 8.2), V(sx + nx * 2.5, 0, 8.6)], 0.009, 'rubber', sides=4)
+    # affiches de Nigel dessinees a la main, scotchees pres des portes ; projecteur de poursuite de Nigel sur son pied (cote sud-est)
+    A.decal('poster_nigel', (-HX + 0.07, 6.6, 1.95), 1.0, 1.45, (1, 0, 0), up=(0, 0, 1)); A.decal('poster_nigel', (HX - 0.07, -9.0, 1.9), 1.0, 1.45, (-1, 0, 0), up=(0.0, 0.03, 1))
+    fx, fy = 16.4, -13.2
+    for k in range(3):
+        a = 2 * math.pi * k / 3 + 0.4
+        A.tube((fx, fy, 1.7), (fx + 0.8 * math.cos(a), fy + 0.8 * math.sin(a), 0.0), 0.025, 'steel', seg=5); A.cyl(0.05, 0.05, 0.03, (fx + 0.8 * math.cos(a), fy + 0.8 * math.sin(a), 0.015), 'rubber', seg=6)
+    A.tube((fx, fy, 1.6), (fx, fy, 2.05), 0.035, 'steel', seg=6)
+    d = (V(0.0, 0.0, 1.9) - V(fx, fy, 2.2)).normalized()
+    A.tube(V(fx, fy, 2.2) - d * 0.45, V(fx, fy, 2.2) + d * 0.35, 0.17, 'steel', seg=10); A.sphere(0.16, V(fx, fy, 2.2) + d * 0.36, 'glow_lens', seg=8, rings=5)
+    A.tube(V(fx, fy, 2.2) - d * 0.45, V(fx, fy, 2.2) - d * 0.65, 0.11, 'steel', seg=8)
+    A.tube(V(fx - 0.05, fy, 2.05), V(fx - 0.2, fy + 0.2, 2.45), 0.012, 'yellow', seg=4)
     # horloge de l'ecole arretee a 7 h 10, panneau d'affichage de liege, gaine electrique et boitiers le long des murs ouest et est
     for sx, nx, zc in ((-HX, 1, 8.8), (HX, -1, -9.0)):
         A.cyl(0.4, 0.4, 0.06, (sx + nx * 0.06, -zc, 4.1), 'cream', rot=(0, math.pi / 2, 0), seg=20); A.cyl(0.43, 0.43, 0.04, (sx + nx * 0.05, -zc, 4.1), 'navy', rot=(0, math.pi / 2, 0), seg=20)
@@ -416,15 +431,15 @@ def build_lights(cans):
     for r, z in enumerate((-9.0, 0.0, 9.0)):
         for c, x in enumerate((-13.0, -4.5, 4.5, 13.0)):
             fl = (r == 1 and c == 2)
-            light(f'neon_{r}{c}', 'AREA', G(x, 6.9, z), 330 if not fl else 120, (0.97, 0.99, 1.0), size=2.6, target=G(x, 0, z), shadow=False)
+            light(f'neon_{r}{c}', 'AREA', G(x, 6.9, z), 430 if not fl else 150, (0.97, 0.99, 1.0), size=2.6, target=G(x, 0, z), shadow=False)
     for i, p in enumerate(cans):
-        light(f'par_{i}', 'SPOT', p, 2300, (1.0, 0.86, 0.68), target=V(p.x * 0.15, p.y * 0.15, RING_Y), size=0.25, spot=48, blend=0.6)
+        light(f'par_{i}', 'SPOT', p, 1250, (1.0, 0.86, 0.68), target=V(p.x * 0.15, p.y * 0.15, RING_Y), size=0.25, spot=48, blend=0.6)
     light('fill_south', 'AREA', G(0, 8.0, -4), 900, (0.9, 0.95, 1.0), size=18, target=G(0, 1, 12), shadow=False)
     light('fill_north', 'AREA', G(0, 8.0, 7), 800, (0.9, 0.95, 1.0), size=18, target=G(0, 1, -12), shadow=False)
     light('fill_east', 'AREA', G(14, 7.0, 0), 700, (0.95, 0.97, 1.0), size=14, target=G(-6, 1, 0), shadow=False)
     light('fill_west', 'AREA', G(-14, 7.0, 0), 700, (0.95, 0.97, 1.0), size=14, target=G(6, 1, 0), shadow=False)
-    light('stage_wash', 'SPOT', G(0, 6.0, 8.0), 2600, (1.0, 0.8, 0.62), target=G(0, 1.2, 14.0), size=0.6, spot=70, blend=0.8)
-    light('stands_wash', 'SPOT', G(0, 6.4, -4.0), 2200, (1.0, 0.9, 0.78), target=G(0, 1.0, -12.5), size=0.6, spot=75, blend=0.8)
+    light('stage_wash', 'SPOT', G(0, 6.0, 8.0), 3000, (1.0, 0.8, 0.62), target=G(0, 1.2, 14.0), size=0.6, spot=70, blend=0.8)
+    light('stands_wash', 'SPOT', G(0, 6.4, -4.0), 3000, (1.0, 0.9, 0.78), target=G(0, 1.0, -12.5), size=0.6, spot=75, blend=0.8)
 
 # ================================================================== placement des objets physiques (cotes du plan R-I)
 def build_props():
@@ -560,6 +575,16 @@ def write_measures(tris, per):
     lines.append(f'appels de dessin, modele jeu : statiques fusionnes par materiau ({len(smat)}) + familles mobiles ({len(fam_dyn)} familles, instances identiques regroupees, {dyn_calls} appels) + panneaux de mur '
                  f'fusionnes en un maillage (le fondu se pilote par un attribut de sommet) = {merged}  (budget 60) ; si les {len(panels)} panneaux restent des maillages separes : {merged + len(panels) - 0}')
     pw = max(o.get('panel_width', 0) for o in panels)
+    nofx = []
+    for o in objs:
+        for m in o.data.materials:
+            if not m or m.name == 'M_ink': continue
+            nodes = m.node_tree.nodes
+            if any(n.bl_idname == 'ShaderNodeTexImage' for n in nodes) or any(n.bl_idname == 'ShaderNodeEmission' for n in nodes): continue
+            nofx.append(f'{o.name}:{m.name}')
+    emis = sorted({m.name for o in objs for m in o.data.materials if m and any(n.bl_idname == 'ShaderNodeEmission' for n in m.node_tree.nodes) and m.name != 'M_ink'})
+    lines.append('AUDIT materiaux sans image (hors emissifs et contour) : ' + (', '.join(sorted(set(nofx))) if nofx else 'vide') + ' ; emissifs (lampes seulement) : ' + ', '.join(emis))
+    lines.append('memoire GPU des textures (3 feuilles 1024, KTX2 8 bits par pixel avec mips, estimation) : %.1f Mo (budget 8 Mo) ; non compressees RGBA : %.1f Mo' % (3 * 1024 * 1024 * 1.333 / 1048576, 3 * 1024 * 1024 * 4 * 1.333 / 1048576))
     lines.append(f'plus large panneau de mur : {pw:.2f} m (limite 7)')
     bad = []
     for o in dyn:
@@ -568,6 +593,9 @@ def write_measures(tris, per):
         if (abs(gx) >= 18 or abs(gz) >= 15 or hs > 1.5) and not o.name.startswith('move_bleachers'): bad.append(f'{o.name} ({gx:.1f}, {gz:.1f}, demi-taille {hs:.2f})')
     lines.append('objets mobiles hors |x|<18, |z|<15 ou de demi-taille > 1,5 m (hors gradins, exempts) : ' + (', '.join(bad) if bad else 'aucun'))
     lines += CAMLINES
+    import math as _m
+    starts = {'Charger': (-5, 10.5), 'Heavy': (5, 10.5), 'Shooter': (0, 13.5)}
+    lines.append('apparitions du plan : joueur (0, 1,13, -4) ; ' + ' ; '.join(f'{k} a {_m.hypot(x - 0, z + 4):.1f} m du joueur' for k, (x, z) in starts.items()) + ' (minimum demande : 12 m)')
     lines.append('objets physiques nommes : ' + ', '.join(sorted(o.name for o in dyn)))
     lines.append('plus gros objets (triangles) :'); lines += [f'  {k} {v}' for k, v in sorted(per.items(), key=lambda kv: -kv[1])[:14]]
     open(os.path.join(OUT, 'mesures.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')

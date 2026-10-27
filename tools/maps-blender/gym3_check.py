@@ -21,16 +21,42 @@ def dilate(m, k):
         o = out.copy(); o[1:] |= out[:-1]; o[:-1] |= out[1:]; o[:, 1:] |= out[:, :-1]; o[:, :-1] |= out[:, 1:]; out = o
     return out
 
+FLAT_STD = 0.012
 lines = ['', 'CONTRASTE ET SATURATION (gym3_check.py, sur les rendus 832x384 finaux)',
          'teinte du heros #E0452B = %.0f deg ; teinte de l etoile bleu marine #2A4878 = %.0f deg (ecart %.0f deg)' % (
              colorsys.rgb_to_hsv(0xE0 / 255, 0x45 / 255, 0x2B / 255)[0] * 360, colorsys.rgb_to_hsv(0x2A / 255, 0x48 / 255, 0x78 / 255)[0] * 360,
              abs(colorsys.rgb_to_hsv(0x2A / 255, 0x48 / 255, 0x78 / 255)[0] * 360 - colorsys.rgb_to_hsv(0xE0 / 255, 0x45 / 255, 0x2B / 255)[0] * 360))]
+import json
+lay = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gym3-tex', 'layout.json')))
+dec = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gym3-tex', 'decals.png')).convert('RGBA')).astype(float) / 255
+nominal = {'fan_a': '#2B5BA0', 'fan_b': '#2F6E5A', 'fan_c': '#8E8A80'}
+for k in ('fan_a', 'fan_b', 'fan_c'):
+    x, y, w, h = lay['decals'][k]; sub = dec[y:y + h, x:x + w, :3]; col = sub[int(h * 0.88), int(w * 0.5)]
+    hsv_s = colorsys.rgb_to_hsv(*col)[1]; nom = colorsys.rgb_to_hsv(*[int(nominal[k][i:i + 2], 16) / 255 for i in (1, 3, 5)])[1]
+    lines.append(f'fans en carton, decalque {k} : saturation du maillot {hsv_s:.2f} contre {nom:.2f} d origine (desaturation {100 * (1 - hsv_s / nom):.0f} %)')
 for f in sorted(os.listdir(OUT)):
     if not f.startswith('combat') or not f.endswith('_832x384.png'): continue
     a = np.asarray(Image.open(os.path.join(OUT, f)).convert('RGB')).astype(float) / 255
     h, w = a.shape[:2]; r, g, b = a[..., 0], a[..., 1], a[..., 2]
     L = lum(a)
     Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')).save(os.path.join(OUT, f.replace('.png', '_gris.png')))
+    # aplats : ecart-type de luminance par bloc de 8 px ; plus grande zone connexe de blocs plats, en % de l'ecran
+    bs = 8; hb, wb = h // bs, w // bs
+    blk = L[:hb * bs, :wb * bs].reshape(hb, bs, wb, bs).swapaxes(1, 2).reshape(hb, wb, -1)
+    flat = blk.std(axis=2) < FLAT_STD
+    seen = np.zeros_like(flat); best = 0; bbox = None
+    for i0 in range(hb):
+        for j0 in range(wb):
+            if flat[i0, j0] and not seen[i0, j0]:
+                st = [(i0, j0)]; seen[i0, j0] = True; cnt = 0; ii = []; jj = []
+                while st:
+                    i, j = st.pop(); cnt += 1; ii.append(i); jj.append(j)
+                    for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        a2, b2 = i + di, j + dj
+                        if 0 <= a2 < hb and 0 <= b2 < wb and flat[a2, b2] and not seen[a2, b2]: seen[a2, b2] = True; st.append((a2, b2))
+                if cnt > best: best = cnt; bbox = (min(jj) * bs, min(ii) * bs, max(jj) * bs, max(ii) * bs)
+    pct = 100 * best * bs * bs / (w * h)
+    lines.append(f'AUDIT APLATS {f} : plus grande zone plate (ecart-type local < {FLAT_STD}) {pct:.1f} % de l ecran {"(OK, limite 3 %)" if pct <= 3 else "(TROP GRANDE, limite 3 %) boite " + str(bbox)}')
     hero = (r > 0.55) & (g < 0.42) & (b < 0.35) & (r - g > 0.3)
     bot = (r > 0.72) & (g > 0.45) & (g < 0.80) & (b < 0.38) & (r - b > 0.4) & ~hero
     res = []

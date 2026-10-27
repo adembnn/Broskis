@@ -235,8 +235,8 @@ def build_bleachers(name='bleachers'):
         zc = zf - D / 2                                   # centre du rang (jeu)
         # plateau plein (acier peint + bande marine sur la contremarche), dessus de bois par tuiles
         A.box((L, D, top), (cx, -zc, top / 2), 'steel')
-        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'navy')
-        A.box((L + 0.02, 0.05, 0.05), (cx, -(zf + 0.015), top - 0.03), 'cream')
+        A.box((L + 0.02, 0.04, H), (cx, -(zf + 0.01), top - H / 2), 'cream')
+        A.box((L + 0.02, 0.05, 0.06), (cx, -(zf + 0.015), top - 0.05), 'navy')
         for xa in steps_(X0, X1, 1.0)[:-1]:
             A.tilequad([V(xa, -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf - D), top + 0.002), V(xa, -(zf - D), top + 0.002)],
                        'wood', min(1.0, X1 - xa), D, RNG.randint(0, 1) * 2, False)
@@ -351,6 +351,7 @@ def nigel_booth(loc, yaw):
     A.polytube([V(0.3, -1.1, 2.3), V(0.3, -0.5, 2.15), V(0.3, 0.0, 2.3), V(0.3, 0.5, 2.15), V(0.3, 1.1, 2.3)], 0.008, 'rubber', sides=4)
     for k in range(6): A.sphere(0.05, V(0.3, -0.9 + k * 0.36, 2.15 - 0.1 * (k % 2) - 0.05), 'glow_warm', seg=6, rings=4)
     A.cyl(0.14, 0.14, 0.1, (0.5, 0.7, 1.12), 'steel', rot=(0, PI / 2, 0), seg=10)       # le haut-parleur de voiture
+    A.decal('board_soldout', (0.36, -0.35, 0.74), 0.92, 0.62, (1, 0, 0), up=(0, 0, 1))                  # le tableau de vente scotche sur les caisses
     A.tube((0.2, -0.3, 1.05), (0.2, -0.3, 1.4), 0.01, 'steel', seg=4); A.sphere(0.035, (0.2, -0.3, 1.43), 'rubber', seg=6, rings=4)
     A.box((0.25, 0.4, 0.08), (0.1, 0.1, 1.09), 'rubber')
     return A.build('nigel_booth', loc=loc, yaw=yaw, coll='Break', kind='break', mass=120, collider='box', outline=OL)
