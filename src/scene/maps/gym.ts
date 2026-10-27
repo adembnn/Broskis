@@ -13,6 +13,7 @@ export function buildGymDef(): MapDef {
     // Diagonale du parquet 36 x 30 m : couvre toute la surface, même aux coins.
     arena: { center: [0, 0, 0], radius: 23.5 },
     respawn: [0, 4, 0],
+    cameraBounds: { min: [-17.2, 0.6, -14], max: [17.2, 8.5, 12.2] },
     spawns: [
       { pos: [-4.5, 1.4, 0], yawDeg: 90 },
       { pos: [4.5, 1.4, 0], yawDeg: -90 },

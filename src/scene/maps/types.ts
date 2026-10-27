@@ -104,6 +104,8 @@ export interface MapDef {
   arena: { center: Vec3; radius: number };
   /** Point de réapparition (au-dessus du centre, cf. règles v2). */
   respawn: Vec3;
+  /** Salle fermée : boîte monde (m) dont la caméra ne sort jamais (camera/bounds.ts). Absente : cadrage libre (archipel, galion, cuisine). */
+  cameraBounds?: { min: Vec3; max: Vec3 };
   spawns: [SpawnSpec, SpawnSpec];
   crateSpots: Vec3[];
   tiles: TileSpec[];
