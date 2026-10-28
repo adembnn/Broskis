@@ -92,3 +92,37 @@ _Avoid_: super, ultimate, special
 **Drop-through**:
 Down + jump on a thin platform to fall through it.
 _Avoid_: drop, fall-through
+
+## Difficulty
+
+**Intensity**:
+One number per fight, from -25 to 100, that sets how sharp the bots' reflexes are; 0, 35, 70 and 100 are the Easy, Medium, Hard and Hardcore reflex levels, -25 a softer Tutorial step.
+_Avoid_: difficulty level, tier, stars, power level
+
+**Reflex level**:
+One of the bot's 4 existing settings (Easy, Medium, Hard, Hardcore): reaction delay, defence, aggression and aim, never extra health or damage.
+_Avoid_: AI level, bot level, skill
+
+**Sawtooth**:
+The shape of the road's difficulty: each fight of a chapter is a little harder up to the boss, and the gang right after a boss is easy.
+_Avoid_: wave, curve (alone), ramp
+
+**Attack token**:
+Permission for a gang bot to attack; a fight hands out 1 or 2, so at most that many bots attack at the same time and the others circle.
+_Avoid_: slot, aggro, turn
+
+**Telegraph**:
+The warning a bot shows before it attacks (red aim line, red floor circle, wind-up), at least 0.4 s long and one at a time.
+_Avoid_: tell, cue, indicator
+
+**Enrage**:
+A gang or boss turning more aggressive once a fight runs past its time limit, so a fight cannot drag on.
+_Avoid_: berserk, overtime, sudden death (sudden death is the old 2-player timer)
+
+**Kick-out**:
+Getting back up with a full health bar after a bar empties; the player has 2 kick-outs, so 3 bars in all. Gang bots have none.
+_Avoid_: life, stock, respawn, continue
+
+**Rebooking**:
+The silent help after repeated losses on the same fight: from the 2nd loss in a row, Nigel books a softer card (intensity -8 per loss, -24 at most, never below the Tutorial step). The player is not told.
+_Avoid_: DDA, easy mode, rubber band, pity

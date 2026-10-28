@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
-const { FIGHTS, BOT_HP } = await import(pathToFileURL(path.join(here, 'courbe.ts')).href);
+const { FIGHTS, BOT_HP, PLAYER_BARS, PLAYER_HP } = await import(pathToFileURL(path.join(here, 'courbe.ts')).href);
 const [, , inFile, outFile = 'modele.json'] = process.argv;
 const duels = JSON.parse(readFileSync(inFile, 'utf8'));
 
@@ -20,7 +20,7 @@ export const ASSUME = {
   typeDamage: { sparring: 1, charger: 1, shooter: 0.9, heavy: 0.5, lobber: 0.8 },
   /** The Heavy's frontal shield: hits needed x this. */
   typeArmour: { sparring: 1, charger: 1, shooter: 1, heavy: 1.4, lobber: 1 },
-  switchCost: 0.85, twoAttackersPenalty: 1.15, enrageMult: 1.25, playerBars: 2, capS: 180, runs: 3000,
+  switchCost: 0.85, twoAttackersPenalty: 1.15, enrageMult: 1.25, playerBars: PLAYER_BARS, capS: 180, runs: 3000,
 };
 
 const HUMAINS = ['faible', 'moyen', 'bon'];
@@ -58,7 +58,7 @@ function sampleRates(h, I) {
 function playGang(h, f) {
   const [pdps, bdps] = sampleRates(h, f.intensity);
   const bots = f.gang.map((t) => ({ t, hp: BOT_HP[t] * ASSUME.typeArmour[t] * (f.hpMult ?? 1) })).sort((a, b) => a.hp - b.hp);
-  let pool = 100 * ASSUME.playerBars;
+  let pool = PLAYER_HP * ASSUME.playerBars;
   const dt = 0.1;
   for (let time = 0; time < ASSUME.capS; time += dt) {
     const alive = bots.filter((b) => b.hp > 0);
@@ -73,6 +73,12 @@ function playGang(h, f) {
   return { win: false, time: ASSUME.capS };
 }
 
+function bossLine(h) {
+  const pts = duels.filter((r) => r.id.startsWith('BOSS-I') && r.id.endsWith(`-${h}`)).map((r) => [Number(/^BOSS-I(-?\d+)-/.exec(r.id)[1]), r.winner === 0 ? 1 : 0]);
+  const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+  const b = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0);
+  return (I) => my + b * (I - mx);
+}
 const q = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null; };
 const out = { assume: ASSUME, fights: [], duelCheck: [], fits: Object.fromEntries(Object.entries(fits).map(([h, f]) => [h, { playerDps: [-25, 0, 35, 70, 100].map((I) => +f.fp(I).toFixed(2)), botDps: [-25, 0, 35, 70, 100].map((I) => +f.fb(I).toFixed(2)) }])) };
 for (const f of FIGHTS) {
@@ -91,7 +97,9 @@ for (const f of FIGHTS) {
       const lo = [...Is].reverse().find((x) => x <= f.intensity) ?? Is[0], hi = Is.find((x) => x >= f.intensity) ?? Is[Is.length - 1];
       const a = stat(`BOSS-I${lo}-${h}`), b = stat(`BOSS-I${hi}-${h}`), t = hi === lo ? 0 : (f.intensity - lo) / (hi - lo);
       const mix = (x, y) => (x == null ? y : y == null ? x : x + (y - x) * t);
-      row.est[h] = { source: 'proxy', n: a.n + (hi === lo ? 0 : b.n), between: [lo, hi], win: +mix(a.win, b.win).toFixed(2), medS: mix(a.medS, b.medS), p90S: mix(a.p90S, b.p90S) };
+      // Win rate: straight line through every proxy cell of this profile (8 duels per cell are noisy); time: interpolated.
+      const line = bossLine(h);
+      row.est[h] = { source: 'proxy', n: Is.reduce((k, I) => k + stat(`BOSS-I${I}-${h}`).n, 0), win: +Math.min(1, Math.max(0, line(f.intensity))).toFixed(2), medS: mix(a.medS, b.medS), p90S: mix(a.p90S, b.p90S) };
     }
   }
   out.fights.push(row);
@@ -123,6 +131,19 @@ for (const f of FIGHTS.filter((x) => x.kind === 'gang')) {
   }
   out.calibrated.push({ index: f.index, draftIntensity: f.intensity, ...best, est });
 }
+// Bosses: intensity at which the average player's measured proxy win rate (300-HP duel) crosses the target.
+out.calibratedBoss = [];
+{
+  const Is = [...new Set(duels.map((r) => /^BOSS-I(-?\d+)-/.exec(r.id)?.[1]).filter(Boolean).map(Number))].sort((a, b) => a - b);
+  const win = (I) => { const rs = duels.filter((r) => r.id === `BOSS-I${I}-moyen`); return rs.filter((r) => r.winner === 0).length / Math.max(1, rs.length); };
+  const line = bossLine('moyen');
+  for (const f of FIGHTS.filter((x) => x.kind === 'boss')) {
+    // Solve line(I) = target (fit over all proxy duels of the average player), rounded to 1.
+    const at = line(0) === line(1) ? null : (f.target.average - line(0)) / (line(1) - line(0));
+    out.calibratedBoss.push({ index: f.index, target: f.target.average, intensity: at == null ? null : Math.round(at), proxyWin: Object.fromEntries(Is.map((I) => [I, +win(I).toFixed(2)])) });
+  }
+}
+for (const c of out.calibratedBoss) console.log(`boss ${c.index}: target ${c.target} -> intensity ${c.intensity}`, JSON.stringify(c.proxyWin));
 writeFileSync(outFile, JSON.stringify(out, null, 1));
 for (const r of out.fights) console.log(r.index, r.kind.padEnd(8), String(r.intensity).padStart(4), HUMAINS.map((h) => `${h} ${r.est[h].win} (${r.est[h].medS?.toFixed?.(0)} s)`).join('  '));
 for (const c of out.calibrated) console.log(`calibrated ${c.index}: intensity ${c.draftIntensity} -> ${c.intensity}, bot health x${c.hpMult}`, HUMAINS.map((h) => `${h} ${c.est[h].win} (${c.est[h].medS?.toFixed(0)} s)`).join('  '));

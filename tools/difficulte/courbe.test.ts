@@ -3,7 +3,7 @@
 // tiny describe/it/expect shim.
 import { describe, expect, it } from 'vitest';
 import { botLevel } from '../../src/gameplay/ai/levels';
-import { ANCHORS, ASSIST, FIGHTS, fightSettings, reflexAt, road } from './courbe';
+import { ANCHORS, ASSIST, FIGHTS, PLAYER_BARS, fightSettings, reflexAt, road } from './courbe';
 
 describe('reflexAt', () => {
   it('matches the 4 levels of levels.ts at their anchors', () => {
@@ -68,6 +68,15 @@ describe('the 10 fights', () => {
     }
     expect(seen.has('lobber')).toBe(true);
   });
+  it('fight 1 cannot be lost, all the others can; the player has 3 bars (#32: 2 kick-outs)', () => {
+    expect(FIGHTS.filter((f) => !f.losable).map((f) => f.index)).toEqual([1]);
+    expect(PLAYER_BARS).toBe(3);
+  });
+  it('targets >= 90 % for the average player on the 4 fights before the first boss, ~60 % and ~40 % at the bosses', () => {
+    for (const f of FIGHTS.slice(0, 4)) expect(f.target.average).toBeGreaterThanOrEqual(0.9);
+    expect(FIGHTS[4].target.average).toBe(0.6);
+    expect(FIGHTS[9].target.average).toBe(0.4);
+  });
   it('targets a first fight under 60 s', () => {
     expect(FIGHTS[0].targetS[1]).toBeLessThanOrEqual(60);
   });
@@ -86,7 +95,7 @@ describe('fightSettings', () => {
     expect(fightSettings(9, { losses: 1 }).intensityUsed).toBe(f9.intensity);
     expect(fightSettings(9, { losses: 2 }).intensityUsed).toBe(f9.intensity - ASSIST.stepPerLoss);
     expect(fightSettings(9, { losses: 50 }).intensityUsed).toBe(f9.intensity - ASSIST.maxDrop);
-    expect(fightSettings(3, { losses: 50 }).intensityUsed).toBe(-25);
+    expect(fightSettings(3, { losses: 50 }).intensityUsed).toBe(Math.max(-25, FIGHTS[2].intensity - ASSIST.maxDrop));
     expect(fightSettings(1, { losses: 50 }).intensityUsed).toBe(FIGHTS[0].intensity);
     expect(fightSettings(9, { losses: 5, assist: false }).intensityUsed).toBe(f9.intensity);
   });
