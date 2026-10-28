@@ -35,18 +35,29 @@ for (const r of duels) {
 
 let seed = 18;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+// 10 duels per cell are noisy (a weak player sometimes beats intensity 35 faster than 20). So per profile we fit a
+// straight line of each rate against intensity (least squares over every match), and draw the match-to-match spread
+// from the measured residuals (ratio measured / line, same match for both rates, so a good match stays good).
+const fits = {};
+for (const h of Object.keys(cells)) {
+  const pts = Object.entries(cells[h]).flatMap(([I, ms]) => ms.map(([p, b]) => [Number(I), p, b]));
+  const line = (k) => {
+    const n = pts.length, mx = pts.reduce((a, q) => a + q[0], 0) / n, my = pts.reduce((a, q) => a + q[k], 0) / n;
+    const sxy = pts.reduce((a, q) => a + (q[0] - mx) * (q[k] - my), 0), sxx = pts.reduce((a, q) => a + (q[0] - mx) ** 2, 0);
+    const b = sxy / sxx; return (I) => Math.max(0.2, my + b * (I - mx));
+  };
+  const fp = line(1), fb = line(2);
+  fits[h] = { fp, fb, res: pts.map(([I, p, b]) => [p / fp(I), b / fb(I)]) };
+}
 function sampleRates(h, I) {
-  const pts = Object.keys(cells[h]).map(Number).sort((a, b) => a - b);
-  const lo = [...pts].reverse().find((p) => p <= I) ?? pts[0];
-  const hi = pts.find((p) => p >= I) ?? pts[pts.length - 1];
-  const t = hi === lo ? 0 : (I - lo) / (hi - lo);
-  const pick = cells[h][rnd() < t ? hi : lo];
-  return pick[Math.floor(rnd() * pick.length)];
+  const f = fits[h];
+  const [rp, rb] = f.res[Math.floor(rnd() * f.res.length)];
+  return [f.fp(I) * rp, f.fb(I) * rb];
 }
 
 function playGang(h, f) {
   const [pdps, bdps] = sampleRates(h, f.intensity);
-  const bots = f.gang.map((t) => ({ t, hp: BOT_HP[t] * ASSUME.typeArmour[t] })).sort((a, b) => a.hp - b.hp);
+  const bots = f.gang.map((t) => ({ t, hp: BOT_HP[t] * ASSUME.typeArmour[t] * (f.hpMult ?? 1) })).sort((a, b) => a.hp - b.hp);
   let pool = 100 * ASSUME.playerBars;
   const dt = 0.1;
   for (let time = 0; time < ASSUME.capS; time += dt) {
@@ -63,7 +74,7 @@ function playGang(h, f) {
 }
 
 const q = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null; };
-const out = { assume: ASSUME, fights: [], duelCheck: [] };
+const out = { assume: ASSUME, fights: [], duelCheck: [], fits: Object.fromEntries(Object.entries(fits).map(([h, f]) => [h, { playerDps: [-25, 0, 35, 70, 100].map((I) => +f.fp(I).toFixed(2)), botDps: [-25, 0, 35, 70, 100].map((I) => +f.fb(I).toFixed(2)) }])) };
 for (const f of FIGHTS) {
   const row = { index: f.index, kind: f.kind, intensity: f.intensity, target: f.target, targetS: f.targetS, est: {} };
   for (const h of HUMAINS) {
@@ -72,11 +83,15 @@ for (const f of FIGHTS) {
       const won = rs.filter((r) => r.win);
       row.est[h] = { source: 'model', win: +(won.length / rs.length).toFixed(2), medS: q(won.map((r) => r.time), 0.5), p90S: q(won.map((r) => r.time), 0.9) };
     } else {
-      // Tutorial = a real duel (measured); boss = a duel against a 300-HP generic bot (measured PROXY).
-      const id = f.kind === 'tutorial' ? `TUTO-${h}` : `BOSS-I${f.intensity}-${h}`;
-      const rs = duels.filter((r) => r.id === id);
-      const won = rs.filter((r) => r.winner === 0);
-      row.est[h] = { source: f.kind === 'tutorial' ? 'measured' : 'proxy', n: rs.length, win: rs.length ? +(won.length / rs.length).toFixed(2) : null, medS: q(won.map((r) => r.fightTime), 0.5), p90S: q(won.map((r) => r.fightTime), 0.9), maxS: won.length ? Math.max(...won.map((r) => r.fightTime)) : null };
+      // Tutorial = a real duel (measured). Boss = duels against a 300-HP generic bot (measured PROXY), interpolated
+      // linearly between the two measured intensities around the boss's intensity.
+      const stat = (id) => { const rs = duels.filter((r) => r.id === id); const won = rs.filter((r) => r.winner === 0); return { n: rs.length, win: rs.length ? won.length / rs.length : null, medS: q(won.map((r) => r.fightTime), 0.5), p90S: q(won.map((r) => r.fightTime), 0.9), maxS: won.length ? Math.max(...won.map((r) => r.fightTime)) : null }; };
+      if (f.kind === 'tutorial') { row.est[h] = { source: 'measured', ...stat(`TUTO-${h}`) }; continue; }
+      const Is = [...new Set(duels.map((r) => /^BOSS-I(-?\d+)-/.exec(r.id)?.[1]).filter(Boolean).map(Number))].sort((a, b) => a - b);
+      const lo = [...Is].reverse().find((x) => x <= f.intensity) ?? Is[0], hi = Is.find((x) => x >= f.intensity) ?? Is[Is.length - 1];
+      const a = stat(`BOSS-I${lo}-${h}`), b = stat(`BOSS-I${hi}-${h}`), t = hi === lo ? 0 : (f.intensity - lo) / (hi - lo);
+      const mix = (x, y) => (x == null ? y : y == null ? x : x + (y - x) * t);
+      row.est[h] = { source: 'proxy', n: a.n + (hi === lo ? 0 : b.n), between: [lo, hi], win: +mix(a.win, b.win).toFixed(2), medS: mix(a.medS, b.medS), p90S: mix(a.p90S, b.p90S) };
     }
   }
   out.fights.push(row);
@@ -90,6 +105,25 @@ for (const h of HUMAINS) for (const I of Object.keys(cells[h]).map(Number)) {
   const real = duels.filter((r) => r.id === `B-I${I}-${h}`);
   out.duelCheck.push({ h, I, model: +(rs.filter((r) => r.win).length / rs.length).toFixed(2), measured: +(real.filter((r) => r.winner === 0).length / real.length).toFixed(2), n: real.length });
 }
+// Calibration: for each gang fight, the HIGHEST intensity at which the modelled average player still reaches the
+// fight's target; if even -25 is not enough, the bots' health is scaled down (x1 to x0.5) at -25.
+const winOf = (h, f, runs = 1500) => Array.from({ length: runs }, () => playGang(h, f)).filter((r) => r.win).length / runs;
+out.calibrated = [];
+for (const f of FIGHTS.filter((x) => x.kind === 'gang')) {
+  let best = null;
+  for (let I = 100; I >= -25; I -= 5) if (winOf('moyen', { ...f, intensity: I }) >= f.target.average) { best = { intensity: I, hpMult: 1 }; break; }
+  if (!best) for (let m = 0.95; m >= 0.5; m -= 0.05) if (winOf('moyen', { ...f, intensity: -25, hpMult: m }) >= f.target.average) { best = { intensity: -25, hpMult: +m.toFixed(2) }; break; }
+  best ??= { intensity: -25, hpMult: 0.5 };
+  const g = { ...f, ...best };
+  const est = {};
+  for (const h of HUMAINS) {
+    const rs = Array.from({ length: ASSUME.runs }, () => playGang(h, g));
+    const won = rs.filter((r) => r.win);
+    est[h] = { win: +(won.length / rs.length).toFixed(2), medS: q(won.map((r) => r.time), 0.5), p90S: q(won.map((r) => r.time), 0.9) };
+  }
+  out.calibrated.push({ index: f.index, draftIntensity: f.intensity, ...best, est });
+}
 writeFileSync(outFile, JSON.stringify(out, null, 1));
 for (const r of out.fights) console.log(r.index, r.kind.padEnd(8), String(r.intensity).padStart(4), HUMAINS.map((h) => `${h} ${r.est[h].win} (${r.est[h].medS?.toFixed?.(0)} s)`).join('  '));
+for (const c of out.calibrated) console.log(`calibrated ${c.index}: intensity ${c.draftIntensity} -> ${c.intensity}, bot health x${c.hpMult}`, HUMAINS.map((h) => `${h} ${c.est[h].win} (${c.est[h].medS?.toFixed(0)} s)`).join('  '));
 console.log('duel check (model vs measured):', out.duelCheck.map((c) => `${c.h}@${c.I} ${c.model}/${c.measured}`).join('  '));

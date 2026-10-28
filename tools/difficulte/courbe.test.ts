@@ -42,13 +42,16 @@ describe('the 10 fights', () => {
     expect(FIGHTS[0].gang).toEqual(['sparring']);
     for (const f of FIGHTS.filter((x) => x.kind === 'gang')) expect(f.gang.length).toBe(3);
   });
-  it('is a sawtooth: rises inside a chapter, drops after the boss', () => {
+  it('is a sawtooth: harder fight after fight inside a chapter, an easy gang right after the boss', () => {
     for (const ch of [1, 2]) {
       const rows = FIGHTS.filter((f) => f.chapter === ch);
-      for (let i = 1; i < rows.length; i++) expect(rows[i].intensity).toBeGreaterThan(rows[i - 1].intensity);
+      for (let i = 1; i < rows.length; i++) expect(rows[i].target.average).toBeLessThan(rows[i - 1].target.average);
     }
-    expect(FIGHTS[5].intensity).toBeLessThan(FIGHTS[3].intensity); // easy gang right after boss 1
-    expect(FIGHTS[9].intensity).toBeGreaterThan(FIGHTS[4].intensity); // boss 2 above boss 1
+    expect(FIGHTS[5].target.average).toBeGreaterThan(FIGHTS[3].target.average); // easy gang right after boss 1
+    expect(FIGHTS[9].target.average).toBeLessThan(FIGHTS[4].target.average); // boss 2 harder than boss 1
+  });
+  it('keeps gang reflexes at or below Medium: 3 bots at once are already the difficulty', () => {
+    for (const f of FIGHTS.filter((x) => x.kind === 'gang')) expect(f.intensity).toBeLessThanOrEqual(35);
   });
   it('respects R9: at most 2 attackers, telegraph >= 0.4 s', () => {
     for (const f of FIGHTS) {
@@ -78,12 +81,13 @@ describe('fightSettings', () => {
   it('gives one health value per gang bot', () => {
     for (const s of road()) expect(s.gangHp.length).toBe(s.gang.length);
   });
-  it('assist: nothing after 1 loss, then -8 per loss, capped, never under the chapter opener', () => {
+  it('assist: nothing after 1 loss, then -8 per loss, capped at -24, never under -25', () => {
     const f9 = FIGHTS[8];
     expect(fightSettings(9, { losses: 1 }).intensityUsed).toBe(f9.intensity);
     expect(fightSettings(9, { losses: 2 }).intensityUsed).toBe(f9.intensity - ASSIST.stepPerLoss);
-    expect(fightSettings(9, { losses: 50 }).intensityUsed).toBe(Math.max(FIGHTS[5].intensity, f9.intensity - ASSIST.maxDrop));
-    expect(fightSettings(6, { losses: 50 }).intensityUsed).toBe(FIGHTS[5].intensity);
+    expect(fightSettings(9, { losses: 50 }).intensityUsed).toBe(f9.intensity - ASSIST.maxDrop);
+    expect(fightSettings(3, { losses: 50 }).intensityUsed).toBe(-25);
+    expect(fightSettings(1, { losses: 50 }).intensityUsed).toBe(FIGHTS[0].intensity);
     expect(fightSettings(9, { losses: 5, assist: false }).intensityUsed).toBe(f9.intensity);
   });
 });

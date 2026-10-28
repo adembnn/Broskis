@@ -10,6 +10,7 @@ v1 has 10 fights (2 chapters x 4 gangs + 1 boss). The bot already has 4 reflex l
 2. **Bot health and damage are fixed per bot type**, the same in every fight (Charger 60, Shooter 45, Heavy 120, Lobber 55; player 100 x 2 bars). Only the tutorial softens damage (x0.6).
 3. The other per-fight dials are **composition** (which 3 types), **attack tokens** (1 or 2, R9 cap 2), **telegraph length** (0.7 s down to the 0.4 s floor) and the **gang enrage** (60 s).
 4. A new bot type is always introduced on a fight of intensity 35 or less.
+5. **Gang reflexes stay at or below Medium (intensity 35)**: the gang model says three bots at once already are the difficulty (a first draft at 20-62 left the average player 30-68 % of wins). Bosses sit at 40 (Gary) and 48 (Rhonda), from 300-HP duel proxies.
 
 ## Considered
 - Stat scaling per fight (Robo Rumble: health and damage climb): rejected because a Heavy would stop reading as a Heavy and it contradicts levels.ts; kept as a lever only if the measures say reflexes alone cannot spread the fights.

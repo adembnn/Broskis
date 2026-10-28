@@ -2,7 +2,7 @@
 // Principle mockups: nothing visual is retained (the mention is printed on every board).
 // Usage: node tools/difficulte/planches.mjs <res-A.json> <res-B.json> <modele.json> <dossier-sortie>
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -24,7 +24,7 @@ const CSS = `
 * { box-sizing: border-box; } body { margin:0; background:var(--paper); color:var(--ink); font-family:Nunito; }
 .board { padding:44px 56px 40px; } h1 { font-family:Lilita; font-weight:400; font-size:46px; margin:0 0 6px; letter-spacing:.5px; }
 .sub { font-size:19px; color:var(--ink2); margin:0 0 22px; max-width:1400px; line-height:1.35; }
-.stamp { position:absolute; top:40px; right:56px; font:800 14px Nunito; color:var(--hot); border:2px solid var(--hot); padding:6px 10px; transform:rotate(2deg); text-transform:uppercase; letter-spacing:1px; }
+.stamp { display:inline-block; margin:0 0 12px; font:800 14px Nunito; color:var(--hot); border:2px solid var(--hot); padding:5px 10px; transform:rotate(-1deg); text-transform:uppercase; letter-spacing:1px; }
 .foot { font-size:14px; color:var(--muted); margin-top:14px; line-height:1.4; }
 svg text { font-family:Nunito; } .lbl { font-size:15px; fill:var(--ink2); font-weight:700; } .tick { font-size:14px; fill:var(--muted); font-weight:700; }
 .val { font-size:15px; fill:var(--ink); font-weight:800; } .ttl { font-family:Lilita; font-size:24px; fill:var(--ink); }
@@ -110,7 +110,7 @@ function mini(vals, kind) {
 }
 await shoot('planche-1-formes.png', `
 <h1>6 formes possibles pour les 10 combats</h1>
-<p class="sub">Hauteur = intensité du combat (réflexes des bots, voir planche 2). Bandes ocre = boss. Ce sont des formes à comparer, pas des réglages : les chiffres viennent ensuite.</p>
+<p class="sub">Hauteur = difficulté ressentie au combat (part d’échecs au 1er essai). Bandes ocre = boss. Ce sont des formes à comparer, pas des réglages : les chiffres de la forme A sont sur les planches 2 et 3.</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px">
 ${SHAPES.map(([k, n, d, v, tag]) => `<div style="border:2px solid var(--ink);border-radius:14px;padding:16px 18px;background:#fbf8f1">
 <div style="display:flex;align-items:baseline;gap:10px"><span style="font:400 34px Lilita">${k}</span><span style="font:900 21px Nunito">${n}</span>${tag === 'Recommandée' ? '<span style="margin-left:auto;font:900 13px Nunito;color:var(--hot);text-transform:uppercase">ma reco</span>' : ''}</div>
@@ -120,21 +120,22 @@ ${mini(v, tag)}<div style="font-size:16px;line-height:1.35;color:var(--ink2)">${
 
 // ---------- Board 2: curve A, intensity + estimated first-try win rate ----------
 const Y = (v, top, h) => top + h - ((v + 25) / 125) * h;
-let s2 = `<svg width="1520" height="960">`;
-// Panel 1: intensity
-const t1 = 40, h1 = 300;
-s2 += `<text x="${X0}" y="24" class="ttl">Intensité de chaque combat</text>` + fightColumns(t1, t1 + h1);
-for (const [v, n] of [[-25, 'Tuto'], [0, 'Facile'], [35, 'Moyen'], [70, 'Difficile'], [100, 'Hardcore']]) {
-  s2 += `<line x1="${X0}" x2="${X0 + XW}" y1="${Y(v, t1, h1)}" y2="${Y(v, t1, h1)}" stroke="var(--grid)" stroke-width="1"/><text x="${X0 - 12}" y="${Y(v, t1, h1) + 5}" text-anchor="end" class="tick">${n}</text>`;
-}
-s2 += `<polyline points="${FIGHTS.map((f) => `${xOf(f.index)},${Y(f.intensity, t1, h1)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+let s2 = `<svg width="1520" height="935">`;
+// Panel 1: the sawtooth = share of first attempts LOST by the average player (target), with the bot reflexes below.
+const t1 = 40, h1 = 270;
+const Yl = (p) => t1 + h1 - (p / 0.6) * h1;
+s2 += `<text x="${X0}" y="24" class="ttl">Dents de scie : part d’échecs visée au 1er essai (joueur moyen)</text>` + fightColumns(t1, t1 + h1);
+for (const p of [0, 0.2, 0.4, 0.6]) s2 += `<line x1="${X0}" x2="${X0 + XW}" y1="${Yl(p)}" y2="${Yl(p)}" stroke="var(--grid)"/><text x="${X0 - 12}" y="${Yl(p) + 5}" text-anchor="end" class="tick">${Math.round(p * 100)} %</text>`;
+s2 += `<polyline points="${FIGHTS.map((f) => `${xOf(f.index)},${Yl(1 - f.target.average)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
 for (const f of FIGHTS) {
-  s2 += `<circle cx="${xOf(f.index)}" cy="${Y(f.intensity, t1, h1)}" r="${f.kind === 'boss' ? 9 : 6}" fill="${f.kind === 'boss' ? 'var(--hot)' : 'var(--ink)'}" stroke="var(--paper)" stroke-width="2"/>`;
-  s2 += `<text x="${xOf(f.index)}" y="${Y(f.intensity, t1, h1) - 16}" text-anchor="middle" class="val">${f.intensity}</text>`;
+  const y = Yl(1 - f.target.average);
+  s2 += `<circle cx="${xOf(f.index)}" cy="${y}" r="${f.kind === 'boss' ? 9 : 6}" fill="${f.kind === 'boss' ? 'var(--hot)' : 'var(--ink)'}" stroke="var(--paper)" stroke-width="2"/>`;
+  s2 += `<text x="${xOf(f.index)}" y="${y - 16}" text-anchor="middle" class="val">${Math.round((1 - f.target.average) * 100)} %</text>`;
+  s2 += `<text x="${xOf(f.index)}" y="${t1 + h1 + 26}" text-anchor="middle" class="tick">réflexes ${f.intensity}</text>`;
 }
-s2 += `<text x="${xOf(6) + 18}" y="${Y(15, t1, h1) + 30}" class="lbl" style="fill:var(--hot)">↙ chute juste après le boss</text>`;
+s2 += `<text x="${xOf(6) + 16}" y="${Yl(0) - 8}" class="lbl" style="fill:var(--hot)">← chute juste après le boss</text>`;
 // Panel 2: win rate
-const t2 = 420, h2 = 360;
+const t2 = 420, h2 = 340;
 const Yp = (p) => t2 + h2 - p * h2;
 s2 += `<text x="${X0}" y="${t2 - 22}" class="ttl">Victoire au 1er essai : cible (creux) et estimation (plein)</text>` + fightColumns(t2, t2 + h2);
 for (const p of [0, 0.25, 0.5, 0.75, 1]) s2 += `<line x1="${X0}" x2="${X0 + XW}" y1="${Yp(p)}" y2="${Yp(p)}" stroke="var(--grid)"/><text x="${X0 - 12}" y="${Yp(p) + 5}" text-anchor="end" class="tick">${Math.round(p * 100)} %</text>`;
@@ -154,13 +155,14 @@ for (const f of M.fights) {
 s2 += fightLabels(t2 + h2 + 50);
 // legend
 let lx = X0;
-PROF.forEach(([, , n, col], k) => { s2 += marker(k, lx + 8, 950, col, 7) + `<text x="${lx + 24}" y="955" class="lbl">${n}</text>`; lx += 190; });
-s2 += marker(1, lx + 8, 950, 'var(--ink2)', 7, true) + `<text x="${lx + 24}" y="955" class="lbl">creux = cible</text>`;
+PROF.forEach(([, , n, col], k) => { s2 += marker(k, lx + 8, 915, col, 7) + `<text x="${lx + 24}" y="920" class="lbl">${n}</text>`; lx += 190; });
+s2 += marker(1, lx + 8, 915, 'var(--ink2)', 7, true) + `<text x="${lx + 24}" y="920" class="lbl">creux = cible</text>`;
 s2 += '</svg>';
-await shoot('planche-2-courbe-A.png', `<h1>Courbe A · dents de scie : intensité et victoires</h1>
-<p class="sub">Combat 1 mesuré en vrai duel dans le moteur. Bandes = <b>modèle</b> bâti sur des duels mesurés (le moteur ne gère pas encore 3 bots). Boss = <b>substitut</b> : un duel contre un bot générique à 300 PV, pas Gary ni Rhonda. Lettres sous les combats : C Charger, S Shooter, H Heavy, L Lobber.</p>${s2}`, 1600, 1250);
+await shoot('planche-2-courbe-A.png', `<h1>Courbe A · dents de scie : ce qu’on vise et ce qu’on estime</h1>
+<p class="sub">En haut, la difficulté visée ; sous chaque combat, les réflexes des bots (−25 Tuto, 0 Facile, 35 Moyen). À 3 bots, les réflexes restent bas : c’est la bande qui fait la difficulté (mon 1er jet, réflexes 20 à 62, laissait au joueur moyen 30 à 68 % de victoires : recalé). En bas : combat 1 <b>mesuré</b> en vrai duel ; bandes = <b>modèle</b> bâti sur 210 duels mesurés ; boss = <b>substitut</b> (duel contre un bot générique à 300 PV, pas Gary ni Rhonda). C Charger, S Shooter, H Heavy, L Lobber.</p>${s2}`, 1600, 1250);
 
 // ---------- Board 3: the table of 10 fights ----------
+const DRAFT = { 1: -25, 2: 5, 3: 20, 4: 35, 5: 45, 6: 15, 7: 35, 8: 50, 9: 62, 10: 72 };
 const NOTE_FR = {
   1: 'Un seul adversaire ; les boutons arrivent un par un (#19) ; la bande entre à la fin.',
   2: 'Première bande ; un seul attaquant à la fois ; toucher pour cibler appris ici (#19).',
@@ -179,12 +181,12 @@ const rows = FIGHTS.map((f) => {
   const e = m.est.moyen;
   const dur = e?.medS != null ? `${Math.round(e.medS)} s (p90 ${Math.round(e.p90S)})` : '—';
   const gang = f.kind === 'boss' ? `<b>${f.boss === 'gary' ? 'Gary the Muskrat' : 'Rink Rat Rhonda'}</b>, 2 phases` : f.gang.map((t) => `<span class="chip">${TYPE[t]}</span>`).join('') + `<div style="font-size:13px;color:var(--muted)">${f.gang.map((t) => TYPE_FR[t]).join(' · ')}</div>`;
-  return `<tr class="${f.kind === 'boss' ? 'boss' : ''}"><td><b style="font:400 24px Lilita">${f.index}</b></td><td>${f.kind === 'tutorial' ? 'Tuto' : f.kind === 'boss' ? 'Boss' : 'Bande'}</td><td class="wrap">${gang}</td><td><b>${f.intensity}</b></td><td>${f.attackTokens}</td><td>${f.telegraphS.toFixed(2).replace('.', ',')} s</td><td>${f.enrageS ?? '—'}${f.enrageS ? ' s' : ''}</td><td>${f.botDamageMult === 1 ? '×1' : `×${String(f.botDamageMult).replace('.', ',')}`}</td><td>${f.kind === 'boss' ? 'arme du boss' : f.dropRarity}</td><td>${pct(f.target.weak)} / ${pct(f.target.average)} / ${pct(f.target.good)}</td><td>${pct(m.est.faible.win)} / ${pct(m.est.moyen.win)} / ${pct(m.est.bon.win)}</td><td>${dur}</td><td class="wrap" style="font-size:14px;color:var(--ink2);max-width:320px">${NOTE_FR[f.index]}</td></tr>`;
+  return `<tr class="${f.kind === 'boss' ? 'boss' : ''}"><td><b style="font:400 24px Lilita">${f.index}</b></td><td>${f.kind === 'tutorial' ? 'Tuto' : f.kind === 'boss' ? 'Boss' : 'Bande'}</td><td class="wrap">${gang}</td><td>${DRAFT[f.index] != null && DRAFT[f.index] !== f.intensity ? `<span style="color:var(--muted);text-decoration:line-through">${DRAFT[f.index]}</span> → ` : ''}<b>${f.intensity}</b></td><td>${f.attackTokens}</td><td>${f.telegraphS.toFixed(2).replace('.', ',')} s</td><td>${f.enrageS ?? '—'}${f.enrageS ? ' s' : ''}</td><td>${f.botDamageMult === 1 ? '×1' : `×${String(f.botDamageMult).replace('.', ',')}`}</td><td>${f.kind === 'boss' ? 'arme du boss' : f.dropRarity}</td><td>${pct(f.target.weak)} / ${pct(f.target.average)} / ${pct(f.target.good)}</td><td>${pct(m.est.faible.win)} / ${pct(m.est.moyen.win)} / ${pct(m.est.bon.win)}</td><td>${dur}</td><td class="wrap" style="font-size:14px;color:var(--ink2);max-width:320px">${NOTE_FR[f.index]}</td></tr>`;
 }).join('');
 await shoot('planche-3-tableau.png', `<h1>Les 10 combats de la courbe A, levier par levier</h1>
 <p class="sub">Brouillon : chaque case est un réglage proposé, rien n’est tranché. Victoires : faible / moyen / bon. Durée = joueur moyen, combats gagnés (médiane, et 90 % des combats en dessous). PV fixes par type : Charger 60, Shooter 45, Heavy 120 (bouclier de face), Lobber 55 ; joueur 100 × 2 barres.</p>
-<table><tr><th>#</th><th>Type</th><th>Adversaires</th><th>Intensité</th><th>Attaquants max</th><th>Signal</th><th>Enrage</th><th>Dégâts bots</th><th>Arme lâchée max</th><th>Cible 1er essai</th><th>Estimé</th><th>Durée estimée</th><th>Rôle</th></tr>${rows}</table>
-<p class="foot">Attaquants max = jeton d’attaque de R9 (2 au plus). Signal = durée de la ligne rouge ou du cercle avant une attaque (0,4 s minimum, fiche #14). Aide après défaites (proposée, à trancher) : à partir de la 2e défaite d’affilée sur un combat, −8 d’intensité par défaite, −24 au plus, jamais sous le premier combat du chapitre.</p>`, 1900, 1100);
+<table><tr><th>#</th><th>Type</th><th>Adversaires</th><th>Réflexes<br>(1er jet → recalé)</th><th>Attaquants max</th><th>Signal</th><th>Enrage</th><th>Dégâts bots</th><th>Arme lâchée max</th><th>Cible 1er essai</th><th>Estimé</th><th>Durée estimée</th><th>Rôle</th></tr>${rows}</table>
+<p class="foot">Attaquants max = jeton d’attaque de R9 (2 au plus). Signal = durée de la ligne rouge ou du cercle avant une attaque (0,4 s minimum, fiche #14). Aide après défaites (proposée, à trancher) : à partir de la 2e défaite d’affilée sur un combat, −8 d’intensité par défaite, −24 au plus, jamais sous le niveau Tuto.</p>`, 1900, 1100);
 
 // ---------- Board 4: the duel bench ----------
 const prof = (r) => r.humain;
@@ -224,7 +226,6 @@ ${s4}
 <table><tr><th>Joueur</th><th>40 PV</th><th>60 PV</th><th>100 PV</th></tr>${firstRows}</table></div>
 <div><div style="font:400 24px Lilita;margin-bottom:8px">Les 4 niveaux actuels du bot (victoires · durée médiane)</div>
 <table><tr><th>Bot</th><th>Faible</th><th>Moyen</th><th>Bon</th></tr>${grid}</table>
-<p class="foot" style="margin-top:12px">Ce que le banc ne mesure pas : une bande de 3 bots, les types Charger / Shooter / Heavy / Lobber (le bot actuel est générique), les boss, le tutoriel avec ses boutons qui arrivent un par un, un vrai pouce sur un écran tactile, les arènes de la v1. Durées en temps de jeu. Avec 8 à 10 matchs par case, un écart de moins de 20 points entre deux cases n’est pas significatif.</p></div></div>`, 1600, 1250);
+<p class="foot" style="margin-top:12px">Ce que le banc ne mesure pas : une bande de 3 bots, les types Charger / Shooter / Heavy / Lobber (le bot actuel est générique), les boss, le tutoriel avec ses boutons qui arrivent un par un, un vrai pouce sur un écran tactile, les arènes de la v1. Durées en temps de jeu. Avec 8 à 10 matchs par case, un écart de moins de 20 points entre deux cases n’est pas significatif. Substitut de boss (bot générique à 300 PV), joueur moyen : ${['30','45','55','72'].map((I) => { const c = cellStats(B.filter((r) => r.id === `BOSS-I${I}-moyen`)); return `${pct(c.win)} à ${I}`; }).join(', ')} (n = 6 à 8).</p></div></div>`, 1600, 1250);
 
 await browser.close();
-writeFileSync(path.join(outDir, 'planches.json'), JSON.stringify({ tuto, generated: new Date().toISOString() }, null, 1));

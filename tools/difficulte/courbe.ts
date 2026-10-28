@@ -83,18 +83,22 @@ export interface FightRow {
 
 const T = (weak: number, average: number, good: number) => ({ weak, average, good });
 
-/** The draft curve "A · sawtooth" (recommended shape, not decided). */
+/** The curve "A · sawtooth" (recommended shape, not decided). Gang intensities are the CALIBRATED values: the highest
+ * intensity at which the gang model (modele-bande.mjs, built on measured duels) still gives the average player his
+ * target; the first draft had 20 / 35 / 15 / 35 / 50 / 62 and the model put the average player at 30-68 % there.
+ * Boss intensities come from boss PROXIES (a 300-HP generic bot measured at 30/45/55/72): Gary 40, Rhonda 48.
+ * Difficulty felt = composition + attack tokens + reflexes, so the sawtooth lives in `target`, not in `intensity`. */
 export const FIGHTS: readonly FightRow[] = [
   { index: 1, chapter: 1, kind: 'tutorial', intensity: -25, gang: ['sparring'], attackTokens: 1, telegraphS: 0.7, enrageS: null, botDamageMult: 0.6, dropRarity: 'Common', target: T(0.95, 1, 1), targetS: [35, 60], note: 'One sparring bot, buttons appear one by one (#19); the gang walks in at the end.' },
   { index: 2, chapter: 1, kind: 'gang', intensity: 5, gang: ['charger', 'charger', 'shooter'], attackTokens: 1, telegraphS: 0.6, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.85, 0.95, 1), targetS: [40, 70], note: 'First gang; one attacker at a time; tap-to-lock taught here (#19).' },
-  { index: 3, chapter: 1, kind: 'gang', intensity: 20, gang: ['charger', 'shooter', 'heavy'], attackTokens: 2, telegraphS: 0.55, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.75, 0.9, 1), targetS: [45, 75], note: 'Heavy introduced (new type = small step up only).' },
-  { index: 4, chapter: 1, kind: 'gang', intensity: 35, gang: ['heavy', 'shooter', 'shooter'], attackTokens: 2, telegraphS: 0.5, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.6, 0.8, 0.95), targetS: [50, 80], note: 'Hardest gang of chapter 1: the Heavy shields two Shooters.' },
-  { index: 5, chapter: 1, kind: 'boss', intensity: 45, gang: [], boss: 'gary', attackTokens: 1, telegraphS: 0.5, enrageS: null, botDamageMult: 1, dropRarity: 'Legendary', target: T(0.35, 0.6, 0.9), targetS: [90, 150], note: 'Gary the Muskrat, 2 phases; drops the T-Shirt Cannon (kept).' },
-  { index: 6, chapter: 2, kind: 'gang', intensity: 15, gang: ['charger', 'charger', 'lobber'], attackTokens: 1, telegraphS: 0.55, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.85, 0.95, 1), targetS: [40, 70], note: 'Sawtooth drop after the boss; new arena and Lobber introduced on an easy fight.' },
-  { index: 7, chapter: 2, kind: 'gang', intensity: 35, gang: ['charger', 'heavy', 'lobber'], attackTokens: 2, telegraphS: 0.5, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.65, 0.85, 1), targetS: [45, 75], note: 'Heavy + Lobber combo appears.' },
-  { index: 8, chapter: 2, kind: 'gang', intensity: 50, gang: ['shooter', 'heavy', 'lobber'], attackTokens: 2, telegraphS: 0.45, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.5, 0.75, 0.95), targetS: [50, 80], note: 'Two ranged bots behind a shield.' },
-  { index: 9, chapter: 2, kind: 'gang', intensity: 62, gang: ['heavy', 'shooter', 'lobber'], attackTokens: 2, telegraphS: 0.4, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.4, 0.65, 0.9), targetS: [55, 90], note: 'Hardest gang of v1 (option: a 4th bot, see questions).' },
-  { index: 10, chapter: 2, kind: 'boss', intensity: 72, gang: [], boss: 'rhonda', attackTokens: 1, telegraphS: 0.45, enrageS: null, botDamageMult: 1, dropRarity: 'Legendary', target: T(0.2, 0.45, 0.8), targetS: [90, 150], note: 'Rink Rat Rhonda, 2 phases; drops the Roller Skate.' },
+  { index: 3, chapter: 1, kind: 'gang', intensity: -10, gang: ['charger', 'shooter', 'heavy'], attackTokens: 2, telegraphS: 0.55, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.75, 0.9, 1), targetS: [45, 75], note: 'Heavy introduced (new type = small step up only).' },
+  { index: 4, chapter: 1, kind: 'gang', intensity: 10, gang: ['heavy', 'shooter', 'shooter'], attackTokens: 2, telegraphS: 0.5, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.6, 0.8, 0.95), targetS: [50, 80], note: 'Hardest gang of chapter 1: the Heavy shields two Shooters.' },
+  { index: 5, chapter: 1, kind: 'boss', intensity: 40, gang: [], boss: 'gary', attackTokens: 1, telegraphS: 0.5, enrageS: null, botDamageMult: 1, dropRarity: 'Legendary', target: T(0.35, 0.6, 0.9), targetS: [90, 150], note: 'Gary the Muskrat, 2 phases; drops the T-Shirt Cannon (kept).' },
+  { index: 6, chapter: 2, kind: 'gang', intensity: 5, gang: ['charger', 'charger', 'lobber'], attackTokens: 1, telegraphS: 0.55, enrageS: 60, botDamageMult: 1, dropRarity: 'Common', target: T(0.85, 0.95, 1), targetS: [40, 70], note: 'Sawtooth drop after the boss; new arena and Lobber introduced on an easy fight.' },
+  { index: 7, chapter: 2, kind: 'gang', intensity: -5, gang: ['charger', 'heavy', 'lobber'], attackTokens: 2, telegraphS: 0.5, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.65, 0.85, 1), targetS: [45, 75], note: 'Heavy + Lobber combo appears.' },
+  { index: 8, chapter: 2, kind: 'gang', intensity: 20, gang: ['shooter', 'heavy', 'lobber'], attackTokens: 2, telegraphS: 0.45, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.5, 0.75, 0.95), targetS: [50, 80], note: 'Two ranged bots behind a shield.' },
+  { index: 9, chapter: 2, kind: 'gang', intensity: 25, gang: ['heavy', 'shooter', 'lobber'], attackTokens: 2, telegraphS: 0.4, enrageS: 60, botDamageMult: 1, dropRarity: 'Rare', target: T(0.4, 0.65, 0.9), targetS: [55, 90], note: 'Hardest gang of v1 (option: a 4th bot, see questions).' },
+  { index: 10, chapter: 2, kind: 'boss', intensity: 48, gang: [], boss: 'rhonda', attackTokens: 1, telegraphS: 0.45, enrageS: null, botDamageMult: 1, dropRarity: 'Legendary', target: T(0.2, 0.45, 0.8), targetS: [90, 150], note: 'Rink Rat Rhonda, 2 phases; drops the Roller Skate.' },
 ];
 
 export interface FightSettings extends FightRow {
@@ -108,7 +112,7 @@ export interface FightSettings extends FightRow {
 export interface AssistOptions {
   /** Consecutive losses on this fight. */
   losses?: number;
-  /** Proposal: from the 2nd loss in a row, -8 intensity per loss, at most -24, never under the chapter opener. */
+  /** Proposal: from the 2nd loss in a row, -8 intensity per loss, at most -24, never under the Tutorial step (-25). */
   assist?: boolean;
 }
 
@@ -122,8 +126,7 @@ export function fightSettings(index: number, opts: AssistOptions = {}): FightSet
   let intensity = row.intensity;
   if ((opts.assist ?? true) && losses >= ASSIST.fromLoss && row.kind !== 'tutorial') {
     const drop = Math.min(ASSIST.maxDrop, (losses - ASSIST.fromLoss + 1) * ASSIST.stepPerLoss);
-    const floor = FIGHTS.find((f) => f.chapter === row.chapter && f.kind !== 'tutorial')!.intensity;
-    intensity = Math.max(Math.min(floor, row.intensity), row.intensity - drop);
+    intensity = Math.max(MIN_INTENSITY, row.intensity - drop);
   }
   return { ...row, intensityUsed: intensity, reflex: reflexAt(intensity), gangHp: row.gang.map((t) => BOT_HP[t]) };
 }

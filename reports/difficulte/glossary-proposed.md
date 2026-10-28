@@ -27,5 +27,5 @@ A gang or boss turning more aggressive once a fight runs past its time limit, so
 _Avoid_: berserk, overtime, sudden death (sudden death is the old 2-player timer)
 
 **Rebooking** (only if Adem keeps the assist):
-After repeated losses on the same fight, Nigel quietly books a softer card: the fight's intensity drops a little per loss, within a floor.
+After repeated losses on the same fight, Nigel quietly books a softer card: the fight's intensity drops a little per loss, never below the Tutorial step.
 _Avoid_: DDA, easy mode, rubber band, pity
