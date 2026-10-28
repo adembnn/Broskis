@@ -16,6 +16,7 @@ OUTDIR = next((a.split('=', 1)[1] for a in argv if a.startswith('sortie=')), os.
 ONLY = next((a.split('=', 1)[1].split(',') for a in argv if a.startswith('seulement=')), None)
 SIZE = int(next((a.split('=', 1)[1] for a in argv if a.startswith('taille=')), 768))
 D, ns = S.build()
+bpy.context.view_layer.update()
 import pool_lib
 from pool_lib import G
 

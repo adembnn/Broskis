@@ -15,6 +15,7 @@ import artefacts_scene as S
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUTJ = next((a.split('=', 1)[1] for a in argv if a.startswith('sortie=')), None)
 D, ns = S.build()
+bpy.context.view_layer.update()
 import pool_lib
 
 # ------------------------------------------------------------------ cases de chaque feuille
@@ -136,10 +137,50 @@ for o in objs:
                 gap = abs((c - c2).dot(n2))
                 if gap < 0.008 and nm2 != o.name: report['zfight'].append((o.name, nm2, round(gap * 1000, 1))); break
 
+
+# ------------------------------------------------------------------ 4. motifs tronques / texture qui « saute » : faces voisines d'un objet dont les UV tombent sur des endroits tres differents d'une case A MOTIF
+_PIXC = {}
+def pattern_cell(m, rect):
+    k = (m.name, tuple(int(v) for v in rect))
+    if k in _PIXC: return _PIXC[k]
+    img = None
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image: img = n.image
+    if img is None: _PIXC[k] = False; return False
+    if img.name not in _PIXC:
+        w, h = img.size; a = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(a); _PIXC[img.name] = a.reshape(h, w, 4)[::-1, :, :3]
+    a = _PIXC[img.name]; x, y, w, h = [int(v) for v in rect]
+    _PIXC[k] = bool(float(np.mean(np.std(a[y:y + h, x:x + w], axis=1))) > 0.012); return _PIXC[k]
+
+jumps = 0; jump_obj = Counter(); seen2 = set()
+for o in objs:
+    if o.data in seen2 or (o.matrix_world @ Vector((0, 0, 0))).xy.length > 28.0 or o.name.startswith('static_tree'): continue      # arbres : UV continues par construction (tour x hauteur), a regarder a l'ecran
+    seen2.add(o.data); me = o.data; uv = me.uv_layers.active
+    if not uv: continue
+    cen = {}
+    for p in me.polygons:
+        m = me.materials[p.material_index] if p.material_index < len(me.materials) else None
+        if not m or not m.node_tree: continue
+        rects, W = rects_of(m.name)
+        if not rects: continue
+        pts = np.array([uv.data[li].uv for li in p.loop_indices], np.float64) * W; c = pts.mean(0); c[1] = W - c[1]
+        arr = np.array(rects, np.float64); k = np.where((arr[:, 0] <= c[0]) & (c[0] <= arr[:, 0] + arr[:, 2]) & (arr[:, 1] <= c[1]) & (c[1] <= arr[:, 1] + arr[:, 3]))[0]
+        if len(k) == 0 or not pattern_cell(m, arr[k[0]]): continue
+        r = arr[k[0]]; cen[p.index] = ((c[0] - r[0]) / r[2], (c[1] - r[1]) / r[3], tuple(r), float(np.ptp(pts[:, 0]) / r[2]))
+    ef = {}
+    for p in me.polygons:
+        for ek in p.edge_keys: ef.setdefault(ek, []).append(p.index)
+    for ek, fl in ef.items():
+        if len(fl) == 2 and fl[0] in cen and fl[1] in cen and cen[fl[0]][2] == cen[fl[1]][2]:
+            a_, b_ = cen[fl[0]], cen[fl[1]]
+            if math.hypot(a_[0] - b_[0], a_[1] - b_[1]) > 0.25 and (a_[3] > 0.02 and b_[3] > 0.02): jumps += 1; jump_obj[o.name.split('.')[0]] += 1
+report['truncated'] = jump_obj.most_common(12)
+
 # ------------------------------------------------------------------ resume
-summ = dict(spill=len(report['spill']), graze_pct=report['graze_pct'], graze_far_pct_info=report['graze_far_pct'], torn=len(report['torn']), zfight=len(report['zfight']), faces=tot_faces)
-ok = summ['spill'] == 0 and summ['graze_pct'] <= 2.0 and summ['torn'] == 0 and summ['zfight'] == 0
+summ = dict(spill=len(report['spill']), graze_pct=report['graze_pct'], graze_far_pct_info=report['graze_far_pct'], torn=len(report['torn']), zfight=len(report['zfight']), uv_jumps=jumps, faces=tot_faces)
+ok = summ['spill'] == 0 and summ['graze_pct'] <= 2.0 and summ['torn'] == 0 and summ['zfight'] == 0 and summ['uv_jumps'] <= 25
 print('frolements par objet :', GRAZE_BY.most_common(12))
+print('sauts de motif par objet :', report['truncated'])
 print('CONTROLE', json.dumps(summ), 'PASSE' if ok else 'ECHEC')
 for k in ('spill', 'torn', 'zfight'):
     for r in report[k][:8]: print('  ', k, r)
