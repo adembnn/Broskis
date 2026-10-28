@@ -1,20 +1,20 @@
 # Piscine #13 : passe d'éclairage de nuit, variantes A / B / C / D (rien de visuel n'est retenu)
-Branche `proto/ar-nuit` (partie de `proto/ar-fond-jeu` à `3bd7364`). Lancer : `npm run dev`, puis `/?map=pool&fond=c4&nuit=A` (ou `B`, `C`, `D`). Sans `?nuit` : la piscine d'avant. Le paramètre n'existe qu'en développement. Chiffres : `mesures.md`.
+Branche `proto/ar-nuit` (partie de `proto/ar-fond-jeu` à `3bd7364`). Lancer : `npm run dev`, puis `/?map=pool&fond=c4&nuit=D` (aussi `A`, `B`, `C`). Sans `?nuit` : la piscine d'avant. Le paramètre n'existe qu'en développement. Chiffres : `mesures.md`.
 
-## D « phares et bassin éclairé » (demande d'Adem : B + bassin aqua lumineux)
-**Images** : `planche-nuit-D-832.png`, `planche-nuit-D-1600.png` (réf | B | D, caps 0/90/180/270, héros repeint en vermillon `#AF430B` partout : le vrai héros n'existe pas), `D/fond-nuitD_*`.
-**Fait** (`nuit.ts`, `nuitDecor.ts`, bloc `maps.pool.nuit.D` de `tokens.js`) : lampes immergées (sol et parois émissifs teintés par le carreau, accessoires du bassin éclairés), joints du carrelage quasi effacés, alentours sombres ; 5 phares courts de voitures dont les flaques ne tombent que sur la plage et la margelle (y > -0,3) ; ronds de lumière sous les combattants plus petits et doux ; liseré clair (`rim` : couleur, seuil de bord, intensité) sur héros et bots ; 16 voitures mieux formées (pare-brise, roues à enjoliveurs, rétroviseurs, pare-chocs, feux), 2 teintes sourdes ; lignes du bitume qui s'effacent avec la distance ; bitume en pente plus haute (les voitures dépassent le grillage). 3 lumières dynamiques.
-**Mesures** : sol 152/255 en moyenne ; torse vermillon / sol 4,1 (normal), 5,6 (protan), **3,3 (deutan)**, 4,0 (tritan) au pire cap, contre 2,6 / 2,0 pour la référence et 1,1 pour B ; `npm run verifier` exit 0 ; perf A55 simulé PASSE (73 500 triangles p95, 141 appels).
-**Cuisine, 211 px** : bruit d'un seul niveau (1/255), 20 à 307 px d'une exécution à l'autre, y compris entre deux exécutions de l'ancienne version ; cause probable (vacillement des lumières, temps réel), non isolée.
+## D, itération 2 (réponses d'Adem : vrais cônes de projecteurs, liseré en pixels, accessoires neutres, ombres de contact, voitures, bitume)
+**Images** : `planche-nuit-D2-832.png`, `planche-nuit-D2-1600.png` (réf | D avant | D après, caps 0/90/180/270, héros repeint en vermillon `#AF430B` partout), `D/`, `D-avant/`.
+**Fait** : (1) les 6 poteaux portent une lampe et un cône franc de projecteur (cône émissif additif, bord net, pas de lumière en plus : toujours 3 lumières dynamiques), qui retombe sur la plage et la margelle ; (a) liseré réglé en pixels d'écran (`rim.largeur` = 1,5 px via `fwidth`), couleur claire neutre, ronds de lumière blanc froid : le casque n'est plus rose ; (b) accessoires du bassin éclairés en blanc neutre (`bassin.propsCouleur`) : bouées bleu et orange, jardinière verte retrouvées ; (c) ombrage doux le long des parois et ombre de contact sous chaque pièce physique du bassin ; (d) rétroviseurs en saillie (coque + bras), vitres claires dans la texture (24 cases PASS à l'audit) ; (e) les lignes de places du bitume ne subsistent que là où des voitures sont garées (zone 3,5 à 25 m derrière la clôture), plus aucun quadrillage en haut.
+**Mesures** : torse vermillon / sol 4,0 (normal), 5,4 (protan), 3,3 (deutan), 3,9 (tritan) au pire cap ; **sol 145 en moyenne, sous les 150 demandés** ; `npm run verifier` exit 0 ; perf : voir plus bas.
 
-## Honnêtement, ce qui ne va pas dans D (captures ouvertes à 100 %)
-1. Les cônes de phares sont presque invisibles (opacité 0,09 : des fantômes jaunes pâles) et les flaques sur la margelle sont discrètes : la cible de la capture IA a des cônes francs partis de projecteurs sur poteaux ; les 6 poteaux de D ont une lampe mais pas de cône.
-2. Voitures : lisibles aux caps 180 et 270 (pare-brise, phares, roues), surtout cachées par le grillage ailleurs ; rétroviseurs invisibles à cette taille.
-3. Le quadrillage du bitume lointain s'efface mais reste faiblement lisible tout en haut de l'image (caps 0 et 180).
-4. Contraste torse / fond 2,0:1 (référence 2,9) : torse sombre devant une nuit sombre. Le héros se lit sur le sol, pas sur le fond.
-5. Liseré : calculé sur l'angle normale / vue, son épaisseur en pixels varie avec la forme (pas un vrai 1 à 2 px constant) ; il s'ajoute au casque en rose clair, l'encre des contours le recouvre au bord. Sol un peu pâle et plat, accessoires du bassin tirant vers le jaune sable.
-6. Triangles : un passage de test sur trois a mesuré 118 000 (hors budget), non reproduit, non expliqué ; les deux autres : 73 500.
+## Honnêtement, ce qui ne va pas (captures ouvertes à 100 %)
+1. **Sol à 145/255, pas 150** : les ombres de contact et l'ombrage des parois coûtent 7 points. Contraste deutéranopie 3,3 tenu de justesse (3,29 au pire cap).
+2. **Cônes de poteaux** : francs, mais larges, d'un jaune d'aplat qui rappelle une pyramide, et ils couvrent le bord haut de l'image aux caps 0, 90 et 180 (la lampe n'est pas visible, seulement le cône) ; ils éclairent le grillage et la plage, jamais le fond du bassin.
+3. **Contre le fond** : le panorama c4 n'est plus visible (le décor proche le cache), donc ce contraste n'a plus de sens ; derrière le héros il y a maintenant des voitures, du grillage et des cônes.
+4. **Voitures** : de loin, des blocs bleu-gris avec phares ; le pare-brise clair se lit aux caps 270 et 180, les rétroviseurs restent invisibles à 832×384.
+5. **Liseré** : constant en pixels mais très fin ; sur le torse rouge il se perd, il se voit surtout sur le casque.
+6. **Perf** : la série de mesure a été faite sur un PC chargé par d'autres sessions ; la référence y échoue aussi. Les passages calmes de D passent (73 900 à 74 700 triangles, 145 appels). Mesure propre à refaire PC au repos.
+7. Un test de D à 118 000 triangles (hors budget) apparaît quand le gouverneur de qualité change de palier ; la référence fait pareil (107 000) : donc pas dû à D.
+**Cuisine (211 px)** : bruit d'un seul niveau (1/255), voir `mesures.md`.
 
-## A / B / C (passe précédente, inchangées) : voir `planche-nuit-ABC-832.png`, `planche-nuit-ABC-1600.png`
-Contraste héros / sol : B 1,1:1, A 1,5, C 1,1 (référence 2,0) ; B sol à 83/255 en moyenne, 25 % de pixels écrasés. D répond à ces défauts en inversant le principe (bassin clair, alentours sombres).
-**Décisions pour Adem** : 1) faut-il des vrais cônes visibles de projecteurs sur poteaux (coût : quelques triangles et un peu de remplissage) ? 2) torse plus clair contre le fond (en baissant un peu le sol) ou on garde la lisibilité sur le sol ? 3) héros final à tester avant de fixer les contrastes.
+## A / B / C : inchangées (voir `planche-nuit-ABC-*.png`) ; D répond à leurs défauts en inversant le principe (bassin clair, alentours sombres).
+**Décisions pour Adem** : 1) cônes plus fins et plus pâles, ou plus francs comme aujourd'hui ? 2) remonter le sol à 150 (moins d'ombrage) ? 3) héros final à tester dès qu'il arrive.

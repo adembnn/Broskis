@@ -16,6 +16,8 @@ export interface DecorTok {
   plots: { x: number; z: number }[];
   echelle: number;                               // échelle des voitures (dessin animé : un peu plus grosses que nature)
   contour: number;                               // épaisseur du contour d'encre (m)
+  /** vrai : chaque poteau porte aussi un cône de projecteur */
+  projecteurs?: boolean;
 }
 export interface Lampe { pos: V3; dir: V3 }
 
@@ -94,8 +96,9 @@ function voiture(): THREE.BufferGeometry {
   for (const sz of [-1, 1]) {
     prisme(f, [P(2.08, 0.58, sz * 0.8), P(2.08, 0.58, sz * 0.45), P(2.16, 0.58, sz * 0.45), P(2.16, 0.58, sz * 0.8)], [P(2.08, 0.74, sz * 0.8), P(2.08, 0.74, sz * 0.45), P(2.16, 0.74, sz * 0.45), P(2.16, 0.74, sz * 0.8)], () => [2, 0]);
     prisme(f, [P(-2.16, 0.6, sz * 0.8), P(-2.16, 0.6, sz * 0.5), P(-2.08, 0.6, sz * 0.5), P(-2.08, 0.6, sz * 0.8)], [P(-2.16, 0.76, sz * 0.8), P(-2.16, 0.76, sz * 0.5), P(-2.08, 0.76, sz * 0.5), P(-2.08, 0.76, sz * 0.8)], () => [CASE_PLOT, 0]);
-    // rétroviseurs
-    prisme(f, [P(0.7, 0.98, sz * 0.86), P(0.7, 0.98, sz * 0.86 + 0.02), P(0.84, 0.98, sz * 0.86 + 0.02), P(0.84, 0.98, sz * 0.86)], [P(0.7, 1.1, sz * 0.86), P(0.7, 1.1, sz * 1.04), P(0.84, 1.1, sz * 1.04), P(0.84, 1.1, sz * 0.86)], () => [0, 1]);
+    // retroviseurs : bras et coque en saillie du flanc, couleur de caisse
+    prisme(f, [P(0.62, 0.99, sz * 0.84), P(0.62, 0.99, sz * 0.86), P(0.92, 0.99, sz * 0.86), P(0.92, 0.99, sz * 0.84)], [P(0.62, 1.04, sz * 0.84), P(0.62, 1.04, sz * 0.86), P(0.92, 1.04, sz * 0.86), P(0.92, 1.04, sz * 0.84)], () => [CASE_PNEU, 0]);
+    prisme(f, [P(0.68, 0.98, sz * 0.9), P(0.68, 0.98, sz * 1.14), P(0.94, 0.98, sz * 1.14), P(0.94, 0.98, sz * 0.9)], [P(0.68, 1.16, sz * 0.9), P(0.68, 1.16, sz * 1.14), P(0.94, 1.16, sz * 1.14), P(0.94, 1.16, sz * 0.9)], () => [0, 1]);
   }
   // roues : cylindres à 8 pans (rayon 0,43, demi-largeur 0,15), enjoliveur clair en saillie
   const r = 0.43, w = 0.15, N = 8;
@@ -165,8 +168,8 @@ export function lampesVoiture(v: VoitureTok, echelle: number, sol: (x: number, z
 }
 
 /** Lampes allumées et origines des cônes, calculées sans toucher aux textures (les cônes de nuit.ts n'attendent pas le chargement). */
-export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3; cible: V3 }[] } {
-  const lampes: Lampe[] = [], phares: { pos: V3; cible: V3 }[] = [];
+export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3; cible: V3; pole?: boolean }[] } {
+  const lampes: Lampe[] = [], phares: { pos: V3; cible: V3; pole?: boolean }[] = [];
   for (const v of tok.voitures) {
     const l = lampesVoiture(v, tok.echelle, (x, z) => hauteurSol(tok, x, z));
     lampes.push({ pos: l.gauche, dir: l.dir }, { pos: l.droite, dir: l.dir });
@@ -174,7 +177,9 @@ export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3
   }
   for (const p of tok.poteaux) {
     const d = new THREE.Vector3(-p.x, 0, -p.z).normalize();
-    lampes.push({ pos: [p.x + d.x * 0.4, hauteurSol(tok, p.x, p.z) + 6.45, p.z + d.z * 0.4], dir: [d.x, 0, d.z] });
+    const pos: V3 = [p.x + d.x * 0.4, hauteurSol(tok, p.x, p.z) + 6.45, p.z + d.z * 0.4];
+    lampes.push({ pos, dir: [d.x, 0, d.z] });
+    if (tok.projecteurs) phares.push({ pos, cible: [p.x * 0.62, 0, p.z * 0.62], pole: true });   // le cône du poteau retombe sur la plage et la margelle
   }
   return { lampes, phares };
 }
