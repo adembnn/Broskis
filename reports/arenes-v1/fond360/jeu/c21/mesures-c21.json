@@ -1,0 +1,315 @@
+{
+ "tag": "c21",
+ "caps": [
+  {
+   "cap": 0,
+   "pixels_fond": 32856,
+   "part_ecran_fond_pct": 10.28,
+   "pixels_heros": 5191,
+   "pixels_sol": 155587,
+   "fond": {
+    "sat_hsv_moy": 0.829,
+    "sat_hsv_ponderee_valeur": 0.786,
+    "valeur_moy": 0.433
+   },
+   "sol": {
+    "sat_hsv_moy": 0.513,
+    "sat_hsv_ponderee_valeur": 0.492,
+    "valeur_moy": 0.79
+   },
+   "contraste": {
+    "normal": {
+     "heros_L": 0.1915,
+     "fond_L_mediane": 0.0329,
+     "contraste_heros_fond_mediane": 2.91,
+     "fond_L_moy": 0.0969,
+     "contraste_heros_fond_moy": 1.64,
+     "fond_L_p90": 0.4061,
+     "contraste_heros_fond_clair": 1.89,
+     "part_fond_pixels_au_moins_3a1_pct": 46.6
+    },
+    "protan": {
+     "heros_L": 0.148,
+     "fond_L_mediane": 0.0409,
+     "contraste_heros_fond_mediane": 2.18,
+     "fond_L_moy": 0.0993,
+     "contraste_heros_fond_moy": 1.33,
+     "fond_L_p90": 0.3928,
+     "contraste_heros_fond_clair": 2.24,
+     "part_fond_pixels_au_moins_3a1_pct": 16.8
+    },
+    "deutan": {
+     "heros_L": 0.2205,
+     "fond_L_mediane": 0.0318,
+     "contraste_heros_fond_mediane": 3.31,
+     "fond_L_moy": 0.0978,
+     "contraste_heros_fond_moy": 1.83,
+     "fond_L_p90": 0.4156,
+     "contraste_heros_fond_clair": 1.72,
+     "part_fond_pixels_au_moins_3a1_pct": 59.4
+    },
+    "tritan": {
+     "heros_L": 0.2062,
+     "fond_L_mediane": 0.0418,
+     "contraste_heros_fond_mediane": 2.79,
+     "fond_L_moy": 0.101,
+     "contraste_heros_fond_moy": 1.7,
+     "fond_L_p90": 0.4027,
+     "contraste_heros_fond_clair": 1.77,
+     "part_fond_pixels_au_moins_3a1_pct": 41.9
+    }
+   },
+   "ciel_visible": {
+    "couleur_dominante_ecran": [
+     4,
+     28,
+     100
+    ],
+    "part_du_fond_pct": 38.3,
+    "methode": "estimation par couleur dominante du tiers supérieur du fond"
+   }
+  },
+  {
+   "cap": 90,
+   "pixels_fond": 20173,
+   "part_ecran_fond_pct": 6.31,
+   "pixels_heros": 5133,
+   "pixels_sol": 155758,
+   "fond": {
+    "sat_hsv_moy": 0.835,
+    "sat_hsv_ponderee_valeur": 0.792,
+    "valeur_moy": 0.419
+   },
+   "sol": {
+    "sat_hsv_moy": 0.502,
+    "sat_hsv_ponderee_valeur": 0.463,
+    "valeur_moy": 0.766
+   },
+   "contraste": {
+    "normal": {
+     "heros_L": 0.1386,
+     "fond_L_mediane": 0.0341,
+     "contraste_heros_fond_mediane": 2.24,
+     "fond_L_moy": 0.0724,
+     "contraste_heros_fond_moy": 1.54,
+     "fond_L_p90": 0.3345,
+     "contraste_heros_fond_clair": 2.04,
+     "part_fond_pixels_au_moins_3a1_pct": 14.5
+    },
+    "protan": {
+     "heros_L": 0.1045,
+     "fond_L_mediane": 0.0422,
+     "contraste_heros_fond_mediane": 1.68,
+     "fond_L_moy": 0.078,
+     "contraste_heros_fond_moy": 1.21,
+     "fond_L_p90": 0.3316,
+     "contraste_heros_fond_clair": 2.47,
+     "part_fond_pixels_au_moins_3a1_pct": 2.3
+    },
+    "deutan": {
+     "heros_L": 0.1613,
+     "fond_L_mediane": 0.0327,
+     "contraste_heros_fond_mediane": 2.56,
+     "fond_L_moy": 0.0716,
+     "contraste_heros_fond_moy": 1.74,
+     "fond_L_p90": 0.3359,
+     "contraste_heros_fond_clair": 1.83,
+     "part_fond_pixels_au_moins_3a1_pct": 29.9
+    },
+    "tritan": {
+     "heros_L": 0.1521,
+     "fond_L_mediane": 0.0434,
+     "contraste_heros_fond_mediane": 2.16,
+     "fond_L_moy": 0.0779,
+     "contraste_heros_fond_moy": 1.58,
+     "fond_L_p90": 0.332,
+     "contraste_heros_fond_clair": 1.89,
+     "part_fond_pixels_au_moins_3a1_pct": 13.1
+    }
+   },
+   "ciel_visible": {
+    "couleur_dominante_ecran": [
+     4,
+     52,
+     116
+    ],
+    "part_du_fond_pct": 49.8,
+    "methode": "estimation par couleur dominante du tiers supérieur du fond"
+   }
+  },
+  {
+   "cap": 180,
+   "pixels_fond": 24732,
+   "part_ecran_fond_pct": 7.74,
+   "pixels_heros": 5207,
+   "pixels_sol": 155418,
+   "fond": {
+    "sat_hsv_moy": 0.862,
+    "sat_hsv_ponderee_valeur": 0.818,
+    "valeur_moy": 0.405
+   },
+   "sol": {
+    "sat_hsv_moy": 0.494,
+    "sat_hsv_ponderee_valeur": 0.469,
+    "valeur_moy": 0.78
+   },
+   "contraste": {
+    "normal": {
+     "heros_L": 0.1368,
+     "fond_L_mediane": 0.0273,
+     "contraste_heros_fond_mediane": 2.42,
+     "fond_L_moy": 0.0665,
+     "contraste_heros_fond_moy": 1.6,
+     "fond_L_p90": 0.3332,
+     "contraste_heros_fond_clair": 2.05,
+     "part_fond_pixels_au_moins_3a1_pct": 18.0
+    },
+    "protan": {
+     "heros_L": 0.1026,
+     "fond_L_mediane": 0.036,
+     "contraste_heros_fond_mediane": 1.77,
+     "fond_L_moy": 0.0719,
+     "contraste_heros_fond_moy": 1.25,
+     "fond_L_p90": 0.3283,
+     "contraste_heros_fond_clair": 2.48,
+     "part_fond_pixels_au_moins_3a1_pct": 1.7
+    },
+    "deutan": {
+     "heros_L": 0.1595,
+     "fond_L_mediane": 0.0274,
+     "contraste_heros_fond_mediane": 2.71,
+     "fond_L_moy": 0.0661,
+     "contraste_heros_fond_moy": 1.8,
+     "fond_L_p90": 0.3362,
+     "contraste_heros_fond_clair": 1.84,
+     "part_fond_pixels_au_moins_3a1_pct": 25.3
+    },
+    "tritan": {
+     "heros_L": 0.15,
+     "fond_L_mediane": 0.0361,
+     "contraste_heros_fond_mediane": 2.32,
+     "fond_L_moy": 0.0719,
+     "contraste_heros_fond_moy": 1.64,
+     "fond_L_p90": 0.3304,
+     "contraste_heros_fond_clair": 1.9,
+     "part_fond_pixels_au_moins_3a1_pct": 17.7
+    }
+   },
+   "ciel_visible": {
+    "couleur_dominante_ecran": [
+     4,
+     28,
+     100
+    ],
+    "part_du_fond_pct": 48.5,
+    "methode": "estimation par couleur dominante du tiers supérieur du fond"
+   }
+  },
+  {
+   "cap": 270,
+   "pixels_fond": 31327,
+   "part_ecran_fond_pct": 9.81,
+   "pixels_heros": 5272,
+   "pixels_sol": 155875,
+   "fond": {
+    "sat_hsv_moy": 0.887,
+    "sat_hsv_ponderee_valeur": 0.858,
+    "valeur_moy": 0.435
+   },
+   "sol": {
+    "sat_hsv_moy": 0.496,
+    "sat_hsv_ponderee_valeur": 0.481,
+    "valeur_moy": 0.799
+   },
+   "contraste": {
+    "normal": {
+     "heros_L": 0.2346,
+     "fond_L_mediane": 0.0321,
+     "contraste_heros_fond_mediane": 3.46,
+     "fond_L_moy": 0.0651,
+     "contraste_heros_fond_moy": 2.47,
+     "fond_L_p90": 0.3215,
+     "contraste_heros_fond_clair": 1.31,
+     "part_fond_pixels_au_moins_3a1_pct": 70.9
+    },
+    "protan": {
+     "heros_L": 0.1914,
+     "fond_L_mediane": 0.0406,
+     "contraste_heros_fond_mediane": 2.66,
+     "fond_L_moy": 0.0719,
+     "contraste_heros_fond_moy": 1.98,
+     "fond_L_p90": 0.3215,
+     "contraste_heros_fond_clair": 1.54,
+     "part_fond_pixels_au_moins_3a1_pct": 28.8
+    },
+    "deutan": {
+     "heros_L": 0.2633,
+     "fond_L_mediane": 0.0311,
+     "contraste_heros_fond_mediane": 3.86,
+     "fond_L_moy": 0.0638,
+     "contraste_heros_fond_moy": 2.75,
+     "fond_L_p90": 0.3212,
+     "contraste_heros_fond_clair": 1.18,
+     "part_fond_pixels_au_moins_3a1_pct": 81.4
+    },
+    "tritan": {
+     "heros_L": 0.2396,
+     "fond_L_mediane": 0.0414,
+     "contraste_heros_fond_mediane": 3.17,
+     "fond_L_moy": 0.0718,
+     "contraste_heros_fond_moy": 2.38,
+     "fond_L_p90": 0.3201,
+     "contraste_heros_fond_clair": 1.28,
+     "part_fond_pixels_au_moins_3a1_pct": 58.2
+    }
+   },
+   "ciel_visible": {
+    "couleur_dominante_ecran": [
+     4,
+     52,
+     116
+    ],
+    "part_du_fond_pct": 64.7,
+    "methode": "estimation par couleur dominante du tiers supérieur du fond"
+   }
+  }
+ ],
+ "synthese": {
+  "part_ecran_fond_pct_moy": 8.54,
+  "sat_fond_moy": 0.853,
+  "sat_sol_moy": 0.501,
+  "val_fond_moy": 0.423,
+  "val_sol_moy": 0.784,
+  "ciel_visible_pct_moy": 50.3,
+  "contraste_normal": {
+   "mediane_min": 2.24,
+   "moyenne_min": 1.54,
+   "clair_p90_min": 1.31,
+   "part_pixels_3a1_min_pct": 14.5
+  },
+  "contraste_protan": {
+   "mediane_min": 1.68,
+   "moyenne_min": 1.21,
+   "clair_p90_min": 1.54,
+   "part_pixels_3a1_min_pct": 1.7
+  },
+  "contraste_deutan": {
+   "mediane_min": 2.56,
+   "moyenne_min": 1.74,
+   "clair_p90_min": 1.18,
+   "part_pixels_3a1_min_pct": 25.3
+  },
+  "contraste_tritan": {
+   "mediane_min": 2.16,
+   "moyenne_min": 1.58,
+   "clair_p90_min": 1.28,
+   "part_pixels_3a1_min_pct": 13.1
+  }
+ },
+ "texture": {
+  "W": 3026,
+  "H": 811,
+  "sat_hsv_moy": 0.92,
+  "valeur_moy": 0.444
+ }
+}

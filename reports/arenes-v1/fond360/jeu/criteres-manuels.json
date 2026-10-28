@@ -1,21 +1,90 @@
 {
-  "c1": {"nom": "mur d'affiches", "reglage": "&fond=c1&horizon=0.9787&rep=4&pied=-7&chroma=0.45&intensite=0.3",
-    "a": "OUI : tour de 360°, marche max 5/255, aucune couture (fermé par miroir : affiches doublées en symétrie)",
-    "b": "OUI : pied caché derrière clôture et sol, ciel prolongé", "c": "OUI : lune ronde, affiches droites", "d": "OUI : masques et étoiles nets"},
-  "c2": {"nom": "foire", "reglage": "&fond=c2&horizon=0.9266&rep=4&pied=-7&chroma=0.45&intensite=0.5",
-    "a": "OUI : bande continue (les marches de 33/255 du tour sont dans la jupe, pas dans l'image) ; manège doublé en symétrie",
-    "b": "OUI", "c": "OUI : ballons et roue ronds", "d": "OUI"},
-  "c3": {"nom": "grand ciel et toits", "reglage": "&fond=c3&horizon=0.98&rep=4&pied=-7&chroma=0.45&intensite=0.5",
-    "a": "OUI : marche max 3/255", "b": "OUI", "c": "OUI : lune ronde, clocher droit", "d": "OUI"},
-  "c4": {"nom": "terrain vague de nuit", "reglage": "&fond=c4 (réglages dans les tokens : rep 4, pied -7, chroma 0.45, intensite 0.5)",
-    "a": "OUI : marche max 4/255", "b": "OUI", "c": "OUI : lune ronde sur le tour corrigé (colonnes de 40 px)", "d": "OUI"},
-  "c5": {"nom": "affiche pop", "reglage": "&fond=c5&horizon=0.9627&rep=4&pied=-7&chroma=0.45&intensite=0.5",
-    "a": "OUI : balle contre balle en symétrie, pas de saut ; mais le ciel étiré au-dessus de la bande fait des rayures verticales",
-    "b": "OUI", "c": "OUI : balles et bouées rondes", "d": "OUI"},
-  "c6": {"nom": "station balnéaire", "reglage": "&fond=c6&horizon=0.9652&rep=4&pied=-7&chroma=0.45&intensite=0.5",
-    "a": "OUI : bande continue (marches de 30/255 dans la jupe) ; phare doublé en symétrie", "b": "OUI", "c": "OUI : soleil et phare droits", "d": "OUI"},
-  "c7": {"nom": "voitures aux phares", "reglage": "&fond=c7&horizon=0.896&rep=4&pied=-7&chroma=0.2&intensite=0.5",
-    "a": "OUI : raccord par coupe (0,62 ; marche max 14/255 à la couture), voitures bord à bord, pas de fantôme vu à 100 %", "b": "OUI", "c": "OUI : lune ronde", "d": "OUI (net) mais presque noir : voitures à peine lisibles"},
-  "c8": {"nom": "projecteurs minimalistes", "reglage": "&fond=c8&horizon=0.9307&rep=4&pied=-7&chroma=0.3&intensite=0.3",
-    "a": "OUI : motif périodique, marche max 3/255", "b": "OUI", "c": "OUI : lune ronde (40×38 px)", "d": "OUI"}
+ "c1": {
+  "nom": "mur d'affiches",
+  "reglage": "&fond=c1&horizon=0.9787&rep=4&pied=-7&chroma=0.45&intensite=0.3",
+  "a": "OUI : tour de 360°, marche max 5/255, aucune couture (fermé par miroir : affiches doublées en symétrie)",
+  "b": "OUI : pied caché derrière clôture et sol, ciel prolongé",
+  "c": "OUI : lune ronde, affiches droites",
+  "d": "OUI : masques et étoiles nets"
+ },
+ "c2": {
+  "nom": "foire",
+  "reglage": "&fond=c2&horizon=0.9266&rep=4&pied=-7&chroma=0.45&intensite=0.5",
+  "a": "OUI : bande continue (les marches de 33/255 du tour sont dans la jupe, pas dans l'image) ; manège doublé en symétrie",
+  "b": "OUI",
+  "c": "OUI : ballons et roue ronds",
+  "d": "OUI"
+ },
+ "c3": {
+  "nom": "grand ciel et toits",
+  "reglage": "&fond=c3&horizon=0.98&rep=4&pied=-7&chroma=0.45&intensite=0.5",
+  "a": "OUI : marche max 3/255",
+  "b": "OUI",
+  "c": "OUI : lune ronde, clocher droit",
+  "d": "OUI"
+ },
+ "c4": {
+  "nom": "terrain vague de nuit",
+  "reglage": "&fond=c4 (réglages dans les tokens : rep 4, pied -7, chroma 0.45, intensite 0.5)",
+  "a": "OUI : marche max 4/255",
+  "b": "OUI",
+  "c": "OUI : lune ronde sur le tour corrigé (colonnes de 40 px)",
+  "d": "OUI"
+ },
+ "c5": {
+  "nom": "affiche pop",
+  "reglage": "&fond=c5&horizon=0.9627&rep=4&pied=-7&chroma=0.45&intensite=0.5",
+  "a": "OUI : balle contre balle en symétrie, pas de saut ; mais le ciel étiré au-dessus de la bande fait des rayures verticales",
+  "b": "OUI",
+  "c": "OUI : balles et bouées rondes",
+  "d": "OUI"
+ },
+ "c6": {
+  "nom": "station balnéaire",
+  "reglage": "&fond=c6&horizon=0.9652&rep=4&pied=-7&chroma=0.45&intensite=0.5",
+  "a": "OUI : bande continue (marches de 30/255 dans la jupe) ; phare doublé en symétrie",
+  "b": "OUI",
+  "c": "OUI : soleil et phare droits",
+  "d": "OUI"
+ },
+ "c7": {
+  "nom": "voitures aux phares",
+  "reglage": "&fond=c7&horizon=0.896&rep=4&pied=-7&chroma=0.2&intensite=0.5",
+  "a": "OUI : raccord par coupe (0,62 ; marche max 14/255 à la couture), voitures bord à bord, pas de fantôme vu à 100 %",
+  "b": "OUI",
+  "c": "OUI : lune ronde",
+  "d": "OUI (net) mais presque noir : voitures à peine lisibles"
+ },
+ "c8": {
+  "nom": "projecteurs minimalistes",
+  "reglage": "&fond=c8&horizon=0.9307&rep=4&pied=-7&chroma=0.3&intensite=0.3",
+  "a": "OUI : motif périodique, marche max 3/255",
+  "b": "OUI",
+  "c": "OUI : lune ronde (40×38 px)",
+  "d": "OUI"
+ },
+ "c21": {
+  "nom": "v2a couleurs riches",
+  "reglage": "&fond=c21&horizon=0.9926&rep=3&pied=-12&chroma=1&intensite=0.55",
+  "a": "OUI : fondu de 46 colonnes, arbre au raccord entier ; marche max 7/255 sur le tour de 360°",
+  "b": "OUI : pied sous le sol 3D, clôture et gradins devant",
+  "c": "OUI : lune ronde, château d'eau et clocher droits",
+  "d": "OUI : 25 px de texture par degré contre 8 à l'écran"
+ },
+ "c22": {
+  "nom": "v2b ville dense",
+  "reglage": "&fond=c22&horizon=0.9897&rep=3&pied=-12&chroma=1&intensite=0.55",
+  "a": "OUI : marche max 10/255, arbre au raccord entier",
+  "b": "OUI",
+  "c": "OUI : grande roue ronde, lune ronde",
+  "d": "OUI : mais fenêtres de 2 à 3 px à l'écran (fourmillent)"
+ },
+ "c23": {
+  "nom": "v2c calme, gros projecteurs",
+  "reglage": "&fond=c23&horizon=0.9937&rep=3&pied=-12&chroma=1&intensite=0.55",
+  "a": "OUI : marche max 9/255, arbre au raccord entier",
+  "b": "OUI",
+  "c": "OUI : lune ronde",
+  "d": "OUI : mais lune et projecteurs jamais dans le cadre de jeu"
+ }
 }
