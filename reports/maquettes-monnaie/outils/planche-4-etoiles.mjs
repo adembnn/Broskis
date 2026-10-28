@@ -43,7 +43,7 @@ const affiche = (o) => `<div style="background:#FFF6DA;border:3px solid var(--en
   ${o.lignes.map((t, i) => `<div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px">${etoile(26)}<div><div class="en" style="font-size:19px;line-height:1.1">${t}</div>${o.sous && o.sous[i] ? `<div style="font-size:13px;line-height:1.2">${o.sous[i]}</div>` : ''}</div></div>`).join('')}
 </div>`;
 
-const option = (o) => `<div class="carte${o.reco ? ' reco' : ''}">${o.reco ? '<div class="reco-tag">ma reco</div>' : ''}
+const option = (o) => `<div class="carte${o.reco ? ' reco' : ''}">${o.reco ? '<div class="reco-tag">retenu</div>' : ''}
   <div style="margin-bottom:10px"><span class="lettre">${o.l}</span><span class="nom" style="font-size:25px">${o.nom}</span></div>
   ${affiche(o)}
   <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span>${o.obtenu.map((x) => etoile(30, !!x)).join('')}</div>
@@ -55,9 +55,9 @@ export default page('BROSKIS · #17 · Étoiles', `
 <div class="principe">Maquette de principe : rien de visuel n’est retenu</div>
 <div class="grille" style="grid-template-columns:repeat(3,1fr)">${OPTIONS.map(option).join('')}</div>
 <div class="carte" style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
-  <div><div class="t" style="font-size:24px">À quoi servent les étoiles (ma reco)</div>
+  <div><div class="t" style="font-size:24px">À quoi servent les étoiles (décidé)</div>
     <p class="p">• <b>30 étoiles au plus</b> sur les 10 combats.</p>
-    <p class="p">• Elles impriment des tenues : un palier de merch à 8, 16 et 24 étoiles (planche 5).</p>
+    <p class="p">• Elles impriment des tenues : un palier de merch à 8 et 16 étoiles (planche 5).</p>
     <p class="p">• Chaque étoile ajoute 10 de scotch au gain du combat (20 contre un boss).</p>
     <p class="p">• Elles ne bloquent jamais la route : on peut aller au boss avec 4 étoiles.</p></div>
   <div><div class="t" style="font-size:24px">Ce que ça demande au moteur</div>

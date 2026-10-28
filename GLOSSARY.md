@@ -92,3 +92,49 @@ _Avoid_: super, ultimate, special
 **Drop-through**:
 Down + jump on a thin platform to fall through it.
 _Avoid_: drop, fall-through
+
+## Economy
+
+**Tape**:
+The single currency: rolls of grey gaffer tape Nigel pays instead of cash, spent only on fusion. A won fight pays 30 + 10 per star (80 + 20 per star against a boss); a lost one pays the jobber fee.
+_Avoid_: coins, gold, money, cash
+
+**Jobber fee**:
+The 15 tape paid for a lost fight: booked to lose, paid to lose.
+_Avoid_: consolation prize
+
+**Collection**:
+The weapons the player owns between fights, each with its copies and fusion level. A fight starts with 2 weapons from the collection; weapons dropped by bots never join it.
+_Avoid_: inventory, deck, arsenal
+
+**Duplicate**:
+An extra copy of a weapon already in the collection, the input of fusion.
+_Avoid_: card, shard
+
+**Fusion**:
+Taping duplicates onto a weapon, for tape, to raise its fusion level. Rarity never changes.
+_Avoid_: upgrade, merge, craft
+
+**Fusion level**:
+Plain, Taped, Double Taped or Gold Tape; shown by the tape on the weapon, worth at most +20% damage. Fights are tuned for Plain.
+_Avoid_: weapon level, power level
+
+**Lost & Found box**:
+A delayed reward box (Shoebox, Carton or Boss carton) placed in advance on a road node, holding duplicates, tape and one `???` slot; its label lists the rest. One unlocks at a time, and every fight played takes 15 min off.
+_Avoid_: chest, loot box, crate
+
+**Box slot**:
+One of the 2 places in Nigel's van where a Lost & Found box waits or unlocks; a box that finds no free slot waits on the road.
+_Avoid_: inventory slot
+
+**Stars**:
+0 to 3 per fight: win the fight, never stay down (no kick-out used), one showstopper. The best result is kept; stars never gate the road.
+_Avoid_: rating, grade, score
+
+**Showstopper**:
+A perfect parry or a K.O. by BRO SMASH, the condition of the third star.
+_Avoid_: combo, highlight
+
+**Outfit**:
+A cosmetic set of Nigel's print-shop merch worn by The Local Kid, always keeping the red hoodie or the mask; it changes the look, the cardboard fans' signs and the road poster, never the stats. v1 has 4: two at 8 and 16 stars, one tee per boss beaten.
+_Avoid_: skin, costume

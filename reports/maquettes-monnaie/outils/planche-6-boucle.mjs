@@ -11,7 +11,7 @@ const C = [
   { n: 7, contre: 'Bande', c: 'carton', d: '1 h', arme: ['garden-gnome', 'Gnome Wrecker'], gain: '30-60', cumul: 680, fus: '5' },
   { n: 8, contre: 'Bande', c: 'shoebox', d: '15 min', arme: [null, '1ʳᵉ arme de la piscine'], gain: '30-60', cumul: 750, fus: '5-6' },
   { n: 9, contre: 'Bande', c: 'carton', d: '1 h', arme: ['smartphone', 'Doom Scroller'], gain: '30-60', cumul: 840, fus: '6' },
-  { n: 10, contre: 'Rink Rat Rhonda', boss: true, c: 'boss', d: '3 h', arme: [null, 'Roller Skate', 'LEGENDARY'], gain: '80-140', cumul: 1060, fus: '6-8 · 2-3 niv. 3', plus: 'RINK RAT KIT' },
+  { n: 10, contre: 'Rink Rat Rhonda', boss: true, c: 'boss', d: '3 h', arme: [null, 'Roller Skate', 'LEGENDARY'], gain: '80-140', cumul: 1060, fus: '6-8 · 2-3 niv. 3', plus: 'RINK RAT TEE' },
 ];
 
 const LIGNES = ['Combat', 'Contre', 'Scotch gagné (1 à 3 étoiles)', 'Carton', 'Arme débloquée', 'En plus', 'Scotch cumulé*', 'Fusions faites*'];
@@ -67,7 +67,7 @@ const JAMAIS = ['Aucune 2ᵉ monnaie « premium »', 'Aucun moyen de payer ou de
 
 export default page('BROSKIS · #17 · Boucle', `
 <h1>6 · La boucle sur les 10 combats : ce qu’on gagne après chaque soir</h1>
-<p class="sous">Ma proposition complète, assemblée à partir des recos des planches 1 à 5 (monnaie TAPE, 4 niveaux de scotch, cartons posés sur la route, étoiles « show propre », tenues aux paliers et aux boss). On démarre avec 2 armes (Pan of Steel, Quack Attack). Chaque victoire de bande débloque l’arme grisée de l’accueil ; les 8 autres armes de salle sortent des cases « ??? » des cartons (environ 6 pendant le test).</p>
+<p class="sous">Les choix retenus le 2026-10-28 (monnaie TAPE, 4 niveaux de scotch, cartons posés sur la route, étoiles « show propre », 4 tenues : 2 paliers d’étoiles et 2 t-shirts de boss). On démarre avec 2 armes (Pan of Steel, Quack Attack) ; on part au combat avec 2 armes de sa collection, la 3ᵉ ligne du HUD reste pour le ramassage. Chaque victoire de bande débloque l’arme grisée de l’accueil ; les 8 autres armes de salle sortent des cases « ??? » des cartons (environ 6 pendant le test).</p>
 <div class="principe">Maquette de principe : rien de visuel n’est retenu</div>
 ${tableau}
 <p style="font-size:13.5px;margin:8px 0 0">* Estimations pour un joueur moyen (2 étoiles par combat, cartons ouverts au fil de l’eau). Aucune simulation n’a été lancée : à mesurer avec la fiche #18 (difficulté). 27 copies au total ; une fusion au niveau 2 coûte 1 doublon + 50.</p>
