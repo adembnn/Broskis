@@ -166,7 +166,7 @@ function patcherInstances(mat: THREE.Material, corps: boolean): void {
   };
 }
 
-export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshStandardMaterial) => void): Promise<DecorNuit> {
+export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLambertMaterial, sansPhares?: boolean) => void): Promise<DecorNuit> {
   const loader = new THREE.TextureLoader();
   const charger = (url: string): Promise<THREE.Texture> => new Promise((ok, ko) => loader.load(url, ok, undefined, ko));
   const [texKit, texSol] = await Promise.all([charger('/assets/arenas/nuit/kit.png'), charger('/assets/arenas/nuit/asphalte.png')]);
@@ -198,13 +198,13 @@ export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshSt
   sols.computeVertexNormals();
   // orientation des faces : le dessus doit regarder +y
   const nrm = sols.getAttribute('normal'); if (nrm.getY(0) < 0) { const idx: number[] = []; for (let i = 0; i < sp.length / 3; i += 3) idx.push(i, i + 2, i + 1); sols.setIndex(idx); sols.computeVertexNormals(); }
-  const matSol = new THREE.MeshStandardMaterial({ map: texSol, emissiveMap: texSol, emissive: new THREE.Color(0.1, 0.1, 0.11), color: new THREE.Color(0.5, 0.5, 0.54), roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  matSol.name = 'M_nuit_asphalte'; retoucher(matSol);
+  const matSol = new THREE.MeshLambertMaterial({ map: texSol, emissiveMap: texSol, emissive: new THREE.Color(0.04, 0.04, 0.045), color: new THREE.Color(0.42, 0.42, 0.46), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  matSol.name = 'M_nuit_asphalte'; retoucher(matSol, true);   // le bitume ne reçoit pas les flaques : grande surface, coût de pixel pour rien
   const sol = new THREE.Mesh(sols, matSol); sol.name = 'nuit-asphalte'; sol.receiveShadow = false; sol.frustumCulled = false; sol.raycast = () => {};
   group.add(sol); appels++; triangles += sp.length / 9;
 
   // ---- kit : une matière lit, une matière d'encre, 4 géométries instanciées + leurs coques de contour
-  const matKit = new THREE.MeshStandardMaterial({ map: texKit, emissiveMap: texKit, emissive: new THREE.Color(0.3, 0.3, 0.3), roughness: 0.9, metalness: 0 });   // un peu d'émissif : les voitures restent lisibles dans la nuit (lampadaires lointains)
+  const matKit = new THREE.MeshLambertMaterial({ map: texKit, emissiveMap: texKit, emissive: new THREE.Color(0.18, 0.18, 0.18) });   // un peu d'émissif : les voitures restent lisibles dans la nuit (lampadaires lointains)
   matKit.name = 'M_nuit_kit'; patcherInstances(matKit, true); retoucher(matKit);
   const matEncre = new THREE.MeshBasicMaterial({ color: '#201A2E', side: THREE.BackSide, fog: true });
   const e = tok.contour;

@@ -1,0 +1,248 @@
+{
+ "tag": "nuitA",
+ "caps": [
+  {
+   "cap": 0,
+   "masque_sol": "identifiants (carrelage du bassin : sol, pente, parois)",
+   "pixels_heros": 4946,
+   "pixels_fond": 560,
+   "pixels_sol": 195375,
+   "sol": {
+    "lum_moy": 94.6,
+    "lum_p2": 9.6,
+    "lum_p5": 19.9,
+    "lum_min": 0.7,
+    "part_sous_90_pct": 35.8
+   },
+   "contraste_heros_sol": {
+    "normal": {
+     "heros_L": 0.0619,
+     "sol_L_mediane": 0.1447,
+     "contraste_mediane": 1.74,
+     "contraste_pire": 1.56
+    },
+    "protan": {
+     "heros_L": 0.0416,
+     "sol_L_mediane": 0.159,
+     "contraste_mediane": 2.28,
+     "contraste_pire": 1.24
+    },
+    "deutan": {
+     "heros_L": 0.0755,
+     "sol_L_mediane": 0.1362,
+     "contraste_mediane": 1.48,
+     "contraste_pire": 1.76
+    },
+    "tritan": {
+     "heros_L": 0.0705,
+     "sol_L_mediane": 0.1509,
+     "contraste_mediane": 1.67,
+     "contraste_pire": 1.6
+    }
+   },
+   "contraste_heros_fond": {
+    "normal": {
+     "fond_L_mediane": 0.0077,
+     "contraste_mediane": 1.94
+    },
+    "protan": {
+     "fond_L_mediane": 0.0086,
+     "contraste_mediane": 1.56
+    },
+    "deutan": {
+     "fond_L_mediane": 0.0073,
+     "contraste_mediane": 2.19
+    },
+    "tritan": {
+     "fond_L_mediane": 0.0081,
+     "contraste_mediane": 2.07
+    }
+   },
+   "image": {
+    "sat_hsv_moy": 0.603,
+    "sat_hsv_sol": 0.57,
+    "part_ecrasee_lum_sous_20_pct": 17.14,
+    "lum_moy": 76.3
+   }
+  },
+  {
+   "cap": 90,
+   "masque_sol": "identifiants (carrelage du bassin : sol, pente, parois)",
+   "pixels_heros": 4258,
+   "pixels_fond": 0,
+   "pixels_sol": 199539,
+   "sol": {
+    "lum_moy": 96.0,
+    "lum_p2": 8.7,
+    "lum_p5": 16.9,
+    "lum_min": 0.4,
+    "part_sous_90_pct": 31.2
+   },
+   "contraste_heros_sol": {
+    "normal": {
+     "heros_L": 0.0663,
+     "sol_L_mediane": 0.1504,
+     "contraste_mediane": 1.72,
+     "contraste_pire": 1.69
+    },
+    "protan": {
+     "heros_L": 0.047,
+     "sol_L_mediane": 0.1644,
+     "contraste_mediane": 2.21,
+     "contraste_pire": 1.32
+    },
+    "deutan": {
+     "heros_L": 0.0792,
+     "sol_L_mediane": 0.1421,
+     "contraste_mediane": 1.49,
+     "contraste_pire": 1.85
+    },
+    "tritan": {
+     "heros_L": 0.0742,
+     "sol_L_mediane": 0.1571,
+     "contraste_mediane": 1.67,
+     "contraste_pire": 1.7
+    }
+   },
+   "contraste_heros_fond": "fond ou héros absent du cadre",
+   "image": {
+    "sat_hsv_moy": 0.569,
+    "sat_hsv_sol": 0.539,
+    "part_ecrasee_lum_sous_20_pct": 14.52,
+    "lum_moy": 77.7
+   }
+  },
+  {
+   "cap": 180,
+   "masque_sol": "identifiants (carrelage du bassin : sol, pente, parois)",
+   "pixels_heros": 5235,
+   "pixels_fond": 164,
+   "pixels_sol": 203962,
+   "sol": {
+    "lum_moy": 99.2,
+    "lum_p2": 8.6,
+    "lum_p5": 17.0,
+    "lum_min": 0.0,
+    "part_sous_90_pct": 32.3
+   },
+   "contraste_heros_sol": {
+    "normal": {
+     "heros_L": 0.0664,
+     "sol_L_mediane": 0.1539,
+     "contraste_mediane": 1.75,
+     "contraste_pire": 1.67
+    },
+    "protan": {
+     "heros_L": 0.047,
+     "sol_L_mediane": 0.1687,
+     "contraste_mediane": 2.25,
+     "contraste_pire": 1.34
+    },
+    "deutan": {
+     "heros_L": 0.0793,
+     "sol_L_mediane": 0.1439,
+     "contraste_mediane": 1.5,
+     "contraste_pire": 1.83
+    },
+    "tritan": {
+     "heros_L": 0.0745,
+     "sol_L_mediane": 0.1617,
+     "contraste_mediane": 1.7,
+     "contraste_pire": 1.71
+    }
+   },
+   "contraste_heros_fond": {
+    "normal": {
+     "fond_L_mediane": 0.0015,
+     "contraste_mediane": 2.26
+    },
+    "protan": {
+     "fond_L_mediane": 0.0026,
+     "contraste_mediane": 1.85
+    },
+    "deutan": {
+     "fond_L_mediane": 0.0019,
+     "contraste_mediane": 2.49
+    },
+    "tritan": {
+     "fond_L_mediane": 0.0024,
+     "contraste_mediane": 2.38
+    }
+   },
+   "image": {
+    "sat_hsv_moy": 0.593,
+    "sat_hsv_sol": 0.548,
+    "part_ecrasee_lum_sous_20_pct": 17.62,
+    "lum_moy": 78.0
+   }
+  },
+  {
+   "cap": 270,
+   "masque_sol": "identifiants (carrelage du bassin : sol, pente, parois)",
+   "pixels_heros": 4600,
+   "pixels_fond": 0,
+   "pixels_sol": 203593,
+   "sol": {
+    "lum_moy": 96.2,
+    "lum_p2": 9.6,
+    "lum_p5": 17.6,
+    "lum_min": 0.7,
+    "part_sous_90_pct": 37.5
+   },
+   "contraste_heros_sol": {
+    "normal": {
+     "heros_L": 0.0839,
+     "sol_L_mediane": 0.1495,
+     "contraste_mediane": 1.49,
+     "contraste_pire": 1.93
+    },
+    "protan": {
+     "heros_L": 0.0636,
+     "sol_L_mediane": 0.1617,
+     "contraste_mediane": 1.86,
+     "contraste_pire": 1.57
+    },
+    "deutan": {
+     "heros_L": 0.0975,
+     "sol_L_mediane": 0.1418,
+     "contraste_mediane": 1.3,
+     "contraste_pire": 2.13
+    },
+    "tritan": {
+     "heros_L": 0.0929,
+     "sol_L_mediane": 0.1558,
+     "contraste_mediane": 1.44,
+     "contraste_pire": 1.98
+    }
+   },
+   "contraste_heros_fond": "fond ou héros absent du cadre",
+   "image": {
+    "sat_hsv_moy": 0.583,
+    "sat_hsv_sol": 0.525,
+    "part_ecrasee_lum_sous_20_pct": 15.86,
+    "lum_moy": 76.7
+   }
+  }
+ ],
+ "synthese": {
+  "sol_lum_moy": 96.5,
+  "sol_lum_p5_min": 16.9,
+  "sol_lum_p2_min": 8.6,
+  "sol_part_sous_90_pct_max": 37.5,
+  "sat_image_moy": 0.587,
+  "ecrasee_pct_moy": 16.29,
+  "ecrasee_pct_max": 17.62,
+  "heros_sol_normal_mediane_min": 1.49,
+  "heros_sol_normal_pire_min": 1.56,
+  "heros_fond_normal_mediane_min": 1.94,
+  "heros_sol_protan_mediane_min": 1.86,
+  "heros_sol_protan_pire_min": 1.24,
+  "heros_fond_protan_mediane_min": 1.56,
+  "heros_sol_deutan_mediane_min": 1.3,
+  "heros_sol_deutan_pire_min": 1.76,
+  "heros_fond_deutan_mediane_min": 2.19,
+  "heros_sol_tritan_mediane_min": 1.44,
+  "heros_sol_tritan_pire_min": 1.6,
+  "heros_fond_tritan_mediane_min": 2.07
+ }
+}

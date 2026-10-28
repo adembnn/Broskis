@@ -1,0 +1,21 @@
+{
+ "sol_lum_moy": 96.5,
+ "sol_lum_p5_min": 16.9,
+ "sol_lum_p2_min": 8.6,
+ "sol_part_sous_90_pct_max": 37.5,
+ "sat_image_moy": 0.587,
+ "ecrasee_pct_moy": 16.29,
+ "ecrasee_pct_max": 17.62,
+ "heros_sol_normal_mediane_min": 1.49,
+ "heros_sol_normal_pire_min": 1.56,
+ "heros_fond_normal_mediane_min": 1.94,
+ "heros_sol_protan_mediane_min": 1.86,
+ "heros_sol_protan_pire_min": 1.24,
+ "heros_fond_protan_mediane_min": 1.56,
+ "heros_sol_deutan_mediane_min": 1.3,
+ "heros_sol_deutan_pire_min": 1.76,
+ "heros_fond_deutan_mediane_min": 2.19,
+ "heros_sol_tritan_mediane_min": 1.44,
+ "heros_sol_tritan_pire_min": 1.6,
+ "heros_fond_tritan_mediane_min": 2.07
+}

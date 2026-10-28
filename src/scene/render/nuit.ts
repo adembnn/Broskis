@@ -66,7 +66,7 @@ export function envNuit<T extends { brouillard: unknown; hemi: unknown; principa
 }
 
 // ---- Shader du décor -------------------------------------------------------------------------------------------------
-const N_PHARES = 10;
+const N_PHARES = 8;
 const MATS_DECOR = new Set(['M_terrain', 'M_city', 'M_props', 'M_dens', 'M_decals', 'M_dd']);
 
 interface Uniforms {
@@ -131,20 +131,25 @@ const EMISSIVE_FRAG = /* glsl */ `
 {
   // Phares : cônes de lumière (calculés sur la position monde : sol, accessoires et grillage s'éclairent ; sans ombre, flaques à bord net, deux tons)
   vec3 nb = vec3(0.0);
+#ifndef NUIT_SANS_PHARES
   for (int i = 0; i < ${N_PHARES}; i++) {
     if (i >= uNuitPhareN) break;
     vec4 pa = uNuitPhareA[i]; vec4 pb = uNuitPhareB[i];
     vec3 d = vNuitPos - pa.xyz;
     float t = dot(d, pb.xyz);
-    float r = length(d - t * pb.xyz);
-    float R = max(t, 0.5) * pa.w;
-    float e = r / R;
-    float aa = max(fwidth(e), 0.002 + uNuitDoux);
-    float dedans = (1.0 - smoothstep(1.0 - aa, 1.0 + aa, e)) * step(1.0, t);
-    float coeur = 1.0 - smoothstep(0.55 - aa, 0.55 + aa, e);
+    if (t < 1.0 || t > 58.0) continue;
+    float R = t * pa.w;
+    vec3 rv = d - t * pb.xyz;
+    float e2 = dot(rv, rv) / (R * R);
+    if (e2 > 1.3) continue;                                  // loin du cône : rien à calculer
+    float aa = 0.04 + uNuitDoux;                             // largeur du bord (en rayon de cône) : net, sans dérivées d'écran (moins cher)
+    float e = sqrt(e2);
+    float dedans = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, e);
+    float coeur = step(e, 0.55);
     float lointain = (1.0 / (1.0 + t * 0.025)) * (1.0 - smoothstep(38.0, 58.0, t));
     nb += dedans * (0.55 + 0.45 * coeur) * lointain * pb.w;
   }
+#endif
   float lp = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
   totalEmissiveRadiance += (vec3(lp) * 0.85 + diffuseColor.rgb * 0.15) * uNuitPhareCol * nb;   // surtout la luminance : la flaque reste jaune sur l'aqua, au lieu de virer au vert
 #ifdef NUIT_TERRAIN
@@ -160,7 +165,7 @@ const EMISSIVE_FRAG = /* glsl */ `
 }
 `;
 
-function retoucher(mat: THREE.MeshStandardMaterial, u: Uniforms): void {
+function retoucher(mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial, u: Uniforms, sansPhares = false): void {
   if (mat.userData.nuit) return;
   mat.userData.nuit = true;
   const terrain = mat.name === 'M_terrain', props = mat.name === 'M_props';
@@ -171,7 +176,7 @@ function retoucher(mat: THREE.MeshStandardMaterial, u: Uniforms): void {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vNuitPos;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvNuitPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    const defs = (terrain ? '#define NUIT_TERRAIN\n' : '') + (props ? '#define NUIT_PROPS\n' : '');
+    const defs = (terrain ? '#define NUIT_TERRAIN\n' : '') + (props ? '#define NUIT_PROPS\n' : '') + (sansPhares ? '#define NUIT_SANS_PHARES\n' : '');
     sh.fragmentShader = defs + sh.fragmentShader
       .replace('#include <common>', `#include <common>\n${DECL}`)
       .replace('#include <map_fragment>', MAP_FRAG)
@@ -209,6 +214,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
 
   const rig = new THREE.Group();
   rig.name = 'nuit-rig';
+  (window as unknown as { __nuit?: unknown }).__nuit = { u };   // outils de mesure (développement)
   scene.add(rig);
 
   // Vrais spots (sans ombre : une seule carte d'ombre, celle de la clé)
@@ -231,7 +237,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
   // Phares : un seul maillage de cônes (dégradé le long du faisceau, deux faces : bord net), un seul instancié de lampes.
   // Avec `decor` : les cônes partent des phares des voitures (cible = point du bassin visé) ; sans : liste de cônes du token.
   let flick: { i: number } | null = null;
-  if (v.anneau) void construireDecor(v.anneau, (m) => retoucher(m, u)).then((d) => { rig.add(d.group); (window as unknown as { __nuitDecor?: unknown }).__nuitDecor = d.stats; });
+  if (v.anneau) void construireDecor(v.anneau, (m, sans) => retoucher(m, u, sans)).then((d) => { rig.add(d.group); (window as unknown as { __nuitDecor?: unknown }).__nuitDecor = d.stats; });
   if (v.phares) {
     const ph = v.phares;
     let liste: PhareTok[] = ph.liste ?? [];
@@ -281,7 +287,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     const faisceaux = new THREE.Mesh(merged, new THREE.ShaderMaterial({
       uniforms: { uCol: { value: new THREE.Color(ph.couleur) }, uOp: { value: ph.opacite } },
       vertexShader: 'attribute vec3 color; varying float vT; varying float vD; void main(){ vT = color.r; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = length(mv.xyz); gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform vec3 uCol; uniform float uOp; varying float vT; varying float vD; void main(){ gl_FragColor = vec4(uCol * uOp * vT * smoothstep(12.0, 30.0, vD), 1.0); }',
+      fragmentShader: 'uniform vec3 uCol; uniform float uOp; varying float vT; varying float vD; void main(){ float a = uOp * vT * smoothstep(12.0, 30.0, vD); if (a < 0.0015) discard; gl_FragColor = vec4(uCol * a, 1.0); }',
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
     }));
     faisceaux.frustumCulled = false; faisceaux.renderOrder = 5; faisceaux.raycast = () => {};
@@ -311,6 +317,8 @@ export function installerNuit(ctx: Ctx): NuitHandles {
       for (const s of spots) s.visible = actif;
       renderer.toneMappingExposure = actif ? v.exposition : rendu.exposition;
       scene.environmentIntensity = actif ? v.environnement : rendu.environnement;
+      // carte d'ombre de la clé : 1024 la nuit (4 fois moins de pixels d'ombre) pour compenser le coût des spots et des flaques
+      scene.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight && l.castShadow) { const t = actif ? Math.round(rendu.ombres.taille / 2) : rendu.ombres.taille; if (l.shadow.mapSize.x !== t) { l.shadow.mapSize.set(t, t); l.shadow.map?.dispose(); l.shadow.map = null; } } });
       // la lumière « pratique » de la map (intensité 0 ici) alourdirait le shader pour rien : cachée la nuit
       scene.traverse((o) => { if ((o as THREE.PointLight).isPointLight && o.parent === scene) o.visible = !actif; });
       if (actif) retoucherDecor();

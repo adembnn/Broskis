@@ -124,9 +124,9 @@ const ANNEAU_NUIT = {
   echelle: 1.15, contour: 0.045,
   voitures: [
     { x: -8.22, z: 22.4, cap: -90, couleur: 0, cible: [2, -1, -3] }, { x: -2.74, z: 22.4, cap: -90, couleur: 2 }, { x: 2.74, z: 22.4, cap: -90, couleur: 3, cible: [-6, -1, -1] }, { x: 8.22, z: 22.4, cap: -90, couleur: 1 },
-    { x: -5.48, z: 30.6, cap: -90, couleur: 4, cible: [0, -1, 0] }, { x: 5.48, z: 30.6, cap: -90, couleur: 0 },
+    { x: -5.48, z: 30.6, cap: -90, couleur: 4 }, { x: 5.48, z: 30.6, cap: -90, couleur: 0 },
     { x: -5.48, z: -22.4, cap: 90, couleur: 1 }, { x: 0, z: -22.4, cap: 90, couleur: 4, cible: [5, -1, 2] }, { x: 5.48, z: -22.4, cap: 90, couleur: 2 }, { x: 10.96, z: -22.4, cap: 90, couleur: 3, cible: [-4, -1, 3] },
-    { x: -8.22, z: -30.6, cap: 90, couleur: 3 }, { x: 2.74, z: -30.6, cap: 90, couleur: 0, cible: [-1, -1, 0] },
+    { x: -8.22, z: -30.6, cap: 90, couleur: 3 }, { x: 2.74, z: -30.6, cap: 90, couleur: 0 },
     { x: 28.9, z: -5.48, cap: 180, couleur: 3, cible: [-2, -1, -2] }, { x: 28.9, z: 0, cap: 180, couleur: 1 }, { x: 28.9, z: 5.48, cap: 180, couleur: 4, cible: [3, -1, 4] },
     { x: -28.9, z: -5.48, cap: 0, couleur: 2 }, { x: -28.9, z: 0, cap: 0, couleur: 0, cible: [4, -1, 0] }, { x: -28.9, z: 5.48, cap: 0, couleur: 3, cible: [6, -1, -3] },
     { x: 37.1, z: 2.74, cap: 180, couleur: 2 }, { x: -37.1, z: -2.74, cap: 0, couleur: 4 },
