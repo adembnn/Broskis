@@ -1304,7 +1304,16 @@ export async function install(ctx: Ctx): Promise<void> {
   ctx.loop.addSystem('maps', (dt) => tick(ctx, dt), 200);
   window.__mapTest = (mapId: MapId) => { void loadMap(ctx, mapId); };
   window.__mapFx = (e: PlayerEffect) => effect(e); // tests : poussée / chute scriptées
+  // tests : réveille un accessoire du décor (comme un coup) et lui donne une vitesse (m/s)
+  window.__mapKick = (id, vx, vy, vz) => {
+    const p = current?.props.get(id);
+    if (!p || !ctxRef || !current) return false;
+    triggerProp(ctxRef, current, p);
+    p.body.setLinvel({ x: vx, y: vy, z: vz }, true);
+    return true;
+  };
+  window.__mapProps = () => (current ? [...current.props.values()].map((p) => { const t = p.body.translation(); return { id: p.id, x: +t.x.toFixed(3), y: +t.y.toFixed(3), z: +t.z.toFixed(3), dyn: p.body.isDynamic() }; }) : []);
   window.__mapInfo = () => (current ? { id: current.def.id, loaded: current.def.glbArena ? !!current.glbStats : true, glb: current.glbStats ?? null, props: current.props.size } : null);
 }
 
-declare global { interface Window { __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null } }
+declare global { interface Window { __mapKick?: (id: string, vx: number, vy: number, vz: number) => boolean; __mapProps?: () => { id: string; x: number; y: number; z: number; dyn: boolean }[]; __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null } }

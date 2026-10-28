@@ -99,6 +99,8 @@ def main():
         for o in bpy.data.objects:
             if o.type == 'EMPTY': print('EMPTY', o.name, tuple(round(v, 2) for v in o.location), dict(o.items()))
         return
+    for o in bpy.data.objects:                       # les chariots roulent sur la pente : presque pas de frottement (les autres : 0,7 par defaut dans le moteur)
+        if o.name.endswith('_cart'): o['friction'] = 0.04
     mk = normalise_materials()
     for n, c in STATIC_COLLIDERS.items():
         o = bpy.data.objects.get(n)

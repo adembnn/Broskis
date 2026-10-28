@@ -187,10 +187,10 @@ export const maps = {
       lumiere: '#FFC46B', // ampoules et projecteurs : sources chaudes, a droit au bloom
     },
     brouillard: { couleur: '#2C4686', debut: 90, fin: 330 }, // seulement le décor lointain (maisons, tours), pas la plage
-    hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.6 },
+    hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.5 },
     // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
-    principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.5, position: [-9, 15, 8], ombreRayon: 24 },
+    principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },
     pratique: { couleur: '#3FD8E0', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.05 }, // reflet cyan du bassin : à 0 pour l'instant
-    decor: { saturation: 1, teinte: '#FFFFFF', vignette: 0.7 },
+    decor: { saturation: 1.45, teinte: '#FFFFFF', vignette: 0.7 }, // > 1 : le ton ACES délave l'aqua (mesuré 0,34 contre 0,99 de saturation dans Blender)
   },
 };

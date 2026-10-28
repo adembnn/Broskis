@@ -1,0 +1,29 @@
+{
+  "resultats": {
+    "info_832x384": {
+      "id": "pool",
+      "loaded": true,
+      "glb": {
+        "statics": 272,
+        "merged": 18,
+        "pieces": 51,
+        "decorPieces": 3
+      },
+      "props": 51
+    },
+    "info_1600": {
+      "id": "pool",
+      "loaded": true,
+      "glb": {
+        "statics": 272,
+        "merged": 18,
+        "pieces": 51,
+        "decorPieces": 3
+      },
+      "props": 51
+    }
+  },
+  "console": [
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
+  ]
+}

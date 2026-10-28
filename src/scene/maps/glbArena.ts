@@ -158,6 +158,8 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     const mass = Math.max(0.1, Number(ex.mass) || 10);
     const desc = colliderFor(R, String(ex.collider ?? 'box').toLowerCase(), box, points)
       .setMass(mass).setFriction(Number.isFinite(Number(ex.friction)) && ex.friction !== undefined ? Number(ex.friction) : 0.7).setRestitution(0.08);
+    // Roulettes (chariots) : frottement explicite faible ; sans règle « minimum », Rapier fait la moyenne avec le carrelage (0,8) et le chariot ne glisse plus jamais.
+    if (ex.friction !== undefined && Number(ex.friction) < 0.3) desc.setFrictionCombineRule(R.CoefficientCombineRule.Min);
     const body = ctx.physics.world.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(p.x, p.y, p.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }));
     body.setLinearDamping(0.25); body.setAngularDamping(0.8);
     const collider = ctx.physics.world.createCollider(desc, body);

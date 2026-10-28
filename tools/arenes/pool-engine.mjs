@@ -13,7 +13,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const ROOT = join(import.meta.dirname, '..', '..');
 const OUT = join(ROOT, opt('--out', 'reports/arenes-v1/integration'));
 const PORT = +opt('--port', '5191');
-const URL = `http://localhost:${PORT}/?map=pool&demo=1&q=high`;
+const URL = `http://localhost:${PORT}/?map=pool&demo=1&q=${opt('--q', 'high')}`;
 mkdirSync(OUT, { recursive: true });
 
 const up = async () => { try { return (await fetch(`http://localhost:${PORT}/`)).ok; } catch { return false; } };
@@ -65,7 +65,13 @@ if (MODE === 'shots' || MODE === 'tout') {
       await page.screenshot({ path: join(OUT, `moteur_${nom}_${tag}_sans-hud.png`) });                          // decor seul, comparable a Blender
       await page.evaluate(() => { window.ctx.three.uiRoot.style.visibility = 'visible'; });
     }
-    resultats[`info_${tag}`] = await page.evaluate(() => window.__mapInfo?.());
+    resultats[`info_${tag}`] = await page.evaluate(() => {
+      const g = window.ctx.three.scene.getObjectByName('map-pool');
+      let meshes = 0, tris = 0, encre = 0, piecesEncre = 0;
+      g.traverse((o) => { if (o.isMesh) { meshes++; tris += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; if (o.material.name === 'M_ink') encre++; } });
+      for (const h of g.children) if (h.name.startsWith('piece-')) { let ink = false; h.traverse((o) => { if (o.isMesh && o.material.name === 'M_ink') ink = true; }); if (ink) piecesEncre++; }
+      return { ...window.__mapInfo?.(), arene: { meshes, triangles: Math.round(tris), meshesEncre: encre, accessoiresAvecContourCuit: piecesEncre } };
+    });
     await context.close();
   }
 }
@@ -87,8 +93,52 @@ if (MODE === 'collisions' || MODE === 'tout') {
       bord_nord_bassin_dehors: [0, 7.6], bord_nord_bassin_dedans: [0, 7.4],
     };
     const sol = Object.fromEntries(Object.entries(pts).map(([k, [x, z]]) => [k, ray(x, z)]));
-    return { sol };
+    // décor lointain : aucun collider (maisons, tours, gradins hors du grillage)
+    const lointain = { maison_est: ray(46, 0, 30), tour: ray(95, 8, 40), gradins: ray(0, 13.5, 6), skyline_sud: ray(0, -40, 30) };
+    return { sol, lointain };
   });
+  // Marche réelle : le joueur 1 se déplace avec les vraies touches (physique, contrôleur de personnage). Adversaire immobile (P2 humain sans entrée).
+  await page.evaluate(() => { window.gameHooks.startMatch({ split: true, vsAI: false, map: 'pool' }); });
+  await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 60000 });
+  await sleep(800);
+  const essai = (cfg) => page.evaluate(async (c) => {
+    const st = window.ctx.state, h = window.gameHooks;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (const a of ['up', 'down', 'left', 'right', 'jump']) h.input(0, a, false);
+    st.players[0].pos = c.p0; st.players[1].pos = c.p1;
+    await wait(2200);                                  // la caméra se cale sur l'axe vers l'adversaire
+    const start = [...st.players[0].pos];
+    h.input(0, c.dir, true);
+    let pressed = 0, lastJump = -1e9, maxY = start[1]; const trace = [];
+    const t0 = performance.now();
+    while (performance.now() - t0 < c.ms) {
+      const p = st.players[0].pos;
+      maxY = Math.max(maxY, p[1]);
+      if (c.trace && Math.abs((c.axis === 'z' ? p[2] : p[0]) - c.wall) < 1.6) trace.push([+(performance.now() - t0).toFixed(0), +(c.axis === 'z' ? p[2] : p[0]).toFixed(2), +p[1].toFixed(2)]);
+      const near = c.axis === 'z' ? Math.abs(c.wall - p[2]) < 1.1 : Math.abs(c.wall - p[0]) < 1.1;
+      if (near && pressed < c.jumps && performance.now() - lastJump > c.gap) { h.input(0, 'jump', true); await wait(60); h.input(0, 'jump', false); pressed++; lastJump = performance.now(); }
+      await wait(16);
+    }
+    h.input(0, c.dir, false);
+    await wait(300);
+    return { depart: start.map((v) => +v.toFixed(2)), fin: st.players[0].pos.map((v) => +v.toFixed(2)), hauteurMax: +maxY.toFixed(2), sauts: pressed, trace: c.trace ? trace.filter((_, i) => i % 3 === 0) : undefined };
+  }, cfg);
+  const idle = (x, y, z) => [x, y, z];
+  resultats.sorties = {
+    petit_bain_saut_simple: await essai({ p0: idle(-9, -0.6, 5.5), p1: idle(-9, -0.6, -4), dir: 'down', axis: 'z', wall: 7.5, jumps: 1, gap: 400, ms: 4500 }),
+    grand_bain_saut_simple: await essai({ p0: idle(9, -1.2, 5.5), p1: idle(9, -1.2, -4), dir: 'down', axis: 'z', wall: 7.5, jumps: 1, gap: 400, ms: 4500, trace: true }),
+    grand_bain_double_saut: await essai({ p0: idle(9, -1.2, 5.5), p1: idle(9, -1.2, -4), dir: 'down', axis: 'z', wall: 7.5, jumps: 2, gap: 220, ms: 4500 }),
+    marches_a_pied: await essai({ p0: idle(-9.5, -0.6, 0.5), p1: idle(6, -1.2, 0.5), dir: 'down', axis: 'x', wall: -12.5, jumps: 0, gap: 400, ms: 4500 }),
+    grillage_est_double_saut: await essai({ p0: idle(14, 0, 0), p1: idle(-9, -0.6, 0), dir: 'down', axis: 'x', wall: 17.5, jumps: 3, gap: 220, ms: 4000 }),
+    grillage_nord_double_saut: await essai({ p0: idle(-6, 0, 8.6), p1: idle(-6, 0, -4), dir: 'down', axis: 'z', wall: 11, jumps: 3, gap: 220, ms: 4000 }),
+  };
+  // Chariot K1 sur la pente : coup donné, il roule vers le grand bain (x croissant, y décroissant).
+  await page.evaluate(() => { window.ctx.state.players[0].pos = [-11, -0.6, -7.2]; window.ctx.state.players[1].pos = [11, -1.2, 7.2]; });
+  const suivi = [];
+  const avant = await page.evaluate(() => window.__mapProps().find((p) => p.id === 'pool:phys_K1_cart'));
+  await page.evaluate(() => window.__mapKick('pool:phys_K1_cart', 1.2, 0, 0));
+  for (let i = 0; i < 8; i++) { await sleep(1000); suivi.push(await page.evaluate(() => { const p = window.__mapProps().find((q) => q.id === 'pool:phys_K1_cart'); return [p.x, p.y, p.z]; })); }
+  resultats.chariot_K1 = { avant: [avant.x, avant.y, avant.z], chaque_seconde: suivi };
   await context.close();
 }
 
