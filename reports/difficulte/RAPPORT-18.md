@@ -2,20 +2,9 @@
 
 **En une image :** une scie. Chaque chapitre monte d'une marche par combat jusqu'au boss, puis la bande d'après est facile. Ce qui fait la marche, c'est surtout **la bande** (quels bots, combien attaquent à la fois). Les réflexes des bots restent bas : trois bots à la fois suffisent déjà à rendre le combat dur.
 
-**Planches** (vues à 100 %), toutes marquées « rien de visuel n'est retenu » :
-- `reports/difficulte/planche-1-formes.png` : 6 formes de courbe (A à F) ;
-- `reports/difficulte/planche-2-courbe-A.png` : la scie visée, puis victoires visées et estimées par niveau de joueur ;
-- `reports/difficulte/planche-3-tableau.png` : les 10 combats, levier par levier ;
-- `reports/difficulte/planche-4-banc-duel.png` : ce qui a été mesuré.
+**Planches** (vues à 100 %, marquées « rien de visuel n'est retenu ») dans `reports/difficulte/` : `planche-1-formes.png` (6 formes A à F), `planche-2-courbe-A.png` (scie visée, victoires visées et estimées), `planche-3-tableau.png` (les 10 combats levier par levier), `planche-4-banc-duel.png` (ce qui a été mesuré).
 
-**Code** (rien dans `src/`) :
-- `tools/difficulte/courbe.ts` : `fightSettings(n)` donne pour le combat n la bande, les réflexes, les attaquants max, le signal, l'enrage et les cibles ;
-- `courbe.test.ts` : spec Vitest, 13/13 passe (`node tools/difficulte/run-spec.mjs`, car Vitest n'est pas installé) ;
-- `banc-duel.mjs` : le banc ;
-- `modele-bande.mjs` : le modèle des bandes ;
-- `planches.mjs` : les images.
-
-Aussi : `references.md` (jeux de la catégorie, sources), `glossary-proposed.md`, `adr-proposed-intensity.md` (statut « proposed »).
+**Code** (rien dans `src/`), dans `tools/difficulte/` : `courbe.ts` (`fightSettings(n)` : bande, réflexes, attaquants max, signal, enrage, cibles), `courbe.test.ts` (spec Vitest, 13/13, lancée par `node tools/difficulte/run-spec.mjs` car Vitest n'est pas installé), `banc-duel.mjs`, `modele-bande.mjs`, `planches.mjs`. Aussi : `references.md`, `glossary-proposed.md`, `adr-proposed-intensity.md` (« proposed »).
 
 ## Mesures : 468 duels joués en vrai dans le moteur
 Règle de K.O. de la fiche #32 (branche `claude/sad-shirley-684449`, fusionnée en local sans commit). Un humain simulé à 3 niveaux (faible, moyen, bon) joue contre le bot actuel.
