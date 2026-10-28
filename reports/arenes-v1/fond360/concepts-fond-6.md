@@ -44,3 +44,19 @@ A wide landscape image in 3:2 format, 1536 by 1024 pixels, as a flat 2D cartoon 
 
 ## Comment choisir
 Génère 2 ou 3 de ces directions (une image chacune suffit pour juger), dépose-les dans `captures/fond360-brut/` en nommant le fichier avec le numéro (`2-foire.png`). Je les raccorde, je les mets dans la piscine et je te montre le jeu avec chacune.
+
+## Ajouts issus des recherches (7 et 8) : deux directions « la lumière d'abord »
+
+Le directeur artistique (R-N) et la recherche sur les jeux de référence (R-K) arrivent à la même idée : derrière un combat, le fond doit être plus calme et plus sombre que l'arène, avec un seul point d'intérêt, et surtout pas un bleu nuit moyen ni un ciel orange (le héros vermillon disparaît). Les deux directions ci-dessous testent cette idée. L'arène reste colorée : c'est le fond qui se tait.
+
+## 7 · Le combat aux phares (l'audace proposée par le directeur artistique)
+Les spectateurs d'un combat clandestin ont garé leurs voitures en cercle autour du bassin vide, phares allumés : ce sont les phares qui éclairent le combat. Fond presque noir bleuté, faisceaux jaunes à bord net, carrosseries de couleurs sourdes, une petite ville en silhouette très basse au loin.
+```
+A wide landscape image in 3:1 format, about 3072 by 1024 pixels, as a flat 2D cartoon in the style of Brawl Stars and Fall Guys: solid color shapes with two or three tones each, thick dark navy ink outlines, rounded shapes. A dark empty municipal parking area at night seen from the middle of a circle: old parked cars of different muted body colors stand all around with their headlights on, each headlight throwing a hard-edged bright yellow cone of light toward the center. The background is almost black deep navy blue, calm and simple. A very low small-town skyline in flat dark silhouette far away, one small pale moon. The horizon is a straight horizontal line exactly at the vertical middle of the image. The left edge and the right edge must connect seamlessly. Absolutely no text, letters, numbers or logos, no people, no pink and no purple. Few details, strong mood, keep the lower middle band calm.
+```
+
+## 8 · La lumière d'abord (la version la plus sobre)
+Presque rien : une nuit bleu marine très sombre, une rangée de hauts projecteurs de chantier dont les cônes de lumière chaude sont dessinés à bord net, une seule grosse lune pâle, une skyline basse et plate. Le fond sert de rideau noir qui fait ressortir le combat.
+```
+A wide landscape image in 3:1 format, about 3072 by 1024 pixels, as a flat 2D cartoon in the style of Brawl Stars and Fall Guys: solid color shapes with two or three tones each, thick dark navy ink outlines, rounded shapes. A very dark navy night. A row of tall floodlight poles stands along the bottom, each throwing a hard-edged cone of warm yellow light upward and outward. One single big pale moon. A low flat dark skyline of small roofs. Almost no other detail. The horizon is a straight horizontal line exactly at the vertical middle of the image. The left edge and the right edge must connect seamlessly. Absolutely no text, letters, numbers or logos, no people, no pink and no purple. Very calm, simple and dark.
+```
