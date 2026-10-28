@@ -75,7 +75,7 @@ def cleanup(lab, valid, n, minarea=400, ope=5):
     idx = nd.distance_transform_edt(~keep, return_distances=False, return_indices=True); out = lab[idx[0], idx[1]]
     out[~valid] = -1; return out
 
-def normalize(rgba, kmax=5, ink=True, minarea=400, tone_bands=True, ope=5):
+def normalize(rgba, kmax=5, ink=True, minarea=400, tone_bands=True, ope=5, smooth=True):
     a = rgba[..., 3] > 0.5; out = rgba.copy(); out[..., 3] = a.astype(np.float32)
     if a.mean() < 0.02: return out
     rgb = rgba[..., :3].astype(np.float64); sm = nd.median_filter(rgb, size=(5, 5, 1)); px = sm[a]
@@ -93,6 +93,7 @@ def normalize(rgba, kmax=5, ink=True, minarea=400, tone_bands=True, ope=5):
             cent = np.vstack([cent, hi, sh]); top = (lab == main) & (np.arange(a.shape[0])[:, None] < y0 + 0.30 * hh); bot = (lab == main) & (np.arange(a.shape[0])[:, None] > y0 + 0.76 * hh)
             lab[top] = n; lab[bot] = n + 1; n += 2
     res = np.zeros(a.shape + (3,), np.float64); res[a] = cent[lab[a]]
+    inkmask = None
     if ink:
         H = [hsv1(c) for c in cent]; Ls = L_of(cent); pair = np.zeros((n, n), bool)
         for i in range(n):
@@ -103,23 +104,45 @@ def normalize(rgba, kmax=5, ink=True, minarea=400, tone_bands=True, ope=5):
         l0, l1 = lab[:, :-1], lab[:, 1:]; ok = (l0 >= 0) & (l1 >= 0) & (l0 != l1); ok[ok] = pair[l0[ok], l1[ok]]; keep[:, :-1] |= ok
         l0, l1 = lab[:-1, :], lab[1:, :]; ok = (l0 >= 0) & (l1 >= 0) & (l0 != l1); ok[ok] = pair[l0[ok], l1[ok]]; keep[:-1, :] |= ok
         keep = nd.binary_dilation(keep, iterations=2) & a
-        res[keep] = INK
-    out[..., :3] = np.clip(res, 0, 1); return out
+        res[keep] = INK; inkmask = keep
+    out[..., :3] = np.clip(res, 0, 1)
+    if smooth: out = smooth_edges(out, lab, inkmask, cent, rgba[..., 3], a)
+    return out
+
+def smooth_edges(out, lab, inkmask, cent, alpha0, a, up=4, sigma=5.0):
+    """Bords lisses (suréchantillonnage) : chaque ton (et l'encre) devient un masque flou a 4x la resolution, le ton dominant gagne en chaque point (escaliers lisses, coins arrondis),
+    puis reduction 4x par moyenne : les bords sont anti-aliasses, l'encre garde son epaisseur. Les formes de la case ne changent pas."""
+    h, w = a.shape; n = len(cent); ink_id = n
+    stack = np.zeros((n + 1, h, w), np.float32)
+    for j in range(n): stack[j] = (lab == j)
+    if inkmask is not None: stack[ink_id] = inkmask; stack[:n] *= (~inkmask)[None]
+    Z = nd.zoom(stack, (1, up, up), order=1); Z = nd.gaussian_filter(Z, (0, sigma, sigma)); Z[ink_id] += 0.12
+    L4 = Z.argmax(0); palette = np.vstack([cent, INK[None, :]])
+    c4 = palette[L4]
+    a4 = nd.gaussian_filter(nd.zoom(alpha0.astype(np.float32), up, order=1), sigma * 0.6) > 0.5
+    af = a4.astype(np.float32); c4 = c4 * af[..., None]
+    H, W = h * up, w * up
+    sa = af.reshape(h, up, w, up).mean((1, 3)); sc = c4.reshape(h, up, w, up, 3).mean((1, 3))
+    rgb = np.where(sa[..., None] > 0.01, sc / np.maximum(sa[..., None], 1e-6), 0)
+    res = out.copy(); res[..., :3] = np.clip(rgb, 0, 1); res[..., 3] = sa
+    return res
 
 def load(p): return np.asarray(Image.open(p).convert('RGBA'), np.float64) / 255
 def save(p, arr): Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA').save(p)
 
 STATS = {'cases': 0, 'normalisees': 0, 'ratees': []}
 def fixcell(cell, name, scale=1.0):
-    """Ne touche que les cases qui echouent a l'audit ; essaie k = 5 puis 4 puis 3 couleurs et garde la meilleure."""
+    """Ne touche que les cases qui echouent a l'audit ; essaie k = 5 puis 4 puis 3 couleurs, d'abord a bords lisses (suréchantillonne), puis (seulement si l'audit refuse) a bords nets ; garde la meilleure."""
     STATS['cases'] += 1; r0 = AU.audit_cell(cell.astype(np.float32), scale)
     if r0['verdict'] != 'FAIL': return cell
     STATS.setdefault('noms', []).append((name, r0['fails']))
     best = (len(r0['fails']), cell)
     for kmax, ma, ope in ((5, 400, 5), (4, 400, 9), (4, 800, 11), (3, 1500, 13), (3, 2500, 17), (2, 3000, 21)):
-        n = normalize(cell, kmax=kmax, minarea=ma, ope=ope); r = AU.audit_cell(n.astype(np.float32), scale)
-        if len(r['fails']) < best[0]: best = (len(r['fails']), n)
-        if r['verdict'] != 'FAIL': STATS['normalisees'] += 1; return n
+        for sm in (True, False):
+            n = normalize(cell, kmax=kmax, minarea=ma, ope=ope, smooth=sm); r = AU.audit_cell(n.astype(np.float32), scale)
+            if len(r['fails']) < best[0]: best = (len(r['fails']), n)
+            if r['verdict'] != 'FAIL':
+                STATS['normalisees'] += 1; STATS.setdefault('nets', []).append(name) if not sm else None; return n
     STATS['ratees'].append((name, AU.audit_cell(best[1].astype(np.float32), scale)['fails'])); STATS['normalisees'] += 1; return best[1]
 
 def do_sheet(path, rects, **kw):
@@ -137,6 +160,8 @@ def main():
             if tuple(r) in seen: continue
             seen.add(tuple(r)); rects.append(tuple(r))
         do_sheet(os.path.join(XDIR, sh + '.png'), rects)
+    import pool_signs_b2 as SG
+    dec = load(os.path.join(XDIR, 'decals.png')); SG.paint_decals(dec, lay['decals']); save(os.path.join(XDIR, 'decals.png'), dec)       # affiches et panneaux redessines nets (cases qui passent l'audit : la normalisation n'y touche pas)
     do_sheet(os.path.join(XDIR, 'decals.png'), [tuple(r) for r in lay['decals'].values()])
     do_sheet(os.path.join(XDIR, 'dd.png'), [tuple(r) for r in json.load(open(os.path.join(XDIR, 'dd.json'))).values()])
     hsr = [tuple(r) for r in json.load(open(os.path.join(XDIR, 'hs.json'))).values()]
@@ -145,6 +170,6 @@ def main():
     sky = load(os.path.join(XDIR, 'sky.png')); sk = np.asarray(Image.fromarray((sky * 255).astype(np.uint8), 'RGBA').resize((1024, 512), Image.LANCZOS), np.float32) / 255
     if AU.audit_cell(sk, 1.0)['verdict'] == 'FAIL':
         small = sky[::2, ::2]; ns = normalize(small, kmax=5, minarea=1600); big = np.repeat(np.repeat(ns, 2, axis=0), 2, axis=1); big[..., 3] = 1; save(os.path.join(XDIR, 'sky.png'), big)
-    print('normalise', STATS['normalisees'], 'cases sur', STATS['cases'], 'ratees :', STATS['ratees']); [print('   ', n) for n in STATS.get('noms', []) if n[0].startswith(('terrain', 'city', 'props'))]
+    print('normalise', STATS['normalisees'], 'cases sur', STATS['cases'], '(bords nets, faute de mieux :', len(STATS.get('nets', [])), ') ratees :', STATS['ratees']); [print('   ', n) for n in STATS.get('noms', []) if n[0].startswith(('terrain', 'city', 'props'))]
 
 if __name__ == '__main__': main()

@@ -1,5 +1,5 @@
-"""Planche AVANT (D3 d'avant la passe) / APRES (sol de bassin uni, arbres, maisons, tout cartoon), memes cameras, plus gros plans arbres et maisons (python systeme, Pillow).
-  python tools/planches/monter-d3-avant-apres.py     (apres pool_density.py render D3 new=0 puis render D3, et pool_density_mesures.py D3_avant D3)
+"""Planche AVANT (D3 palette B1, commit ca19910) / APRES (palette B2), memes cameras, plus gros plans arbres et maisons (python systeme, Pillow).
+  python tools/planches/monter-d3-avant-apres.py     (apres pool_density_run4.sh ; avant = rendus-densite/D3_B1, rendu a part du commit ca19910)
 Sortie : reports/arenes-v1/style/planche-d3-avant-apres.png
 """
 import os, sys, json
@@ -20,9 +20,9 @@ def main():
     W = 832; gut = 24; pw = 2 * W + 3 * gut; M = json.load(open(os.path.join(STYLE, 'mesures-densite-D3.json'))); aud = json.load(open(os.path.join(STYLE, 'audit-textures.json')))
     na = {k: sum(v['verdict'] == 'PASS' for v in aud[k].values()) for k in aud}; nf = {k: sum(v['verdict'] == 'FAIL' for v in aud[k].values()) for k in aud}
     img = Image.new('RGB', (pw, 4600), BG); d = ImageDraw.Draw(img)
-    d.text((gut, 12), 'BROSKIS · piscine · D3 avant / après : sol uni, arbres de caractère, maisons, tout cartoon', font=font(38, True), fill=INKC)
-    d.text((gut, 62), 'Rien de visuel n\'est retenu. Mêmes caméras, même lumière, palette B1. Textures : audit tex_cartoon_audit.py (voir planche-toutes-textures.png).', font=font(22), fill=(90, 84, 120))
-    cols = [('D3_avant', 'AVANT · D3 d\'avant la passe', f'textures : {na["avant"]} PASS / {nf["avant"]} FAIL'), ('D3', 'APRÈS · D3 retravaillé', f'textures : {na["apres"]} PASS / {nf["apres"]} FAIL')]
+    d.text((gut, 12), 'BROSKIS · piscine · D3 avant / après la passe B2', font=font(38, True), fill=INKC)
+    d.text((gut, 62), 'Rien de visuel n\'est retenu. Mêmes caméras, même lumière. Avant : palette B1 ; après : palette B2. Textures : audit tex_cartoon_audit.py (voir planche-toutes-textures.png).', font=font(22), fill=(90, 84, 120))
+    cols = [('D3_B1', 'AVANT · D3 palette B1 (ca19910)', 'bords nets, texte écrasé, persos en bandes'), ('D3', 'APRÈS · D3 palette B2', f'textures : {na["apres"]} PASS / {nf["apres"]} FAIL')]
     rows = [('combat1 · vue de jeu 1600x900 (réduite)', 'combat1_1600.png', W), ('combat1 · 832x384 taille réelle', 'combat1_832x384.png', None), ('combat3 · 832x384', 'combat3_832x384.png', None),
             ('affiche · plan large (réduit)', 'affiche_1600.png', W), ('gros plan : arbres (platane, palmier, sapin, arbuste)', 'gp_arbres_1600.png', W), ('gros plan : maisons (8 modèles, 3 couleurs)', 'gp_maisons_1600.png', W)]
     y = 108; ys = {}

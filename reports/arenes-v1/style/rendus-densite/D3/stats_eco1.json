@@ -23,37 +23,575 @@
  },
  "new_materials": {
   "M_dens": "texture",
-  "M_ink": "emissif",
   "M_props": "texture",
-  "M_glow_sun": "emissif",
-  "M_glow_teal": "emissif",
-  "M_glow_warm": "emissif",
+  "M_ink": "emissif",
+  "M_glow": "texture",
   "M_hs": "texture",
-  "M_glow_win": "emissif",
   "M_city": "texture",
   "M_dd": "texture"
  },
  "visible_tris": {
-  "combat1": 45972,
-  "combat3": 45972
+  "combat1": 34392,
+  "combat3": 34392
  },
  "tag": "D3",
  "eco": 1,
- "triangles": 79738,
+ "triangles": 70562,
  "new_objects": 133,
  "new_props": 128,
- "new_instances": 68,
- "new_unique_meshes": 65,
- "new_tris_total": 34366,
- "new_tris_unique": 20666,
+ "new_instances": 70,
+ "new_unique_meshes": 63,
+ "new_tris_total": 30606,
+ "new_tris_unique": 18534,
  "tris_by_zone": {
-  "Z1": 10518,
+  "Z1": 7314,
   "Z0": 2656,
-  "Z2": 21192
+  "Z2": 20636
  },
- "scene_instances": 68,
- "draw_calls_now": 397,
- "draw_calls_merged": 109,
+ "scene_instances": 76,
+ "draw_calls_now": 340,
+ "draw_calls_merged": 59,
+ "static_materials": [
+  "M_city",
+  "M_dd",
+  "M_decals",
+  "M_dens",
+  "M_glow",
+  "M_hs",
+  "M_ink",
+  "M_props",
+  "M_sky",
+  "M_terrain"
+ ],
+ "dyn_detail": [
+  [
+   "robot_R",
+   2
+  ],
+  [
+   "board_rack",
+   2
+  ],
+  [
+   "cover_barrier",
+   2
+  ],
+  [
+   "cover_boards",
+   2
+  ],
+  [
+   "cover_crate",
+   2
+  ],
+  [
+   "cover_mats",
+   2
+  ],
+  [
+   "cover_planter",
+   2
+  ],
+  [
+   "cover_rings",
+   2
+  ],
+  [
+   "high_board",
+   2
+  ],
+  [
+   "high_palm",
+   2
+  ],
+  [
+   "K1_cart",
+   2
+  ],
+  [
+   "K2_cart",
+   2
+  ],
+  [
+   "GULLY",
+   1
+  ],
+  [
+   "diving_board_S",
+   1
+  ],
+  [
+   "bench",
+   1
+  ],
+  [
+   "bench2",
+   1
+  ],
+  [
+   "bin1",
+   1
+  ],
+  [
+   "bin_a",
+   1
+  ],
+  [
+   "buoy_post",
+   1
+  ],
+  [
+   "cable_ramp",
+   1
+  ],
+  [
+   "chair0",
+   1
+  ],
+  [
+   "chlorine",
+   1
+  ],
+  [
+   "cone0",
+   1
+  ],
+  [
+   "cooler",
+   1
+  ],
+  [
+   "easel",
+   1
+  ],
+  [
+   "lane_reel",
+   1
+  ],
+  [
+   "lifeguard_chair_L",
+   1
+  ],
+  [
+   "mop_bucket",
+   1
+  ],
+  [
+   "nigel_table",
+   1
+  ],
+  [
+   "noodles",
+   1
+  ],
+  [
+   "pa_nigel",
+   1
+  ],
+  [
+   "planter_beach",
+   1
+  ],
+  [
+   "ring_pile",
+   1
+  ],
+  [
+   "toy_duck",
+   1
+  ],
+  [
+   "toy_turtle",
+   1
+  ],
+  [
+   "toy_whale",
+   1
+  ],
+  [
+   "wetfloor_sign",
+   1
+  ]
+ ],
+ "reduce": {
+  "shared_meshes": 8,
+  "ink_kept": 11,
+  "ink_dropped": 21,
+  "folded_materials": 2
+ },
+ "dyn_info": [
+  {
+   "obj": "break_GULLY",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 1050,
+   "zone": "?"
+  },
+  {
+   "obj": "move_diving_board_S",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 384,
+   "zone": "?"
+  },
+  {
+   "obj": "move_robot_R",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1336,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bench",
+   "users": 2,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 48,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bench2",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 48,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_bin1",
+   "users": 2,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 392,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bin_a",
+   "users": 2,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 72,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_board_rack",
+   "users": 2,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 112,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_buoy_post",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 224,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cable_ramp",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 132,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chair0",
+   "users": 3,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 184,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chlorine",
+   "users": 2,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 532,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cone0",
+   "users": 2,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 168,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cooler",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 132,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cover_barrier",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 120,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_boards",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 192,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_crate",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 72,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_mats",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 96,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_planter",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 304,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_rings",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 864,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_easel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 92,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_high_board",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 160,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_high_palm",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 848,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_K1_cart",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1248,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_K2_cart",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 824,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_lane_reel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 424,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_lifeguard_chair_L",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 280,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_mop_bucket",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 544,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_nigel_table",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 280,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_noodles",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 160,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_pa_nigel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 784,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_planter_beach",
+   "users": 5,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 152,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_ring_pile",
+   "users": 3,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 128,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_duck",
+   "users": 3,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 356,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_turtle",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 428,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_whale",
+   "users": 2,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": false,
+   "tris": 344,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_wetfloor_sign",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": false,
+   "tris": 156,
+   "zone": "?"
+  }
+ ],
  "fits_80k": true,
  "biggest": [
   [
@@ -89,10 +627,6 @@
    1624
   ],
   [
-   "phys_pa_nigel",
-   1568
-  ],
-  [
    "move_robot_R",
    1336
   ],
@@ -107,18 +641,6 @@
   [
    "static_pool_fittings",
    1136
-  ],
-  [
-   "phys_mop_bucket",
-   1088
-  ],
-  [
-   "phys_chlorine",
-   1064
-  ],
-  [
-   "phys_chlorine2",
-   1064
   ],
   [
    "break_GULLY",
@@ -145,19 +667,11 @@
    864
   ],
   [
-   "phys_toy_turtle",
-   856
-  ],
-  [
    "static_garland_n",
    852
   ],
   [
    "phys_high_palm",
-   848
-  ],
-  [
-   "phys_lane_reel",
    848
   ],
   [
@@ -169,40 +683,12 @@
    820
   ],
   [
-   "phys_bin1",
+   "phys_pa_nigel",
    784
-  ],
-  [
-   "phys_bin2",
-   784
-  ],
-  [
-   "move_diving_board_S",
-   768
   ],
   [
    "static_garland_s",
    740
-  ],
-  [
-   "phys_toy_duck",
-   712
-  ],
-  [
-   "phys_toy_duck.001",
-   712
-  ],
-  [
-   "phys_toy_duck.002",
-   712
-  ],
-  [
-   "phys_toy_whale",
-   688
-  ],
-  [
-   "phys_toy_whale.001",
-   688
   ],
   [
    "static_skydome",
@@ -211,14 +697,6 @@
   [
    "static_billboard3",
    588
-  ],
-  [
-   "phys_lifeguard_chair_L",
-   560
-  ],
-  [
-   "phys_nigel_table",
-   560
   ],
   [
    "static_garland_e",
@@ -233,8 +711,68 @@
    548
   ],
   [
+   "phys_mop_bucket",
+   544
+  ],
+  [
+   "phys_chlorine",
+   532
+  ],
+  [
+   "phys_chlorine2",
+   532
+  ],
+  [
    "static_tarp_pile",
    512
+  ],
+  [
+   "static_water_tower_big",
+   492
+  ],
+  [
+   "static_tree_platane_swing",
+   484
+  ],
+  [
+   "static_tree_platane_swing.001",
+   484
+  ],
+  [
+   "static_tree_platane_swing.002",
+   484
+  ],
+  [
+   "static_billboard2",
+   468
+  ],
+  [
+   "static_lane_line_floats",
+   440
+  ],
+  [
+   "static_tree_platane",
+   430
+  ],
+  [
+   "static_tree_platane.001",
+   430
+  ],
+  [
+   "phys_toy_turtle",
+   428
+  ],
+  [
+   "phys_lane_reel",
+   424
+  ],
+  [
+   "phys_bin1",
+   392
+  ],
+  [
+   "phys_bin2",
+   392
   ]
  ],
  "new_list": [
@@ -247,11 +785,6 @@
    "phys_cover_rings",
    "D1",
    864
-  ],
-  [
-   "phys_toy_turtle",
-   "D2",
-   856
   ],
   [
    "static_garland_n",
@@ -267,31 +800,6 @@
    "static_garland_s",
    "D1",
    740
-  ],
-  [
-   "phys_toy_duck",
-   "D1",
-   712
-  ],
-  [
-   "phys_toy_duck.001",
-   "D1",
-   712
-  ],
-  [
-   "phys_toy_duck.002",
-   "D3",
-   712
-  ],
-  [
-   "phys_toy_whale",
-   "D2",
-   688
-  ],
-  [
-   "phys_toy_whale.001",
-   "D3",
-   688
   ],
   [
    "static_billboard3",
@@ -349,14 +857,39 @@
    430
   ],
   [
+   "phys_toy_turtle",
+   "D2",
+   428
+  ],
+  [
+   "phys_toy_duck",
+   "D1",
+   356
+  ],
+  [
+   "phys_toy_duck.001",
+   "D1",
+   356
+  ],
+  [
+   "phys_toy_duck.002",
+   "D3",
+   356
+  ],
+  [
+   "phys_toy_whale",
+   "D2",
+   344
+  ],
+  [
+   "phys_toy_whale.001",
+   "D3",
+   344
+  ],
+  [
    "static_tower1",
    "D2",
    324
-  ],
-  [
-   "phys_noodles",
-   "D2",
-   320
   ],
   [
    "static_tower3",
@@ -385,31 +918,6 @@
   ],
   [
    "phys_cover_planter",
-   "D1",
-   304
-  ],
-  [
-   "phys_planter_beach",
-   "D1",
-   304
-  ],
-  [
-   "phys_planter_beach.001",
-   "D1",
-   304
-  ],
-  [
-   "phys_planter_beach.002",
-   "D1",
-   304
-  ],
-  [
-   "phys_planter_beach.003",
-   "D1",
-   304
-  ],
-  [
-   "phys_planter_beach.004",
    "D1",
    304
   ],
@@ -447,21 +955,6 @@
    "static_tower2",
    "D2",
    264
-  ],
-  [
-   "phys_ring_pile",
-   "D1",
-   256
-  ],
-  [
-   "phys_ring_pile.001",
-   "D1",
-   256
-  ],
-  [
-   "phys_ring_pile.002",
-   "D1",
-   256
   ],
   [
    "static_fan_extra0",
@@ -509,16 +1002,6 @@
    232
   ],
   [
-   "phys_board_rack",
-   "D1",
-   224
-  ],
-  [
-   "phys_board_rack2",
-   "D2",
-   224
-  ],
-  [
    "static_fan_extra1",
    "D3",
    220
@@ -537,6 +1020,61 @@
    "static_fan_extra4",
    "D3",
    220
+  ],
+  [
+   "static_fan_extra4.001",
+   "D3",
+   220
+  ],
+  [
+   "static_house_m2",
+   "D3",
+   216
+  ],
+  [
+   "static_house_m2.001",
+   "D3",
+   216
+  ],
+  [
+   "static_house_m2.002",
+   "D3",
+   216
+  ],
+  [
+   "static_house_m2.003",
+   "D3",
+   216
+  ],
+  [
+   "static_fan_extra2",
+   "D3",
+   212
+  ],
+  [
+   "static_fan_extra2.001",
+   "D3",
+   212
+  ],
+  [
+   "static_fan_extra2.002",
+   "D3",
+   212
+  ],
+  [
+   "static_house_m4",
+   "D3",
+   194
+  ],
+  [
+   "static_house_m4.001",
+   "D3",
+   194
+  ],
+  [
+   "static_house_m4.002",
+   "D3",
+   194
   ]
  ],
  "sightline_blockers": {
@@ -544,5 +1082,5 @@
   "combat3": [],
   "affiche": []
  },
- "render_seconds": 61
+ "render_seconds": 30
 }

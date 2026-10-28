@@ -25,11 +25,8 @@
   "M_dens": "texture",
   "M_ink": "emissif",
   "M_props": "texture",
-  "M_glow_sun": "emissif",
-  "M_glow_teal": "emissif",
-  "M_glow_warm": "emissif",
+  "M_glow": "texture",
   "M_hs": "texture",
-  "M_glow_win": "emissif",
   "M_city": "texture",
   "M_dd": "texture"
  },
@@ -39,21 +36,672 @@
  },
  "tag": "D3",
  "eco": 0,
- "triangles": 115368,
+ "triangles": 115512,
  "new_objects": 133,
  "new_props": 128,
  "new_instances": 68,
  "new_unique_meshes": 65,
- "new_tris_total": 39674,
- "new_tris_unique": 22802,
+ "new_tris_total": 39818,
+ "new_tris_unique": 22838,
  "tris_by_zone": {
   "Z1": 12078,
   "Z0": 2680,
-  "Z2": 24916
+  "Z2": 25060
  },
  "scene_instances": 68,
- "draw_calls_now": 431,
- "draw_calls_merged": 115,
+ "draw_calls_now": 413,
+ "draw_calls_merged": 104,
+ "static_materials": [
+  "M_city",
+  "M_dd",
+  "M_decals",
+  "M_dens",
+  "M_glow",
+  "M_hs",
+  "M_ink",
+  "M_props",
+  "M_sky",
+  "M_terrain"
+ ],
+ "dyn_detail": [
+  [
+   "diving_board_S",
+   3
+  ],
+  [
+   "robot_R",
+   3
+  ],
+  [
+   "board_rack",
+   3
+  ],
+  [
+   "board_rack2",
+   3
+  ],
+  [
+   "GULLY",
+   2
+  ],
+  [
+   "bench",
+   2
+  ],
+  [
+   "bench.001",
+   2
+  ],
+  [
+   "bench2",
+   2
+  ],
+  [
+   "bin1",
+   2
+  ],
+  [
+   "bin2",
+   2
+  ],
+  [
+   "bin_a",
+   2
+  ],
+  [
+   "bin_b",
+   2
+  ],
+  [
+   "buoy_post",
+   2
+  ],
+  [
+   "cable_ramp",
+   2
+  ],
+  [
+   "chair0",
+   2
+  ],
+  [
+   "chair1",
+   2
+  ],
+  [
+   "chair2",
+   2
+  ],
+  [
+   "chlorine",
+   2
+  ],
+  [
+   "chlorine2",
+   2
+  ],
+  [
+   "cone0",
+   2
+  ],
+  [
+   "cone1",
+   2
+  ],
+  [
+   "cooler",
+   2
+  ],
+  [
+   "cover_barrier",
+   2
+  ],
+  [
+   "cover_boards",
+   2
+  ],
+  [
+   "cover_crate",
+   2
+  ],
+  [
+   "cover_mats",
+   2
+  ],
+  [
+   "cover_planter",
+   2
+  ],
+  [
+   "cover_rings",
+   2
+  ],
+  [
+   "easel",
+   2
+  ],
+  [
+   "high_board",
+   2
+  ],
+  [
+   "high_palm",
+   2
+  ],
+  [
+   "K1_cart",
+   2
+  ],
+  [
+   "K2_cart",
+   2
+  ],
+  [
+   "lane_reel",
+   2
+  ],
+  [
+   "lifeguard_chair_L",
+   2
+  ],
+  [
+   "mop_bucket",
+   2
+  ],
+  [
+   "nigel_table",
+   2
+  ],
+  [
+   "noodles",
+   2
+  ],
+  [
+   "pa_nigel",
+   2
+  ],
+  [
+   "planter_beach",
+   2
+  ],
+  [
+   "ring_pile",
+   2
+  ],
+  [
+   "toy_duck",
+   2
+  ],
+  [
+   "toy_turtle",
+   2
+  ],
+  [
+   "toy_whale",
+   2
+  ],
+  [
+   "wetfloor_sign",
+   2
+  ]
+ ],
+ "reduce": {},
+ "dyn_info": [
+  {
+   "obj": "break_GULLY",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 3948,
+   "zone": "?"
+  },
+  {
+   "obj": "move_diving_board_S",
+   "users": 1,
+   "mats": [
+    "M_props",
+    "M_terrain"
+   ],
+   "ink": true,
+   "tris": 976,
+   "zone": "?"
+  },
+  {
+   "obj": "move_robot_R",
+   "users": 1,
+   "mats": [
+    "M_glow",
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1752,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bench",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 96,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bench.001",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 96,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bench2",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 96,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_bin1",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 800,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bin2",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 800,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_bin_a",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 144,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_bin_b",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 144,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_board_rack",
+   "users": 1,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 304,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_board_rack2",
+   "users": 1,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 304,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_buoy_post",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 448,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cable_ramp",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 264,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chair0",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 992,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chair1",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 992,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chair2",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 992,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chlorine",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1048,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_chlorine2",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1048,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cone0",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 320,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cone1",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 320,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cooler",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 264,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_cover_barrier",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 120,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_boards",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 192,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_crate",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 72,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_mats",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 96,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_planter",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 304,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_cover_rings",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 864,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_easel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 496,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_high_board",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 176,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_high_palm",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 856,
+   "zone": "Z0"
+  },
+  {
+   "obj": "phys_K1_cart",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1736,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_K2_cart",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1352,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_lane_reel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1232,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_lifeguard_chair_L",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1016,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_mop_bucket",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1672,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_nigel_table",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 1280,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_noodles",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 320,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_pa_nigel",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 2072,
+   "zone": "?"
+  },
+  {
+   "obj": "phys_planter_beach",
+   "users": 5,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 304,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_ring_pile",
+   "users": 3,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 256,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_duck",
+   "users": 3,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 1008,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_turtle",
+   "users": 1,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 936,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_toy_whale",
+   "users": 2,
+   "mats": [
+    "M_dens"
+   ],
+   "ink": true,
+   "tris": 872,
+   "zone": "Z1"
+  },
+  {
+   "obj": "phys_wetfloor_sign",
+   "users": 1,
+   "mats": [
+    "M_props"
+   ],
+   "ink": true,
+   "tris": 312,
+   "zone": "?"
+  }
+ ],
  "fits_80k": false,
  "biggest": [
   [

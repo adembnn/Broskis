@@ -1,84 +1,6 @@
 {
- "D3_avant": {
-  "tag": "D3_avant",
-  "tris_avant": 116272,
-  "tris_apres": 72960,
-  "props": 99,
-  "instances": 34,
-  "meshes_uniques": 70,
-  "tris_couche_avant": 36854,
-  "tris_couche_apres": 26314,
-  "tient_avant": false,
-  "tient_apres": true,
-  "zones": {
-   "Z1": 10518,
-   "Z0": 2656,
-   "Z2": 13140
-  },
-  "appels_avant": 113,
-  "appels_apres": 107,
-  "appels_sans_fusion": 325,
-  "visible_combat1": 42622,
-  "z0": {
-   "objects": 12,
-   "footprint_m2": 49.3,
-   "free_pct": 86.9,
-   "tightest_gaps": [
-    [
-     1.8,
-     "break_GULLY",
-     "phys_cover_rings"
-    ],
-    [
-     1.96,
-     "phys_cover_planter",
-     "phys_high_board"
-    ],
-    [
-     2.03,
-     "phys_cover_mats",
-     "phys_high_palm"
-    ]
-   ]
-  },
-  "blockers": {
-   "combat1": [],
-   "combat3": [],
-   "affiche": []
-  },
-  "materiaux": {
-   "M_dens": "texture",
-   "M_ink": "emissif",
-   "M_props": "texture",
-   "M_glow_sun": "emissif",
-   "M_glow_teal": "emissif",
-   "M_glow_warm": "emissif",
-   "M_city": "texture",
-   "M_glow_win": "emissif"
-  },
-  "contraste": {
-   "normal": 4.819052478139245,
-   "protan": 6.534625863790152,
-   "deutan": 4.15407530696468,
-   "tritan": 4.860834793658257,
-   "gray": 4.819052478139246
-  },
-  "contour": {
-   "normal": 8.293731708671512,
-   "protan": 9.57299013440003,
-   "deutan": 7.928605000271563,
-   "tritan": 8.301382031808018,
-   "gray": 8.293731708671512
-  },
-  "sat_moy": 41.807472705841064,
-  "val_moy": 79.74393367767334,
-  "familles": 4,
-  "detail_anneau": 7.648673049965549,
-  "detail_image": 8.667361111111111,
-  "detail_anneau_832": 12.1994756512523
- },
- "D3": {
-  "tag": "D3",
+ "D3_B1": {
+  "tag": "D3_B1",
   "tris_avant": 115368,
   "tris_apres": 79738,
   "props": 128,
@@ -137,24 +59,101 @@
    "M_dd": "texture"
   },
   "contraste": {
-   "normal": 3.9569971865431017,
-   "protan": 5.098273467549276,
-   "deutan": 3.485420100839254,
-   "tritan": 3.9994619523338937,
-   "gray": 3.956997186543102
+   "normal": 3.9390045458853375,
+   "protan": 5.067027442625075,
+   "deutan": 3.4660364594965323,
+   "tritan": 3.9841145751717884,
+   "gray": 3.9390045458853384
   },
   "contour": {
-   "normal": 8.001893691280031,
-   "protan": 8.668806430225084,
-   "deutan": 7.639748538521955,
-   "tritan": 8.022486405179956,
-   "gray": 8.001893691280035
+   "normal": 8.198410103179476,
+   "protan": 8.964259303789845,
+   "deutan": 7.8517153283837295,
+   "tritan": 8.219707396100432,
+   "gray": 8.198410103179476
   },
-  "sat_moy": 44.05977725982666,
-  "val_moy": 79.21577095985413,
+  "sat_moy": 44.1881000995636,
+  "val_moy": 79.21617031097412,
   "familles": 3,
-  "detail_anneau": 5.372543895079474,
-  "detail_image": 6.463263888888888,
-  "detail_anneau_832": 11.920566742901768
+  "detail_anneau": 5.442039487752144,
+  "detail_image": 6.410347222222222,
+  "detail_anneau_832": 12.149272047749204
+ },
+ "D3": {
+  "tag": "D3",
+  "tris_avant": 115512,
+  "tris_apres": 70562,
+  "props": 128,
+  "instances": 70,
+  "meshes_uniques": 63,
+  "tris_couche_avant": 39818,
+  "tris_couche_apres": 30606,
+  "tient_avant": false,
+  "tient_apres": true,
+  "zones": {
+   "Z1": 7314,
+   "Z0": 2656,
+   "Z2": 20636
+  },
+  "appels_avant": 104,
+  "appels_apres": 59,
+  "appels_sans_fusion": 340,
+  "visible_combat1": 34392,
+  "z0": {
+   "objects": 12,
+   "footprint_m2": 49.3,
+   "free_pct": 86.9,
+   "tightest_gaps": [
+    [
+     1.8,
+     "break_GULLY",
+     "phys_cover_rings"
+    ],
+    [
+     1.96,
+     "phys_cover_planter",
+     "phys_high_board"
+    ],
+    [
+     2.03,
+     "phys_cover_mats",
+     "phys_high_palm"
+    ]
+   ]
+  },
+  "blockers": {
+   "combat1": [],
+   "combat3": [],
+   "affiche": []
+  },
+  "materiaux": {
+   "M_dens": "texture",
+   "M_props": "texture",
+   "M_ink": "emissif",
+   "M_glow": "texture",
+   "M_hs": "texture",
+   "M_city": "texture",
+   "M_dd": "texture"
+  },
+  "contraste": {
+   "normal": 4.026134018106603,
+   "protan": 5.427151888552746,
+   "deutan": 3.465928358613626,
+   "tritan": 4.0715551838444135,
+   "gray": 4.026134018106604
+  },
+  "contour": {
+   "normal": 8.214903169648771,
+   "protan": 9.863279629645588,
+   "deutan": 7.823524428243235,
+   "tritan": 8.269122960326689,
+   "gray": 8.214903169648773
+  },
+  "sat_moy": 45.267897844314575,
+  "val_moy": 80.67952394485474,
+  "familles": 4,
+  "detail_anneau": 5.404618784005322,
+  "detail_image": 6.536388888888888,
+  "detail_anneau_832": 12.405868243431694
  }
 }

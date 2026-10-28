@@ -61,18 +61,19 @@ def planche(best):
     img = img.crop((0, 0, pw, ymax + 16)); os.makedirs(STYLE, exist_ok=True); img.save(os.path.join(STYLE, 'planche-textures-B.png')); return mm
 
 def daltonisme(best):
-    """Meilleure direction : vue normale, protan, deutan, tritan, gris ; combat1 et bande."""
+    """Meilleure direction : vue normale, protan, deutan, tritan, gris ; combat1 et bande (best = 'D3' : rendus de la piscine D3 en palette B2, combat1 et persos)."""
     W = 640; gut = 16; names = M.VIEWS; pw = len(names) * W + (len(names) + 1) * gut
+    D3 = best == 'D3'; REND_ = os.path.join(os.path.dirname(M.REND), 'rendus-densite') if D3 else M.REND
     img = Image.new('RGB', (pw, 1300), BG); d = ImageDraw.Draw(img)
     d.text((gut, 12), f'Simulation du daltonisme, palette {best} (Vienot pour protan et deutan, Machado pour tritan, en RGB lineaire) · rien de visuel n\'est retenu', font=font(30, True), fill=INKC)
     y = 64
-    for nm in ('combat1_1600.png', 'bande_1600.png'):
-        src = np.asarray(im(best, nm, W), np.float32) / 255
+    for nm in (('combat1_1600.png', 'persos_1600.png') if D3 else ('combat1_1600.png', 'bande_1600.png')):
+        src = (np.asarray(Image.open(os.path.join(REND_, best, nm)).convert('RGB').resize((W, int(W * 9 / 16)), Image.LANCZOS), np.float32) / 255) if D3 else (np.asarray(im(best, nm, W), np.float32) / 255)
         for i, v in enumerate(names):
             x = gut + i * (W + gut); s = (M.simulate(src, v) * 255).astype(np.uint8); img.paste(Image.fromarray(s), (x, y + 30))
             d.text((x, y), {'normal': 'normal', 'protan': 'protanopie', 'deutan': 'deuteranopie', 'tritan': 'tritanopie', 'gray': 'niveaux de gris'}[v], font=font(22, True), fill=INKC)
         y += 30 + int(W * 9 / 16) + 24
-    o = M.render_measures(best, os.path.join(REND, best))
+    o = M.render_measures(best, os.path.join(REND_, best))
     if 'c_normal' in o:
         d.text((gut, y), 'contraste de luminance pull du heros / sol (WCAG, cible >= 3:1) : ' + ' · '.join(f'{k} {o["c_" + k]:.2f}:1' for k in names), font=font(24, True), fill=INKC); y += 34
         d.text((gut, y), 'contraste contour d\'encre / sol : ' + ' · '.join(f'{k} {o["o_" + k]:.1f}:1' for k in names), font=font(22), fill=INKC); y += 34
@@ -96,6 +97,7 @@ def comparaison(best):
 
 if __name__ == '__main__':
     best = sys.argv[1] if len(sys.argv) > 1 else 'B1'
-    planche(best); daltonisme(best)
-    if os.path.exists(os.path.join(REND, best + '_persos_avant', 'combat1_1600.png')): comparaison(best)
+    if best != 'D3': planche(best)
+    daltonisme(best)
+    if best != 'D3' and os.path.exists(os.path.join(REND, best + '_persos_avant', 'combat1_1600.png')): comparaison(best)
     print('ok')

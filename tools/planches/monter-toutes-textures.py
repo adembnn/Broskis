@@ -22,16 +22,22 @@ def thumb(arr):
     return im.resize((max(1, int(w * s)), max(1, int(h * s))), Image.LANCZOS)
 
 def main():
-    res = json.load(open(os.path.join(STYLE, 'audit-textures.json'))); av = {n: (a, sc) for n, a, sc in A.collect('avant')}; ap = {n: (a, sc) for n, a, sc in A.collect('apres')}
+    res = json.load(open(os.path.join(STYLE, 'audit-textures.json'))); ap = {n: (a, sc) for n, a, sc in A.collect('apres')}
+    BEF = os.environ.get('BEFORE_MB')        # dossier tools/maps-blender d'un `git archive ca19910` : « avant » = les textures normalisees du commit precedent (sinon : l'ancien « avant » de l'audit)
+    if BEF:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('tex_cartoon_audit_before', os.path.join(BEF, 'tex_cartoon_audit.py')); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+        res['avant'] = B.run('apres'); av = {n: (a, sc) for n, a, sc in B.collect('apres')}
+    else: av = {n: (a, sc) for n, a, sc in A.collect('avant')}
     names = sorted(set(res['avant']) | set(res['apres']))
     names = [n for n in names if not (res['avant'].get(n, {}).get('verdict') == 'VIDE' and res['apres'].get(n, {}).get('verdict') in (None, 'VIDE'))]
     per_row = 5; cw = 2 * TH + 3 * 10; ch = TH + 64; rows = (len(names) + per_row - 1) // per_row
     sa = sum(v['verdict'] == 'PASS' for v in res['avant'].values()); fa = sum(v['verdict'] == 'FAIL' for v in res['avant'].values())
     sp = sum(v['verdict'] == 'PASS' for v in res['apres'].values()); fp = sum(v['verdict'] == 'FAIL' for v in res['apres'].values())
     W = per_row * cw + 20; img = Image.new('RGB', (W, 150 + rows * ch + 40), BG); d = ImageDraw.Draw(img)
-    d.text((14, 10), 'BROSKIS · toutes les textures de la scène · avant / après « tout est cartoon »', font=font(38, True), fill=INKC)
+    d.text((14, 10), 'BROSKIS · toutes les textures de la scène · avant / après la passe B2', font=font(38, True), fill=INKC)
     d.text((14, 60), f'AVANT : {sa} PASS · {fa} FAIL    APRÈS : {sp} PASS · {fp} FAIL   (audit tex_cartoon_audit.py : ≤ 6 couleurs, pas de grain, motifs ≥ 24 px, encre ≥ 3 px, 2 à 3 tons)', font=font(24, True), fill=GREEN if fp == 0 else RED)
-    d.text((14, 98), 'Chaque case : vignette AVANT (gauche) et APRÈS (droite) sur damier gris. Rien de visuel n\'est retenu : base de discussion. Persos : palette KayKit teintée (dégradé → 3 bandes).', font=font(20), fill=(90, 84, 120))
+    d.text((14, 98), 'Chaque case : vignette AVANT (gauche) et APRÈS (droite) sur damier gris. Rien de visuel n\'est retenu : base de discussion. Persos : palette KayKit (peau, cuir, métal gardés ; seuls les tissus prennent la couleur du perso).', font=font(20), fill=(90, 84, 120))
     for i, n in enumerate(names):
         x = 10 + (i % per_row) * cw; y = 140 + (i // per_row) * ch; d.text((x, y), n, font=font(17, True), fill=INKC)
         for k, (which, src) in enumerate((('avant', av), ('apres', ap))):
