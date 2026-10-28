@@ -1,0 +1,82 @@
+{
+ "option": "C",
+ "hero": "#A8400A",
+ "specs": {
+  "titre": "C · Maillot bicolore haut / bas + silhouette (accessoires)",
+  "charger": {
+   "main": "#0A4A47",
+   "alt": "#26211F",
+   "acc": "#C6F03A"
+  },
+  "shooter": {
+   "main": "#26211F",
+   "alt": "#65605B",
+   "metal": "#4A4541",
+   "acc": "#F6E4B0"
+  },
+  "heavy": {
+   "main": "#65605B",
+   "alt": "#151312",
+   "acc": "#65605B",
+   "acc2": "#7FE0B0"
+  },
+  "lobber": {
+   "main": "#381C06",
+   "alt": "#26211F",
+   "acc": "#26211F",
+   "acc2": "#F2F2F2"
+  }
+ },
+ "body": {
+  "charger": {
+   "model": "rogue_hooded",
+   "h": 1.45,
+   "wx": 1.0,
+   "action": "run",
+   "frame": 6
+  },
+  "shooter": {
+   "model": "mage",
+   "h": 2.0,
+   "wx": 0.85,
+   "action": "cast",
+   "frame": 4
+  },
+  "heavy": {
+   "model": "barbarian",
+   "h": 2.4,
+   "wx": 1.3,
+   "action": "idle",
+   "frame": 0
+  },
+  "lobber": {
+   "model": "skeleton_mage",
+   "h": 1.8,
+   "wx": 1.0,
+   "action": "idle",
+   "frame": 0
+  }
+ },
+ "pos": {
+  "hero": [
+   -6.0,
+   -0.3
+  ],
+  "charger": [
+   -3.0,
+   0.9
+  ],
+  "shooter": [
+   1.8,
+   1.6
+  ],
+  "heavy": [
+   0.2,
+   -2.3
+  ],
+  "lobber": [
+   2.6,
+   -0.9
+  ]
+ }
+}
