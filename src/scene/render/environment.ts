@@ -10,6 +10,7 @@ import type { Ctx, MapId } from '../../core/types';
 import { LOCAL_TOKENS } from '../localTokens';
 import { excludeFromOcclusion } from '../registry';
 import { createToonMaterial } from './toon';
+import { envNuit, installerNuit } from './nuit';
 
 // core/ctx.ts ne connaît pas encore la valeur 'None' (tokens.rendu.toneMapping) : on corrige ici sans y
 // toucher (hors de nos chemins). Signalé dans le rendu du lot.
@@ -139,7 +140,7 @@ export function installEnvironment(ctx: Ctx): EnvironmentHandles {
 
   function applyMap(mapId: MapId): void {
     ground.visible = false;
-    const m = mapEnv(mapId);
+    const m = envNuit(mapId, mapEnv(mapId)); // piscine : variante `?nuit=A|B|C` (développement), sinon inchangé
     const r = LOCAL_TOKENS.arena.radius;
 
     scene.background = new THREE.Color(m.brouillard.couleur);
@@ -213,8 +214,10 @@ export function installEnvironment(ctx: Ctx): EnvironmentHandles {
     }
   }
 
-  applyMap(ctx.state.mapId);
-  ctx.bus.on('match:start', ({ mapId }) => applyMap(mapId));
+  const nuit = installerNuit(ctx);
+  const appliquerTout = (mapId: MapId): void => { applyMap(mapId); nuit.appliquer(mapId); };
+  appliquerTout(ctx.state.mapId);
+  ctx.bus.on('match:start', ({ mapId }) => appliquerTout(mapId));
 
   let time = 0;
   let nextLightning = time + 5;
@@ -223,6 +226,7 @@ export function installEnvironment(ctx: Ctx): EnvironmentHandles {
   // Bruit sur l'intensité des lumières (±vacillement, jamais fixe) — rendu-premium §3.
   ctx.loop.addSystem('la-light-flicker', (dt, real) => {
     time = real;
+    nuit.maj(real);
     const n = Math.sin(real * 3.1) * Math.sin(real * 1.14 + 1.7);
     
     // Lightning logic for Galion

@@ -116,6 +116,34 @@ export const ui = {
   },
 };
 
+// Décor proche de la piscine de nuit (passe d'éclairage, fiche #13 ; src/scene/render/nuitDecor.ts) : bitume derrière la clôture (grillage à |x| 17,5 et |z| 11), voitures à 9 m (1re rangée)
+// et 17,2 m (2e) derrière elle, nez vers le bassin. cap = direction du nez dans le plan (x, z), en degrés ; couleur = case de kit.png (0 menthe, 1 moutarde, 2 crème, 3 brique, 4 gris-bleu) ;
+// cible = point du bassin visé par les phares. Hors maps.pool.nuit : ne sert qu'à lui.
+const ANNEAU_NUIT = {
+  asphalte: { tuile: 8.19, interieur: [18.2, 11.7], depart: 5, pente: 0.16, portee: 45, y: 0.012 },
+  echelle: 1.15, contour: 0.045,
+  voitures: [
+    { x: -8.22, z: 22.4, cap: -90, couleur: 0, cible: [2, -1, -3] }, { x: -2.74, z: 22.4, cap: -90, couleur: 2 }, { x: 2.74, z: 22.4, cap: -90, couleur: 3, cible: [-6, -1, -1] }, { x: 8.22, z: 22.4, cap: -90, couleur: 1 },
+    { x: -5.48, z: 30.6, cap: -90, couleur: 4, cible: [0, -1, 0] }, { x: 5.48, z: 30.6, cap: -90, couleur: 0 },
+    { x: -5.48, z: -22.4, cap: 90, couleur: 1 }, { x: 0, z: -22.4, cap: 90, couleur: 4, cible: [5, -1, 2] }, { x: 5.48, z: -22.4, cap: 90, couleur: 2 }, { x: 10.96, z: -22.4, cap: 90, couleur: 3, cible: [-4, -1, 3] },
+    { x: -8.22, z: -30.6, cap: 90, couleur: 3 }, { x: 2.74, z: -30.6, cap: 90, couleur: 0, cible: [-1, -1, 0] },
+    { x: 28.9, z: -5.48, cap: 180, couleur: 3, cible: [-2, -1, -2] }, { x: 28.9, z: 0, cap: 180, couleur: 1 }, { x: 28.9, z: 5.48, cap: 180, couleur: 4, cible: [3, -1, 4] },
+    { x: -28.9, z: -5.48, cap: 0, couleur: 2 }, { x: -28.9, z: 0, cap: 0, couleur: 0, cible: [4, -1, 0] }, { x: -28.9, z: 5.48, cap: 0, couleur: 3, cible: [6, -1, -3] },
+    { x: 37.1, z: 2.74, cap: 180, couleur: 2 }, { x: -37.1, z: -2.74, cap: 0, couleur: 4 },
+  ],
+  poteaux: [{ x: -22, z: -14 }, { x: 22, z: -14 }, { x: -22, z: 14 }, { x: 22, z: 14 }, { x: 0, z: -15 }, { x: 0, z: 15 }],
+  buissons: [
+    { x: -19, z: -16, r: 1.0 }, { x: 19, z: -16, r: 1.2 }, { x: -19, z: 16, r: 1.1 }, { x: 19, z: 16, r: 0.9 }, { x: -14, z: -24, r: 1.2 },
+    { x: 14, z: -24, r: 1.0 }, { x: -14, z: 24, r: 1.1 }, { x: 14, z: 24, r: 1.3 }, { x: 24, z: -12, r: 1.0 }, { x: -24, z: 12, r: 1.1 },
+  ],
+  plots: [
+    { x: -12, z: 13.2 }, { x: -6, z: 13.2 }, { x: 0, z: 13.2 }, { x: 6, z: 13.2 }, { x: 12, z: 13.2 },
+    { x: -12, z: -13.2 }, { x: -6, z: -13.2 }, { x: 0, z: -13.2 }, { x: 6, z: -13.2 }, { x: 12, z: -13.2 },
+    { x: 19.8, z: -6 }, { x: 19.8, z: 0 }, { x: 19.8, z: 6 }, { x: -19.8, z: -6 }, { x: -19.8, z: 0 }, { x: -19.8, z: 6 },
+  ],
+};
+const ANNEAU_NUIT_ETEINT = { ...ANNEAU_NUIT, voitures: ANNEAU_NUIT.voitures.map(({ cible, ...v }) => v) }; // mêmes voitures, phares éteints (variantes A et C)
+
 // Joueurs face à face sur l'axe Z, lumière principale de côté (X) : les deux vues épaule se valent.
 // Distances en m (arène ≈ 24 m). palette = 5 rôles du décor ; joueurs, alerte, encre, vinyle sont communs.
 export const maps = {
@@ -202,5 +230,68 @@ export const maps = {
     principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },
     pratique: { couleur: '#3FD8E0', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.05 }, // reflet cyan du bassin : à 0 pour l'instant
     decor: { saturation: 1.45, teinte: '#FFFFFF', vignette: 0.7 }, // > 1 : le ton ACES délave l'aqua (mesuré 0,34 contre 0,99 de saturation dans Blender)
+    // Passe d'éclairage de NUIT (fiche #13), `?nuit=A|B|C` en développement (src/scene/render/nuit.ts). Rien de visuel n'est retenu.
+    // exposition = renderer.toneMappingExposure ; environnement = scene.environmentIntensity (l'image d'éclairage RoomEnvironment, blanche : à baisser la nuit) ; fond = intensité et chroma du panorama (+ bouchons) ; heros = rond de lumière sous le héros (spot qui le suit) ;
+    // projecteurs = vrais spots (avec la clé et le rond du héros : 4 lumières dynamiques au plus) ; phares = cônes émissifs + flaques calculées dans le shader (pas de lumière en plus) ;
+    // bassin = parois lumineuses ; sol = gazon -> bitume, joints blancs -> teinte du carrelage un ton plus foncé, grillage tempéré (aucune texture refaite).
+    nuit: {
+      A: { // « nuit douce » : bleu nuit, lune froide, trois projecteurs de chantier chauds (flaques douces, pas de lumière dynamique)
+        nom: 'A · nuit douce',
+        exposition: 1.0, environnement: 0.06,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.6, chroma: 0.55, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#5C78C8', sol: '#2E3558', intensite: 0.5 },
+        principale: { couleur: '#9FB8FF', intensite: 1.0, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.35, teinte: '#E8EEFF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE3B0', intensite: 1.6, angle: 0.36, penombre: 0.12, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFD9A0', intensite: 1.1, angle: 0.34, penombre: 0.15, decroissance: 0, hauteur: 6.5 },
+        anneau: ANNEAU_NUIT_ETEINT,
+        phares: {
+          couleur: '#FF9A48', gain: 0.2, opacite: 0, doux: 0.3, lampes: null, calage: 0,
+          liste: [
+            { pos: [-16, 9, -10], cible: [-3, -1, 1], demiAngle: 0.3 },
+            { pos: [16, 9, 10], cible: [3, -1, -1], demiAngle: 0.3 },
+            { pos: [0, 9, -13], cible: [2, -1, 3], demiAngle: 0.26 },
+          ],
+        },
+        bassin: null,
+        sol: { bitume: '#26304F', joints: '#4FA9C4', jointsForce: 0.85, grillageGris: 0.55, grillageGain: 0.75 },
+      },
+      B: { // « les phares » : nuit sombre, un anneau de voitures dont les phares portent dix faisceaux jaunes à bord net
+        nom: 'B · les phares',
+        exposition: 1.0, environnement: 0.05,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.5, chroma: 0.45, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#2C4590', sol: '#1E2448', intensite: 0.3 },
+        principale: { couleur: '#7E9CFF', intensite: 0.4, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.35, teinte: '#EEF2FF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE9A8', intensite: 3.0, angle: 0.3, penombre: 0.22, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFE9A8', intensite: 2.4, angle: 0.28, penombre: 0.22, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.55, opacite: 0.03, demiAngle: 0.035, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        // anneau de décor (nuitDecor.ts) : bitume derrière la clôture (grillage à |x| 17,5 et |z| 11) ; voitures à 9 m (1re rangée) et 17,2 m (2e) derrière elle, nez vers le bassin.
+        // cap = direction du nez dans le plan (x, z) en degrés ; couleur = case de kit.png (0 menthe, 1 moutarde, 2 crème, 3 brique, 4 gris-bleu) ; cible = point du bassin visé par les phares.
+        anneau: ANNEAU_NUIT,
+        bassin: null,
+        sol: { bitume: '#1B2342', joints: '#3F94B0', jointsForce: 0.85, grillageGris: 0.55, grillageGain: 0.7 },
+      },
+      C: { // « heure bleue » : crépuscule, ciel plus clair au bord, clé chaude et rasante, lampes du bassin allumées
+        nom: 'C · heure bleue',
+        exposition: 1.0, environnement: 0.06,
+        brouillard: { couleur: '#3E5C9C', debut: 30, fin: 120 },
+        fond: { intensite: 2.2, chroma: 1.0, haut: '#2A4A8C', bas: '#1B2F66' },
+        hemi: { ciel: '#7A98E8', sol: '#3E4A78', intensite: 0.65 },
+        principale: { couleur: '#FFB07A', intensite: 2.0, position: [-28, 12, 6], ombreRayon: 26 },
+        decor: { saturation: 1.35, teinte: '#F2F4FF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE3B0', intensite: 1.2, angle: 0.36, penombre: 0.12, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFE3B0', intensite: 0.9, angle: 0.34, penombre: 0.15, decroissance: 0, hauteur: 6.5 },
+        anneau: ANNEAU_NUIT_ETEINT,
+        phares: null,
+        bassin: { couleur: '#3FE0E8', gain: 0.5, sol: 0.12 },
+        sol: { bitume: '#2D3A62', joints: '#4FA9C4', jointsForce: 0.85, grillageGris: 0.5, grillageGain: 0.85 },
+      },
+    },
   },
 };
