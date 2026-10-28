@@ -20,13 +20,10 @@ bpy.context.view_layer.update()
 import pool_lib
 from pool_lib import G
 
-# ---------------------------------------------------------------- personnages (comme pool_density.run_render)
-C = D['CHARS_B2']; ns['tinted_char_mat'] = (lambda objs, tint: D['char_mat_v4'](ns, objs, tint))
-CHARS = [('hero (The Local Kid)', 'knight', C['hero'], 1.8, 'idle', 0), ('charger (rogue)', 'rogue_hooded', C['charger'], 1.65, 'run', 6),
-         ('shooter (mage)', 'mage', C['shooter'], 1.6, 'cast', 4), ('heavy (barbare)', 'barbarian', C['heavy'], 2.25, 'idle', 0)]
-char_roots = []
-for lab, nm, tint, h, act, fr in CHARS:
-    char_roots.append((lab, ns['character'](nm, tint, h, act, fr)))
+# ---------------------------------------------------------------- personnages (heros + 4 bots, couleurs choisies, comme pool_density.run_render)
+import pool_bots as PB
+bots = PB.build(D, ns)
+char_roots = [('hero (The Local Kid)', bots['hero']), ('charger (rogue)', bots['charger']), ('shooter (mage)', bots['shooter']), ('heavy (barbare + bouclier)', bots['heavy']), ('lobber (squelette + bombe)', bots['lobber'])]
 
 # ---------------------------------------------------------------- classement des objets
 def verts_world(o):

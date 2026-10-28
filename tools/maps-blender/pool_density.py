@@ -683,11 +683,9 @@ def save_char_textures():
 def run_render(ns, level):
     from pool_lib import G
     fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']
-    C = CHARS_B2 if NEW else T['CHARS_NEW']
-    ns['tinted_char_mat'] = (lambda objs, tint: (char_mat_v3 if NEW else T['char_mat_v2'])(ns, objs, tint))
-    hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
-    shooter = character('mage', C['shooter'], 1.6, 'cast', 4); heavy = character('barbarian', C['heavy'], 2.25, 'idle')
-    allc = [hero, charger, shooter, heavy]
+    import pool_bots as PB
+    bots = PB.build(globals(), ns); hero, charger, shooter, heavy, lobber = (bots[k] for k in ('hero', 'charger', 'shooter', 'heavy', 'lobber'))      # couleurs de bots choisies (option B), proportions par type
+    allc = [hero, charger, shooter, heavy, lobber]
     def show(*roots):
         for r in allc: [setattr(c_, 'hide_render', r not in roots) for c_ in r.children]
     out = os.path.join(OUT, OUTTAG); os.makedirs(out, exist_ok=True)
@@ -706,13 +704,13 @@ def run_render(ns, level):
             ns['setup_render'](1600, 900, samples=4); sc.render.film_transparent = True; sc.camera = bpy.data.objects['cam_combat1_1600'] if 'cam_combat1_1600' in bpy.data.objects else c
             sc.render.filepath = os.path.join(out, 'masque_heros.png'); bpy.ops.render.render(write_still=True); sc.render.film_transparent = False
             for o, v in saved.items(): o.hide_render = v
-    show(hero, charger, shooter, heavy)
-    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (-2.0, fy(-2.0), -2.6), (-9, 0)); place_char(shooter, (3.5, fy(3.5), 4.0), (-9, 0)); place_char(heavy, (4.5, fy(4.5), -4.2), (-9, 0))
+    show(hero, charger, shooter, heavy, lobber)
+    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (-2.0, fy(-2.0), -2.6), (-9, 0)); place_char(shooter, (3.5, fy(3.5), 4.0), (-9, 0)); place_char(heavy, (4.5, fy(4.5), -4.2), (-9, 0)); place_char(lobber, (7.5, fy(7.5), -2.2), (-9, 0))
     for (W, H_, suf) in (((1600, 900, '_1600'), (832, 384, '_832x384')) if not FAST else ((832, 384, '_832x384'),)):
         wide = ns['make_cam']('cam_affiche' + suf, G(-44, 19, 12), G(10, 0.0, -1), W, H_, 40); render(wide, os.path.join(out, 'affiche' + suf + '.png'), W, H_)
-    show(hero, charger, shooter, heavy)
-    for ch_, zz in ((hero, -3.3), (charger, -1.1), (shooter, 1.1), (heavy, 3.3)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
-    render(ns['make_cam']('cam_persos', G(-3.0, 1.3, 0.0), G(5.5, 1.0, 0.0), 1600, 900, 30), os.path.join(out, 'persos_1600.png'), 1600, 900)
+    show(hero, charger, shooter, heavy, lobber)
+    for ch_, zz in ((hero, -4.4), (charger, -2.2), (shooter, 0.0), (heavy, 2.2), (lobber, 4.4)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
+    render(ns['make_cam']('cam_persos', G(-3.5, 1.5, 0.0), G(5.5, 1.1, 0.0), 1600, 900, 36), os.path.join(out, 'persos_1600.png'), 1600, 900)
     show(); hero.location.z -= 100
     for nm, loc, look, fov in (('gp_arbres', G(1.0, 2.0, -19.0), G(1.0, 3.2, -12.5), 62), ('gp_maisons', G(0.5, 9.0, -14.5), G(0.5, 6.0, -31.0), 58)):
         render(ns['make_cam']('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(out, nm + '_1600.png'), 1600, 900)
@@ -724,13 +722,12 @@ def run_render(ns, level):
 def run_piscine(ns, level):
     """Memes angles que reports/arenes-v1/piscine/ (pool.py main) : combat1 a 4 en 1600x900 et 832x384 (+ version grise), affiche, vue stands/snack, dessus, 4 gros plans. Ecrit dans ce dossier."""
     from pool_lib import G
-    fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']; C = CHARS_B2
-    ns['tinted_char_mat'] = (lambda objs, tint: char_mat_v4(ns, objs, tint))
+    fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']
     PO = os.path.join(REPO, 'reports', 'arenes-v1', 'piscine'); os.makedirs(PO, exist_ok=True)
-    hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
-    heavy = character('barbarian', C['heavy'], 2.25, 'idle'); shooter = character('mage', C['shooter'], 1.6, 'cast', 4)
+    import pool_bots as PB
+    bots = PB.build(globals(), ns); hero, charger, heavy, shooter, lobber = (bots[k] for k in ('hero', 'charger', 'heavy', 'shooter', 'lobber'))
     def vis(*rs):
-        for r in (hero, charger, heavy, shooter): [setattr(c, 'hide_render', r not in rs) for c in r.children]
+        for r in (hero, charger, heavy, shooter, lobber): [setattr(c, 'hide_render', r not in rs) for c in r.children]
     shots = [('combat1_longueur', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)), ('combat2_mouette', (0.5, fy(0.5), -4.5), (5.5, fy(5.5), -1.5)),
              ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)), ('combat4_coin_est', (10.4, fy(10.4), 1.2), (1.2, fy(1.2), -2.8))]
     rim = bpy.data.objects['rim_E']
@@ -739,8 +736,8 @@ def run_piscine(ns, level):
         rim.location = G(P[0] + 7.5, 3.6, P[2]); rim.rotation_euler = (Vector(G(P[0] - 1, 1.2, P[2])) - rim.location).to_track_quat('-Z', 'Y').to_euler()
         for (W, H_, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
             c = ns['game_cam']('cam_' + nm + suf, P, O, W, H_); render(c, os.path.join(PO, nm + suf + '.png'), W, H_)
-    vis(hero, charger, heavy, shooter)
-    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (9, -1.2, -5), (-9, 0)); place_char(heavy, (11, -1.2, 3), (-9, 0)); place_char(shooter, (15, 0, 5), (-9, 0))
+    vis(hero, charger, heavy, shooter, lobber)
+    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (9, -1.2, -5), (-9, 0)); place_char(heavy, (11, -1.2, 3), (-9, 0)); place_char(shooter, (15, 0, 5), (-9, 0)); place_char(lobber, (12.5, -1.2, 0.5), (-9, 0))
     render(ns['make_cam']('cam_wide', G(-33, 7.5, 6), G(6, 1.0, -1), 1600, 900, 42), os.path.join(PO, 'affiche.png'), 1600, 900)
     render(ns['make_cam']('cam_wide2', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40), os.path.join(PO, 'vue_stands_snack.png'), 1600, 900)
     top = ns['make_cam']('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 30
