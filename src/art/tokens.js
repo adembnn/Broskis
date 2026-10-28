@@ -186,7 +186,17 @@ export const maps = {
       accent: '#FFC93C',  // jaune de chantier : étoiles, grillage, projecteurs
       lumiere: '#FFC46B', // ampoules et projecteurs : sources chaudes, a droit au bloom
     },
-    brouillard: { couleur: '#2C4686', debut: 90, fin: 330 }, // seulement le décor lointain (maisons, tours), pas la plage
+    // Fond 360 (fiche #13) : plus de décor lointain 3D (pool.glb sans maisons ni dôme), le fond est une bande peinte sur un cylindre ouvert (sky.ts, mode `pied`).
+    // Brouillard 30-120 m (R-M) : le sol 3D s'arrête à 30 m, la brume ne touche que ses bords. couleur = bas sombre de la bande.
+    brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+    // intensite 0,5 et chroma 0,45 : le fond reste plus sombre et moins saturé que le sol aqua (mesuré sur captures, reports/arenes-v1/fond360/jeu/). `?fond=c1..c8` (développement seulement : sky.ts ignore le paramètre en production). commun : rayon 250 m, pied -6° par défaut, réglé par candidat (le haut de la clôture est vu à ≈ -4°, le sol 3D finit à -6,8° : la ligne des pieds passe derrière l'un ou l'autre),
+    // oeil 3,6 m, vignette de postfx (decor.vignette) compensée dans le fond. Par candidat : image, repetitions (copies sur un tour), horizon (ligne des pieds, fraction de la hauteur de l'image).
+    fond: {
+      commun: { rotation: 0, intensite: 0.5, chroma: 0.45, brume: 0, haut: '#0B1536', bas: '#0B1536', rayon: 250, pied: -6, hauteurOeil: 3.6, jupe: 120, vignette: 0.7 },
+      candidats: {
+        c4: { image: '/assets/sky/piscine/fond-c4.webp', repetitions: 4, horizon: 0.9649, pied: -7 }, // 3072 px = l'image + son reflet (raccord) : 4 copies sur un tour = 45° par image d'origine
+      },
+    },
     hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.5 },
     // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
     principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },

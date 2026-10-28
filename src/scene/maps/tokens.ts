@@ -61,9 +61,11 @@ export interface PoolTokens {
   principale: MapLightDirectional & { ombreRayon?: number };
   pratique: { couleur: string; intensite: number; portee: number; decroissance: number; vacillement: number };
   decor: MapDecorGrade;
+  /** Fond 360 de développement (`?fond=cN`) : lu par sky.ts, ignoré en production. */
+  fond?: { commun: Record<string, number | string>; candidats: Record<string, Record<string, number | string>> };
 }
 
-const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; pool: PoolTokens };
+const mapsToken = artTokens.maps as unknown as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; pool: PoolTokens };
 
 export function archipelTokens(): ArchipelTokens { return mapsToken.archipel; }
 export function galionTokens(): GalionTokens { return mapsToken.galion; }
