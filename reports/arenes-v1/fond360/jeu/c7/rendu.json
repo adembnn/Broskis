@@ -1,0 +1,30 @@
+{
+  "832x384": {
+    "info": {
+      "frame": 7336,
+      "calls": 1,
+      "triangles": 1,
+      "points": 0,
+      "lines": 0
+    },
+    "programmes": 86,
+    "panorama": {
+      "triangles": 192,
+      "positionY": 17.093402655665756
+    }
+  },
+  "1600x900": {
+    "info": {
+      "frame": 3128,
+      "calls": 1,
+      "triangles": 1,
+      "points": 0,
+      "lines": 0
+    },
+    "programmes": 86,
+    "panorama": {
+      "triangles": 192,
+      "positionY": 17.093402655665756
+    }
+  }
+}

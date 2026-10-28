@@ -1,0 +1,16 @@
+# Critères des 8 fonds dans le moteur (832×384, tactile émulé, héros Knight, adversaire immobile, 4 caps)
+
+a. raccord · b. horizon sous la clôture · c. pas d'étirement · d. net : jugés sur captures ouvertes à 100 % et sur le tour de 360° (`<cN>/tour-360.png`).
+e. fond plus calme et plus sombre que le sol : saturation HSV moyenne du fond ≤ celle du sol ET valeur du fond < valeur du sol (4 caps).
+f. contraste héros/fond ≥ 3:1 : rapport de luminance WCAG, moyenne du héros contre médiane du fond, pire des 4 caps, vision normale / protanopie / deutéranopie / tritanopie.
+
+| fond | réglage URL | a | b | c | d | e (saturation fond / sol · valeur fond / sol) | f (normal · protan · deutan · tritan) | part de l'écran |
+|---|---|---|---|---|---|---|---|---|
+| c1 mur d'affiches | &fond=c1&horizon=0.9787&rep=4&pied=-7&chroma=0.45&intensite=0.3 | OUI : tour de 360°, marche max 5/255, aucune couture (fermé par miroir : affiches doublées en symétrie) | OUI : pied caché derrière clôture et sol, ciel prolongé | OUI : lune ronde, affiches droites | OUI : masques et étoiles nets | OUI : 0,336 / 0,501 · 0,41 / 0,78 | NON : 1,36 · 1,17 · 1,48 · 1,47 | 8,6 % |
+| c2 foire | &fond=c2&horizon=0.9266&rep=4&pied=-7&chroma=0.45&intensite=0.5 | OUI : bande continue (les marches de 33/255 du tour sont dans la jupe, pas dans l'image) ; manège doublé en symétrie | OUI | OUI : ballons et roue ronds | OUI | OUI : 0,331 / 0,501 · 0,56 / 0,78 | NON : 1,31 · 1,48 · 1,22 · 1,28 | 8,5 % |
+| c3 grand ciel et toits | &fond=c3&horizon=0.98&rep=4&pied=-7&chroma=0.45&intensite=0.5 | OUI : marche max 3/255 | OUI | OUI : lune ronde, clocher droit | OUI | OUI : 0,192 / 0,502 · 0,61 / 0,78 | NON : 1,27 · 1,54 · 1,13 · 1,25 | 8,5 % |
+| c4 terrain vague de nuit | &fond=c4 (réglages dans les tokens : rep 4, pied -7, chroma 0.45, intensite 0.5) | OUI : marche max 4/255 | OUI | OUI : lune ronde sur le tour corrigé (colonnes de 40 px) | OUI | OUI : 0,466 / 0,502 · 0,21 / 0,78 | NON : 3,05 · 2,45 · 3,46 · 3,27 | 8,5 % |
+| c5 affiche pop | &fond=c5&horizon=0.9627&rep=4&pied=-7&chroma=0.45&intensite=0.5 | OUI : balle contre balle en symétrie, pas de saut ; mais le ciel étiré au-dessus de la bande fait des rayures verticales | OUI | OUI : balles et bouées rondes | OUI | OUI : 0,206 / 0,502 · 0,67 / 0,78 | NON : 1,74 · 2,11 · 1,56 · 1,71 | 8,5 % |
+| c6 station balnéaire | &fond=c6&horizon=0.9652&rep=4&pied=-7&chroma=0.45&intensite=0.5 | OUI : bande continue (marches de 30/255 dans la jupe) ; phare doublé en symétrie | OUI | OUI : soleil et phare droits | OUI | OUI : 0,206 / 0,502 · 0,72 / 0,78 | NON : 1,62 · 1,86 · 1,50 · 1,59 | 8,5 % |
+| c7 voitures aux phares | &fond=c7&horizon=0.896&rep=4&pied=-7&chroma=0.2&intensite=0.5 | OUI : raccord par coupe (0,62 ; marche max 14/255 à la couture), voitures bord à bord, pas de fantôme vu à 100 % | OUI | OUI : lune ronde | OUI (net) mais presque noir : voitures à peine lisibles | OUI : 0,367 / 0,502 · 0,06 / 0,78 | OUI : 3,65 · 3,00 · 4,09 · 3,91 | 8,5 % |
+| c8 projecteurs minimalistes | &fond=c8&horizon=0.9307&rep=4&pied=-7&chroma=0.3&intensite=0.3 | OUI : motif périodique, marche max 3/255 | OUI | OUI : lune ronde (40×38 px) | OUI | OUI : 0,350 / 0,502 · 0,13 / 0,78 | NON : 3,56 · 2,90 · 4,00 · 3,82 | 8,4 % |
