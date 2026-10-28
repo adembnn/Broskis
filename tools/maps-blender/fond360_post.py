@@ -90,17 +90,30 @@ def mincut_close(img, frac=0.10, feather=6):
     out = img[:, :wp].astype(np.float32).copy(); out[:, :bw] = merged
     return np.clip(out + 0.5, 0, 255).astype(np.uint8), path
 
-def close_loop(img, mode):
+def crossfade_close(img, frac=0.015):
+    """Fondu étroit sans coupe : les `bw` dernières colonnes (A) et les `bw` premières (B) sont remplacées par un fondu A -> B (lissé) placé au raccord ; largeur finale = W - bw.
+    Rien n'est déformé hors de ces `bw` colonnes (la coupe minimale de mincut_close tordait les arbres quand les deux bords ne se ressemblent pas)."""
+    h, w = img.shape[:2]; bw = max(8, int(w * frac))
+    A = img[:, w - bw:].astype(np.float32); B = img[:, :bw].astype(np.float32)
+    t = np.linspace(0, 1, bw, dtype=np.float32); t = (t * t * (3 - 2 * t))[None, :, None]
+    blend = A * (1 - t) + B * t
+    out = np.concatenate([img[:, bw:w - bw].astype(np.float32), blend], 1)
+    return np.clip(out + 0.5, 0, 255).astype(np.uint8)
+
+def close_loop(img, mode, frac=0.10):
     r0, e0 = seam_ratio(img); info = dict(raccord_avant=round(r0, 2), ecart_bord_avant=round(e0, 1), methode='aucune')
+    if mode == 'fondu':
+        eq = equalize_edges(img); out = crossfade_close(eq, frac); r1, _ = seam_ratio(out)
+        info.update(methode='egalisation + fondu étroit (%d colonnes)' % max(8, int(img.shape[1] * frac)), raccord_apres=round(r1, 2)); return out, info
     if mode == 'aucun' or (mode == 'auto' and r0 <= SEAM_OK): info.update(raccord_apres=round(r0, 2)); return img, info
     if mode in ('auto', 'coupe'):
-        eq = equalize_edges(img); bw = max(16, int(img.shape[1] * 0.10))
+        eq = equalize_edges(img); bw = max(16, int(img.shape[1] * frac))
         rec = float(np.abs(cv2.blur(eq[:, -bw:].astype(np.float32), (5, 5)) - cv2.blur(eq[:, :bw].astype(np.float32), (5, 5))).mean())
         info['ecart_recouvrement'] = round(rec, 1)
         if mode == 'auto' and rec > TOL_RECOUVREMENT:
             out = np.concatenate([img, img[:, ::-1]], 1); r2, _ = seam_ratio(out)
             info.update(methode='miroir (les deux bords ne se ressemblent pas : ecart %.0f > %d ; image suivie de son reflet, largeur x2)' % (rec, TOL_RECOUVREMENT), raccord_apres=round(r2, 2)); return out, info
-        out, path = mincut_close(eq)
+        out, path = mincut_close(eq, frac=frac)
         r1, _ = seam_ratio(out); info.update(methode='egalisation + coupe minimale', raccord_apres=round(r1, 2))
         if mode == 'coupe' or r1 <= SEAM_OK: return out, info
         info['coupe_refusee'] = 'raccord apres coupe = %.2f (> %.1f)' % (r1, SEAM_OK)
@@ -171,16 +184,16 @@ def process(path, a, outdir):
     else: a.horizon_in_eff = a.horizon_in; a.horizon_eff = a.horizon
     rep['entree'] = dict(W=img.shape[1], H=img.shape[0], rapport=round(img.shape[1] / img.shape[0], 3), **hue_stats(img))
     # 1. raccord
-    before = img.copy(); img, info = close_loop(img, a.bouclage); rep['raccord'] = info
+    before = img.copy(); img, info = close_loop(img, a.bouclage, getattr(a, 'recouvrement', 0.10)); rep['raccord'] = info
     seam_check_image(before, img, os.path.join(outdir, name + '_raccord.png'))
     # 2. horizon
     hz_in = estimate_horizon(img) if a.auto_horizon else a.horizon_in_eff
     img, kept = crop_horizon(img, hz_in, a.horizon_eff); rep['horizon'] = dict(source=round(hz_in, 3), voulu=round(a.horizon_eff, 4), estime=bool(a.auto_horizon), hauteur_gardee=round(kept, 3))
     # 3. taille + lissage
     tw = int(a.largeur or min(img.shape[1], 4096)); th = int(round(img.shape[0] * tw / img.shape[1]))
-    img = smooth(img, tw, th)
+    img = smooth(img, tw, th) if not getattr(a, 'sans_lissage', False) else cv2.resize(img, (tw, th), interpolation=cv2.INTER_AREA)
     # 4. etalonnage
-    img, k = grade(img, a.saturation); rep['etalonnage'] = dict(gain_saturation=k, cible=a.saturation)
+    img, k = (img, 1.0) if getattr(a, 'sans_etalonnage', False) else grade(img, a.saturation); rep['etalonnage'] = dict(gain_saturation=k, cible=a.saturation)
     st = hue_stats(img); rep['sortie'] = dict(W=tw, H=th, **st)
     r_after, _ = seam_ratio(img); rep['raccord']['raccord_final'] = round(r_after, 2)
     # 5. export
@@ -204,7 +217,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('images', nargs='*'); ap.add_argument('--entree', default=os.path.join(MAIN, 'captures', 'fond360-brut'))
     ap.add_argument('--sortie', default=os.path.join(MAIN, 'captures', 'fond360-final')); ap.add_argument('--horizon', type=float, default=0.62); ap.add_argument('--horizon-in', type=float, default=0.5)
     ap.add_argument('--auto-horizon', action='store_true'); ap.add_argument('--repetitions', type=int, default=3); ap.add_argument('--largeur', type=int, default=0)
-    ap.add_argument('--saturation', type=float, default=0.47); ap.add_argument('--bouclage', default='auto', choices=['auto', 'coupe', 'miroir', 'aucun']); ap.add_argument('--nom-moteur', default=''); ap.add_argument('--coupe-bas', type=int, default=0)
+    ap.add_argument('--saturation', type=float, default=0.47); ap.add_argument('--bouclage', default='auto', choices=['auto', 'coupe', 'miroir', 'aucun', 'fondu']); ap.add_argument('--nom-moteur', default=''); ap.add_argument('--coupe-bas', type=int, default=0); ap.add_argument('--recouvrement', type=float, default=0.10); ap.add_argument('--sans-lissage', action='store_true'); ap.add_argument('--sans-etalonnage', action='store_true')
     ap.add_argument('--rapport', default='RAPPORT-post.md')
     a = ap.parse_args(); os.makedirs(a.sortie, exist_ok=True)
     files = a.images or sorted(sum([glob.glob(os.path.join(a.entree, e)) for e in ('*.png', '*.webp', '*.jpg', '*.jpeg')], []))

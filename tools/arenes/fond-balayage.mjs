@@ -13,6 +13,8 @@ const OUT = opt('--out', null); if (!OUT) { console.error('--out requis'); proce
 const PORT = +opt('--port', '5200');
 const CAPS = opt('--caps', '0,180').split(',').map(Number);
 const REGLAGES = opt('--reglages', '0.45:0.5').split(',').map((s) => s.split(':').map(Number));
+// --variantes "rep=3&pied=-12&chroma=1&intensite=1;rep=2&pied=-7&chroma=1&intensite=1" : une liste de morceaux d'URL (séparés par ;), chacun appliqué tel quel (remplace --reglages)
+const VARIANTES = opt('--variantes', null)?.split(';');
 const URL = `http://localhost:${PORT}/?map=pool&demo=1&q=high&fond=${FOND}${opt('--extra', '')}`;
 const up = async () => { try { return (await fetch(`http://localhost:${PORT}/`)).ok; } catch { return false; } };
 let server = null;
@@ -24,14 +26,16 @@ const page = await context.newPage();
 await page.goto(URL, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.state, null, { timeout: 120000 });
 let first = true;
-for (const [chroma, inten] of REGLAGES) {
-  const dir = join(OUT, `b${chroma}_${inten}`); mkdirSync(dir, { recursive: true });
+for (const [vi, reglage] of (VARIANTES ?? REGLAGES).entries()) {
+  const dir = join(OUT, VARIANTES ? `v${vi}` : `b${reglage[0]}_${reglage[1]}`); mkdirSync(dir, { recursive: true });
+  if (VARIANTES) writeFileSync(join(dir, 'reglage.txt'), reglage);
+  const qs = VARIANTES ? Object.fromEntries(new URLSearchParams(reglage)) : { chroma: reglage[0], intensite: reglage[1] };
   const ancien = await page.evaluate(() => window.ctx.three.scene.getObjectByName('lsky-panorama')?.uuid ?? null);
-  await page.evaluate(([c, i, premier]) => {
+  await page.evaluate(([q, premier]) => {
     clearInterval(window.__figer); window.ctx.loop.timeScale = 1; window.ctx.three.uiRoot.style.visibility = 'hidden';
-    const u = new URL(location.href); u.searchParams.set('chroma', c); u.searchParams.set('intensite', i); history.replaceState(null, '', u);
+    const u = new URL(location.href); for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v); history.replaceState(null, '', u);
     window.gameHooks.setSeed(7); window.gameHooks.startMatch({ vsAI: false, split: false, map: 'pool' });
-  }, [chroma, inten, first]);
+  }, [qs, first]);
   first = false;
   await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
   await page.waitForFunction((old) => { const o = window.ctx.three.scene.getObjectByName('lsky-panorama'); return !!o && o.uuid !== old; }, ancien, { timeout: 150000 });
