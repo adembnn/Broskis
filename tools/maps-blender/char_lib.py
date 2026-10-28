@@ -4,6 +4,7 @@ armes retirees, contour d'encre. Meme code que la piscine (pool.py), range ici p
 import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Matrix
 from pool_lib import *
+from gym3_hull import weld_hull
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------ personnages du jeu (KayKit, CC0) : decodes puis poses
@@ -64,8 +65,6 @@ def character(name, tint, height, action='idle', frame=0):
         me.transform(o.matrix_world)
         o.modifiers.clear(); o.parent = None; o.data = me; o.matrix_world = Matrix.Identity(4); o.vertex_groups.clear()
         if 'Head' not in o.name: me.materials.clear(); me.materials.append(mat)
-        me.materials.append(ink)
-        s = o.modifiers.new('Outline', 'SOLIDIFY'); s.thickness = 0.06; s.offset = 1; s.use_flip_normals = True; s.use_rim = False; s.material_offset = len(me.materials) - 1
         for c in list(o.users_collection): c.objects.unlink(o)
         collection('Fighters').objects.link(o); parts.append(o)
     bpy.data.objects.remove(rig, do_unlink=True)
@@ -73,7 +72,10 @@ def character(name, tint, height, action='idle', frame=0):
     for o in parts:
         for v in o.data.vertices: lo = min(lo, v.co.z); hi = max(hi, v.co.z)
     k = height / max(hi - lo, 1e-3)
-    for o in parts: o.parent = root; o.location.z -= lo
+    hulls = []
+    for o in parts:
+        o.parent = root; o.location.z -= lo
+        hulls.append(weld_hull(o, 0.06, ink, o.name + '_hull'))      # coque soudee par position : plus de pointes aux coutures
     root.scale = (k, k, k); root.rotation_mode = 'XYZ'
     return root
 

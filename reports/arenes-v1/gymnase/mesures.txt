@@ -1,8 +1,8 @@
-MESURES gymnase v3 passe 8
-triangles (apres modificateurs, contours inclus, sans les mannequins) : 77130  (budget : 80 000)
-objets de scene : 62 (budget 62) ; par type : {'static': 35, 'phys': 11, 'break': 9, 'move': 7}
+MESURES gymnase v3 passe 9
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 73390  (budget : 80 000)
+objets de scene : 61 (budget 62) ; par type : {'static': 34, 'phys': 11, 'break': 9, 'move': 7}
 materiaux utilises (7) : M_decals, M_glow_flick, M_glow_lens, M_glow_warm, M_glow_white, M_props, M_terrain
-familles de surfaces utilisees (16, budget 16) : block, brick, brick_green, canvas, cardboard, cream, green, navy, parquet_a, parquet_b, parquet_c, rubber, skin, steel, wood, yellow
+familles de surfaces utilisees (14, budget 16) : block, brick, brick_green, canvas, cardboard, cream, green, navy, parquet_a, rubber, skin, steel, wood, yellow
 decalques utilises (38) : banner_b, banner_c, banner_champs, banner_d, banner_e, board_soldout, cards, crate_sign, curtain, curtain_back, cut_a, cut_b, cut_c, cut_d, cut_e, cut_f, exit, fansign_brosky, flag_a, flag_b, hazard, line_cream, line_gold, muskrat, paint_key, poster_nigel, scoreboard, scuff_a, scuff_b, scuff_c, scuff_d, sign_skirt, soda_front, soda_note, tape_a, tape_b, valance, window_night
 supports de texte lisibles (8, budget 8) : skirt, scoreboard, poster_nigel, soldout, banner_champs, fansign_brosky, valance, soda_note
 textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
@@ -19,24 +19,24 @@ sol de combat : parquet jouable 759 m2 (hors ring, gradins, scene) ; emprise des
 apparitions du plan : joueur (0, 1,13, -4) ; Charger a 15.3 m du joueur ; Heavy a 15.3 m du joueur ; Shooter a 17.5 m du joueur (minimum demande : 12 m)
 objets physiques nommes : break_chairrow0, break_chairrow1, break_chairrow2, break_crates, break_gradins_box, break_judges_table, break_merch, break_nigel_booth, break_soda, move_bleachers, move_hoop_E, move_hoop_W, move_ladder_gary, move_polisher, move_seesaw, move_springboard, phys_ballcart, phys_chair0, phys_chair1, phys_chair2, phys_chair3, phys_chair4, phys_chair5, phys_chaircart, phys_pa_nigel, phys_trophy, phys_wetfloor
 plus gros objets (triangles) :
-  static_fans_real 9008
-  static_set_dressing 7576
+  static_set_dressing 10360
+  static_ring_posts 8224
   static_roof 5744
   static_ring_structure 5248
   static_ring_rig 5128
-  static_stage 4868
-  static_ring_posts 3712
   static_wall_dressing 3640
   move_bleachers 3288
+  static_stage 3044
   static_ring_ropes 2112
   phys_ballcart 1864
   break_nigel_booth 1708
   static_terrain 1600
   break_merch 1452
+  break_judges_table 1428
 
 MESURES des rendus 1600x900 (gym3_mesures.py : memes definitions que la piscine B2 / D3)
 cibles : saturation moyenne 40-55 %, S > 60 % : 15-30 %, >= 4 familles de teinte, contraste heros / sol >= 3:1 dans les 4 vues (normal, protan, deutan, tritan), pixels tres detailles autour du heros <= 6 %
-combat1_ring : sat moy 48 % | S>60 % : 25 % | V moy 76 % | familles 30-60:49%, 180-210:25%, 210-240:16% | heros 7001 px, pull [164, 64, 13], sol [255, 241, 138] | contraste normal 5.51:1 protan 6.84:1 deutan 4.99:1 tritan 5.32:1 gris 5.51:1 | pixels tres detailles autour du heros 1.7 %
-combat2_est : sat moy 43 % | S>60 % : 16 % | V moy 70 % | familles 30-60:40%, 120-150:25%, 180-210:12%, 210-240:15% | heros 13113 px, pull [177, 68, 11], sol [163, 250, 174] | contraste normal 4.42:1 protan 6.23:1 deutan 3.74:1 tritan 4.39:1 gris 4.42:1 | pixels tres detailles autour du heros 3.1 %
-combat3_couloir : sat moy 44 % | S>60 % : 18 % | V moy 67 % | familles 30-60:54%, 120-150:8%, 180-210:14%, 210-240:13% | heros 13403 px, pull [180, 69, 11], sol [255, 232, 154] | contraste normal 4.54:1 protan 5.73:1 deutan 4.10:1 tritan 4.38:1 gris 4.54:1 | pixels tres detailles autour du heros 3.0 %
-combat4_scene : sat moy 51 % | S>60 % : 32 % | V moy 68 % | familles 30-60:49%, 120-150:10%, 180-210:22%, 210-240:13% | heros 14150 px, pull [180, 69, 11], sol [255, 226, 152] | contraste normal 4.36:1 protan 5.46:1 deutan 3.95:1 tritan 4.19:1 gris 4.36:1 | pixels tres detailles autour du heros 1.3 %
+combat1_ring : sat moy 48 % | S>60 % : 26 % | V moy 78 % | familles 30-60:49%, 180-210:25%, 210-240:17% | heros 6928 px, pull [164, 64, 13], sol [255, 241, 142] | contraste normal 5.47:1 protan 6.81:1 deutan 4.96:1 tritan 5.25:1 gris 5.47:1 | pixels tres detailles autour du heros 1.5 %
+combat2_est : sat moy 34 % | S>60 % : 14 % | V moy 73 % | familles 30-60:21%, 180-210:46%, 210-240:21% | heros 12931 px, pull [177, 68, 11], sol [197, 255, 255] | contraste normal 5.04:1 protan 6.90:1 deutan 4.34:1 tritan 4.92:1 gris 5.04:1 | pixels tres detailles autour du heros 3.2 %
+combat3_couloir : sat moy 39 % | S>60 % : 18 % | V moy 68 % | familles 30-60:41%, 120-150:11%, 180-210:19%, 210-240:17% | heros 13204 px, pull [179, 69, 11], sol [255, 253, 221] | contraste normal 5.39:1 protan 6.94:1 deutan 4.81:1 tritan 5.32:1 gris 5.39:1 | pixels tres detailles autour du heros 2.8 %
+combat4_scene : sat moy 44 % | S>60 % : 34 % | V moy 69 % | familles 30-60:26%, 120-150:16%, 180-210:32%, 210-240:19% | heros 14063 px, pull [181, 69, 11], sol [255, 247, 217] | contraste normal 5.12:1 protan 6.57:1 deutan 4.57:1 tritan 5.07:1 gris 5.12:1 | pixels tres detailles autour du heros 1.2 %

@@ -5,9 +5,13 @@ terrain/curtain              PASS  couleurs 3 grain 0.0 motif 64 encre 2.08%/10.
 terrain/curtain_back         PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 3  
 terrain/window_night         PASS  couleurs 4 grain 1.4 motif 53 encre 33.6%/24.0px tons 2  
 terrain/hazard               PASS  couleurs 3 grain 1.4 motif 192 encre 48.44%/25.7px tons 2  
-terrain/parquet_a            PASS  couleurs 3 grain 0.0 motif 35 encre 0.0%/0.0px tons 3  
-terrain/parquet_b            PASS  couleurs 3 grain 0.0 motif 29 encre 0.0%/0.0px tons 3  
-terrain/parquet_c            PASS  couleurs 3 grain 0.0 motif 55 encre 0.0%/0.0px tons 3  
+terrain/paint_key            PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 1  
+terrain/cards                PASS  couleurs 6 grain 0.2 motif 48 encre 18.48%/6.0px tons 2  
+terrain/line_cream           PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 1  
+terrain/line_gold            PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 3  
+terrain/parquet_a            PASS  couleurs 3 grain 0.0 motif 37 encre 0.0%/0.0px tons 2  
+terrain/parquet_b            PASS  couleurs 3 grain 0.0 motif 37 encre 0.0%/0.0px tons 2  
+terrain/parquet_c            PASS  couleurs 3 grain 0.0 motif 37 encre 0.0%/0.0px tons 2  
 terrain/brick                PASS  couleurs 3 grain 0.0 motif 55 encre 13.31%/6.0px tons 2  
 terrain/brick_green          PASS  couleurs 3 grain 0.0 motif 55 encre 13.3%/6.0px tons 2  
 terrain/block                PASS  couleurs 3 grain 0.0 motif 55 encre 13.32%/6.0px tons 2  
@@ -28,8 +32,6 @@ decals/scoreboard            PASS  couleurs 5 grain 0.4 motif 29 encre 10.52%/11
 decals/muskrat               PASS  couleurs 4 grain 0.2 motif 51 encre 19.28%/8.5px tons 1  
 decals/board_soldout         PASS  couleurs 4 grain 0.5 motif 31 encre 9.02%/11.9px tons 1  
 decals/soda_front            PASS  couleurs 6 grain 0.3 motif 43 encre 34.05%/12.3px tons 2  
-decals/line_cream            PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 1  
-decals/line_gold             PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 3  
 decals/cut_a                 PASS  couleurs 3 grain 0.3 motif 49 encre 13.91%/6.1px tons 2  
 decals/cut_b                 PASS  couleurs 6 grain 0.5 motif 35 encre 14.82%/5.9px tons 3  
 decals/cut_c                 PASS  couleurs 4 grain 0.3 motif 49 encre 9.81%/5.6px tons 1  
@@ -45,8 +47,6 @@ decals/flag_a                PASS  couleurs 3 grain 0.1 motif 37 encre 19.78%/10
 decals/flag_b                PASS  couleurs 4 grain 0.1 motif 65 encre 17.58%/10.8px tons 1  
 decals/fansign_brosky        PASS  couleurs 3 grain 0.7 motif 37 encre 19.99%/11.0px tons 1  
 decals/soda_note             PASS  couleurs 3 grain 0.8 motif 26 encre 27.61%/10.6px tons 1  
-decals/paint_key             PASS  couleurs 2 grain 0.0 motif 64 encre 0.0%/0.0px tons 2  
-decals/cards                 PASS  couleurs 6 grain 0.2 motif 48 encre 18.48%/6.0px tons 2  
 decals/crate_sign            PASS  couleurs 3 grain 0.3 motif 56 encre 21.17%/8.2px tons 2  
 decals/scuff_a               PASS  couleurs 3 grain 1.8 motif 58 encre 12.32%/6.1px tons 1  
 decals/scuff_b               PASS  couleurs 3 grain 0.4 motif 85 encre 15.22%/5.8px tons 1  

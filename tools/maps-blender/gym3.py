@@ -24,8 +24,18 @@ from gym3_props import *
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 PASS = next((a for a in argv if a.isdigit()), '1')
 FAST = '--fast' in argv
+AB = os.environ.get('GYM_AB')
 SHOTS = next((a.split('=')[1].split(',') for a in argv if a.startswith('--shots=')), None)
 OUT = os.path.join(REPO, 'reports', 'arenes-v1', 'gymnase'); os.makedirs(OUT, exist_ok=True)
+
+# raccord des cases de l'atlas : les cases de terrain sont mitoyennes (0 px de marge) ; les UV sont rentrees de 2,5 px (0,98) pour que le filtrage lineaire et les mipmaps ne lisent pas la case voisine
+_quad_uv0 = Acc.quad_uv
+_CELLS = set(json.load(open(os.path.join(HERE, 'gym3-tex', 'layout.json')))['terrain_cells'])
+def _quad_uv(self, pts, surf, uvs, flip=False):
+    if surf in _CELLS:
+        uvs = [(0.5 + (u - 0.5) * 0.98, 0.5 + (v - 0.5) * 0.98) if (0 <= u <= 1 and 0 <= v <= 1) else (u, v) for (u, v) in uvs]
+    return _quad_uv0(self, pts, surf, uvs, flip)
+Acc.quad_uv = _quad_uv
 
 USED = set()
 _orig_resolve = pool_lib.resolve
@@ -61,6 +71,8 @@ def vq(A, pa, pb, z0, z1, surf, normal, ul=1.0, vl=1.0, rots=(0, 2)):
     bl = V(pa.x, pa.y, z0); br = V(pb.x, pb.y, z0); tr = V(pb.x, pb.y, z1); tl = V(pa.x, pa.y, z1)
     n = (br - bl).cross(tr - br)
     if n.dot(Vector((normal[0], normal[1], 0))) < 0: bl, br, tr, tl = br, bl, tl, tr
+    if surf in pool_lib.LAY['props']:         # surface d'objet (vert, marine, creme...) : ton de base uni, sans raccord ni bande qui se decale d'un carreau a l'autre
+        A.quad_uv([bl, br, tr, tl], surf, [(0.5, 0.5)] * 4); return
     tq(A, [bl, br, tr, tl], surf, ul, vl, rots)
 
 def vrun(A, a, b, z0, z1, surf, normal, step=1.0, vstep=1.0, rots=(0, 2)):
@@ -71,7 +83,7 @@ def vrun(A, a, b, z0, z1, surf, normal, step=1.0, vstep=1.0, rots=(0, 2)):
         for j in range(len(zs) - 1):
             vq(A, pa, pb, zs[j], zs[j + 1], surf, normal, (pb - pa).length / step, (zs[j + 1] - zs[j]) / vstep, rots)
 
-def floor_line(D, pts, w, name='line_cream', z=0.007):
+def floor_line(D, pts, w, name='line_cream', z=0.02):
     """Trait au sol (decalque aligne sur le segment), pts = liste de (x, z) du plan jeu."""
     for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
         p = V(x0, -z0, z); q = V(x1, -z1, z); d = (q - p)
@@ -92,7 +104,7 @@ def build_terrain():
             if abs(xm) < 8.0 and abs(zm) < 8.0: continue                    # sous le ring
             if abs(xm) < 16.0 and zm < -10.6: continue                       # sous les gradins
             if abs(xm) < 10.1 and zm > 13.0: continue                        # sous la scene
-            tq(A, [V(x0, -z1, 0), V(x1, -z1, 0), V(x1, -z0, 0), V(x0, -z0, 0)], FLOOR_W, x1 - x0, z1 - z0, rots=(0, 2))
+            A.tilequad([V(x0, -z1, 0), V(x1, -z1, 0), V(x1, -z0, 0), V(x0, -z0, 0)], 'parquet_a', x1 - x0, z1 - z0, 0, False)
     # sol de la scene : planches noires
     sx = steps(-10.0, 10.0, 1.0); sz = steps(13.0, 15.2, 1.0)
     for i in range(len(sx) - 1):
@@ -105,7 +117,7 @@ def build_terrain():
     for sgn in (-1, 1):                                                           # raquette peinte, lignes du terrain de basket (28 x 15 m, sous le ring au centre)
         xb = sgn * 15.0
         xa, xb = min(sgn * 9.2, sgn * 15.0), max(sgn * 9.2, sgn * 15.0)
-        D.quad_uv([V(xa, -2.45, 0.006), V(xb, -2.45, 0.006), V(xb, 2.45, 0.006), V(xa, 2.45, 0.006)], 'paint_key', [(0, 1), (1, 1), (1, 0), (0, 0)])
+        D.quad_uv([V(xa, -2.45, 0.012), V(xb, -2.45, 0.012), V(xb, 2.45, 0.012), V(xa, 2.45, 0.012)], 'paint_key', [(0, 1), (1, 1), (1, 0), (0, 0)])
         floor_line(D, [(xb, -7.6), (xb, 7.6)], 0.09)
         floor_line(D, [(sgn * 9.2, -2.45), (sgn * 15.0, -2.45)], 0.07); floor_line(D, [(sgn * 9.2, 2.45), (sgn * 15.0, 2.45)], 0.07)
         floor_line(D, [(sgn * 9.2, -2.45), (sgn * 9.2, 2.45)], 0.07)
@@ -116,14 +128,14 @@ def build_terrain():
     floor_line(D, [(-15.0, -7.6), (15.0, -7.6)], 0.09, 'line_gold'); floor_line(D, [(-15.0, 7.6), (15.0, 7.6)], 0.09, 'line_gold')
     for k in range(4):                                                            # bande jaune au sol, devant les gradins (zone des gradins mobiles)
         x0 = -16 + k * 8
-        D.decal('hazard', (x0 + 4, 10.3, 0.012), 8.0, 0.5, (0, 0, 1), up=(0, 1, 0), off=0.0)
+        D.decal('hazard', (x0 + 4, 10.3, 0.016), 8.0, 0.5, (0, 0, 1), up=(0, 1, 0), off=0.0)
     for nm, x, z in (('tape_a', -2.0, 13.4), ('tape_b', 2.4, 13.9), ('tape_a', 6.0, 14.1), ('tape_b', -6.0, 13.6)):          # marques de repetition de la comedie musicale
-        D.decal(nm, (x, -z, STAGE_Y + 0.004), 0.4, 0.4, (0, 0, 1), up=(0, 1, 0), off=0.0)
+        D.decal(nm, (x, -z, STAGE_Y + 0.02), 0.4, 0.4, (0, 0, 1), up=(0, 1, 0), off=0.0)
     for i in range(40):                                                           # traces de semelles et de balles
         x = rng.uniform(-17.5, 17.5); z = rng.uniform(-10.2, 12.8)
         if abs(x) < 8.2 and abs(z) < 8.2: continue
         if abs(x) < 16 and z < -10.6: continue
-        a = rng.uniform(0, 6.28); D.decal(rng.choice(('scuff_a', 'scuff_b', 'scuff_c', 'scuff_d')), (x, -z, 0.008), rng.uniform(0.7, 1.4), rng.uniform(0.7, 1.4), (0, 0, 1), up=(math.cos(a), math.sin(a), 0), off=0.0)
+        a = rng.uniform(0, 6.28); D.decal(rng.choice(('scuff_a', 'scuff_b', 'scuff_c', 'scuff_d')), (x, -z, 0.028), rng.uniform(0.7, 1.4), rng.uniform(0.7, 1.4), (0, 0, 1), up=(math.cos(a), math.sin(a), 0), off=0.0)
     return D.build('floor_decals', coll='Decals', kind='static', mass=0, collider='none')
 
 # ================================================================== murs en panneaux (< 7 m, s'estompent), colonnes, tapis, fenetres
@@ -248,7 +260,7 @@ def build_ring():
     for (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                 # ballons de fete noues aux poteaux
         for k, cn in enumerate(('yellow', 'green', 'cream')):
             bx, by = sx * 7.7 + (k - 1) * 0.35 * sx, sy * 7.7 + (k - 1) * 0.3; bz = RING_Y + 2.2 + 0.4 * (k % 2)
-            P.sphere(0.3, (bx, by, bz), cn, seg=6, rings=4); P.tube((bx, by, bz - 0.28), (sx * 7.7, sy * 7.7, RING_Y + 1.6), 0.012, 'cream', seg=3)
+            P.sphere(0.3, (bx, by, bz), cn, seg=14, rings=9); P.tube((bx, by, bz - 0.28), (sx * 7.7, sy * 7.7, RING_Y + 1.6), 0.012, 'cream', seg=3)
     posts = P.build('ring_posts', coll='Ring', kind='static', mass=0, collider='cylinder', outline=0.035)
     R = Acc()
     for hz in (0.42, 0.78, 1.12):                                          # cordes epaisses enveloppees de bande de toile marine
@@ -290,12 +302,8 @@ def build_stage():
         A.tube((sx * 1.4, -14.5, S), (sx * 1.7, -14.5, S + 4.2), 0.03, 'yellow', seg=5)
     A.cyl(0.04, 0.04, 3.2, (-8.6, -14.0, S + 1.6), 'steel', seg=6); A.sphere(0.15, (-8.6, -14.0, S + 3.3), 'glow_warm', seg=6, rings=4)
     for k, (cx_, cz_, ss) in enumerate(((-8.3, 14.35, 1.15), (-6.2, 14.0, 1.0), (-4.2, 14.4, 1.1), (4.4, 14.2, 1.05), (6.4, 14.4, 1.15), (8.5, 14.0, 1.0))):      # fans en carton poses sur la scene
-        A.tube((cx_, -cz_, S), (cx_, -cz_, S + 0.6), 0.025, 'wood', seg=4)
+        A.tube((cx_, -cz_ - 0.07, STAGE_Y), (cx_, -cz_ - 0.07, STAGE_Y + 0.6), 0.025, 'wood', seg=4)
         A.decal('cut_' + 'abcdef'[(k * 5 + 2) % 6], (cx_, -cz_ + 0.03, S + 0.9 * ss), 1.15 * ss, 1.77 * ss, (0, 1, 0), up=(0, 0, 1), off=0.01)
-    for (bx, cols) in ((-9.0, ('yellow', 'green', 'navy')), (9.2, ('navy', 'yellow', 'green'))):
-        for k, cn in enumerate(cols):
-            px, pz = bx + (k - 1) * 0.35, S + 4.0 + 0.5 * (k % 2)
-            A.sphere(0.32, (px, -13.7, pz), cn, seg=6, rings=4); A.tube((px, -13.7, pz - 0.3), (bx, -13.7, S + 1.0), 0.015, 'cream', seg=3)
     bunting(A, V(-9.8, -13.6, S + 4.6), V(9.8, -13.6, S + 4.6), 0.45, 10)
 
     return A.build('stage', coll='Stage', kind='static', mass=0, collider='box', smooth=False, bevel=0.05)
@@ -328,11 +336,8 @@ def build_roof():
             for dx in (-0.9, 0.9): A.tube((x + dx, -z, 6.6), (x + dx, -z, 7.2), 0.03, 'rubber', seg=4)
     ob = A.build('roof', coll='Roof', kind='static', mass=0, collider='none', outline=0.035)
     C = Acc()
-    xs = steps(-HX, HX, 2.0); zs = steps(-HZ, HZ, 2.0)
-    for i in range(len(xs) - 1):
-        for j in range(len(zs) - 1):
-            C.tilequad([V(xs[i], -zs[j], HH), V(xs[i + 1], -zs[j], HH), V(xs[i + 1], -zs[j + 1], HH), V(xs[i], -zs[j + 1], HH)], 'navy', 0.5, 0.5, RNG.randint(0, 3), False)
-    cl = C.build('ceiling', coll='Roof', kind='static', mass=0, collider='none', smooth=False)
+    C.box((2 * HX, 2 * HZ, 0.1), (0, 0, HH + 0.05), 'navy')
+    cl = C.build('ceiling', coll='Roof', kind='static', mass=0, collider='none', outline=-1)
     return ob, None, cl
 
 def build_rig():
@@ -378,6 +383,10 @@ def build_set_dressing():
         A.decal(kinds[(i + 1) % 7], (x, -(HZ - 0.07), 5.6), 1.4, 2.5, (0, 1, 0), up=(0, 0, 1))
     for i, x in enumerate((-16.5, -14.0, -11.5, -8.5, 8.5, 11.5, 14.0, 16.5)):
         A.decal(kinds[(i + 3) % 7], (x, -(-HZ + 0.07), 5.2), 1.4, 2.5, (0, -1, 0), up=(0, 0, 1))
+    for (bx, cols) in ((-9.0, ('yellow', 'green', 'navy')), (9.2, ('navy', 'yellow', 'green'))):
+        for k, cn in enumerate(cols):
+            px, pz = bx + (k - 1) * 0.35, STAGE_Y + 4.0 + 0.5 * (k % 2)
+            A.sphere(0.32, (px, -13.7, pz), cn, seg=14, rings=9); A.tube((px, -13.7, pz - 0.3), (bx, -13.7, STAGE_Y + 1.0), 0.015, 'cream', seg=3)
     # vitrine a trophees (mur est), bancs de touche (mur est), projecteurs de mur, fanions tendus d'un mur a l'autre
     A.box((1.8, 0.45, 1.8), (HX - 0.3, 12.5, 2.1), 'cream'); A.box((1.6, 0.3, 0.08), (HX - 0.3, 12.5, 1.6), 'yellow'); A.box((1.6, 0.3, 0.08), (HX - 0.3, 12.5, 2.2), 'yellow')
     for k, tx in enumerate((-0.55, 0.0, 0.55)):
@@ -492,7 +501,17 @@ def build_scene():
     build_ring(); build_stage(); build_roof()
     cans = build_rig(); build_set_dressing()
     b = build_bleachers('bleachers'); build_fans(b)
-    build_props(); build_lights(cans)
+    build_props(); build_lights(cans); (None if os.environ.get('GYM_NOCLIP') else clip_alpha())
+
+def clip_alpha(thr=0.5):
+    """Decalques decoupes net (alpha-clip) au lieu d'un fondu tramé : meme modele que le jeu (alphaTest), bords propres et sans scintillement."""
+    for m in bpy.data.materials:
+        if m.name not in ('M_props', 'M_decals') or not m.use_nodes: continue
+        nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); tx = next(n for n in nt.nodes if n.type == 'TEX_IMAGE')
+        gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = thr
+        for l in list(nt.links):
+            if l.to_socket == bs.inputs['Alpha']: nt.links.remove(l)
+        nt.links.new(tx.outputs['Alpha'], gt.inputs[0]); nt.links.new(gt.outputs[0], bs.inputs['Alpha'])
 
 # ------------------------------------------------------------------ rendus
 def set_hidden(names_prefix, hide):
@@ -545,8 +564,17 @@ def main():
         kp = Vector(P) - dv * 4.0; key.location = G(kp.x, P[1] + 5.2, kp.z); key.rotation_euler = (Vector(G(P[0], P[1] + 1.0, P[2])) - key.location).to_track_quat('-Z', 'Y').to_euler()
         cp, aim = game_cam_pos(P, O); camlog.append((nm, cp)); check_view(nm, P, O, cp)
         for (W_, H_, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
-            if FAST and suf == '': continue
+            if (FAST and suf == '') or (AB and suf): continue
             c = game_cam('cam_' + nm + suf, P, O, W_, H_)
+            if AB:       # variantes de reglage de rendu pour les A/B de la passe d'artefacts (samples, filtre, interpolation)
+                for im_ in bpy.data.images: pass
+                for m_ in bpy.data.materials:
+                    if m_.use_nodes:
+                        for n_ in m_.node_tree.nodes:
+                            if n_.type == 'TEX_IMAGE': n_.interpolation = os.environ.get('GYM_INTERP', 'Linear') if n_.image and n_.image.filepath.endswith(('terrain.png', 'props.png', 'decals.png')) else n_.interpolation
+                bpy.context.scene.render.filter_size = float(os.environ.get('GYM_FILTER', '1.5'))
+                os.makedirs(os.path.join(OUT, 'ab'), exist_ok=True)
+                render(c, os.path.join(OUT, 'ab', f'{AB}.png'), W_, H_, samples=int(os.environ.get('GYM_SAMPLES', '48'))); continue
             render(c, os.path.join(OUT, f'{nm}{suf}.png'), W_, H_)
     if not SHOTS or 'affiche' in SHOTS or 'all' in SHOTS:
         for r_ in (hero, charger, heavy, shooter): show(r_, True)
@@ -636,4 +664,4 @@ def write_measures(tris, per):
     open(os.path.join(OUT, 'mesures.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 
-main()
+if __name__ == '__main__': main()

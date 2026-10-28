@@ -12,6 +12,26 @@ OL = 0.035     # contour des accessoires (m) : grille commune piscine / gymnase
 FINE = 0.02    # contour des elements fins (cordes, filets, guirlandes)
 def V(x, y, z): return Vector((x, y, z))
 
+# ---- depliage propre des primitives : AUCUN decalage aleatoire par face (c'etait la mosaique des ballons et des coussins).
+# Chaque face lit un ton fixe de la case selon son orientation : faces vers le haut = eclat (haut de la case), cotes = ton de base, faces vers le bas = ombre. Resultat : un aplat par face, des paliers de ton nets, aucun raccord.
+def _uv_flat(self, faces, surf, density=1.0):
+    key, rect = pool_lib.resolve(surf); si = self._slot(key); self.bm.normal_update(); W = IMGSIZE.get(key, 1024)
+    for f in faces:
+        f.material_index = si
+        if rect is None:
+            for l in f.loops: l[self.uvl].uv = (0.5, 0.5)
+            continue
+        x, y, w, h = rect; nz = f.normal.z
+        fy = 0.12 if nz > 0.5 else (0.62 if surf == 'rubber' else 0.9) if nz < -0.5 else 0.5
+        if surf == 'wood': fy = 0.5 if abs(nz) < 0.5 else 0.14
+        for l in f.loops: l[self.uvl].uv = ((x + 0.5 * w) / W, 1 - (y + fy * h) / W)
+Acc._uv_box = _uv_flat
+
+_decal0 = Acc.decal
+def _decal(self, name, center, width, height, face, up=(0, 0, 1), off=0.004, double=False):
+    return _decal0(self, name, center, width, height, face, up=up, off=(max(off, 0.012) if off > 0 else 0.0), double=double)
+Acc.decal = _decal
+
 # ---- style trapu (grille commune) : les tubes fins sont epaissis, tout volume recoit un biseau et un contour d'encre (0,035 m ; 0,02 m si fin)
 _tube0 = Acc.tube
 def _tube(self, a, b, r, surf, seg=6, caps=True, r2=None, density=1.0):
@@ -236,38 +256,6 @@ def hoop(name, loc, yaw, tilt=1.15):
     return A.build(name, loc=loc, rot=(0, tilt, yaw), coll='Move', kind='move', mass=180, collider='box', outline=0.012, bseg=1)
 
 # ================================================================== gradins (mobile), fans
-FAN_COLS = ['green', 'navy', 'cream', 'yellow', 'steel', 'wood', 'green', 'navy', 'cream', 'steel', 'yellow', 'wood', 'green', 'navy']
-
-def fan_figure(A, x, y, z, yaw, body, hat=None, arms='up', s=1.0, mask=False, mood=0):
-    """Vrai fan assis, trapu et caricatural : tete enorme, yeux ronds, bouche ouverte, bras en l'air ou croises. Origine = assise."""
-    def R(px, py, pz):
-        a, b = rotz(px * s, py * s, yaw); return V(x + a, y + b, z + pz * s)
-    rot = (0, 0, yaw)
-    for sy in (-1, 1):
-        A.box((0.4 * s, 0.18 * s, 0.18 * s), R(0.2, sy * 0.12, 0.09), 'rubber', rot=rot)
-        A.box((0.18 * s, 0.18 * s, 0.4 * s), R(0.4, sy * 0.12, -0.12), 'rubber', rot=rot)
-    A.box((0.34 * s, 0.5 * s, 0.52 * s), R(-0.02, 0, 0.34), body, rot=rot)
-    for sy in (-1, 1):
-        if arms == 'up':
-            A.tube(R(0.0, sy * 0.3, 0.5), R(0.12, sy * 0.38, 0.98), 0.075 * s, body, seg=5)
-            A.sphere((0.1 * s, 0.1 * s, 0.1 * s), R(0.13, sy * 0.39, 1.05), 'skin', seg=5, rings=3)
-        else:
-            A.tube(R(0.0, sy * 0.3, 0.5), R(0.25, sy * 0.16, 0.32), 0.075 * s, body, seg=5)
-    hz = 0.98
-    A.sphere((0.3 * s, 0.33 * s, 0.34 * s), R(0.02, 0, hz), 'skin', seg=6, rings=4)
-    for sy in (-1, 1):
-        A.sphere(0.075 * s, R(0.27, sy * 0.12, hz + 0.05), 'cream', seg=5, rings=3); A.sphere(0.04 * s, R(0.33, sy * 0.12 + 0.01 * sy, hz + 0.05), 'ink', seg=5, rings=3)
-        A.box((0.05 * s, 0.17 * s, 0.045 * s), R(0.28, sy * 0.13, hz + 0.16 + 0.025 * (mood == 0)), 'ink', rot=(sy * (0.35 if mood == 1 else -0.2 if mood == 0 else 0.0), 0, yaw))
-    if mood == 0: A.sphere((0.06 * s, 0.14 * s, 0.1 * s), R(0.3, 0, hz - 0.14), 'ink', seg=7, rings=5)
-    elif mood == 1: A.box((0.04 * s, 0.2 * s, 0.04 * s), R(0.3, 0, hz - 0.12), 'ink', rot=(0.2, 0, yaw))
-    else: A.sphere((0.045 * s, 0.07 * s, 0.07 * s), R(0.3, 0, hz - 0.13), 'ink', seg=6, rings=4)
-    A.box((0.05 * s, 0.07 * s, 0.07 * s), R(0.32, 0, hz - 0.03), 'skin', rot=rot)
-    if mask: A.box((0.04 * s, 0.4 * s, 0.3 * s), R(0.31, 0, hz + 0.0), 'cream', rot=rot)
-    if hat == 'cap': A.box((0.3 * s, 0.34 * s, 0.1 * s), R(0.04, 0, hz + 0.3), 'green', rot=rot); A.box((0.2 * s, 0.26 * s, 0.03 * s), R(0.22, 0, hz + 0.26), 'green', rot=rot)
-    elif hat == 'cone': A.cone(0.22 * s, 0.34 * s, R(0.02, 0, hz + 0.44), 'yellow', seg=8, r2=0.03)
-    elif hat == 'hair':
-        for k in range(5): A.cone(0.08 * s, 0.2 * s, R(0.0, (k - 2) * 0.1, hz + 0.33), 'ink', seg=5, r2=0.0)
-
 def build_bleachers(name='bleachers'):
     """Gradins telescopiques au nord : 5 rangs de 0,45 m, de z = -10,6 a -15,1, marches pleines en bois, garde-corps ; 14 vrais fans et des cartons.
     Un seul corps move_ (les fans et les cartons sont ses enfants). Retourne (objet, fonction de pose des fans)."""
@@ -282,7 +270,7 @@ def build_bleachers(name='bleachers'):
         A.box((L + 0.02, 0.05, 0.12), (cx, -(zf + 0.015), top - 0.08), 'navy')
         for xa in steps_(X0, X1, 1.0)[:-1]:
             A.tilequad([V(xa, -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf), top + 0.002), V(min(xa + 1.0, X1), -(zf - D), top + 0.002), V(xa, -(zf - D), top + 0.002)],
-                       'wood', min(1.0, X1 - xa), D, RNG.randint(0, 1) * 2, False)
+                       'wood', min(1.0, X1 - xa), D, 0, False)
         # banc : planche posee sur le plateau, a l'arriere
         A.box((L - 0.2, 0.34, 0.1), (cx, -(zf - D + 0.28), top + 0.4), 'wood')
         for xx in range(-15, 16, 3):
@@ -302,8 +290,8 @@ def steps_(a, b, h):
     return [a + k * i for i in range(n)] + [b]
 
 def build_fans(parent, rng_seed=14):
-    """14 vrais fans et des fans en carton (decoupes avec marge vinyle blanche, desatures), pancarte BROSKY #1. Sur les 5 rangs des gradins."""
-    F = Acc(); C = Acc(); rng = random.Random(rng_seed)
+    """Fans en carton (14 plus grands aux places des anciens fans, 30 autres), 6 poses pastel a contour d'encre, pancarte BROSKY #1. Sur les 5 rangs des gradins."""
+    C = Acc(); rng = random.Random(rng_seed)
     D = 0.9; H = 0.45
     def seat(i, x):
         zf = -10.6 - D * i; top = H * (i + 1); return x, -(zf - D + 0.28), top + 0.445
@@ -312,25 +300,24 @@ def build_fans(parent, rng_seed=14):
         for j in range(-8, 9): slots.append((i, j * 1.45 + rng.uniform(-0.25, 0.25)))
     rng.shuffle(slots)
     real_pick = [(0, -6.4), (1, -4.2), (1, -1.1), (2, -8.0), (2, 2.4), (2, 5.6), (3, -2.3), (3, 0.9), (3, 7.7), (4, -5.1), (4, -0.2), (4, 3.3), (0, 4.6), (1, 8.4)]
-    for k, (i, x) in enumerate(real_pick):
-        sx, sy, sz = seat(i, x)
-        fan_figure(F, sx, sy, sz, -PI / 2 + rng.uniform(-0.25, 0.25), FAN_COLS[k % len(FAN_COLS)], hat=('cap' if k % 5 == 0 else 'cone' if k % 7 == 3 else 'hair' if k % 4 == 1 else None),
-                   arms=('up' if k % 3 != 0 else 'fold'), s=1.1, mask=(k % 6 == 2), mood=k % 3)
     cuts = ['cut_a', 'cut_b', 'cut_c', 'cut_d', 'cut_e', 'cut_f']; used = []
+    for k, (i, x) in enumerate(real_pick):       # les anciens 14 fans 3D en blocs sont remplaces par des cartons un peu plus grands (6 poses, pastel, contour d'encre)
+        sx, sy, sz = seat(i, x); s_ = rng.uniform(1.12, 1.3)
+        C.tube((sx, sy + 0.05, sz - 0.1), (sx, sy + 0.05, sz + 0.3), 0.012, 'wood', seg=4)
+        C.decal(cuts[(k * 5 + 1) % 6], (sx, sy - 0.03, sz + 0.62 * s_), 0.95 * s_, 1.46 * s_, (0, -1, 0), up=(0, 0, 1), off=0.01)
     for (i, x) in slots:                  # fans en carton : silhouettes arrondies a contour d'encre (decalque a alpha, double face), bras leves, pancartes ; tailles variees
         if abs(x) > 13.5: continue
         if any(i == ui and abs(x - ux) < 1.3 for ui, ux in used + real_pick): continue
         used.append((i, x))
         if len(used) > 30: break
         sx, sy, sz = seat(i, x); z0 = sz; s_ = rng.uniform(0.95, 1.15)
-        C.tube((sx, sy - 0.02, z0 - 0.1), (sx, sy - 0.02, z0 + 0.3), 0.012, 'wood', seg=4)
+        C.tube((sx, sy + 0.05, z0 - 0.1), (sx, sy + 0.05, z0 + 0.3), 0.012, 'wood', seg=4)
         C.decal(cuts[len(used) % 6], (sx, sy - 0.03, z0 + 0.62 * s_), 0.95 * s_, 1.46 * s_, (0, -1, 0), up=(0, 0, 1), off=0.01)
     # pancarte BROSKY #1
     sx, sy, sz = seat(2, -3.2)
     C.tube((sx, sy, sz + 0.1), (sx, sy, sz + 1.55), 0.02, 'wood', seg=5); C.decal('fansign_brosky', (sx, sy - 0.02, sz + 1.5), 0.62, 0.4, (0, -1, 0), up=(0, 0, 1))
-    f = F.build('fans_real', coll='Static', kind='static', outline=0.014, parent=parent)
     c = C.build('fans_cardboard', coll='Static', kind='static', outline=0.014, parent=parent)
-    return f, c
+    return c
 
 def control_post(loc, yaw):
     """Boitier de commande des gradins, sur un poteau : gyrophare jaune. Cassable par un tir charge (le plan : x -17, y 1,5, z -11)."""

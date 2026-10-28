@@ -28,6 +28,7 @@ GREEN = hexc('#52B848'); GREEND = hexc('#3A9440'); CORAL = hexc('#FF6F5B')
 def C(h): return hexc(h)
 
 # ================================================================ outils : formes a contour d'encre
+PAD = 10     # marge entre les decalques de l'atlas (>= 8 px : pas de debordement a la reduction de mipmaps)
 K = 4        # facteur de suréchantillonnage
 PW = float(os.environ.get('GYM_PW', '3.0'))     # affutage des poids a la reduction
 
@@ -96,20 +97,15 @@ TEXTS = []      # supports de texte lisibles (compte controle par gym3.py / gym3
 
 # ================================================================ terrain (cases de 256 px = 1 m)
 def parquet_cell(n, v):
-    """Parquet cartoon : 2 rangs de grandes lattes (0,5 m), 2 tons de sable, joints d'un ton plus fonce (jamais de l'encre : le sol de combat reste calme)."""
-    c = newc(n, n, C('#F8E3A8'))
-    A, B, J = C('#F8E3A8'), C('#F0CE80'), C('#D9A94E')
-    rows = 2; rh = n // rows
-    offs = {'a': (60, 90), 'b': (96, 40), 'c': (190, 70)}[v]
-    for r in range(rows):
+    """Parquet cartoon regulier : 4 planches de 25 cm de large (constante), 2 tons de creme clair en alternance, un joint de bout par planche decale d'un quart, joints nets d'un ton plus fonce."""
+    A, B, J = C('#FBF2D6'), C('#F1E4BE'), C('#D6C48E')
+    c = newc(n, n, A); rh = n // 4
+    for r in range(4):
         y0 = r * rh
-        cuts = sorted([offs[r], (offs[r] + n // 2) % n])
-        segs = [(cuts[0], cuts[1]), (cuts[1], cuts[0] + n)]
-        for k, (xa, xb) in enumerate(segs):
-            col = A if (k + r + (v == 'c')) % 2 == 0 else B
-            for sh in (0, -n): c.rect(xa + sh, y0, xb + sh, y0 + rh, col, r=0)
-        for xc in cuts: c.rect(xc - 3, y0, xc + 3, y0 + rh, J, r=0)
-        c.rect(0, y0, n, y0 + 6, J, r=0)
+        c.rect(0, y0, n, y0 + rh, A if r % 2 == 0 else B, r=0)
+        xc = (r * n // 4 + 40) % n
+        c.rect(xc - 3, y0, xc + 3, y0 + rh, J, r=0)
+        c.rect(0, y0, n, y0 + 5, J, r=0)
     return c.a[..., :3]
 
 def brick_cell(n, base1, base2, mortar):
@@ -359,8 +355,8 @@ def d_tape(i, n=64):
 
 def d_paint_key(n=128):
     """Raquette peinte : turquoise clair en larges bandes de 2 tons."""
-    c = newc(n, n, C('#8FE3A8'))
-    for k in range(0, 4, 2): c.rect(0, k * 32, n, k * 32 + 32, C('#5FCB86'), r=0)
+    c = newc(n, n, C('#C2F0E8'))
+    for k in range(0, 4, 2): c.rect(0, k * 32, n, k * 32 + 32, C('#8EDCD0'), r=0)
     return c.a
 
 def d_line(w=256, h=24, core='#FFFFFF', edge='#FFE9A8'):
@@ -422,9 +418,9 @@ DECALS = [('sign_skirt', d_skirt), ('scoreboard', d_scoreboard), ('poster_nigel'
           ('flag_a', lambda: d_flag(0)), ('flag_b', lambda: d_flag(1)),
           ('fansign_brosky', d_fansign), ('valance', d_valance),
           ('scuff_a', lambda: d_confetti(0)), ('scuff_b', lambda: d_confetti(1)), ('scuff_c', lambda: d_confetti(2)), ('scuff_d', lambda: d_confetti(3)),
-          ('tape_a', lambda: d_tape(0)), ('tape_b', lambda: d_tape(1)), ('paint_key', d_paint_key), ('line_cream', d_line), ('line_gold', lambda: d_line(core='#FFC93C', edge='#F2B01E')),
-          ('exit', d_exit), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('cards', d_cards), ('crate_sign', d_crate_sign)]
-OPAQUE = [('curtain', d_curtain, (0, 512)), ('curtain_back', d_curtain_back, (136, 512)), ('window_night', d_window, (280, 512)), ('hazard', d_hazard, (280, 720))]      # rectangles de la feuille terrain
+          ('tape_a', lambda: d_tape(0)), ('tape_b', lambda: d_tape(1)),
+          ('exit', d_exit), ('soda_note', d_soda_note), ('soda_front', d_soda_front), ('crate_sign', d_crate_sign)]
+OPAQUE = [('curtain', d_curtain, (10, 522)), ('curtain_back', d_curtain_back, (148, 522)), ('window_night', d_window, (290, 522)), ('hazard', d_hazard, (290, 750)), ('paint_key', d_paint_key, (552, 530)), ('cards', d_cards, (700, 530)), ('line_cream', d_line, (552, 670)), ('line_gold', lambda: d_line(core='#FFC93C', edge='#F2B01E'), (552, 704))]      # rectangles de la feuille terrain, a >= 10 px des cases et entre eux
 
 SCALE = {}
 
@@ -444,7 +440,7 @@ def main():
     for name, fn in DECALS:
         arrs[name] = fn()
         if name in SCALE: arrs[name] = resize(arrs[name], SCALE[name])
-    pos = pack([(k, a.shape[1], a.shape[0]) for k, a in arrs.items()], 1024, 1024, pad=3)
+    pos = pack([(k, a.shape[1], a.shape[0]) for k, a in arrs.items()], 1024, 1024, pad=PAD)
     sheet = np.zeros((1024, 1024, 4))
     for k, (x, y, w, h) in pos.items():
         sheet[y:y + h, x:x + w] = arrs[k]; layout['decals'][k] = [x, y, w, h]

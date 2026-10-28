@@ -1,26 +1,36 @@
-# Gymnase de Millbrook, passe de finition (#13, branche proto/ar-gymnase)
+# Gymnase de Millbrook, retouches et passe « artefacts » (#13, branche proto/ar-gymnase)
 
-Rendus Blender fixes, rien d'integre au moteur. Sorties completes : `mesures.txt` et `audit-textures.txt`.
+Rendus Blender fixes, rien d'intégré au moteur. Sorties complètes : `mesures.txt`, `audit-textures.txt`, `liste-defauts.md`.
 
-## Fait (dans l'ordre demande)
-1. Les maisons en blocs devant le rideau sont supprimees. Fans en carton (decalques a alpha, silhouettes arrondies, 6 poses : bras leves, pancartes, megaphone, doigt de mousse, bras croises, fanion), pastel (saturation des maillots 23 a 33 % contre 94 % pour le heros), poses sur la scene et dans les gradins (30 cartons au lieu de 22).
-2. Decor : 2 drapeaux de plus, 9 bannieres a l'ouest et 8 a l'est, tableau d'affichage agrandi, vitrine a trophees, bancs de touche, 4 projecteurs de mur, 2 guirlandes de fanions d'un mur a l'autre, ballons aux poteaux du ring et aux coins de scene, parquet de scene en planches. Pixels tres detailles autour du heros : 1,3 a 3,1 % (cible <= 6).
-3. Rideau de fond : 4 grands plis a 3 tons de bleu (plus de motif en pixels).
-4. Textures dessinees en suréchantillonne 4x puis reduites (melange de couleurs plates, poids affutes) : bords lisses. Les textes « TUESDAY NIGHT » et « BROSKY #1 » ont ete regardes sur la feuille.
-5. Pull du heros : (164, 64, 13) a (180, 69, 11) dans les 4 vues (cible >= (160, 60, 10)), avec une lumiere cle qui suit le heros.
-6. Saturation moyenne combat1 : 48 % (cible 40). Familles de teinte combat2 : 4.
+## Les 3 retouches demandées
+1. Les 14 vrais fans 3D (blocs à grosse tête) sont supprimés : ils sont remplacés par des cartons plus grands, mêmes 6 poses, pastel, contour d'encre. Plus aucun bloc à grosse tête. (L'objet `fans_real` n'existe plus : 61 objets au lieu de 62.)
+2. Parquet : une seule variante de texture, sans rotation ni miroir, 4 planches de 25 cm de largeur constante, 2 tons de crème clair, joints nets ; lignes de terrain inchangées.
+3. Ballons : sphères de 14 x 9 segments, ombrage lissé, dépliage uni (plus de mosaïque).
 
-## Mesures
-- Audit tex_cartoon_audit.audit_cell, seuils inchanges : **54 PASS / 0 FAIL** (7 cases terrain, 4 rectangles opaques, 10 props, 34 decalques ; les rideaux, la fenetre et la bande de securite vivent maintenant sur la feuille terrain).
-- Triangles 77 130 (budget 80 000). Familles de surfaces 16. Materiaux sans image : aucun (4 emissifs de lampes).
-- Appels de dessin, modele jeu : 33 avec les 22 panneaux de mur fusionnes, 55 sinon (budget 60).
-- Sol de combat libre 94,5 %.
-- Contraste heros / parquet (normal, protan, deutan, tritan) : minimum 3,74:1 (combat2, deutan) ; combat1 de 4,99 a 6,84:1.
-- Saturation moyenne 48, 43, 44, 51 % ; S > 60 % : 25, 16, 18, 32 %.
+## Causes globales du « pas lisse » : A/B sur un même gros plan (combat2, 1600x900)
+Images : `ab-causes-globales.png` (héros et bot) et `ab-texte-causes.png` (texte du tablier et bot), fichiers dans `ab/`.
+- Cause 1, échantillons / filtre : 4 samples donne des escaliers sur les contours (visibles) ; 48 et 256 samples sont identiques à l'oeil. Filtre de reconstruction 0,5 px : escaliers très nets sur les contours ; 1,5 px (réglage actuel) est lisse. Conclusion : le réglage actuel (48 samples, filtre 1,5) n'est pas la cause. Mais le moteur du jeu ne fera pas ce filtre : il faudra de l'anticrénelage (MSAA ou FXAA).
+- Cause 2, filtrage des textures : Linear contre Closest, aucune différence visible à ce grossissement (cases plates, bords déjà lissés par le suréchantillonnage).
+- Cause 4, affûtage de réduction (PW 3 contre PW 1 filtre boîte neutre) : aucune différence visible, ni halo ni frange ; PW 1 fait échouer 18 cases à l'audit (traits fins), donc PW 3 est conservé.
+- Cause 6, alpha : fondu tramé (ancien) contre alpha-clip : bords de cartons en pointillé sur le rendu de jeu à 100 % avant le clip (constaté sur combat3), nets avec le clip (A/B rendu avec la variable GYM_NOCLIP, fichier ab/C1_alpha_dithered.png ; l'image du tablier ne montre pas de différence car il est opaque). Corrigé.
+- Cause 3, débordement entre cases de l'atlas : décalques espacés de 10 px (au lieu de 3) ; rectangles opaques de la feuille terrain à 10 px et plus des cases ; les cases de terrain, mitoyennes, sont lues avec des UV rentrées de 2,5 px (facteur 0,98). Non prouvé par A/B : le rendu Blender ne produit pas de débordement visible ; le risque est celui des mipmaps du moteur.
+- Causes 5 et 6 (contour d'encre, normales, UV) : voir `liste-defauts.md`. Défaut réel trouvé : coque d'encre des personnages (pointes aux coutures d'UV) et dépliage aléatoire par face des props (mosaïque). Ces deux défauts venaient de la scène, pas du rendu.
+- Cause 7, personnages : teinte en 3 tons, texture de visage KayKit d'origine. Pas de défaut visible à 100 %.
+Rien ne vient du seul réglage de rendu ; les causes réelles sont deux défauts de scène, corrigés, plus l'alpha tramé.
 
-## Non atteint ou non mesure
-- Le contraste deutan de combat2 (3,74:1) et de combat4 (3,95:1) est proche du seuil de 3:1 : marge faible, le parquet jaune clair et le pull orange sont voisins en teinte.
-- Les 14 vrais fans (modeles 3D) restent des blocs a grosse tete : seuls les cartons ont ete redessines.
-- Pas de ville, d'arbres ni de ciel : le decor est moins riche en profondeur que la piscine D3.
-- Non mesure : elements de moins de 3 px a 832, test telephone, export glb, fondu des panneaux, collisions.
-- Les personnages gardent leur texture de visage d'origine, hors audit.
+## Inventaire et rendus
+- `inventaire-AVANT.png` / `inventaire-APRES.png` : 64 objets, même mise en page (`inventaire/AVANT` et `inventaire/APRES`, 768x768 chacun).
+- Corrigés et vérifiés sur l'inventaire APRES et sur les rendus de jeu à 100 % (combat1 à combat4, 1600x900) : personnages, ballons, coussins, bancs, chaises, plafond, planches des gradins, cartons.
+
+## Mesures (sorties dans `mesures.txt`)
+- Audit tex_cartoon_audit, seuils inchangés : 54 PASS / 0 FAIL.
+- Triangles 73 390 (budget 80 000). Objets 61. Familles de surfaces 14 (budget 16). Matériaux sans image : aucun (4 émissifs).
+- Appels de dessin, modèle jeu : 33 avec les 22 panneaux fusionnés, 55 sinon (budget 60).
+- Contraste héros/parquet (normal, protan, deutan, tritan) : minimum 4,34:1 (combat2, deutan) ; avant 3,74:1.
+- Saturation moyenne 48, 34, 39, 44 % ; pull du héros (164..181, 64..69, 11..13) ; pixels très détaillés autour du héros 1,2 à 3,2 %.
+
+## Ce qui reste
+- Combat2 : saturation moyenne 34 % (cible 40) : la piste peinte plus claire (pour le contraste) a baissé la saturation de cette vue.
+- Bas de la cape des personnages en dents de scie (géométrie d'origine) ; bords des cartons crénelés d'un pixel de près.
+- Non mesuré : test dans le moteur (mipmaps, MSAA), éléments de moins de 3 px à 832, collisions, export glb.
+- Les 8 cases de l'inventaire pour les murs montrent un plan sans épaisseur.
