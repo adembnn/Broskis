@@ -1,0 +1,73 @@
+{
+ "fichier": "04-dominante-rose.png",
+ "entree": {
+  "W": 1536,
+  "H": 1024,
+  "rapport": 1.5,
+  "saturation_moyenne": 0.758,
+  "histogramme_teintes_12": [
+   0.111,
+   0.029,
+   0.002,
+   0.004,
+   0.003,
+   0.003,
+   0.003,
+   0.413,
+   0.327,
+   0.031,
+   0.033,
+   0.04
+  ],
+  "part_rose_violet_pct": 50.56
+ },
+ "raccord": {
+  "raccord_avant": 5.08,
+  "ecart_bord_avant": 43.2,
+  "methode": "miroir (les deux bords ne se ressemblent pas : ecart 28 > 20 ; image suivie de son reflet, largeur x2)",
+  "ecart_recouvrement": 27.9,
+  "raccord_apres": 0.0,
+  "raccord_final": 0.0
+ },
+ "horizon": {
+  "source": 0.5,
+  "voulu": 0.62,
+  "estime": false,
+  "hauteur_gardee": 0.806
+ },
+ "etalonnage": {
+  "gain_saturation": 0.696,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 3072,
+  "H": 825,
+  "saturation_moyenne": 0.53,
+  "histogramme_teintes_12": [
+   0.179,
+   0.034,
+   0.003,
+   0.005,
+   0.003,
+   0.003,
+   0.004,
+   0.54,
+   0.199,
+   0.0,
+   0.0,
+   0.029
+  ],
+  "part_rose_violet_pct": 0.02,
+  "webp_Mo": 0.296,
+  "gpu_rgba8_Mo": 13.5,
+  "gpu_compresse_8bpp_Mo": 3.4
+ },
+ "tokens_panorama": "panorama: { image: '/assets/sky/04-dominante-rose.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#2F3E9B', bas: '#3A3A75' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}

@@ -1,0 +1,366 @@
+{
+ "01-tour-complet-propre.png": {
+  "fichier": "01-tour-complet-propre.png",
+  "entree": {
+   "W": 4096,
+   "H": 722,
+   "rapport": 5.673,
+   "saturation_moyenne": 0.625,
+   "histogramme_teintes_12": [
+    0.061,
+    0.104,
+    0.005,
+    0.026,
+    0.047,
+    0.024,
+    0.049,
+    0.68,
+    0.002,
+    0.0,
+    0.0,
+    0.002
+   ],
+   "part_rose_violet_pct": 0.3
+  },
+  "raccord": {
+   "raccord_avant": 1.06,
+   "ecart_bord_avant": 7.1,
+   "methode": "aucune",
+   "raccord_apres": 1.06,
+   "raccord_final": 1.08
+  },
+  "horizon": {
+   "source": 0.758,
+   "voulu": 0.7576,
+   "estime": false,
+   "hauteur_gardee": 1.0
+  },
+  "etalonnage": {
+   "gain_saturation": 0.848,
+   "cible": 0.47
+  },
+  "sortie": {
+   "W": 4096,
+   "H": 722,
+   "saturation_moyenne": 0.53,
+   "histogramme_teintes_12": [
+    0.062,
+    0.104,
+    0.005,
+    0.026,
+    0.047,
+    0.024,
+    0.05,
+    0.681,
+    0.001,
+    0.0,
+    0.0,
+    0.001
+   ],
+   "part_rose_violet_pct": 0.0,
+   "webp_Mo": 0.288,
+   "gpu_rgba8_Mo": 15.8,
+   "gpu_compresse_8bpp_Mo": 3.9
+  },
+  "tokens_panorama": "panorama: { image: '/assets/sky/piscine.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 1, horizon: 0.7576, haut: '#283D7D', bas: '#596168' }",
+  "verifications": {
+   "raccord <= 1.5": "OK",
+   "saturation moyenne 0.40-0.55": "OK",
+   "part rose/violet <= 1 %": "OK",
+   "WebP <= 2 Mo": "OK"
+  },
+  "tout_ok": true
+ },
+ "02-raccord-casse-bruite.png": {
+  "fichier": "02-raccord-casse-bruite.png",
+  "entree": {
+   "W": 4036,
+   "H": 722,
+   "rapport": 5.59,
+   "saturation_moyenne": 0.628,
+   "histogramme_teintes_12": [
+    0.061,
+    0.1,
+    0.01,
+    0.029,
+    0.044,
+    0.024,
+    0.057,
+    0.657,
+    0.012,
+    0.001,
+    0.001,
+    0.004
+   ],
+   "part_rose_violet_pct": 0.9
+  },
+  "raccord": {
+   "raccord_avant": 6.78,
+   "ecart_bord_avant": 48.5,
+   "methode": "egalisation + coupe minimale",
+   "ecart_recouvrement": 18.8,
+   "raccord_apres": 1.4,
+   "raccord_final": 1.39
+  },
+  "horizon": {
+   "source": 0.758,
+   "voulu": 0.7576,
+   "estime": false,
+   "hauteur_gardee": 1.0
+  },
+  "etalonnage": {
+   "gain_saturation": 0.856,
+   "cible": 0.47
+  },
+  "sortie": {
+   "W": 3633,
+   "H": 722,
+   "saturation_moyenne": 0.53,
+   "histogramme_teintes_12": [
+    0.07,
+    0.114,
+    0.008,
+    0.029,
+    0.044,
+    0.026,
+    0.041,
+    0.664,
+    0.001,
+    0.0,
+    0.0,
+    0.002
+   ],
+   "part_rose_violet_pct": 0.01,
+   "webp_Mo": 0.429,
+   "gpu_rgba8_Mo": 14.0,
+   "gpu_compresse_8bpp_Mo": 3.5
+  },
+  "tokens_panorama": "panorama: { image: '/assets/sky/02-raccord-casse-bruite.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 1, horizon: 0.7576, haut: '#263B7C', bas: '#5A6268' }",
+  "verifications": {
+   "raccord <= 1.5": "OK",
+   "saturation moyenne 0.40-0.55": "OK",
+   "part rose/violet <= 1 %": "OK",
+   "WebP <= 2 Mo": "OK"
+  },
+  "tout_ok": true
+ },
+ "03-horizon-decale.png": {
+  "fichier": "03-horizon-decale.png",
+  "entree": {
+   "W": 1536,
+   "H": 874,
+   "rapport": 1.757,
+   "saturation_moyenne": 0.48,
+   "histogramme_teintes_12": [
+    0.044,
+    0.206,
+    0.003,
+    0.018,
+    0.056,
+    0.041,
+    0.043,
+    0.585,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_rose_violet_pct": 0.1
+  },
+  "raccord": {
+   "raccord_avant": 4.97,
+   "ecart_bord_avant": 40.7,
+   "methode": "miroir (les deux bords ne se ressemblent pas : ecart 27 > 20 ; image suivie de son reflet, largeur x2)",
+   "ecart_recouvrement": 27.0,
+   "raccord_apres": 0.0,
+   "raccord_final": 0.0
+  },
+  "horizon": {
+   "source": 0.414,
+   "voulu": 0.62,
+   "estime": false,
+   "hauteur_gardee": 0.667
+  },
+  "etalonnage": {
+   "gain_saturation": 1.0,
+   "cible": 0.47
+  },
+  "sortie": {
+   "W": 3072,
+   "H": 583,
+   "saturation_moyenne": 0.511,
+   "histogramme_teintes_12": [
+    0.055,
+    0.252,
+    0.005,
+    0.022,
+    0.069,
+    0.049,
+    0.054,
+    0.492,
+    0.001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_rose_violet_pct": 0.0,
+   "webp_Mo": 0.295,
+   "gpu_rgba8_Mo": 9.6,
+   "gpu_compresse_8bpp_Mo": 2.4
+  },
+  "tokens_panorama": "panorama: { image: '/assets/sky/03-horizon-decale.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#1D4189', bas: '#3D4462' }",
+  "verifications": {
+   "raccord <= 1.5": "OK",
+   "saturation moyenne 0.40-0.55": "OK",
+   "part rose/violet <= 1 %": "OK",
+   "WebP <= 2 Mo": "OK"
+  },
+  "tout_ok": true
+ },
+ "04-dominante-rose.png": {
+  "fichier": "04-dominante-rose.png",
+  "entree": {
+   "W": 1536,
+   "H": 1024,
+   "rapport": 1.5,
+   "saturation_moyenne": 0.758,
+   "histogramme_teintes_12": [
+    0.111,
+    0.029,
+    0.002,
+    0.004,
+    0.003,
+    0.003,
+    0.003,
+    0.413,
+    0.327,
+    0.031,
+    0.033,
+    0.04
+   ],
+   "part_rose_violet_pct": 50.56
+  },
+  "raccord": {
+   "raccord_avant": 5.08,
+   "ecart_bord_avant": 43.2,
+   "methode": "miroir (les deux bords ne se ressemblent pas : ecart 28 > 20 ; image suivie de son reflet, largeur x2)",
+   "ecart_recouvrement": 27.9,
+   "raccord_apres": 0.0,
+   "raccord_final": 0.0
+  },
+  "horizon": {
+   "source": 0.5,
+   "voulu": 0.62,
+   "estime": false,
+   "hauteur_gardee": 0.806
+  },
+  "etalonnage": {
+   "gain_saturation": 0.696,
+   "cible": 0.47
+  },
+  "sortie": {
+   "W": 3072,
+   "H": 825,
+   "saturation_moyenne": 0.53,
+   "histogramme_teintes_12": [
+    0.179,
+    0.034,
+    0.003,
+    0.005,
+    0.003,
+    0.003,
+    0.004,
+    0.54,
+    0.199,
+    0.0,
+    0.0,
+    0.029
+   ],
+   "part_rose_violet_pct": 0.02,
+   "webp_Mo": 0.296,
+   "gpu_rgba8_Mo": 13.5,
+   "gpu_compresse_8bpp_Mo": 3.4
+  },
+  "tokens_panorama": "panorama: { image: '/assets/sky/04-dominante-rose.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#2F3E9B', bas: '#3A3A75' }",
+  "verifications": {
+   "raccord <= 1.5": "OK",
+   "saturation moyenne 0.40-0.55": "OK",
+   "part rose/violet <= 1 %": "OK",
+   "WebP <= 2 Mo": "OK"
+  },
+  "tout_ok": true
+ },
+ "05-ne-boucle-pas.jpg": {
+  "fichier": "05-ne-boucle-pas.jpg",
+  "entree": {
+   "W": 1536,
+   "H": 1024,
+   "rapport": 1.5,
+   "saturation_moyenne": 0.519,
+   "histogramme_teintes_12": [
+    0.035,
+    0.146,
+    0.011,
+    0.015,
+    0.043,
+    0.032,
+    0.036,
+    0.679,
+    0.002,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_rose_violet_pct": 0.11
+  },
+  "raccord": {
+   "raccord_avant": 4.97,
+   "ecart_bord_avant": 34.7,
+   "methode": "miroir (les deux bords ne se ressemblent pas : ecart 23 > 20 ; image suivie de son reflet, largeur x2)",
+   "ecart_recouvrement": 23.1,
+   "raccord_apres": 0.0,
+   "raccord_final": 0.0
+  },
+  "horizon": {
+   "source": 0.5,
+   "voulu": 0.62,
+   "estime": false,
+   "hauteur_gardee": 0.806
+  },
+  "etalonnage": {
+   "gain_saturation": 1.0,
+   "cible": 0.47
+  },
+  "sortie": {
+   "W": 3072,
+   "H": 825,
+   "saturation_moyenne": 0.542,
+   "histogramme_teintes_12": [
+    0.039,
+    0.162,
+    0.013,
+    0.017,
+    0.048,
+    0.035,
+    0.04,
+    0.645,
+    0.001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_rose_violet_pct": 0.0,
+   "webp_Mo": 0.278,
+   "gpu_rgba8_Mo": 13.5,
+   "gpu_compresse_8bpp_Mo": 3.4
+  },
+  "tokens_panorama": "panorama: { image: '/assets/sky/05-ne-boucle-pas.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#183581', bas: '#3D4461' }",
+  "verifications": {
+   "raccord <= 1.5": "OK",
+   "saturation moyenne 0.40-0.55": "OK",
+   "part rose/violet <= 1 %": "OK",
+   "WebP <= 2 Mo": "OK"
+  },
+  "tout_ok": true
+ }
+}

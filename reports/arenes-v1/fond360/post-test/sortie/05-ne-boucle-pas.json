@@ -1,0 +1,73 @@
+{
+ "fichier": "05-ne-boucle-pas.jpg",
+ "entree": {
+  "W": 1536,
+  "H": 1024,
+  "rapport": 1.5,
+  "saturation_moyenne": 0.519,
+  "histogramme_teintes_12": [
+   0.035,
+   0.146,
+   0.011,
+   0.015,
+   0.043,
+   0.032,
+   0.036,
+   0.679,
+   0.002,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.11
+ },
+ "raccord": {
+  "raccord_avant": 4.97,
+  "ecart_bord_avant": 34.7,
+  "methode": "miroir (les deux bords ne se ressemblent pas : ecart 23 > 20 ; image suivie de son reflet, largeur x2)",
+  "ecart_recouvrement": 23.1,
+  "raccord_apres": 0.0,
+  "raccord_final": 0.0
+ },
+ "horizon": {
+  "source": 0.5,
+  "voulu": 0.62,
+  "estime": false,
+  "hauteur_gardee": 0.806
+ },
+ "etalonnage": {
+  "gain_saturation": 1.0,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 3072,
+  "H": 825,
+  "saturation_moyenne": 0.542,
+  "histogramme_teintes_12": [
+   0.039,
+   0.162,
+   0.013,
+   0.017,
+   0.048,
+   0.035,
+   0.04,
+   0.645,
+   0.001,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.0,
+  "webp_Mo": 0.278,
+  "gpu_rgba8_Mo": 13.5,
+  "gpu_compresse_8bpp_Mo": 3.4
+ },
+ "tokens_panorama": "panorama: { image: '/assets/sky/05-ne-boucle-pas.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#183581', bas: '#3D4461' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}

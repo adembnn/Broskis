@@ -1,4 +1,5 @@
-"""Fond 360 (fiche #13) : rend une option de fond (A a F) de la piscine D3 palette B2, memes cameras, meme lumiere, meme heros.
+"""[Options A a F ABANDONNEES : Adem a tranche pour une image 360 generee ; ce fichier ne sert plus que de bibliotheque (cls, crop_ground, pano_cylinder, scene_stats, cameras) a fond360_sans_decor.py.]
+Fond 360 (fiche #13) : rend une option de fond (A a F) de la piscine D3 palette B2, memes cameras, meme lumiere, meme heros.
 Lancer (depuis ce dossier) :
   blender -b --factory-startup --python fond360.py -- opt=A [fast]
   blender -b --factory-startup --python fond360.py -- bake=B        # 6 faces de cube depuis le centre de l'arene (pour le panorama cuit)

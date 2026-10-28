@@ -1,0 +1,105 @@
+{
+ "objets_retires": 70,
+ "avant": {
+  "triangles_scene": 70562,
+  "draw_calls_scene": 59,
+  "materials_scene": 10,
+  "scene_images": {
+   "props.png": [
+    1024,
+    1024
+   ],
+   "decals.png": [
+    1024,
+    1024
+   ],
+   "density.png": [
+    1024,
+    1024
+   ],
+   "terrain.png": [
+    1024,
+    1024
+   ],
+   "glowatlas": [
+    256,
+    256
+   ],
+   "dd.png": [
+    1024,
+    1024
+   ],
+   "city.png": [
+    1024,
+    1024
+   ],
+   "hsA.png": [
+    1024,
+    1024
+   ],
+   "sky.png": [
+    4096,
+    2048
+   ]
+  },
+  "scene_img_px": 15794176,
+  "objects": 197
+ },
+ "apres": {
+  "triangles_scene": 44994,
+  "draw_calls_scene": 57,
+  "materials_scene": 8,
+  "scene_images": {
+   "props.png": [
+    1024,
+    1024
+   ],
+   "decals.png": [
+    1024,
+    1024
+   ],
+   "density.png": [
+    1024,
+    1024
+   ],
+   "terrain.png": [
+    1024,
+    1024
+   ],
+   "glowatlas": [
+    256,
+    256
+   ],
+   "dd.png": [
+    1024,
+    1024
+   ],
+   "city.png": [
+    1024,
+    1024
+   ]
+  },
+  "scene_img_px": 6356992,
+  "objects": 127,
+  "draw_calls_total": 60,
+  "materials_total": 11
+ },
+ "pano": {
+  "W": 4096,
+  "H": 722,
+  "px": 2957312,
+  "webp_octets": 368928,
+  "appels_de_dessin": 3,
+  "materiaux": 3
+ },
+ "avant_memoire": {
+  "px_total": 15794176,
+  "gpu_rgba8_Mo": 84.2,
+  "gpu_compresse_8bpp_Mo": 21.1
+ },
+ "apres_memoire": {
+  "px_total": 9314304,
+  "gpu_rgba8_Mo": 49.7,
+  "gpu_compresse_8bpp_Mo": 12.4
+ }
+}
