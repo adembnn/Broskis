@@ -46,6 +46,11 @@ def mesure_cap(base, tag, cap):
     ouvre = lambda m: cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool)   # enlève le bruit d'arête entre deux images (anticrénelage)
     mf = ouvre(np.abs(n.astype(int) - nf.astype(int)).max(-1) > 24) & ((nf[..., 0].astype(int) - nf[..., 1]) > 90) & ((nf[..., 2].astype(int) - nf[..., 1]) > 90)    # _nofond : panorama caché, fond de scène magenta -> les pixels magenta sont du panorama
     mh = ouvre(np.abs(n.astype(int) - nh.astype(int)).max(-1) > 70)   # seuil plus haut : l'ombre portée du héros sur le sol n'est pas le héros
+    hb = f'{base}/fond-{tag}_832x384_cap{cap}_herobox.json'      # boîte écran du héros (pixels) : hors de ce rectangle, un écart n'est pas le héros (accessoires qui bougent)
+    if os.path.exists(hb):
+        box = json.load(open(hb))
+        if box:
+            r = np.zeros_like(mh); x0, y0, x1, y1 = [int(v) for v in box]; r[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = True; mh &= r
     mf &= ~mh
     rows = np.arange(H)[:, None] * np.ones((1, W), int)
     sol = (rows >= H // 2) & ~mh & ~mf

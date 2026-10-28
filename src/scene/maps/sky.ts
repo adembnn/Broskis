@@ -57,12 +57,15 @@ function panoramaDe(t: MapSkyTokens | undefined): PanoramaTokens | undefined {
   if (import.meta.env.DEV && t?.fond) {
     const q = new URLSearchParams(location.search);
     const c = q.get('fond');
-    const cand = c ? t.fond.candidats[c] : undefined;
+    // Candidat connu des tokens (c4) ou, sinon, fichier posé par convention dans public/assets/sky/piscine/fond-<cN>.webp : ses réglages
+    // viennent alors de l'URL (`&horizon=` fraction de la hauteur de l'image depuis le haut, `&rep=`, `&pied=`, `&intensite=`, `&chroma=`).
+    const cand = c ? (t.fond.candidats[c] ?? (/^c\d+$/.test(c) ? { image: `/assets/sky/piscine/fond-${c}.webp`, repetitions: 4, horizon: 0.95 } : undefined)) : undefined;
     if (cand) {
       const p = { ...(t.fond.commun as PanoramaTokens), ...cand } as PanoramaTokens;
       // Réglage à l'œil : `&rep=` (copies sur un tour), `&pied=` (degrés), `&rot=` (degrés), `&intensite=`, `&chroma=`, `&vig=`.
       const num = (k: string): number | null => { const v = q.get(k); return v !== null && v !== '' && Number.isFinite(+v) ? +v : null; };
       p.repetitions = num('rep') ?? p.repetitions;
+      p.horizon = num('horizon') ?? p.horizon;
       p.pied = num('pied') ?? p.pied;
       p.rotation = THREE.MathUtils.degToRad(num('rot') ?? THREE.MathUtils.radToDeg(p.rotation));
       p.intensite = num('intensite') ?? p.intensite;

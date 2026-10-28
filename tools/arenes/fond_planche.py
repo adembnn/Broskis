@@ -12,22 +12,32 @@ def police(taille):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dossier', required=True); ap.add_argument('--taille', default='832x384'); ap.add_argument('--cap', default='0')
-    ap.add_argument('--cols', type=int, default=2); ap.add_argument('--sortie', required=True); ap.add_argument('--sans-hud', action='store_true'); ap.add_argument('--titre', default='')
+    ap.add_argument('--cols', type=int, default=2); ap.add_argument('--sortie', required=True); ap.add_argument('--sans-hud', action='store_true'); ap.add_argument('--titre', default=''); ap.add_argument('--grille', action='store_true')
     ap.add_argument('cases', nargs='+')
     a = ap.parse_args()
     caps = [int(c) for c in a.cap.split(',')]
     cases = []
-    if len(caps) > 1:
+    if a.grille:      # une ligne par candidat, une colonne par cap
+        ims = []
+        for e in a.cases:
+            tag, titre = e.split('=', 1)
+            for c in caps:
+                p = os.path.join(a.dossier, tag, f'fond-{tag}_{a.taille}_cap{c}{"_sans-hud" if a.sans_hud else ""}.png')
+                ims.append((f'{titre} · {c}°', Image.open(p).convert('RGB')))
+        a.cols = len(caps)
+        cases = None
+    elif len(caps) > 1:
         tag, titre = a.cases[0].split('=', 1)
         cases = [(tag, f'{titre} · caméra {c}°', c) for c in caps]
     else:
         for e in a.cases:
             tag, titre = e.split('=', 1); cases.append((tag, titre, caps[0]))
     suf = '_sans-hud' if a.sans_hud else ''
-    ims = []
-    for tag, titre, c in cases:
-        p = os.path.join(a.dossier, tag, f'fond-{tag}_{a.taille}_cap{c}{suf}.png')
-        ims.append((titre, Image.open(p).convert('RGB')))
+    if cases is not None:
+        ims = []
+        for tag, titre, c in cases:
+            p = os.path.join(a.dossier, tag, f'fond-{tag}_{a.taille}_cap{c}{suf}.png')
+            ims.append((titre, Image.open(p).convert('RGB')))
     w, h = ims[0][1].size; band = 44; gap = 10; top = 54 if a.titre else 0
     cols = min(a.cols, len(ims)); rows = (len(ims) + cols - 1) // cols
     sheet = Image.new('RGB', (cols * w + (cols + 1) * gap, top + rows * (h + band) + (rows + 1) * gap), (24, 24, 28))

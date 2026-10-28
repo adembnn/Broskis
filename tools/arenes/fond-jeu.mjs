@@ -1,6 +1,6 @@
 // Fond 360 de la piscine (fiche #13) : captures du VRAI moteur (Chromium + Playwright), un candidat à la fois.
 // Usage : node tools/arenes/fond-jeu.mjs --fond c4 [--decor3d] [--sans-fond] [--out reports/arenes-v1/fond360/jeu/c4] [--port 5192]
-//                                       [--tailles 832x384,1600x900] [--caps 0,90,180,270] [--mesure [--passif]] [--extra "&rep=4&pied=-4"]
+//                                       [--tailles 832x384,1600x900] [--caps 0,90,180,270] [--mesure [--passif]] [--caps-grand 0] [--extra "&rep=4&pied=-4"]
 //   --fond cN    : `?map=pool&fond=cN` (panorama du candidat, piscine SANS décor lointain 3D)
 //   --decor3d    : `?map=pool&decor=3d` (référence : l'ancienne piscine avec son décor lointain 3D, pas de panorama)
 //   --sans-fond  : `?map=pool` seul (piscine sans décor lointain et sans panorama)
@@ -26,6 +26,7 @@ const OUT = join(ROOT, opt('--out', `reports/arenes-v1/fond360/jeu/${TAG}`));
 const PORT = +opt('--port', '5192');
 const TAILLES = opt('--tailles', '832x384,1600x900').split(',').map((s) => s.split('x').map(Number));
 const CAPS = opt('--caps', '0,90,180,270').split(',').map(Number);
+const CAPS_GRAND = opt('--caps-grand', null)?.split(',').map(Number);   // caps pour les tailles >= 900 px de large (défaut : les mêmes)
 const EXTRA = opt('--extra', '');
 const PASSIF = args.includes('--passif');   // adversaire immobile (P2 humain sans entrée, vue solo) : ni tirs, ni secousses de caméra entre deux images de mesure
 const MESURE = args.includes('--mesure');   // ajoute, à 832x384, les images _nofond (panorama caché) et _nohero (héros caché) pour fond_mesures.py
@@ -79,7 +80,7 @@ async function viser(page, capDeg) {
 for (const [w, h] of TAILLES) {
   const { context, page } = await ouvrir(w, h);
   await demarrer(page);
-  for (const cap of CAPS) {
+  for (const cap of (w >= 900 && CAPS_GRAND ? CAPS_GRAND : CAPS)) {
     await viser(page, cap);
     const base = join(OUT, `fond-${TAG}_${w}x${h}_cap${cap}`);
     await page.screenshot({ path: `${base}.png` });
@@ -97,10 +98,19 @@ for (const [w, h] of TAILLES) {
         // le héros = le combattant (fighter-*) le plus proche de state.players[0].pos (l'identifiant du conteneur ne suit pas l'ordre des joueurs)
         const sc = window.ctx.three.scene, p0 = window.ctx.state.players[0].pos; let hero = null, best = 1e9; const v = new window.ctx.three.camera.position.constructor();
         sc.traverse((o) => { if (o.name.startsWith('fighter-') && !o.name.includes('/')) { o.getWorldPosition(v); const d = Math.hypot(v.x - p0[0], v.z - p0[2]); if (d < best) { best = d; hero = o; } } });
-        if (hero) { hero.visible = false; window.__heroHide = hero; }
+        if (hero) {
+          // boîte écran du héros (pixels) : fond_mesures.py ne cherche le masque du héros que là-dedans
+          const cam = window.ctx.three.views()[0].camera, W = window.innerWidth, H = window.innerHeight, V = cam.position.constructor; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+          hero.updateWorldMatrix(true, true);
+          hero.traverse((o) => { if (o.isMesh && o.geometry) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox;
+            for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) { const q = new V(x, y, z).applyMatrix4(o.matrixWorld).project(cam); const px = (q.x + 1) / 2 * W, py = (1 - q.y) / 2 * H; x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py); } } });
+          window.__heroBox = [Math.round(x0) - 12, Math.round(y0) - 12, Math.round(x1) + 12, Math.round(y1) + 12];
+          hero.visible = false; window.__heroHide = hero;
+        }
         return hero ? `${hero.name} (a ${best.toFixed(2)} m de players[0])` : null;
       });
       await page.screenshot({ path: `${base}_nohero.png` });
+      writeFileSync(`${base}_herobox.json`, JSON.stringify(await page.evaluate(() => window.__heroBox ?? null)));
       await page.evaluate(() => { if (window.__heroHide) window.__heroHide.visible = true; });
       if (!nom) log.push('mesure: héros introuvable (fighter-*)');
       await page.evaluate(() => { window.ctx.loop.timeScale = 1; });

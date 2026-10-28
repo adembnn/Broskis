@@ -1,5 +1,5 @@
-// Fond 360 de la piscine (#13) : « tour d'horizon » du panorama tel que le MOTEUR le dessine. La caméra est posée au centre de l'arène (0 ; 3,6 ; 0), tourne de 5° en 5°
-// (72 images, tangage +8°), seul le panorama est visible ; on garde la colonne centrale de chaque image (±2,5°) et on les met bout à bout (python tools/arenes/fond_tour.py).
+// Fond 360 de la piscine (#13) : « tour d'horizon » du panorama tel que le MOTEUR le dessine. La caméra est posée au centre de l'arène (0 ; 3,6 ; 0), tourne de 4,93° en 4,93°
+// (73 images de 40 px, tangage +8°), seul le panorama est visible ; on garde la colonne centrale de chaque image (±2,5°) et on les met bout à bout (python tools/arenes/fond_tour.py).
 // Une couture du cylindre, un raccord de l'image ou une compensation de vignette ratée se voit comme une marche dans la bande ainsi dépliée.
 // Usage : node tools/arenes/fond-tour.mjs --fond c4 [--out <dossier des colonnes>] [--port 5195] [--extra "&rep=4"]
 import { chromium } from 'playwright';
@@ -36,9 +36,9 @@ await page.evaluate(() => {
   const r0 = c.three.render;
   c.three.render = () => { for (const v of c.three.views()) { const k = v.camera; k.position.set(0, 3.6, 0); k.rotation.order = 'YXZ'; k.rotation.set((8 * Math.PI) / 180, window.__yaw, 0); k.updateMatrixWorld(true); } r0(); };
 });
-const colW = 52; // ≈ 5,2° à 832 px pour 84° de champ horizontal (FOV vertical 45°) : colonnes jointives
-for (let i = 0; i < 72; i++) {
-  await page.evaluate((a) => { window.__yaw = (-a * Math.PI) / 180; }, i * 5);
+const N = 73, colW = 40; // au centre de l'image, 1° = 8,09 px (FOV vertical 45°, 384 px de haut) : 40 px = 4,93° = 360°/73, colonnes jointives sans étirement
+for (let i = 0; i < N; i++) {
+  await page.evaluate((a) => { window.__yaw = (-a * Math.PI) / 180; }, (i * 360) / N);
   await sleep(120);
   await page.screenshot({ path: join(OUT, `${String(i).padStart(2, '0')}.png`), clip: { x: (W - colW) / 2, y: 0, width: colW, height: H } });
 }
