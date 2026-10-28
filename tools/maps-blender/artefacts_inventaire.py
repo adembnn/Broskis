@@ -45,20 +45,22 @@ decals_small = [o for o in decals if float(np.linalg.norm(np.ptp(verts_world(o),
 # regions : (etiquette, noms d'objets, cote de la fenetre en m, direction de la camera en repere jeu (x est, y haut, z nord))
 REGIONS = [
     ('sol du bassin + lignes + reperes', ['static_terrain', 'static_waterline_v2', 'static_floor_marks'], 7.0, (0.5, 0.55, 1.0)),
-    ('margelle + plage', ['static_coping'], 7.0, (0.4, 0.5, 1.0)),
+    ('margelle + plage', ['static_coping'], 7.0, (0.4, 0.5, 1.0), (-6.0, -0.1, 8.6)),
     ('terrain exterieur (rue, pelouse)', ['static_ground_outer', 'static_puddle_bonde'], 14.0, (0.3, 0.7, 1.0)),
     ('grillage + poteaux + panneaux', ['static_fence', 'static_fence_posts', 'static_fence_signs'], 6.0, (0.4, 0.35, 1.0)),
     ('gradins + foule', ['static_stands', 'static_fans_real', 'static_fans_cardboard', 'static_fans_decals'], 9.0, (0.4, 0.45, -1.0)),
     ('buvette', ['static_snack', 'static_snack_decals', 'static_snack_dressing'], 8.0, (0.5, 0.4, 1.0)),
-    ('fanions + guirlande ampoules', ['static_bunting', 'static_bulb_string'], 9.0, (0.3, 0.2, 1.0)),
-    ('tuyaux + accessoires du bassin', ['static_pipes_valve', 'static_pool_fittings', 'static_lane_line_floats', 'static_extension_cord'], 7.0, (0.5, 0.5, 1.0)),
+    ('fanions + guirlande ampoules', ['static_bunting', 'static_bulb_string'], 9.0, (0.3, 0.2, 1.0), (4.0, 2.8, 10.4)),
+    ('tuyaux + accessoires du bassin', ['static_pipes_valve', 'static_pool_fittings', 'static_lane_line_floats', 'static_extension_cord'], 7.0, (0.5, 0.5, 1.0), (-9.0, -0.3, 7.0)),
+    ('guirlandes (fanions, ampoules)', ['static_garland_e', 'static_garland_n', 'static_garland_s', 'static_garland_w'], 9.0, (0.3, 0.1, 1.0), (-8.0, 3.0, 10.2)),
     ('echafaudage (tower5m)', ['static_tower5m'], 8.0, (0.5, 0.3, 1.0)),
     ('ville du fond (skyline)', ['static_skyline'], 70.0, (-1.0, 0.25, 0.4)),
 ]
 used = set(); regions = []
-for lab, names, S_, dirv in REGIONS:
+for reg in REGIONS:
+    lab, names, S_, dirv = reg[:4]; ctr = reg[4] if len(reg) > 4 else None
     objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects and not bpy.data.objects[n].hide_render]
-    if objs: regions.append((lab, objs, S_, dirv)); used.update(objs)
+    if objs: regions.append((lab, objs, S_, dirv, ctr)); used.update(objs)
 SKIP = {'static_skydome', 'static_moon'}
 singles = {}
 for o in sorted(meshes, key=lambda o: o.name):
@@ -71,8 +73,8 @@ for dn, objs in singles.items():
     short = short.split('.')[0]
     tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
     items.append(dict(label='%s%s' % (short, (' x%d' % len(objs)) if len(objs) > 1 else ''), tris=tris, objs=[o], mode='studio', kind=kind))
-for lab, objs, S_, dirv in regions:
-    items.append(dict(label=lab, tris=sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons), objs=objs, mode='place', S=S_, dir=dirv, kind='region'))
+for lab, objs, S_, dirv, ctr in regions:
+    items.append(dict(label=lab, tris=sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons), objs=objs, mode='place', S=S_, dir=dirv, ctr=ctr, kind='region'))
 for lab, root in char_roots:
     items.append(dict(label=lab, tris=sum(len(c.data.polygons) for c in root.children), objs=[root] + list(root.children), mode='studio', kind='perso', root=root))
 
@@ -106,7 +108,7 @@ def render_item(idx, it):
         loc = look + dv * dist * math.cos(math.radians(22)) + Vector((0, 0, dist * math.sin(math.radians(22))))
         vis = set(main + extra) | (set(objs) if it['kind'] == 'perso' else set())
     else:
-        lo, hi, pts = bbox(objs); med = np.median(pts, axis=0); look = Vector(med)
+        lo, hi, pts = bbox(objs); med = np.median(pts, axis=0); look = Vector(G(*it['ctr'])) if it.get('ctr') else Vector(med)
         S_ = it['S']; dg = Vector(G(*it['dir'])); dg.normalize()
         fov = 36.0; dist = S_ / (2 * math.tan(math.radians(fov / 2))) * 1.25
         loc = look + dg * dist; vis = set(objs)
