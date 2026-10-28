@@ -78,7 +78,7 @@ def planter(h_bush=0.55, wide=1.4):
     """Bac a fleurs en bois et buisson rond (1,15 m)."""
     A = Acc(); A.box((wide, 0.62, 0.5), (0, 0, 0.25), 'd_wood'); A.box((wide + 0.08, 0.7, 0.07), (0, 0, 0.52), 'd_wood')
     for i, dx in enumerate((-wide * 0.2, wide * 0.2)):
-        A.sphere((0.5, 0.42, h_bush * 0.85), (dx, 0.0, 0.52 + h_bush * 0.6), 'd_leaf', seg=8, rings=5)
+        A.sphere((0.5, 0.42, h_bush * 0.85), (dx, 0.0, 0.52 + h_bush * 0.6), 'd_leaf:flat', seg=8, rings=5)
     return A
 
 def crate_cube():
@@ -92,7 +92,7 @@ def palm_pot():
     A.tube((0, 0, 0.55), (0.06, 0.04, 1.65), 0.09, 'd_wood', seg=6, r2=0.07)
     for k in range(7):
         a = 2 * PI * k / 7; dx, dy = math.cos(a), math.sin(a)
-        A.sphere((0.9, 0.2, 0.08), (0.06 + dx * 0.55, 0.04 + dy * 0.55, 1.78 - 0.02 * k), 'd_leaf', rot=(0, 0, a), seg=8, rings=4)
+        A.sphere((0.9, 0.2, 0.08), (0.06 + dx * 0.55, 0.04 + dy * 0.55, 1.78 - 0.02 * k), 'd_leaf:flat', rot=(0, 0, a), seg=8, rings=4)
     A.sphere(0.1, (0.06, 0.04, 1.7), 'd_yellow_dots', seg=6, rings=4)
     return A
 
@@ -105,12 +105,13 @@ def sign_board():
     return A
 
 # ================================================================== couronne (Z1) : plage autour du bassin
+GORE = {'d_yellow_dots': 'yellow', 'd_cream_stars': 'white', 'd_sky_dots': 'blue', 'd_navy_stars': 'blue', 'd_teal_stripe': 'teal', 'd_yellow_stripe': 'yellow'}
 def parasol(c1='d_yellow_dots', c2='d_cream_stars', open_=True, h=2.3, r=1.25):
     A = Acc(); A.tube((0, 0, 0), (0, 0, h), 0.03, 'steel', seg=6); A.cyl(0.2, 0.2, 0.06, (0, 0, 0.03), 'd_sand_stripe', seg=8)
     n = 8; rz = 0.5 if open_ else 0.15
     apex = V(0, 0, h + rz); ring = [V(r * math.cos(2 * PI * i / n), r * math.sin(2 * PI * i / n), h) for i in range(n)]
     for i in range(n):
-        A.poly([apex, ring[i], ring[(i + 1) % n]][::-1], (c1, c2)[i % 2], double=True)
+        A.poly([apex, ring[i], ring[(i + 1) % n]][::-1], GORE.get((c1, c2)[i % 2], (c1, c2)[i % 2]), double=True)      # fuseaux a plat (un motif par fuseau se tronquait)
     A.sphere(0.06, apex, 'd_yellow_stripe', seg=6, rings=4)
     return A
 
@@ -172,38 +173,43 @@ def towel_line(p0, p1, n=4):
 
 # ---------- jouets gonfles (une forme, 3 echelles : 1 m sur la plage, ~5 m geant)
 def toy_duck():
-    A = Acc(); A.sphere((0.62, 0.45, 0.42), (0, 0, 0.5), 'd_yellow_dots', seg=11, rings=7); A.sphere((0.3, 0.28, 0.3), (0.5, 0, 0.98), 'd_yellow_dots', seg=10, rings=6)
-    A.sphere((0.2, 0.2, 0.14), (-0.62, 0, 0.7), 'd_yellow_dots', seg=8, rings=5); A.box((0.26, 0.3, 0.07), (0.84, 0, 0.92), 'd_yellow_stripe')
-    for s in (-1, 1): A.sphere(0.07, (0.72, s * 0.12, 1.08), 'd_cream_stars', seg=6, rings=4); A.sphere(0.035, (0.77, s * 0.12, 1.08), 'd_navy_stars', seg=5, rings=3)
-    A.sphere((0.3, 0.07, 0.24), (-0.05, -0.43, 0.55), 'd_yellow_stripe', rot=(0, 0, 0.0), seg=7, rings=4); A.sphere((0.3, 0.07, 0.24), (-0.05, 0.43, 0.55), 'd_yellow_stripe', seg=7, rings=4)
+    A = Acc(); A.sphere((0.62, 0.45, 0.42), (0, 0, 0.5), 'd_yellow_dots:flat', seg=11, rings=7); A.sphere((0.3, 0.28, 0.3), (0.5, 0, 0.98), 'd_yellow_dots:flat', seg=10, rings=6)
+    A.sphere((0.2, 0.2, 0.14), (-0.62, 0, 0.7), 'd_yellow_dots:flat', seg=8, rings=5); A.box((0.26, 0.3, 0.07), (0.84, 0, 0.92), 'd_yellow_stripe:flat')
+    for s in (-1, 1): A.sphere(0.07, (0.72, s * 0.12, 1.08), 'd_cream_stars:flat', seg=6, rings=4); A.sphere(0.035, (0.77, s * 0.12, 1.08), 'd_navy_stars:flat', seg=5, rings=3)
+    A.sphere((0.3, 0.07, 0.24), (-0.05, -0.43, 0.55), 'd_yellow_stripe:flat', rot=(0, 0, 0.0), seg=7, rings=4); A.sphere((0.3, 0.07, 0.24), (-0.05, 0.43, 0.55), 'd_yellow_stripe:flat', seg=7, rings=4)
     return A
 
 def toy_turtle():
-    A = Acc(); A.sphere((0.7, 0.55, 0.3), (0, 0, 0.35), 'd_leaf', seg=11, rings=6); A.sphere((0.76, 0.6, 0.12), (0, 0, 0.2), 'd_yellow_stripe', seg=11, rings=4)
-    A.sphere((0.26, 0.22, 0.2), (0.78, 0, 0.4), 'd_yellow_dots', seg=8, rings=5)
+    A = Acc(); A.sphere((0.7, 0.55, 0.3), (0, 0, 0.35), 'd_leaf:flat', seg=11, rings=6); A.sphere((0.76, 0.6, 0.12), (0, 0, 0.2), 'd_yellow_stripe:flat', seg=11, rings=4)
+    A.sphere((0.26, 0.22, 0.2), (0.78, 0, 0.4), 'd_yellow_dots:flat', seg=8, rings=5)
     for sx in (-0.4, 0.4):
-        for sy in (-1, 1): A.sphere((0.22, 0.12, 0.08), (sx, sy * 0.55, 0.22), 'd_yellow_dots', rot=(0, 0, sy * 0.5 * (1 if sx > 0 else -1)), seg=7, rings=4)
-    for s in (-1, 1): A.sphere(0.05, (0.9, s * 0.1, 0.5), 'd_cream_stars', seg=5, rings=3)
-    A.sphere((0.1, 0.07, 0.07), (-0.72, 0, 0.3), 'd_yellow_dots', seg=5, rings=3)
+        for sy in (-1, 1): A.sphere((0.22, 0.12, 0.08), (sx, sy * 0.55, 0.22), 'd_yellow_dots:flat', rot=(0, 0, sy * 0.5 * (1 if sx > 0 else -1)), seg=7, rings=4)
+    for s in (-1, 1): A.sphere(0.05, (0.9, s * 0.1, 0.5), 'd_cream_stars:flat', seg=5, rings=3)
+    A.sphere((0.1, 0.07, 0.07), (-0.72, 0, 0.3), 'd_yellow_dots:flat', seg=5, rings=3)
     return A
 
 def toy_whale():
-    A = Acc(); A.sphere((0.95, 0.5, 0.45), (0, 0, 0.55), 'd_sky_dots', seg=12, rings=7); A.sphere((0.86, 0.46, 0.2), (0.05, 0, 0.32), 'd_cream_stars', seg=12, rings=5)
-    A.sphere((0.3, 0.5, 0.08), (-1.0, 0, 0.92), 'd_sky_dots', rot=(0, -0.6, 0), seg=8, rings=4)
-    for s in (-1, 1): A.sphere(0.07, (0.7, s * 0.34, 0.8), 'd_cream_stars', seg=5, rings=3); A.sphere((0.28, 0.1, 0.07), (0.1, s * 0.5, 0.42), 'd_sky_dots', seg=6, rings=4)
-    A.cyl(0.02, 0.02, 0.28, (0.62, 0, 1.08), 'd_cream_stars', seg=5); A.sphere(0.07, (0.62, 0, 1.24), 'd_cream_stars', seg=5, rings=3)
+    A = Acc(); A.sphere((0.95, 0.5, 0.45), (0, 0, 0.55), 'd_sky_dots:flat', seg=12, rings=7); A.sphere((0.86, 0.46, 0.2), (0.05, 0, 0.32), 'd_cream_stars:flat', seg=12, rings=5)
+    A.sphere((0.3, 0.5, 0.08), (-1.0, 0, 0.92), 'd_sky_dots:flat', rot=(0, -0.6, 0), seg=8, rings=4)
+    for s in (-1, 1): A.sphere(0.07, (0.7, s * 0.34, 0.8), 'd_cream_stars:flat', seg=5, rings=3); A.sphere((0.28, 0.1, 0.07), (0.1, s * 0.5, 0.42), 'd_sky_dots:flat', seg=6, rings=4)
+    A.cyl(0.02, 0.02, 0.28, (0.62, 0, 1.08), 'd_cream_stars:flat', seg=5); A.sphere(0.07, (0.62, 0, 1.24), 'd_cream_stars:flat', seg=5, rings=3)
+    for (x, y, r) in ((-0.45, 0.02, 0.11), (-0.05, -0.17, 0.09), (0.3, 0.1, 0.1), (-0.15, 0.2, 0.07)):       # pois poses UNE fois sur le dos (disques plats), pas un motif tuile
+        z = 0.55 + 0.45 * math.sqrt(max(0.0, 1 - (x / 0.95) ** 2 - (y / 0.5) ** 2)); A.sphere((r, r, 0.03), (x, y, z - 0.008), 'white', seg=8, rings=3)
     return A
 
 def beach_ball():
-    A = Acc(); A.sphere(0.5, (0, 0, 0.5), 'd_yellow_dots', seg=10, rings=7)
-    A.sphere((0.12, 0.12, 0.08), (0, 0, 1.0), 'd_sky_dots', seg=6, rings=3)
+    A = Acc(); A.sphere(0.5, (0, 0, 0.5), 'd_yellow_dots:flat', seg=10, rings=7)
+    cols = ('yellow', 'blue', 'white', 'orange', 'teal')           # ballon de plage : fuseaux de couleur par longitude (plus de pois tronques)
+    for f in list(A.bm.faces):
+        c = f.calc_center_median(); sec = int(((math.atan2(c.y, c.x) / PI) + 1.0) * 2.5 + 1e-6) % 5; A._uv_box([f], cols[sec])
+    A.sphere((0.12, 0.12, 0.08), (0, 0, 1.0), 'white', seg=6, rings=3)
     return A
 
 # ================================================================== objets des plans de fond (Z2), sans contour (l'encre est dans la texture)
 def tree(h=6.0, r=2.0):
     A = Acc(); A.tube((0, 0, 0), (0, 0, h * 0.6), r * 0.13, 'd_wood', seg=6, r2=r * 0.08)
     for (dx, dy, dz, k) in ((0, 0, 0.0, 1.0), (r * 0.55, 0.2 * r, -0.12 * h, 0.72), (-r * 0.5, -0.25 * r, -0.1 * h, 0.78)):
-        A.sphere((r * k, r * k, r * 0.95 * k), (dx, dy, h * 0.78 + dz), 'd_leaf', seg=9, rings=6)
+        A.sphere((r * k, r * k, r * 0.95 * k), (dx, dy, h * 0.78 + dz), 'd_leaf:flat', seg=9, rings=6)
     return A
 
 def hedge_block(L=3.0, w=1.2, h=1.3):

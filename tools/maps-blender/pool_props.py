@@ -45,7 +45,7 @@ def float_cart(name, loc, yaw, variant):
 def gully(loc, yaw):
     """G : mouette gonflable GULLY, 3,5 x 2,5 x 1,8 m, se degonfle (break_). Regarde vers -x (le joueur)."""
     A = Acc()
-    A.sphere((1.2, 0.58, 0.5), (0.2, 0, 0.98), 'vinyl', rot=(0, -0.22, 0), seg=18, rings=12)      # corps allonge, penche en avant
+    A.sphere((1.2, 0.58, 0.5), (0.2, 0, 0.98), 'vinyl:flat', rot=(0, -0.22, 0), seg=18, rings=12)      # corps allonge, penche en avant
     A.sphere((0.85, 0.5, 0.2), (0.3, 0, 1.3), 'vinyl_grey', rot=(0, -0.22, 0), seg=14, rings=8)    # manteau gris
     A.sphere((0.6, 0.3, 0.12), (1.5, 0, 1.2), 'vinyl_grey', rot=(0, 0.35, 0), seg=10, rings=6)      # queue en eventail relevee
     for s in (-1, 1):
@@ -53,9 +53,9 @@ def gully(loc, yaw):
         A.sphere((0.3, 0.2, 0.06), (0.38, s * 1.42, 1.04), 'rubber', rot=(s * 0.3, 0.0, 0.0), seg=8, rings=5)         # bouts d'ailes noirs
         A.tube((0.1, s * 0.22, 0.6), (-0.02, s * 0.22, 0.04), 0.045, 'yellow', seg=6)                                # pattes fines
         A.box((0.34, 0.26, 0.035), (-0.12, s * 0.22, 0.02), 'yellow')                                              # palmes
-    A.tube((-0.75, 0, 1.12), (-1.05, 0, 1.52), 0.2, 'vinyl', seg=10, r2=0.17)                         # cou long, deux segments
-    A.tube((-1.05, 0, 1.52), (-1.22, 0, 1.78), 0.17, 'vinyl', seg=10, r2=0.15)
-    A.sphere((0.3, 0.27, 0.27), (-1.32, 0, 1.86), 'vinyl', seg=14, rings=9)                           # petite tete
+    A.tube((-0.75, 0, 1.12), (-1.05, 0, 1.52), 0.2, 'vinyl:flat', seg=10, r2=0.17)                         # cou long, deux segments
+    A.tube((-1.05, 0, 1.52), (-1.22, 0, 1.78), 0.17, 'vinyl:flat', seg=10, r2=0.15)
+    A.sphere((0.3, 0.27, 0.27), (-1.32, 0, 1.86), 'vinyl:flat', seg=14, rings=9)                           # petite tete
     A.cone(0.12, 0.74, (-1.88, 0, 1.78), 'yellow', rot=(0, -PI / 2 + 0.12, 0), seg=8, r2=0.05)       # bec long
     A.cone(0.06, 0.18, (-2.2, 0, 1.68), 'yellow', rot=(0, PI + 0.2, 0), seg=6, r2=0.0)               # crochet du bec
     A.box((0.05, 0.12, 0.05), (-2.0, 0, 1.7), 'blue')                                                  # tache sur le bec
