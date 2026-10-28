@@ -411,10 +411,12 @@ def hs_variant_mat(v):
     return MATS[key]
 
 # ================================================================== geometrie : UV a la main (feuillage, troncs)
+def _m(t): return 0.032 + t * 0.936      # retrait de 8 px dans la case (pas de melange avec la case voisine de la feuille)
+
 def _uv_set(A, f, rect, uv_of, slot):
     f.material_index = slot; x, y, w, h = rect
     for l in f.loops:
-        u, v = uv_of(l.vert.co); l[A.uvl].uv = ((x + u * w) / 1024, 1 - (y + v * h) / 1024)
+        u, v = uv_of(l.vert.co); l[A.uvl].uv = ((x + _m(u) * w) / 1024, 1 - (y + _m(v) * h) / 1024)
 
 def blob(A, c, radii, cell, seg=8, rings=4, rot=(0, 0, 0)):
     """Paquet de feuillage : sphere deformee, UV = tour (u) et hauteur (v) pour que les 3 tons suivent la forme."""
@@ -432,7 +434,7 @@ def blob(A, c, radii, cell, seg=8, rings=4, rot=(0, 0, 0)):
             for q in uvs:
                 if q[0] < 0.5: q[0] = 0.999
         f.material_index = slot; x, y, w, h = rect
-        for l, (u, v) in zip(f.loops, uvs): l[A.uvl].uv = ((x + u * w) / 1024, 1 - (y + v * h) / 1024)
+        for l, (u, v) in zip(f.loops, uvs): l[A.uvl].uv = ((x + _m(u) * w) / 1024, 1 - (y + _m(v) * h) / 1024)
     return A
 
 def cone_leaf(A, base, r, h, cell, seg=8, r2=0.0):
@@ -443,9 +445,9 @@ def cone_leaf(A, base, r, h, cell, seg=8, r2=0.0):
     x, y, w, hh = rect
     for i in range(seg):
         j = (i + 1) % seg; f = A.bm.faces.new((ring[i], ring[j], ring2[j], ring2[i])); f.material_index = slot
-        for l, (u, v) in zip(f.loops, ((i / seg, 1.0), ((i + 1) / seg, 1.0), ((i + 1) / seg, 0.0), (i / seg, 0.0))): l[A.uvl].uv = ((x + min(u, 0.999) * w) / 1024, 1 - (y + v * hh) / 1024)
+        for l, (u, v) in zip(f.loops, ((i / seg, 1.0), ((i + 1) / seg, 1.0), ((i + 1) / seg, 0.0), (i / seg, 0.0))): l[A.uvl].uv = ((x + _m(min(u, 0.999)) * w) / 1024, 1 - (y + _m(v) * hh) / 1024)
     cap = A.bm.faces.new(list(reversed(ring))); cap.material_index = slot
-    for l in cap.loops: l[A.uvl].uv = ((x + 0.5 * w) / 1024, 1 - (y + 0.95 * hh) / 1024)
+    for l in cap.loops: l[A.uvl].uv = ((x + 0.5 * w) / 1024, 1 - (y + 0.93 * hh) / 1024)
     return A
 
 def sweep(A, pts, radii, cell, sides=8, vrep=1.0, twist=0.0):
@@ -460,7 +462,7 @@ def sweep(A, pts, radii, cell, sides=8, vrep=1.0, twist=0.0):
         for j in range(sides):
             k = (j + 1) % sides; f = A.bm.faces.new((rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j])); f.material_index = slot
             uu = (j / sides, (j + 1) / sides); vv = (i / (n - 1) * vrep, (i + 1) / (n - 1) * vrep)
-            for l, (u, v) in zip(f.loops, ((uu[0], vv[0]), (uu[1], vv[0]), (uu[1], vv[1]), (uu[0], vv[1]))): l[A.uvl].uv = ((x + min(u, 0.999) * w) / 1024, 1 - (y + min(v, 0.999) * h) / 1024)
+            for l, (u, v) in zip(f.loops, ((uu[0], vv[0]), (uu[1], vv[0]), (uu[1], vv[1]), (uu[0], vv[1]))): l[A.uvl].uv = ((x + _m(min(u, 0.999)) * w) / 1024, 1 - (y + _m(min(v, 0.999)) * h) / 1024)
     return A
 
 def ground_shadow(A, cx, cy, rx, ry):

@@ -2,11 +2,12 @@
 Chaque objet physique est construit dans son repere local (origine au sol, z haut) puis place par G(x, y, z) du plan.
 Nommage du jeu : phys_ (corps rigide), break_ (se degonfle / casse), move_ (scripte), static_ ; proprietes mass, collider.
 """
-import bpy, math
+import bpy, math, zlib
 from mathutils import Vector
 from pool_lib import *
 
 PI = math.pi
+CL_M = 8.0 / 256.0      # retrait de 8 px : le grillage ne melange plus la case voisine de la feuille
 def steps(a, b, h):
     n = max(1, int(math.ceil((b - a) / h - 1e-6))); k = (b - a) / n
     return [a + k * i for i in range(n)] + [b]
@@ -16,7 +17,7 @@ def V(x, y, z): return Vector((x, y, z))
 # ================================================================== objets physiques et scripts (au plan R-H)
 def float_cart(name, loc, yaw, variant):
     """K1 / K2 : chariots a flotteurs 2,0 x 1,0 x 1,4 m, 45 kg, roulettes."""
-    A = Acc(); rng = random.Random(hash(name) & 0xffff)
+    A = Acc(); rng = random.Random(zlib.crc32(name.encode()) & 0xffff)
     A.box((2.0, 1.0, 0.06), (0, 0, 0.22), 'steel')
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -340,7 +341,7 @@ def build_fence():
             for k in range(2):
                 za, zb = k * 1.0, (k + 1) * 1.0
                 pts = [V(xa, ya, za + 0.05), V(xb, yb, za + 0.05), V(xb, yb, zb + 0.05), V(xa, ya, zb + 0.05)]
-                A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)]); A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=True)
+                A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)]); A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)], flip=True)
         for z in (0.06, H + 0.04): A.tube((x0, y0, z), (x1, y1, z), 0.025, 'steel', seg=6)
         m = max(1, int(L // 3))
         for i in range(m + 1):
@@ -358,9 +359,9 @@ def build_fence():
             pts = [V(xa + (xb - xa) * i / n, 11, 0.06), V(xa + (xb - xa) * (i + 1) / n, 11, 0.06), V(xa + (xb - xa) * (i + 1) / n, 11, 2.04), V(xa + (xb - xa) * i / n, 11, 2.04)]
     for i in range(6):
         pts = [V(6.0 + i * 1.0, 11, 0.1), V(7.0 + i * 1.0, 11, 0.1), V(7.0 + i * 1.0, 11, 1.1), V(6.0 + i * 1.0, 11, 1.1)]
-        A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)]); A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=True)
+        A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)]); A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)], flip=True)
         pts = [V(6.0 + i * 1.0, 11, 1.1), V(7.0 + i * 1.0, 11, 1.1), V(7.0 + i * 1.0, 11, 2.0), V(6.0 + i * 1.0, 11, 2.0)]
-        A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)]); A.quad_uv(pts, 'chainlink', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=True)
+        A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)]); A.quad_uv(pts, 'chainlink', [(CL_M, 1 - CL_M), (1 - CL_M, 1 - CL_M), (1 - CL_M, CL_M), (CL_M, CL_M)], flip=True)
     S.torus(0.09, 0.016, (9.0, 10.96, 1.1), lambda a: 'steel', rot=(PI / 2, 0, 0), seg=10, rseg=5)
     S.box((0.11, 0.05, 0.13), (9.0, 10.96, 0.98), 'yellow')
     # panneaux (decalques) : POOL CLOSED..., sticker de Nigel par-dessus, NO RUNNING (AWAY), DEEP END 4 FT, affiches

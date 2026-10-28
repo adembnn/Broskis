@@ -158,6 +158,8 @@ def cell_info(key, rect):
             if best: info['flat'] = (best[1], best[2])
     _CELLS[k] = info; return info
 
+TILE_MARGIN = 8.0 / 256.0
+
 # ------------------------------------------------------------------ accumulateur
 def rot_m(rot):
     return Euler(rot, 'XYZ').to_matrix().to_4x4()
@@ -206,8 +208,11 @@ class Acc:
                 else: fx, fy = info['flat']
                 for l in f.loops: l[self.uvl].uv = ((x + fx * w) / W, 1 - (y + fy * h) / W)
                 continue
-            sc = min(1.0, 0.90 / max(ea, 1e-6), 0.90 / max(eb, 1e-6))
-            oa = 0.5 - (ea * sc) / 2; ob = 0.5 - (eb * sc) / 2
+            # grande face d'une case a motif (non image) : fenetre CENTRALE (bande de base, sans les bandes d'eclat et d'ombre de la case) ; sinon case entiere
+            win = (0.04, 0.96, 0.31, 0.74) if (info['kind'] == 'pattern' and not picture) else (0.05, 0.95, 0.05, 0.95)
+            ww, wh = win[1] - win[0], win[3] - win[2]
+            sc = min(1.0, ww / max(ea, 1e-6), wh / max(eb, 1e-6))
+            oa = (win[0] + win[1]) / 2 - (ea * sc) / 2; ob = (win[2] + win[3]) / 2 - (eb * sc) / 2
             for l, a, b in zip(f.loops, pa, pb):
                 u = oa + (a - min(pa)) * sc; v = ob + (b - min(pb)) * sc
                 l[self.uvl].uv = ((x + u * w) / W, 1 - (y + v * h) / W)
@@ -278,6 +283,12 @@ class Acc:
         if double: fs.append(self.bm.faces.new([self.bm.verts.new(Vector(p)) for p in pts[::-1]]))
         self._uv_box(fs, surf, density); return self
 
+    def poly_v(self, vs, surf, density=1.0, double=False):
+        """Comme poly() mais sur des sommets DEJA crees (partages entre fuseaux) : le maillage reste soude, donc le contour d'encre (Solidify) ne se dechire pas."""
+        f = self.bm.faces.new(vs); fs = [f]
+        if double: fs.append(self.bm.faces.new(vs[::-1]))
+        self._uv_box(fs, surf, density); return self
+
     def quad_uv(self, pts, surf, uvs, flip=False):
         """Quad avec UV explicites (uvs en 0..1 dans la case ou le decalque). pts dans l'ordre bl, br, tr, tl."""
         key, rect = resolve(surf); si = self._slot(key); W = IMGSIZE.get(key, 1024)
@@ -288,7 +299,7 @@ class Acc:
         for l, (u, v) in zip(f.loops, uu): l[self.uvl].uv = ((x + u * w) / W, 1 - (y + v * h) / W)
         return f
 
-    def decal(self, name, center, width, height, face, up=(0, 0, 1), off=0.004, double=False):
+    def decal(self, name, center, width, height, face, up=(0, 0, 1), off=0.012, double=False):
         """Quad portant le decalque `name` (alpha). face = vers le spectateur."""
         key, rect = resolve(name)
         face = Vector(face).normalized(); upv = Vector(up).normalized()
@@ -317,12 +328,13 @@ class Acc:
         base = [(u + 0.5, v + 0.5) for u, v in c]
         # partie de case utilisee si le quad est plus petit qu'1 m
         uvs = [(bu * u_len, bv * v_len) for bu, bv in base]
-        uvs = [(0.014 + u * 0.972, 0.014 + v * 0.972) for u, v in uvs]
+        uvs = [(TILE_MARGIN + u * (1 - 2 * TILE_MARGIN), TILE_MARGIN + v * (1 - 2 * TILE_MARGIN)) for u, v in uvs]      # 8 px de retrait (les mipmaps a 8x de reduction ne melangent plus la case voisine)
         return self.quad_uv(pts, surf, uvs)
 
     # -------- sortie
     def build(self, name, loc=(0, 0, 0), yaw=0.0, rot=None, coll='Static', kind=None, mass=None, collider=None, bevel=0.0,
               outline=0.0, smooth=True, parent=None, bseg=2):
+        if outline: bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts[:], dist=1e-4)      # sommets soudes : la coque d'encre (Solidify) ne se dechire plus aux aretes qui se touchent
         me = bpy.data.meshes.new(name); self.bm.normal_update(); self.bm.to_mesh(me); self.bm.free()
         ob = bpy.data.objects.new(name, me)
         for k in self.slots: me.materials.append(get_mat(k))

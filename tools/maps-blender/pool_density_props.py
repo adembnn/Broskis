@@ -109,10 +109,10 @@ GORE = {'d_yellow_dots': 'yellow', 'd_cream_stars': 'white', 'd_sky_dots': 'blue
 def parasol(c1='d_yellow_dots', c2='d_cream_stars', open_=True, h=2.3, r=1.25):
     A = Acc(); A.tube((0, 0, 0), (0, 0, h), 0.03, 'steel', seg=6); A.cyl(0.2, 0.2, 0.06, (0, 0, 0.03), 'd_sand_stripe', seg=8)
     n = 8; rz = 0.5 if open_ else 0.15
-    apex = V(0, 0, h + rz); ring = [V(r * math.cos(2 * PI * i / n), r * math.sin(2 * PI * i / n), h) for i in range(n)]
+    apex = A.bm.verts.new(V(0, 0, h + rz)); ring = [A.bm.verts.new(V(r * math.cos(2 * PI * i / n), r * math.sin(2 * PI * i / n), h)) for i in range(n)]      # sommets PARTAGES : coque d'encre soudee
     for i in range(n):
-        A.poly([apex, ring[i], ring[(i + 1) % n]][::-1], GORE.get((c1, c2)[i % 2], (c1, c2)[i % 2]), double=True)      # fuseaux a plat (un motif par fuseau se tronquait)
-    A.sphere(0.06, apex, 'd_yellow_stripe', seg=6, rings=4)
+        A.poly_v([apex, ring[i], ring[(i + 1) % n]][::-1], GORE.get((c1, c2)[i % 2], (c1, c2)[i % 2]), double=False)      # fuseaux a plat (un motif par fuseau se tronquait)
+    A.sphere(0.06, apex.co.copy(), 'd_yellow_stripe', seg=6, rings=4)
     return A
 
 def towel(c='d_teal_stripe', rolled=False):

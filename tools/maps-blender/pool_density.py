@@ -381,10 +381,10 @@ def v2_floor():
     W = Acc(); e = 0.006; zb, zt = -0.58, -0.33
     for x in range(-12, 12):
         for y_, yy in ((-7.5 + e, -1), (7.5 - e, 1)):
-            W.quad_uv([V2.V(x, y_, zb), V2.V(x + 1, y_, zb), V2.V(x + 1, y_, zt), V2.V(x, y_, zt)], 'dd_wline', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=(yy == 1))
+            W.quad_uv([V2.V(x, y_, zb), V2.V(x + 1, y_, zb), V2.V(x + 1, y_, zt), V2.V(x, y_, zt)], 'dd_wline', [(0.032, 0.968), (0.968, 0.968), (0.968, 0.032), (0.032, 0.032)], flip=(yy == 1))
     for y in range(-7, 7):
         for x_, flip in ((-12.5 + e, False), (12.5 - e, True)):
-            W.quad_uv([V2.V(x_, y, zb), V2.V(x_, y + 1, zb), V2.V(x_, y + 1, zt), V2.V(x_, y, zt)], 'dd_wline', [(0, 1), (1, 1), (1, 0), (0, 0)], flip=flip)
+            W.quad_uv([V2.V(x_, y, zb), V2.V(x_, y + 1, zb), V2.V(x_, y + 1, zt), V2.V(x_, y, zt)], 'dd_wline', [(0.032, 0.968), (0.968, 0.968), (0.968, 0.032), (0.032, 0.032)], flip=flip)
     W.build('waterline_v2', coll='Decals', kind='static', smooth=False)
     A = Acc()
     def fdecal(name, x, z, w, h, up=(1, 0), rot=0.0):
