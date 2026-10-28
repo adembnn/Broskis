@@ -31,26 +31,26 @@
   "M_dd": "texture"
  },
  "visible_tris": {
-  "combat1": 75166,
-  "combat3": 75166
+  "combat1": 74558,
+  "combat3": 74558
  },
  "tag": "D3",
  "eco": 0,
- "triangles": 115512,
+ "triangles": 115456,
  "new_objects": 133,
  "new_props": 128,
  "new_instances": 68,
  "new_unique_meshes": 65,
- "new_tris_total": 39818,
- "new_tris_unique": 22838,
+ "new_tris_total": 40258,
+ "new_tris_unique": 23054,
  "tris_by_zone": {
-  "Z1": 12078,
+  "Z1": 12262,
   "Z0": 2680,
-  "Z2": 25060
+  "Z2": 25316
  },
  "scene_instances": 68,
- "draw_calls_now": 413,
- "draw_calls_merged": 104,
+ "draw_calls_now": 415,
+ "draw_calls_merged": 105,
  "static_materials": [
   "M_city",
   "M_dd",
@@ -78,6 +78,10 @@
   ],
   [
    "board_rack2",
+   3
+  ],
+  [
+   "toy_whale",
    3
   ],
   [
@@ -237,10 +241,6 @@
    2
   ],
   [
-   "toy_whale",
-   2
-  ],
-  [
    "wetfloor_sign",
    2
   ]
@@ -357,7 +357,7 @@
     "M_props"
    ],
    "ink": true,
-   "tris": 304,
+   "tris": 288,
    "zone": "Z1"
   },
   {
@@ -368,7 +368,7 @@
     "M_props"
    ],
    "ink": true,
-   "tris": 304,
+   "tris": 288,
    "zone": "Z1"
   },
   {
@@ -428,7 +428,7 @@
     "M_props"
    ],
    "ink": true,
-   "tris": 1048,
+   "tris": 912,
    "zone": "?"
   },
   {
@@ -438,7 +438,7 @@
     "M_props"
    ],
    "ink": true,
-   "tris": 1048,
+   "tris": 912,
    "zone": "?"
   },
   {
@@ -685,10 +685,11 @@
    "obj": "phys_toy_whale",
    "users": 2,
    "mats": [
-    "M_dens"
+    "M_dens",
+    "M_props"
    ],
    "ink": true,
-   "tris": 872,
+   "tris": 1128,
    "zone": "Z1"
   },
   {
@@ -745,16 +746,16 @@
    2258
   ],
   [
-   "static_fence_posts",
-   2200
-  ],
-  [
    "static_ferris_wheel",
    2112
   ],
   [
    "phys_pa_nigel",
    2072
+  ],
+  [
+   "static_fence_posts",
+   1976
   ],
   [
    "static_pipes_valve",
@@ -797,16 +798,16 @@
    1200
   ],
   [
+   "phys_toy_whale",
+   1128
+  ],
+  [
+   "phys_toy_whale.001",
+   1128
+  ],
+  [
    "static_fence",
    1096
-  ],
-  [
-   "phys_chlorine",
-   1048
-  ],
-  [
-   "phys_chlorine2",
-   1048
   ],
   [
    "static_tower5m",
@@ -857,12 +858,12 @@
    920
   ],
   [
-   "phys_toy_whale",
-   872
+   "phys_chlorine",
+   912
   ],
   [
-   "phys_toy_whale.001",
-   872
+   "phys_chlorine2",
+   912
   ],
   [
    "phys_cover_rings",
@@ -892,6 +893,16 @@
    2112
   ],
   [
+   "phys_toy_whale",
+   "D2",
+   1128
+  ],
+  [
+   "phys_toy_whale.001",
+   "D3",
+   1128
+  ],
+  [
    "phys_toy_duck",
    "D1",
    1008
@@ -910,16 +921,6 @@
    "phys_toy_turtle",
    "D2",
    936
-  ],
-  [
-   "phys_toy_whale",
-   "D2",
-   872
-  ],
-  [
-   "phys_toy_whale.001",
-   "D3",
-   872
   ],
   [
    "phys_cover_rings",
@@ -1102,16 +1103,6 @@
    314
   ],
   [
-   "phys_board_rack",
-   "D1",
-   304
-  ],
-  [
-   "phys_board_rack2",
-   "D2",
-   304
-  ],
-  [
    "phys_cover_planter",
    "D1",
    304
@@ -1155,6 +1146,16 @@
    "static_tower0",
    "D2",
    292
+  ],
+  [
+   "phys_board_rack",
+   "D1",
+   288
+  ],
+  [
+   "phys_board_rack2",
+   "D2",
+   288
   ],
   [
    "static_beach_ball_giant",

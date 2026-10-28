@@ -31,26 +31,26 @@
   "M_dd": "texture"
  },
  "visible_tris": {
-  "combat1": 34392,
-  "combat3": 34392
+  "combat1": 34296,
+  "combat3": 34296
  },
  "tag": "D3",
  "eco": 1,
- "triangles": 70562,
+ "triangles": 70478,
  "new_objects": 133,
  "new_props": 128,
  "new_instances": 70,
  "new_unique_meshes": 63,
- "new_tris_total": 30606,
- "new_tris_unique": 18534,
+ "new_tris_total": 30710,
+ "new_tris_unique": 18598,
  "tris_by_zone": {
-  "Z1": 7314,
+  "Z1": 7338,
   "Z0": 2656,
-  "Z2": 20636
+  "Z2": 20716
  },
  "scene_instances": 76,
- "draw_calls_now": 340,
- "draw_calls_merged": 59,
+ "draw_calls_now": 342,
+ "draw_calls_merged": 60,
  "static_materials": [
   "M_city",
   "M_dd",
@@ -110,6 +110,10 @@
   ],
   [
    "K2_cart",
+   2
+  ],
+  [
+   "toy_whale",
    2
   ],
   [
@@ -205,10 +209,6 @@
    1
   ],
   [
-   "toy_whale",
-   1
-  ],
-  [
    "wetfloor_sign",
    1
   ]
@@ -298,7 +298,7 @@
     "M_props"
    ],
    "ink": false,
-   "tris": 112,
+   "tris": 104,
    "zone": "Z1"
   },
   {
@@ -338,7 +338,7 @@
     "M_props"
    ],
    "ink": false,
-   "tris": 532,
+   "tris": 474,
    "zone": "?"
   },
   {
@@ -575,10 +575,11 @@
    "obj": "phys_toy_whale",
    "users": 2,
    "mats": [
-    "M_dens"
+    "M_dens",
+    "M_props"
    ],
    "ink": false,
-   "tris": 344,
+   "tris": 424,
    "zone": "Z1"
   },
   {
@@ -679,12 +680,12 @@
    824
   ],
   [
-   "static_fence_posts",
-   820
-  ],
-  [
    "phys_pa_nigel",
    784
+  ],
+  [
+   "static_fence_posts",
+   748
   ],
   [
    "static_garland_s",
@@ -715,14 +716,6 @@
    544
   ],
   [
-   "phys_chlorine",
-   532
-  ],
-  [
-   "phys_chlorine2",
-   532
-  ],
-  [
    "static_tarp_pile",
    512
   ],
@@ -741,6 +734,14 @@
   [
    "static_tree_platane_swing.002",
    484
+  ],
+  [
+   "phys_chlorine",
+   474
+  ],
+  [
+   "phys_chlorine2",
+   474
   ],
   [
    "static_billboard2",
@@ -767,12 +768,12 @@
    424
   ],
   [
-   "phys_bin1",
-   392
+   "phys_toy_whale",
+   424
   ],
   [
-   "phys_bin2",
-   392
+   "phys_toy_whale.001",
+   424
   ]
  ],
  "new_list": [
@@ -862,6 +863,16 @@
    428
   ],
   [
+   "phys_toy_whale",
+   "D2",
+   424
+  ],
+  [
+   "phys_toy_whale.001",
+   "D3",
+   424
+  ],
+  [
    "phys_toy_duck",
    "D1",
    356
@@ -875,16 +886,6 @@
    "phys_toy_duck.002",
    "D3",
    356
-  ],
-  [
-   "phys_toy_whale",
-   "D2",
-   344
-  ],
-  [
-   "phys_toy_whale.001",
-   "D3",
-   344
   ],
   [
    "static_tower1",
@@ -1082,5 +1083,5 @@
   "combat3": [],
   "affiche": []
  },
- "render_seconds": 30
+ "render_seconds": 20
 }

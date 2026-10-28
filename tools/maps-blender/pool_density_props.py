@@ -299,8 +299,13 @@ def ferris_wheel(R=13.0, hub=16.0, n=12):
 def banner(w=1.6, h=4.5, face='d_navy_stars'):
     """Banniere verticale sur mat : tissu a etoiles, bande jaune, pointe en V."""
     A = Acc(); A.tube((0, 0, 0), (0, 0, h + 0.7), 0.05, 'd_wood', seg=5); A.box((w + 0.1, 0.1, 0.12), (0, 0, h + 0.7), 'd_yellow_stripe')
-    A.box((w, 0.05, h * 0.82), (0, 0, h * 0.5 + 0.35), face)
+    A.box((w, 0.05, h * 0.82), (0, 0, h * 0.5 + 0.35), face + ':flat')
     A.poly([V(-w / 2, 0.0, h * 0.09 + 0.35), V(w / 2, 0.0, h * 0.09 + 0.35), V(0, 0.0, 0.0 + 0.0)], 'd_yellow_stripe', double=True)
+    # deux etoiles posees UNE fois (fenetre de la case centree sur une etoile, dans la bande de base : pas de bande de ton) sur chaque face
+    for k, (cx, cz, sz) in enumerate(((-0.12, h * 0.64 + 0.35, 0.95), (0.18, h * 0.32 + 0.35, 0.8))):
+        for sgn in (-1, 1):
+            y = sgn * 0.027; xs = (cx - sz / 2, cx + sz / 2) if sgn < 0 else (cx + sz / 2, cx - sz / 2)
+            A.quad_uv([V(xs[0], y, cz - sz / 2), V(xs[1], y, cz - sz / 2), V(xs[1], y, cz + sz / 2), V(xs[0], y, cz + sz / 2)], 'd_navy_stars', [(0.58, 0.73), (0.87, 0.73), (0.87, 0.44), (0.58, 0.44)])
     return A
 
 def garland(p0, p1, sag, n, cols=('d_yellow_stripe', 'd_sky_dots', 'd_cream_stars', 'd_teal_stripe', 'd_yellow_dots')):

@@ -22,6 +22,6 @@ def persos(D, ns):
     import pool_bots as PB
     fy = ns['fy'] if 'fy' in ns else ns['floor_y']; place_char = ns['place_char']
     bots = PB.build(D, ns); roots = [bots[k] for k in ('hero', 'charger', 'shooter', 'heavy', 'lobber')]
-    for ch_, zz in zip(roots, (-4.4, -2.2, 0.0, 2.2, 4.4)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
+    for ch_, zz in zip(roots, (-4.6, -2.9, -1.3, 2.0, 4.3)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
     cam = ns['make_cam']('cam_persos', G(-3.5, 1.5, 0.0), G(5.5, 1.1, 0.0), 1600, 900, 36)
     return cam, roots

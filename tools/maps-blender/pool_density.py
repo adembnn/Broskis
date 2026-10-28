@@ -709,7 +709,7 @@ def run_render(ns, level):
     for (W, H_, suf) in (((1600, 900, '_1600'), (832, 384, '_832x384')) if not FAST else ((832, 384, '_832x384'),)):
         wide = ns['make_cam']('cam_affiche' + suf, G(-44, 19, 12), G(10, 0.0, -1), W, H_, 40); render(wide, os.path.join(out, 'affiche' + suf + '.png'), W, H_)
     show(hero, charger, shooter, heavy, lobber)
-    for ch_, zz in ((hero, -4.4), (charger, -2.2), (shooter, 0.0), (heavy, 2.2), (lobber, 4.4)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
+    for ch_, zz in ((hero, -4.6), (charger, -2.9), (shooter, -1.3), (heavy, 2.0), (lobber, 4.3)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
     render(ns['make_cam']('cam_persos', G(-3.5, 1.5, 0.0), G(5.5, 1.1, 0.0), 1600, 900, 36), os.path.join(out, 'persos_1600.png'), 1600, 900)
     show(); hero.location.z -= 100
     for nm, loc, look, fov in (('gp_arbres', G(1.0, 2.0, -19.0), G(1.0, 3.2, -12.5), 62), ('gp_maisons', G(0.5, 9.0, -14.5), G(0.5, 6.0, -31.0), 58)):

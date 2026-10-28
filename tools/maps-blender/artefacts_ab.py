@@ -40,7 +40,7 @@ def apply_cfg():
     try: sc.eevee.use_shadows = CFG.get('shadows', True)
     except Exception: pass
     pr = bpy.context.preferences.system
-    try: pr.anisotropic_filter = CFG.get('aniso', '2')
+    try: pr.anisotropic_filter = CFG.get('aniso', 'FILTER_2')
     except Exception as e: print('prefs', e)
 
 def load(p):
@@ -68,8 +68,8 @@ run('filter', '0.5', filter=0.5)
 run('rt', 'off', rt=False)
 run('shadows', 'off', shadows=False)
 run('dither', '0', dither=0.0)
-run('aniso', '1', aniso='1')
-run('aniso', '16', aniso='16')
+run('aniso', '1', aniso='FILTER_0')
+run('aniso', '16', aniso='FILTER_16')
 run('interp', 'Closest', interp='Closest')
 run('interp', 'Cubic', interp='Cubic')
 json.dump({'ok': True}, open(os.path.join(OUT, 'ab.json'), 'w'))
