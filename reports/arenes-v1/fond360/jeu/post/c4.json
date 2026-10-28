@@ -1,0 +1,73 @@
+{
+ "fichier": "c4.png",
+ "entree": {
+  "W": 1536,
+  "H": 568,
+  "rapport": 2.704,
+  "saturation_moyenne": 0.885,
+  "histogramme_teintes_12": [
+   0.001,
+   0.044,
+   0.004,
+   0.001,
+   0.001,
+   0.001,
+   0.024,
+   0.925,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.0
+ },
+ "raccord": {
+  "raccord_avant": 4.14,
+  "ecart_bord_avant": 6.2,
+  "methode": "miroir (image suivie de son reflet, largeur x2)",
+  "raccord_apres": 0.0,
+  "raccord_final": 0.0
+ },
+ "horizon": {
+  "source": 0.965,
+  "voulu": 0.9649,
+  "estime": false,
+  "hauteur_gardee": 0.998
+ },
+ "etalonnage": {
+  "gain_saturation": 0.599,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 3072,
+  "H": 567,
+  "saturation_moyenne": 0.53,
+  "histogramme_teintes_12": [
+   0.001,
+   0.043,
+   0.004,
+   0.001,
+   0.001,
+   0.001,
+   0.023,
+   0.927,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.0,
+  "webp_Mo": 0.073,
+  "gpu_rgba8_Mo": 9.3,
+  "gpu_compresse_8bpp_Mo": 2.3
+ },
+ "note_miroir": "l'image est suivie de son reflet (largeur x2) : pour garder l'echelle voulue (4 repetitions de l'image d'origine) il faudrait 2.0 repetitions ; le token prend l'entier le plus proche (2), les batiments paraissent un peu plus petits",
+ "tokens_panorama": "panorama: { image: '/assets/sky/fond-c4.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 2, horizon: 0.9649, haut: '#203250', bas: '#151E33' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}
