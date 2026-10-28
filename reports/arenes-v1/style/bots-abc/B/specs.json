@@ -1,0 +1,81 @@
+{
+ "option": "B",
+ "hero": "#A8400A",
+ "specs": {
+  "titre": "B · Echelle de valeur + un signal clair par type",
+  "charger": {
+   "main": "#6F6A64",
+   "metal": "#B9E21F",
+   "acc": "#B9E21F"
+  },
+  "shooter": {
+   "main": "#2C2927",
+   "metal": "#F6E4B0",
+   "acc": "#F6E4B0"
+  },
+  "heavy": {
+   "main": "#151312",
+   "metal": "#7FE0B0",
+   "acc": "#151312",
+   "acc2": "#7FE0B0"
+  },
+  "lobber": {
+   "main": "#4A4541",
+   "metal": "#F2F2F2",
+   "acc": "#26211F",
+   "acc2": "#F2F2F2"
+  }
+ },
+ "body": {
+  "charger": {
+   "model": "rogue_hooded",
+   "h": 1.45,
+   "wx": 1.0,
+   "action": "run",
+   "frame": 6
+  },
+  "shooter": {
+   "model": "mage",
+   "h": 2.0,
+   "wx": 0.85,
+   "action": "cast",
+   "frame": 4
+  },
+  "heavy": {
+   "model": "barbarian",
+   "h": 2.4,
+   "wx": 1.3,
+   "action": "idle",
+   "frame": 0
+  },
+  "lobber": {
+   "model": "skeleton_mage",
+   "h": 1.8,
+   "wx": 1.0,
+   "action": "idle",
+   "frame": 0
+  }
+ },
+ "pos": {
+  "hero": [
+   -6.0,
+   -0.3
+  ],
+  "charger": [
+   -3.0,
+   0.9
+  ],
+  "shooter": [
+   1.8,
+   1.6
+  ],
+  "heavy": [
+   0.2,
+   -2.3
+  ],
+  "lobber": [
+   2.6,
+   -0.9
+  ]
+ }
+}

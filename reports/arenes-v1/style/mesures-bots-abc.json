@@ -1,0 +1,787 @@
+{
+ "A": {
+  "bots": {
+   "charger": {
+    "visible": 1.0,
+    "px_bot": 2157,
+    "px_anneau": 1035,
+    "sol_rendu": "#8EE9FF",
+    "bot_rendu": "#304E4D",
+    "teintes": [
+     "#0A4A47"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       7.32
+      ],
+      "rendu_vs_sol": 6.57,
+      "design_vs_heros": [
+       44.0
+      ],
+      "rendu_vs_heros": 44.6
+     },
+     "protan": {
+      "design_vs_sol": [
+       7.43
+      ],
+      "rendu_vs_sol": 6.8,
+      "design_vs_heros": [
+       23.5
+      ],
+      "rendu_vs_heros": 31.6
+     },
+     "deutan": {
+      "design_vs_sol": [
+       7.24
+      ],
+      "rendu_vs_sol": 6.4,
+      "design_vs_heros": [
+       33.5
+      ],
+      "rendu_vs_heros": 40.3
+     },
+     "tritan": {
+      "design_vs_sol": [
+       7.17
+      ],
+      "rendu_vs_sol": 6.6,
+      "design_vs_heros": [
+       51.2
+      ],
+      "rendu_vs_heros": 51.1
+     }
+    }
+   },
+   "shooter": {
+    "visible": 0.98,
+    "px_bot": 1766,
+    "px_anneau": 796,
+    "sol_rendu": "#9BEBFF",
+    "bot_rendu": "#403F3D",
+    "teintes": [
+     "#26211F"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       11.91
+      ],
+      "rendu_vs_sol": 7.89,
+      "design_vs_heros": [
+       32.2
+      ],
+      "rendu_vs_heros": 39.7
+     },
+     "protan": {
+      "design_vs_sol": [
+       12.82
+      ],
+      "rendu_vs_sol": 8.45,
+      "design_vs_heros": [
+       26.0
+      ],
+      "rendu_vs_heros": 33.8
+     },
+     "deutan": {
+      "design_vs_sol": [
+       11.32
+      ],
+      "rendu_vs_sol": 7.52,
+      "design_vs_heros": [
+       32.5
+      ],
+      "rendu_vs_heros": 39.8
+     },
+     "tritan": {
+      "design_vs_sol": [
+       11.97
+      ],
+      "rendu_vs_sol": 7.93,
+      "design_vs_heros": [
+       32.0
+      ],
+      "rendu_vs_heros": 40.6
+     }
+    }
+   },
+   "heavy": {
+    "visible": 0.75,
+    "px_bot": 5907,
+    "px_anneau": 742,
+    "sol_rendu": "#87CCE2",
+    "bot_rendu": "#63615F",
+    "teintes": [
+     "#65605B"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       3.5
+      ],
+      "rendu_vs_sol": 3.47,
+      "design_vs_heros": [
+       24.5
+      ],
+      "rendu_vs_heros": 28.7
+     },
+     "protan": {
+      "design_vs_sol": [
+       3.78
+      ],
+      "rendu_vs_sol": 3.72,
+      "design_vs_heros": [
+       20.1
+      ],
+      "rendu_vs_heros": 23.4
+     },
+     "deutan": {
+      "design_vs_sol": [
+       3.32
+      ],
+      "rendu_vs_sol": 3.31,
+      "design_vs_heros": [
+       21.4
+      ],
+      "rendu_vs_heros": 27.8
+     },
+     "tritan": {
+      "design_vs_sol": [
+       3.52
+      ],
+      "rendu_vs_sol": 3.49,
+      "design_vs_heros": [
+       24.4
+      ],
+      "rendu_vs_heros": 30.0
+     }
+    }
+   },
+   "lobber": {
+    "visible": 1.0,
+    "px_bot": 1593,
+    "px_anneau": 711,
+    "sol_rendu": "#91E5FA",
+    "bot_rendu": "#403E3B",
+    "teintes": [
+     "#381C06"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       11.06
+      ],
+      "rendu_vs_sol": 7.51,
+      "design_vs_heros": [
+       25.4
+      ],
+      "rendu_vs_heros": 39.4
+     },
+     "protan": {
+      "design_vs_sol": [
+       12.45
+      ],
+      "rendu_vs_sol": 8.1,
+      "design_vs_heros": [
+       20.4
+      ],
+      "rendu_vs_heros": 33.8
+     },
+     "deutan": {
+      "design_vs_sol": [
+       10.23
+      ],
+      "rendu_vs_sol": 7.13,
+      "design_vs_heros": [
+       26.0
+      ],
+      "rendu_vs_heros": 39.7
+     },
+     "tritan": {
+      "design_vs_sol": [
+       11.15
+      ],
+      "rendu_vs_sol": 7.55,
+      "design_vs_heros": [
+       25.2
+      ],
+      "rendu_vs_heros": 40.2
+     }
+    }
+   }
+  },
+  "ecart_min_entre_bots": {
+   "normal": [
+    13.0,
+    "shooter/lobber"
+   ],
+   "protan": [
+    10.1,
+    "charger/heavy"
+   ],
+   "deutan": [
+    11.4,
+    "shooter/lobber"
+   ],
+   "tritan": [
+    14.0,
+    "shooter/lobber"
+   ]
+  },
+  "hero_rendu": "#C68B6C"
+ },
+ "B": {
+  "bots": {
+   "charger": {
+    "visible": 1.0,
+    "px_bot": 2157,
+    "px_anneau": 1035,
+    "sol_rendu": "#8EE9FF",
+    "bot_rendu": "#61615C",
+    "teintes": [
+     "#6F6A64"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       3.89
+      ],
+      "rendu_vs_sol": 4.52,
+      "design_vs_heros": [
+       24.8
+      ],
+      "rendu_vs_heros": 29.9
+     },
+     "protan": {
+      "design_vs_sol": [
+       4.23
+      ],
+      "rendu_vs_sol": 4.88,
+      "design_vs_heros": [
+       21.0
+      ],
+      "rendu_vs_heros": 22.8
+     },
+     "deutan": {
+      "design_vs_sol": [
+       3.67
+      ],
+      "rendu_vs_sol": 4.29,
+      "design_vs_heros": [
+       20.8
+      ],
+      "rendu_vs_heros": 27.5
+     },
+     "tritan": {
+      "design_vs_sol": [
+       3.92
+      ],
+      "rendu_vs_sol": 4.55,
+      "design_vs_heros": [
+       24.6
+      ],
+      "rendu_vs_heros": 30.9
+     }
+    }
+   },
+   "shooter": {
+    "visible": 0.98,
+    "px_bot": 1766,
+    "px_anneau": 797,
+    "sol_rendu": "#9BEBFF",
+    "bot_rendu": "#5E5F56",
+    "teintes": [
+     "#2C2927"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       10.82
+      ],
+      "rendu_vs_sol": 4.85,
+      "design_vs_heros": [
+       31.3
+      ],
+      "rendu_vs_heros": 31.6
+     },
+     "protan": {
+      "design_vs_sol": [
+       11.62
+      ],
+      "rendu_vs_sol": 5.2,
+      "design_vs_heros": [
+       24.7
+      ],
+      "rendu_vs_heros": 22.7
+     },
+     "deutan": {
+      "design_vs_sol": [
+       10.29
+      ],
+      "rendu_vs_sol": 4.63,
+      "design_vs_heros": [
+       31.1
+      ],
+      "rendu_vs_heros": 27.6
+     },
+     "tritan": {
+      "design_vs_sol": [
+       10.87
+      ],
+      "rendu_vs_sol": 4.89,
+      "design_vs_heros": [
+       31.2
+      ],
+      "rendu_vs_heros": 32.2
+     }
+    }
+   },
+   "heavy": {
+    "visible": 0.75,
+    "px_bot": 5907,
+    "px_anneau": 801,
+    "sol_rendu": "#82C8DE",
+    "bot_rendu": "#201814",
+    "teintes": [
+     "#151312"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       9.94
+      ],
+      "rendu_vs_sol": 9.37,
+      "design_vs_heros": [
+       36.0
+      ],
+      "rendu_vs_heros": 47.5
+     },
+     "protan": {
+      "design_vs_sol": [
+       10.66
+      ],
+      "rendu_vs_sol": 10.13,
+      "design_vs_heros": [
+       29.4
+      ],
+      "rendu_vs_heros": 43.6
+     },
+     "deutan": {
+      "design_vs_sol": [
+       9.47
+      ],
+      "rendu_vs_sol": 8.89,
+      "design_vs_heros": [
+       36.5
+      ],
+      "rendu_vs_heros": 48.7
+     },
+     "tritan": {
+      "design_vs_sol": [
+       9.99
+      ],
+      "rendu_vs_sol": 9.43,
+      "design_vs_heros": [
+       36.0
+      ],
+      "rendu_vs_heros": 47.7
+     }
+    }
+   },
+   "lobber": {
+    "visible": 1.0,
+    "px_bot": 1593,
+    "px_anneau": 717,
+    "sol_rendu": "#90E5FA",
+    "bot_rendu": "#4D4E4C",
+    "teintes": [
+     "#4A4541"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       6.66
+      ],
+      "rendu_vs_sol": 5.89,
+      "design_vs_heros": [
+       26.2
+      ],
+      "rendu_vs_heros": 36.3
+     },
+     "protan": {
+      "design_vs_sol": [
+       7.23
+      ],
+      "rendu_vs_sol": 6.32,
+      "design_vs_heros": [
+       20.3
+      ],
+      "rendu_vs_heros": 29.7
+     },
+     "deutan": {
+      "design_vs_sol": [
+       6.3
+      ],
+      "rendu_vs_sol": 5.61,
+      "design_vs_heros": [
+       24.8
+      ],
+      "rendu_vs_heros": 35.5
+     },
+     "tritan": {
+      "design_vs_sol": [
+       6.7
+      ],
+      "rendu_vs_sol": 5.92,
+      "design_vs_heros": [
+       26.1
+      ],
+      "rendu_vs_heros": 37.6
+     }
+    }
+   }
+  },
+  "ecart_min_entre_bots": {
+   "normal": [
+    6.9,
+    "shooter/heavy"
+   ],
+   "protan": [
+    6.9,
+    "shooter/heavy"
+   ],
+   "deutan": [
+    7.0,
+    "shooter/heavy"
+   ],
+   "tritan": [
+    6.9,
+    "shooter/heavy"
+   ]
+  },
+  "hero_rendu": "#C68B6C"
+ },
+ "C": {
+  "bots": {
+   "charger": {
+    "visible": 1.0,
+    "px_bot": 2252,
+    "px_anneau": 1056,
+    "sol_rendu": "#8EE9FF",
+    "bot_rendu": "#324947",
+    "teintes": [
+     "#0A4A47",
+     "#26211F"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       7.32,
+       11.56
+      ],
+      "rendu_vs_sol": 7.0,
+      "design_vs_heros": [
+       44.0,
+       32.2
+      ],
+      "rendu_vs_heros": 44.6
+     },
+     "protan": {
+      "design_vs_sol": [
+       7.43,
+       12.53
+      ],
+      "rendu_vs_sol": 7.31,
+      "design_vs_heros": [
+       23.5,
+       26.0
+      ],
+      "rendu_vs_heros": 32.3
+     },
+     "deutan": {
+      "design_vs_sol": [
+       7.24,
+       10.92
+      ],
+      "rendu_vs_sol": 6.78,
+      "design_vs_heros": [
+       33.5,
+       32.5
+      ],
+      "rendu_vs_heros": 40.5
+     },
+     "tritan": {
+      "design_vs_sol": [
+       7.17,
+       11.62
+      ],
+      "rendu_vs_sol": 7.03,
+      "design_vs_heros": [
+       51.2,
+       32.0
+      ],
+      "rendu_vs_heros": 50.2
+     }
+    }
+   },
+   "shooter": {
+    "visible": 0.98,
+    "px_bot": 1866,
+    "px_anneau": 744,
+    "sol_rendu": "#98E0FC",
+    "bot_rendu": "#525251",
+    "teintes": [
+     "#26211F",
+     "#65605B"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       10.95,
+       4.28
+      ],
+      "rendu_vs_sol": 5.39,
+      "design_vs_heros": [
+       32.2,
+       24.5
+      ],
+      "rendu_vs_heros": 34.8
+     },
+     "protan": {
+      "design_vs_sol": [
+       11.79,
+       4.62
+      ],
+      "rendu_vs_sol": 5.77,
+      "design_vs_heros": [
+       26.0,
+       20.1
+      ],
+      "rendu_vs_heros": 28.7
+     },
+     "deutan": {
+      "design_vs_sol": [
+       10.42,
+       4.06
+      ],
+      "rendu_vs_sol": 5.16,
+      "design_vs_heros": [
+       32.5,
+       21.4
+      ],
+      "rendu_vs_heros": 34.3
+     },
+     "tritan": {
+      "design_vs_sol": [
+       11.03,
+       4.31
+      ],
+      "rendu_vs_sol": 5.43,
+      "design_vs_heros": [
+       32.0,
+       24.4
+      ],
+      "rendu_vs_heros": 36.2
+     }
+    }
+   },
+   "heavy": {
+    "visible": 0.77,
+    "px_bot": 6231,
+    "px_anneau": 606,
+    "sol_rendu": "#80C5D7",
+    "bot_rendu": "#636160",
+    "teintes": [
+     "#65605B",
+     "#151312"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       3.22,
+       9.6
+      ],
+      "rendu_vs_sol": 3.19,
+      "design_vs_heros": [
+       24.5,
+       36.0
+      ],
+      "rendu_vs_heros": 28.7
+     },
+     "protan": {
+      "design_vs_sol": [
+       3.48,
+       10.28
+      ],
+      "rendu_vs_sol": 3.43,
+      "design_vs_heros": [
+       20.1,
+       29.4
+      ],
+      "rendu_vs_heros": 23.6
+     },
+     "deutan": {
+      "design_vs_sol": [
+       3.06,
+       9.16
+      ],
+      "rendu_vs_sol": 3.04,
+      "design_vs_heros": [
+       21.4,
+       36.5
+      ],
+      "rendu_vs_heros": 28.0
+     },
+     "tritan": {
+      "design_vs_sol": [
+       3.24,
+       9.65
+      ],
+      "rendu_vs_sol": 3.21,
+      "design_vs_heros": [
+       24.4,
+       36.0
+      ],
+      "rendu_vs_heros": 30.1
+     }
+    }
+   },
+   "lobber": {
+    "visible": 1.0,
+    "px_bot": 1830,
+    "px_anneau": 497,
+    "sol_rendu": "#90E6F8",
+    "bot_rendu": "#4A4946",
+    "teintes": [
+     "#381C06",
+     "#26211F"
+    ],
+    "modes": {
+     "normal": {
+      "design_vs_sol": [
+       11.12,
+       11.26
+      ],
+      "rendu_vs_sol": 6.37,
+      "design_vs_heros": [
+       25.4,
+       32.2
+      ],
+      "rendu_vs_heros": 36.8
+     },
+     "protan": {
+      "design_vs_sol": [
+       12.51,
+       12.18
+      ],
+      "rendu_vs_sol": 6.86,
+      "design_vs_heros": [
+       20.4,
+       26.0
+      ],
+      "rendu_vs_heros": 30.8
+     },
+     "deutan": {
+      "design_vs_sol": [
+       10.28,
+       10.67
+      ],
+      "rendu_vs_sol": 6.05,
+      "design_vs_heros": [
+       26.0,
+       32.5
+      ],
+      "rendu_vs_heros": 36.6
+     },
+     "tritan": {
+      "design_vs_sol": [
+       11.2,
+       11.31
+      ],
+      "rendu_vs_sol": 6.4,
+      "design_vs_heros": [
+       25.2,
+       32.0
+      ],
+      "rendu_vs_heros": 37.8
+     }
+    }
+   }
+  },
+  "ecart_min_entre_bots": {
+   "normal": [
+    13.0,
+    "shooter/lobber"
+   ],
+   "protan": [
+    10.1,
+    "charger/heavy"
+   ],
+   "deutan": [
+    11.4,
+    "shooter/lobber"
+   ],
+   "tritan": [
+    14.0,
+    "shooter/lobber"
+   ]
+  },
+  "hero_rendu": "#C68B6C"
+ },
+ "actuel_provisoire": {
+  "charger": {
+   "normal": {
+    "vs_sol": 2.33,
+    "vs_heros": 57.7
+   },
+   "protan": {
+    "vs_sol": 2.35,
+    "vs_heros": 26.4
+   },
+   "deutan": {
+    "vs_sol": 2.32,
+    "vs_heros": 15.0
+   },
+   "tritan": {
+    "vs_sol": 2.37,
+    "vs_heros": 62.9
+   }
+  },
+  "shooter": {
+   "normal": {
+    "vs_sol": 1.07,
+    "vs_heros": 47.2
+   },
+   "protan": {
+    "vs_sol": 1.02,
+    "vs_heros": 47.9
+   },
+   "deutan": {
+    "vs_sol": 1.14,
+    "vs_heros": 39.1
+   },
+   "tritan": {
+    "vs_sol": 1.06,
+    "vs_heros": 45.5
+   }
+  },
+  "heavy": {
+   "normal": {
+    "vs_sol": 6.64,
+    "vs_heros": 25.6
+   },
+   "protan": {
+    "vs_sol": 7.24,
+    "vs_heros": 19.7
+   },
+   "deutan": {
+    "vs_sol": 6.26,
+    "vs_heros": 24.0
+   },
+   "tritan": {
+    "vs_sol": 6.69,
+    "vs_heros": 25.4
+   }
+  }
+ }
+}

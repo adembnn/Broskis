@@ -1,0 +1,43 @@
+Mesures des couleurs de bots, 4 modes de vision. Seuils : bot/sol >= 3:1 (WCAG), bot/heros >= 20 (CIEDE2000, seuil choisi). Rien de visuel n'est retenu.
+heros = teinte #A8400A ; sol = mediane des pixels aqua autour du bot sur le rendu 832x384 ; "design" = teinte de base du tissu, "rendu" = mediane des pixels du tronc et des jambes du bot (ombres et contour compris).
+
+=== Option A ===
+bot      teinte    sol     | normal                  | protan                  | deutan                  | tritan                 
+                           | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu
+charger  #0A4A47   #8EE9FF |  7.3:1  44.0   6.6:1    |  7.4:1  23.5   6.8:1    |  7.2:1  33.5   6.4:1    |  7.2:1  51.2   6.6:1   
+shooter  #26211F   #9BEBFF | 11.9:1  32.2   7.9:1    | 12.8:1  26.0   8.4:1    | 11.3:1  32.5   7.5:1    | 12.0:1  32.0   7.9:1   
+heavy    #65605B   #87CCE2 |  3.5:1  24.5   3.5:1    |  3.8:1  20.1   3.7:1    |  3.3:1  21.4   3.3:1    |  3.5:1  24.4   3.5:1   
+lobber   #381C06   #91E5FA | 11.1:1  25.4   7.5:1    | 12.4:1  20.4   8.1:1    | 10.2:1  26.0   7.1:1    | 11.2:1  25.2   7.5:1   
+ecart minimal entre deux types de bots (dE00, teinte principale) : normal 13.0 (shooter/lobber) ; protan 10.1 (charger/heavy) ; deutan 11.4 (shooter/lobber) ; tritan 14.0 (shooter/lobber)
+rendu bot/heros (dE00, medianes de pixels) : charger 45/32/40/51 ; shooter 40/34/40/41 ; heavy 29/23/28/30 ; lobber 39/34/40/40   (ordre des modes : normal/protan/deutan/tritan)
+
+=== Option B ===
+bot      teinte    sol     | normal                  | protan                  | deutan                  | tritan                 
+                           | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu
+charger  #6F6A64   #8EE9FF |  3.9:1  24.8   4.5:1    |  4.2:1  21.0   4.9:1    |  3.7:1  20.8   4.3:1    |  3.9:1  24.6   4.5:1   
+shooter  #2C2927   #9BEBFF | 10.8:1  31.3   4.8:1    | 11.6:1  24.7   5.2:1    | 10.3:1  31.1   4.6:1    | 10.9:1  31.2   4.9:1   
+heavy    #151312   #82C8DE |  9.9:1  36.0   9.4:1    | 10.7:1  29.4  10.1:1    |  9.5:1  36.5   8.9:1    | 10.0:1  36.0   9.4:1   
+lobber   #4A4541   #90E5FA |  6.7:1  26.2   5.9:1    |  7.2:1  20.3   6.3:1    |  6.3:1  24.8   5.6:1    |  6.7:1  26.1   5.9:1   
+ecart minimal entre deux types de bots (dE00, teinte principale) : normal 6.9 (shooter/heavy) ; protan 6.9 (shooter/heavy) ; deutan 7.0 (shooter/heavy) ; tritan 6.9 (shooter/heavy)
+rendu bot/heros (dE00, medianes de pixels) : charger 30/23/28/31 ; shooter 32/23/28/32 ; heavy 48/44/49/48 ; lobber 36/30/36/38   (ordre des modes : normal/protan/deutan/tritan)
+
+=== Option C ===
+bot      teinte    sol     | normal                  | protan                  | deutan                  | tritan                 
+                           | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu | sol    heros(dE)  rendu
+charger  #0A4A47   #8EE9FF |  7.3:1  44.0   7.0:1    |  7.4:1  23.5   7.3:1    |  7.2:1  33.5   6.8:1    |  7.2:1  51.2   7.0:1   
+charger bas #26211F           | 11.6:1  32.2            | 12.5:1  26.0            | 10.9:1  32.5            | 11.6:1  32.0           
+shooter  #26211F   #98E0FC | 10.9:1  32.2   5.4:1    | 11.8:1  26.0   5.8:1    | 10.4:1  32.5   5.2:1    | 11.0:1  32.0   5.4:1   
+shooter bas #65605B           |  4.3:1  24.5            |  4.6:1  20.1            |  4.1:1  21.4            |  4.3:1  24.4           
+heavy    #65605B   #80C5D7 |  3.2:1  24.5   3.2:1    |  3.5:1  20.1   3.4:1    |  3.1:1  21.4   3.0:1    |  3.2:1  24.4   3.2:1   
+heavy bas #151312           |  9.6:1  36.0            | 10.3:1  29.4            |  9.2:1  36.5            |  9.7:1  36.0           
+lobber   #381C06   #90E6F8 | 11.1:1  25.4   6.4:1    | 12.5:1  20.4   6.9:1    | 10.3:1  26.0   6.0:1    | 11.2:1  25.2   6.4:1   
+lobber bas #26211F           | 11.3:1  32.2            | 12.2:1  26.0            | 10.7:1  32.5            | 11.3:1  32.0           
+ecart minimal entre deux types de bots (dE00, teinte principale) : normal 13.0 (shooter/lobber) ; protan 10.1 (charger/heavy) ; deutan 11.4 (shooter/lobber) ; tritan 14.0 (shooter/lobber)
+rendu bot/heros (dE00, medianes de pixels) : charger 45/32/40/50 ; shooter 35/29/34/36 ; heavy 29/24/28/30 ; lobber 37/31/37/38   (ordre des modes : normal/protan/deutan/tritan)
+
+=== Reference : teintes provisoires actuelles (design seulement) ===
+charger  #3FA34D   normal sol 2.3:1 heros 58 | protan sol 2.4:1 heros 26 | deutan sol 2.3:1 heros 15 | tritan sol 2.4:1 heros 63
+shooter  #EDE3C4   normal sol 1.1:1 heros 47 | protan sol 1.0:1 heros 48 | deutan sol 1.1:1 heros 39 | tritan sol 1.1:1 heros 46
+heavy    #4D4742   normal sol 6.6:1 heros 26 | protan sol 7.2:1 heros 20 | deutan sol 6.3:1 heros 24 | tritan sol 6.7:1 heros 25
+
+"!" = sous un seuil. Colonnes : sol = contraste de luminance teinte/sol ; heros(dE) = ecart de couleur teinte/heros ; rendu = contraste de luminance mediane du bot/sol.
