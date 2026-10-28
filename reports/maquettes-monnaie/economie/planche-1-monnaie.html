@@ -1,0 +1,290 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>BROSKIS · #17 · Monnaie</title><style>
+@font-face { font-family: "Lilita One"; src: url(../../maquettes-accueil/img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(../../maquettes-accueil/img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --lumiere:#FFF6DA;
+  --p1:#E0452B; --p1f:#A32A17; --vert:#3E9B5A; --aqua:#2FA7A0; --gris:#8A918F;
+  --titre:"Lilita One", sans-serif; --texte:"Nunito", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1600px; padding: 34px 44px 30px; font-family: var(--texte); font-weight: 700; color: var(--encre); font-size: 17px; line-height: 1.32;
+  -webkit-font-smoothing: antialiased; background-color: var(--carton);
+  background-image: radial-gradient(circle, rgba(43,29,20,0.13) 1.6px, transparent 2px); background-size: 16px 16px; }
+.t { font-family: var(--titre); font-weight: 400; letter-spacing: 0.2px; }
+h1 { font-family: var(--titre); font-weight: 400; font-size: 50px; line-height: 1; margin: 0 0 8px; }
+.sous { font-size: 19px; max-width: 1380px; margin: 0 0 12px; }
+.principe { display: inline-block; background: var(--alerte); border: 3px solid var(--encre); border-radius: 9px; padding: 3px 12px;
+  font-family: var(--titre); font-size: 17px; transform: rotate(-1deg); box-shadow: 0 3px 0 rgba(43,29,20,.5); margin-bottom: 18px; }
+.carte { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 6px 0 rgba(43,29,20,.5);
+  padding: 16px 18px; position: relative; }
+.carte.reco { box-shadow: 0 0 0 5px var(--p1), 0 9px 0 rgba(43,29,20,.5); }
+.reco-tag { position: absolute; top: -17px; right: 16px; background: var(--p1); color: #fff; font-family: var(--titre); font-size: 18px;
+  padding: 2px 12px; border: 3px solid var(--encre); border-radius: 9px; transform: rotate(3deg); z-index: 3; }
+.lettre { font-family: var(--titre); font-size: 30px; color: var(--p1); margin-right: 6px; }
+.nom { font-family: var(--titre); font-size: 28px; line-height: 1.05; }
+.lbl { font-family: var(--titre); font-size: 15px; letter-spacing: .4px; color: var(--p1f); margin-top: 8px; display: block; }
+.p { margin: 2px 0 0; font-size: 16px; }
+.nigel { align-self: end; margin-top: 10px; background: var(--encre); color: var(--lumiere); border-radius: 12px; padding: 8px 12px; font-size: 15.5px; font-weight: 800; position: relative; }
+.nigel b { color: var(--alerte); font-family: var(--titre); font-weight: 400; margin-right: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--encre); color: var(--vinyle); border-radius: 999px; padding: 5px 16px 5px 7px;
+  font-family: var(--titre); font-size: 26px; line-height: 1; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.refs { margin-top: 18px; font-size: 13.5px; color: rgba(43,29,20,.85); font-weight: 700; }
+.refs b { font-family: var(--titre); font-weight: 400; color: var(--encre); }
+.en { font-family: var(--titre); font-weight: 400; }
+.grille { display: grid; gap: 24px; }
+.ecran { position: relative; width: 832px; height: 384px; border: 10px solid #1A120C; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 0 rgba(43,29,20,.55);
+  background-color: #D7B07E; background-image: radial-gradient(circle, rgba(43,29,20,0.12) 1.4px, transparent 1.8px); background-size: 14px 14px; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; font-family: var(--titre); color: var(--encre); background: var(--alerte);
+  border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 5px 0 var(--encre); }
+.bouton.sec { background: var(--vinyle); }
+.tape { position: absolute; height: 15%; border-top: 3px solid var(--encre); border-bottom: 3px solid var(--encre);
+  background: linear-gradient(#D5DDD9 0 30%, #AEB6B3 30% 100%);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 5% 25%); }
+.tape.or { background: linear-gradient(#FFE38A 0 30%, #E9AE1E 30% 100%); }
+.tape.rouge { background: linear-gradient(#F58C77 0 30%, #E0452B 30% 100%); }
+</style></head><body>
+<h1>1 · La monnaie : 6 pistes dans le monde de Nigel</h1>
+<p class="sous">Une seule monnaie, dépensée à un seul endroit : l’amélioration des armes par la fusion des doublons. Chaque piste dit ce qu’est l’objet, d’où il vient, où il part, et la réplique de Nigel qui l’annonce (en anglais, comme en jeu). Les icônes sont dessinées à la main pour comparer les idées, pas pour être gardées.</p>
+<div class="principe">Maquette de principe : rien de visuel n’est retenu</div>
+<div class="grille" style="grid-template-columns:repeat(3,1fr)">
+<div class="carte reco" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  <div class="reco-tag">ma reco</div>
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 40 40" width="104" height="104" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 40 40" width="48" height="48" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="0 0 40 40" width="24" height="24" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>
+    <span class="pill"><svg viewBox="0 0 40 40" width="30" height="30" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">A</span><span class="nom">TAPE</span></div>
+    <div style="font-size:16.5px;margin-top:2px">Le rouleau de gaffer gris du camion de l’équipe.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Nigel n’a pas d’argent : il paie en rouleaux du camion. Fin de combat, cartons.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Scotcher deux doublons ensemble : c’est l’amélioration.</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Le prix et le geste sont le même objet, et le scotch se voit déjà sur les armes du style D. On achète ce qu’on voit.</p>
+    <span class="lbl">RISQUE</span><p class="p">Gris et rond : de loin, proche d’une pièce. Garder la languette déchirée et la vue de biais.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“No cash tonight, kid. Take the TAPE. Tape is FOREVER.”</div>
+</div>
+<div class="carte" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 48 48" width="104" height="104" style="display:block;overflow:visible">
+    <g transform="translate(3 -4) rotate(12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#3FB5A8" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/></g>
+    <g transform="translate(-1 3) rotate(-12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M15 15.5V32.5" stroke="#2B1D14" stroke-width="1.8" stroke-dasharray="2.2 2.4"/>
+    <text x="27.4" y="27.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">COMP</text>
+    <path d="M8.6 16.6h3.6" stroke="#FFF6DA" stroke-width="1.8" stroke-linecap="round"/></g></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 48 48" width="48" height="48" style="display:block;overflow:visible">
+    <g transform="translate(3 -4) rotate(12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#3FB5A8" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/></g>
+    <g transform="translate(-1 3) rotate(-12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M15 15.5V32.5" stroke="#2B1D14" stroke-width="1.8" stroke-dasharray="2.2 2.4"/>
+    <text x="27.4" y="27.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">COMP</text>
+    <path d="M8.6 16.6h3.6" stroke="#FFF6DA" stroke-width="1.8" stroke-linecap="round"/></g></svg><svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible">
+    <g transform="translate(3 -4) rotate(12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#3FB5A8" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/></g>
+    <g transform="translate(-1 3) rotate(-12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M15 15.5V32.5" stroke="#2B1D14" stroke-width="1.8" stroke-dasharray="2.2 2.4"/>
+    <text x="27.4" y="27.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">COMP</text>
+    <path d="M8.6 16.6h3.6" stroke="#FFF6DA" stroke-width="1.8" stroke-linecap="round"/></g></svg></div>
+    <span class="pill"><svg viewBox="0 0 48 48" width="30" height="30" style="display:block;overflow:visible">
+    <g transform="translate(3 -4) rotate(12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#3FB5A8" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/></g>
+    <g transform="translate(-1 3) rotate(-12 24 24)"><path d="M6 13H42V20A4 4 0 0 0 42 28V35H6V28A4 4 0 0 0 6 20Z" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M15 15.5V32.5" stroke="#2B1D14" stroke-width="1.8" stroke-dasharray="2.2 2.4"/>
+    <text x="27.4" y="27.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">COMP</text>
+    <path d="M8.6 16.6h3.6" stroke="#FFF6DA" stroke-width="1.8" stroke-linecap="round"/></g></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">B</span><span class="nom">COMPS</span></div>
+    <div style="font-size:16.5px;margin-top:2px">Les invitations gratuites que Nigel imprime lui-même.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Ta paie du soir : des places gratuites pour le spectacle où tu te bats.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Les échanger contre du scotch et des doublons à la table de l’équipe.</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Sort de l’imprimerie de Nigel, comme tout l’imprimé du jeu. Jaune et rectangulaire : se lit à 24 px, jamais pris pour une pièce.</p>
+    <span class="lbl">RISQUE</span><p class="p">Le ticket est la monnaie de toutes les fêtes foraines, et « payer en invitations pour scotcher une poêle » se raconte en deux temps.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“Your pay tonight: FREE ENTRY to your own show! You’re WELCOME.”</div>
+</div>
+<div class="carte" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 48 48" width="104" height="104" style="display:block;overflow:visible"><g transform="rotate(-28 24 25)">
+    <rect x="19" y="13" width="10" height="31" rx="2" fill="#D5DDD9" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19.5 19l9 2.4M19.5 24l9 2.4M19.5 38l9 2.4" stroke="#8A918F" stroke-width="1.8"/>
+    <path d="M10 4H38V14H10Z" fill="#B7C0BD" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19 4V14M29 4V14" stroke="#2B1D14" stroke-width="1.6"/>
+    <path d="M12 6.8H17" stroke="#FFF6DA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30.5 5.4H36.6V10.2Q33.4 12.4 30.5 8.8Z" fill="#E0452B"/>
+    <path d="M12 27H36V35H12Z" fill="#8A918F" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M20 27V35M28 27V35" stroke="#2B1D14" stroke-width="1.5"/>
+    <path d="M13.6 29.2H18.4" stroke="#D5DDD9" stroke-width="1.8" stroke-linecap="round"/></g></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 48 48" width="48" height="48" style="display:block;overflow:visible"><g transform="rotate(-28 24 25)">
+    <rect x="19" y="13" width="10" height="31" rx="2" fill="#D5DDD9" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19.5 19l9 2.4M19.5 24l9 2.4M19.5 38l9 2.4" stroke="#8A918F" stroke-width="1.8"/>
+    <path d="M10 4H38V14H10Z" fill="#B7C0BD" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19 4V14M29 4V14" stroke="#2B1D14" stroke-width="1.6"/>
+    <path d="M12 6.8H17" stroke="#FFF6DA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30.5 5.4H36.6V10.2Q33.4 12.4 30.5 8.8Z" fill="#E0452B"/>
+    <path d="M12 27H36V35H12Z" fill="#8A918F" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M20 27V35M28 27V35" stroke="#2B1D14" stroke-width="1.5"/>
+    <path d="M13.6 29.2H18.4" stroke="#D5DDD9" stroke-width="1.8" stroke-linecap="round"/></g></svg><svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible"><g transform="rotate(-28 24 25)">
+    <rect x="19" y="13" width="10" height="31" rx="2" fill="#D5DDD9" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19.5 19l9 2.4M19.5 24l9 2.4M19.5 38l9 2.4" stroke="#8A918F" stroke-width="1.8"/>
+    <path d="M10 4H38V14H10Z" fill="#B7C0BD" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19 4V14M29 4V14" stroke="#2B1D14" stroke-width="1.6"/>
+    <path d="M12 6.8H17" stroke="#FFF6DA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30.5 5.4H36.6V10.2Q33.4 12.4 30.5 8.8Z" fill="#E0452B"/>
+    <path d="M12 27H36V35H12Z" fill="#8A918F" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M20 27V35M28 27V35" stroke="#2B1D14" stroke-width="1.5"/>
+    <path d="M13.6 29.2H18.4" stroke="#D5DDD9" stroke-width="1.8" stroke-linecap="round"/></g></svg></div>
+    <span class="pill"><svg viewBox="0 0 48 48" width="30" height="30" style="display:block;overflow:visible"><g transform="rotate(-28 24 25)">
+    <rect x="19" y="13" width="10" height="31" rx="2" fill="#D5DDD9" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19.5 19l9 2.4M19.5 24l9 2.4M19.5 38l9 2.4" stroke="#8A918F" stroke-width="1.8"/>
+    <path d="M10 4H38V14H10Z" fill="#B7C0BD" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M19 4V14M29 4V14" stroke="#2B1D14" stroke-width="1.6"/>
+    <path d="M12 6.8H17" stroke="#FFF6DA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30.5 5.4H36.6V10.2Q33.4 12.4 30.5 8.8Z" fill="#E0452B"/>
+    <path d="M12 27H36V35H12Z" fill="#8A918F" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M20 27V35M28 27V35" stroke="#2B1D14" stroke-width="1.5"/>
+    <path d="M13.6 29.2H18.4" stroke="#D5DDD9" stroke-width="1.8" stroke-linecap="round"/></g></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">C</span><span class="nom">BOLTS</span></div>
+    <div style="font-size:16.5px;margin-top:2px">Les boulons qui sautent du ring monté à la main.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Pendant le combat : le décor qui casse en crache, tu les ramasses en courant.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Boulonner une arme sur sa copie pour la renforcer.</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Le gain se voit en plein combat (le décor qui casse paie), et le ring mal vissé est une règle du monde.</p>
+    <span class="lbl">RISQUE</span><p class="p">Métal gris, lecture « bricolage » générique. Le chapitre 2 n’a pas de ring : il faut une autre source de boulons.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“That bolt held the ring TOGETHER. Keep it. Ring’s fine. Probably.”</div>
+</div>
+<div class="carte" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 48 48" width="104" height="104" style="display:block;overflow:visible"><polygon points="24.0,1.5 27.1,10.4 33.8,3.7 32.7,13.1 41.6,10.0 36.6,17.9 45.9,19.0 38.0,24.0 45.9,29.0 36.6,30.1 41.6,38.0 32.7,34.9 33.8,44.3 27.1,37.6 24.0,46.5 20.9,37.6 14.2,44.3 15.3,34.9 6.4,38.0 11.4,30.1 2.1,29.0 10.0,24.0 2.1,19.0 11.4,17.9 6.4,10.0 15.3,13.1 14.2,3.7 20.9,10.4" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <text x="24" y="29" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#E0452B" stroke="#2B1D14" stroke-width="0.9" paint-order="stroke" transform="rotate(-9 24 24)">POP!</text></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 48 48" width="48" height="48" style="display:block;overflow:visible"><polygon points="24.0,1.5 27.1,10.4 33.8,3.7 32.7,13.1 41.6,10.0 36.6,17.9 45.9,19.0 38.0,24.0 45.9,29.0 36.6,30.1 41.6,38.0 32.7,34.9 33.8,44.3 27.1,37.6 24.0,46.5 20.9,37.6 14.2,44.3 15.3,34.9 6.4,38.0 11.4,30.1 2.1,29.0 10.0,24.0 2.1,19.0 11.4,17.9 6.4,10.0 15.3,13.1 14.2,3.7 20.9,10.4" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <text x="24" y="29" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#E0452B" stroke="#2B1D14" stroke-width="0.9" paint-order="stroke" transform="rotate(-9 24 24)">POP!</text></svg><svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible"><polygon points="24.0,1.5 27.1,10.4 33.8,3.7 32.7,13.1 41.6,10.0 36.6,17.9 45.9,19.0 38.0,24.0 45.9,29.0 36.6,30.1 41.6,38.0 32.7,34.9 33.8,44.3 27.1,37.6 24.0,46.5 20.9,37.6 14.2,44.3 15.3,34.9 6.4,38.0 11.4,30.1 2.1,29.0 10.0,24.0 2.1,19.0 11.4,17.9 6.4,10.0 15.3,13.1 14.2,3.7 20.9,10.4" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <text x="24" y="29" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#E0452B" stroke="#2B1D14" stroke-width="0.9" paint-order="stroke" transform="rotate(-9 24 24)">POP!</text></svg></div>
+    <span class="pill"><svg viewBox="0 0 48 48" width="30" height="30" style="display:block;overflow:visible"><polygon points="24.0,1.5 27.1,10.4 33.8,3.7 32.7,13.1 41.6,10.0 36.6,17.9 45.9,19.0 38.0,24.0 45.9,29.0 36.6,30.1 41.6,38.0 32.7,34.9 33.8,44.3 27.1,37.6 24.0,46.5 20.9,37.6 14.2,44.3 15.3,34.9 6.4,38.0 11.4,30.1 2.1,29.0 10.0,24.0 2.1,19.0 11.4,17.9 6.4,10.0 15.3,13.1 14.2,3.7 20.9,10.4" fill="#F7C325" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <text x="24" y="29" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#E0452B" stroke="#2B1D14" stroke-width="0.9" paint-order="stroke" transform="rotate(-9 24 24)">POP!</text></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">D</span><span class="nom">POPS</span></div>
+    <div style="font-size:16.5px;margin-top:2px">Au catch, un « pop » est la clameur du public.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Par les beaux gestes : parade parfaite, deux bots qui se touchent, BRO SMASH.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Améliorer les armes.</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Paie le style, pas le temps passé. Quatorze spectateurs qui font « pop », c’est la blague du jeu.</p>
+    <span class="lbl">RISQUE</span><p class="p">Abstrait : un effet de BD, pas un objet qu’on ramasse. Fait doublon avec des étoiles qui mesureraient aussi le style.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“Did you HEAR that pop?! All fourteen of them! FOURTEEN!”</div>
+</div>
+<div class="carte" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 48 48" width="104" height="104" style="display:block;overflow:visible"><g transform="rotate(-8 24 24)">
+    <g transform="rotate(-14 22 15)"><rect x="10" y="6" width="26" height="15" rx="1.5" fill="#7FBF6A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="23" cy="13.5" r="4" fill="none" stroke="#2F6B2A" stroke-width="1.6"/></g>
+    <path d="M5 18H43V41H5Z" fill="#E8C88A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M5 18L24 31L43 18" fill="#D9AE66" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <text x="24" y="39.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">GAS</text></g></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 48 48" width="48" height="48" style="display:block;overflow:visible"><g transform="rotate(-8 24 24)">
+    <g transform="rotate(-14 22 15)"><rect x="10" y="6" width="26" height="15" rx="1.5" fill="#7FBF6A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="23" cy="13.5" r="4" fill="none" stroke="#2F6B2A" stroke-width="1.6"/></g>
+    <path d="M5 18H43V41H5Z" fill="#E8C88A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M5 18L24 31L43 18" fill="#D9AE66" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <text x="24" y="39.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">GAS</text></g></svg><svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible"><g transform="rotate(-8 24 24)">
+    <g transform="rotate(-14 22 15)"><rect x="10" y="6" width="26" height="15" rx="1.5" fill="#7FBF6A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="23" cy="13.5" r="4" fill="none" stroke="#2F6B2A" stroke-width="1.6"/></g>
+    <path d="M5 18H43V41H5Z" fill="#E8C88A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M5 18L24 31L43 18" fill="#D9AE66" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <text x="24" y="39.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">GAS</text></g></svg></div>
+    <span class="pill"><svg viewBox="0 0 48 48" width="30" height="30" style="display:block;overflow:visible"><g transform="rotate(-8 24 24)">
+    <g transform="rotate(-14 22 15)"><rect x="10" y="6" width="26" height="15" rx="1.5" fill="#7FBF6A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="23" cy="13.5" r="4" fill="none" stroke="#2F6B2A" stroke-width="1.6"/></g>
+    <path d="M5 18H43V41H5Z" fill="#E8C88A" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M5 18L24 31L43 18" fill="#D9AE66" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.4"/>
+    <text x="24" y="39.4" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#E0452B">GAS</text></g></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">E</span><span class="nom">GAS MONEY</span></div>
+    <div style="font-size:16.5px;margin-top:2px">L’enveloppe marquée GAS que Nigel tend après chaque soir.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Une enveloppe par combat gagné, plus grosse contre un boss.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Améliorer les armes (ou, dans la fiction, faire rouler le van).</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Raconte la route de l’accueil et la tournée fauchée.</p>
+    <span class="lbl">RISQUE</span><p class="p">Des billets : brouille « argent du jeu » et vrai argent dans un jeu sans achat. Et l’essence ne dit rien de l’amélioration.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“Gas money! Don’t spend it on gas. Gas is for QUITTERS.”</div>
+</div>
+<div class="carte" style="display:grid;grid-template-columns:150px 1fr;gap:4px 16px">
+  
+  <div style="grid-row:span 2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+    <div style="width:128px;height:128px;display:grid;place-items:center;background:var(--vinyle);border:3px solid var(--encre);border-radius:20px"><svg viewBox="0 0 48 48" width="104" height="104" style="display:block;overflow:visible"><circle cx="24" cy="24" r="19.5" fill="#C9D1CE" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#8A918F" stroke-width="2" stroke-dasharray="1.6 1.8"/>
+    <text x="24" y="29.4" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#5F6664">25¢</text>
+    <path d="M10.6 17.4a14.6 14.6 0 0 1 7 -7.2" stroke="#FFF6DA" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div>
+    <div style="display:flex;gap:10px;align-items:flex-end"><svg viewBox="0 0 48 48" width="48" height="48" style="display:block;overflow:visible"><circle cx="24" cy="24" r="19.5" fill="#C9D1CE" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#8A918F" stroke-width="2" stroke-dasharray="1.6 1.8"/>
+    <text x="24" y="29.4" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#5F6664">25¢</text>
+    <path d="M10.6 17.4a14.6 14.6 0 0 1 7 -7.2" stroke="#FFF6DA" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible"><circle cx="24" cy="24" r="19.5" fill="#C9D1CE" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#8A918F" stroke-width="2" stroke-dasharray="1.6 1.8"/>
+    <text x="24" y="29.4" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#5F6664">25¢</text>
+    <path d="M10.6 17.4a14.6 14.6 0 0 1 7 -7.2" stroke="#FFF6DA" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div>
+    <span class="pill"><svg viewBox="0 0 48 48" width="30" height="30" style="display:block;overflow:visible"><circle cx="24" cy="24" r="19.5" fill="#C9D1CE" stroke="#2B1D14" stroke-linejoin="round" stroke-width="2.6"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="#8A918F" stroke-width="2" stroke-dasharray="1.6 1.8"/>
+    <text x="24" y="29.4" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#5F6664">25¢</text>
+    <path d="M10.6 17.4a14.6 14.6 0 0 1 7 -7.2" stroke="#FFF6DA" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg><span>1,240</span></span>
+    <div style="font-size:12.5px;text-align:center;opacity:.8">104 · 48 · 24 px, puis le compteur de l’accueil</div>
+  </div>
+  <div>
+    <div><span class="lettre">F</span><span class="nom">QUARTERS</span> <span style="font-size:14px;opacity:.75">(témoin évident)</span></div>
+    <div style="font-size:16.5px;margin-top:2px">Les pièces de 25 cents du distributeur de sodas.</div>
+    <span class="lbl">D’OÙ ÇA VIENT</span><p class="p">Fin de combat.</p>
+    <span class="lbl">OÙ ÇA PART</span><p class="p">Améliorer les armes.</p>
+    <span class="lbl">POURQUOI ÇA COLLE</span><p class="p">Lisible par tout le monde, aucun effort d’apprentissage.</p>
+    <span class="lbl">RISQUE</span><p class="p">La pièce est la monnaie de tous les jeux : rien de Broskis dedans. Piste témoin, pour comparer.</p>
+  </div>
+  <div class="nigel" style="grid-column:2"><b>NIGEL</b>“Two quarters! That’s a whole SODA, kid.”</div>
+</div></div>
+<p class="refs"><b>Chez les autres :</b> Clash Royale et Brawl Stars dépensent l’or surtout en améliorations ; Fall Guys a retiré ses Crowns comme monnaie (converties en Kudos, puis Show-Bucks) pour n’en garder qu’un rang d’honneur ; R10 : une monnaie par horizon de décision, sinon le joueur se perd. La piste TAPE reprend l’idée de la « table du gaffer » du lore A (bible 02, §8) en la fusionnant avec la monnaie.</p>
+</body></html>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>BROSKIS · #17 · Étoiles</title><style>
+@font-face { font-family: "Lilita One"; src: url(../../maquettes-accueil/img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(../../maquettes-accueil/img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --lumiere:#FFF6DA;
+  --p1:#E0452B; --p1f:#A32A17; --vert:#3E9B5A; --aqua:#2FA7A0; --gris:#8A918F;
+  --titre:"Lilita One", sans-serif; --texte:"Nunito", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1600px; padding: 34px 44px 30px; font-family: var(--texte); font-weight: 700; color: var(--encre); font-size: 17px; line-height: 1.32;
+  -webkit-font-smoothing: antialiased; background-color: var(--carton);
+  background-image: radial-gradient(circle, rgba(43,29,20,0.13) 1.6px, transparent 2px); background-size: 16px 16px; }
+.t { font-family: var(--titre); font-weight: 400; letter-spacing: 0.2px; }
+h1 { font-family: var(--titre); font-weight: 400; font-size: 50px; line-height: 1; margin: 0 0 8px; }
+.sous { font-size: 19px; max-width: 1380px; margin: 0 0 12px; }
+.principe { display: inline-block; background: var(--alerte); border: 3px solid var(--encre); border-radius: 9px; padding: 3px 12px;
+  font-family: var(--titre); font-size: 17px; transform: rotate(-1deg); box-shadow: 0 3px 0 rgba(43,29,20,.5); margin-bottom: 18px; }
+.carte { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 6px 0 rgba(43,29,20,.5);
+  padding: 16px 18px; position: relative; }
+.carte.reco { box-shadow: 0 0 0 5px var(--p1), 0 9px 0 rgba(43,29,20,.5); }
+.reco-tag { position: absolute; top: -17px; right: 16px; background: var(--p1); color: #fff; font-family: var(--titre); font-size: 18px;
+  padding: 2px 12px; border: 3px solid var(--encre); border-radius: 9px; transform: rotate(3deg); z-index: 3; }
+.lettre { font-family: var(--titre); font-size: 30px; color: var(--p1); margin-right: 6px; }
+.nom { font-family: var(--titre); font-size: 28px; line-height: 1.05; }
+.lbl { font-family: var(--titre); font-size: 15px; letter-spacing: .4px; color: var(--p1f); margin-top: 8px; display: block; }
+.p { margin: 2px 0 0; font-size: 16px; }
+.nigel { align-self: end; margin-top: 10px; background: var(--encre); color: var(--lumiere); border-radius: 12px; padding: 8px 12px; font-size: 15.5px; font-weight: 800; position: relative; }
+.nigel b { color: var(--alerte); font-family: var(--titre); font-weight: 400; margin-right: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--encre); color: var(--vinyle); border-radius: 999px; padding: 5px 16px 5px 7px;
+  font-family: var(--titre); font-size: 26px; line-height: 1; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.refs { margin-top: 18px; font-size: 13.5px; color: rgba(43,29,20,.85); font-weight: 700; }
+.refs b { font-family: var(--titre); font-weight: 400; color: var(--encre); }
+.en { font-family: var(--titre); font-weight: 400; }
+.grille { display: grid; gap: 24px; }
+.ecran { position: relative; width: 832px; height: 384px; border: 10px solid #1A120C; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 0 rgba(43,29,20,.55);
+  background-color: #D7B07E; background-image: radial-gradient(circle, rgba(43,29,20,0.12) 1.4px, transparent 1.8px); background-size: 14px 14px; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; font-family: var(--titre); color: var(--encre); background: var(--alerte);
+  border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 5px 0 var(--encre); }
+.bouton.sec { background: var(--vinyle); }
+.tape { position: absolute; height: 15%; border-top: 3px solid var(--encre); border-bottom: 3px solid var(--encre);
+  background: linear-gradient(#D5DDD9 0 30%, #AEB6B3 30% 100%);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 5% 25%); }
+.tape.or { background: linear-gradient(#FFE38A 0 30%, #E9AE1E 30% 100%); }
+.tape.rouge { background: linear-gradient(#F58C77 0 30%, #E0452B 30% 100%); }
+</style></head><body>
+<h1>4 · Les étoiles d’un combat : ce qui donne 1, 2 ou 3</h1>
+<p class="sous">Les 3 lignes s’affichent sur l’affiche de Nigel avant le combat (en anglais, comme en jeu), puis se cochent à la fin. Gagner donne toujours la 1ʳᵉ. Une défaite ne donne aucune étoile, mais elle paie quand même un peu (planche 6). Un combat gagné se rejoue pour aller chercher les étoiles manquantes.</p>
+<div class="principe">Maquette de principe : rien de visuel n’est retenu</div>
+<div class="grille" style="grid-template-columns:repeat(3,1fr)"><div class="carte reco"><div class="reco-tag">ma reco</div>
+  <div style="margin-bottom:10px"><span class="lettre">A</span><span class="nom" style="font-size:25px">Le show propre</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Never stay down</div><div style="font-size:13px;line-height:1.2">aucun « relevé » utilisé</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">One showstopper</div><div style="font-size:13px;line-height:1.2">parade parfaite, ou K.O. au BRO SMASH</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#B8956A" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Les mêmes 3 lignes pour les 10 combats : rien à relire. La 3ᵉ étoile apprend les gestes profonds (parade, BRO SMASH) que le tutoriel ne force pas.</p><span class="lbl">CONTRE</span><p class="p">Un joueur qui ne pare jamais plafonne à 2 étoiles. C’est voulu, mais à vérifier en test.</p></div><div class="carte">
+  <div style="margin-bottom:10px"><span class="lettre">B</span><span class="nom" style="font-size:25px">La vie qui reste</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Finish above half health</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Finish above 80% health</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#B8956A" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Le plus simple à comprendre et à mesurer (Angry Birds, Royal Match).</p><span class="lbl">CONTRE</span><p class="p">Récompense la prudence : rester derrière son bouclier paie plus que le spectacle. Va contre le ton de Nigel.</p></div><div class="carte">
+  <div style="margin-bottom:10px"><span class="lettre">C</span><span class="nom" style="font-size:25px">Les objectifs de l’affiche</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">K.O. the Heavy first</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Make 2 bots hit each other</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#B8956A" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Chaque combat a sa petite énigme, imprimée sur l’affiche de Nigel. Varié, rejouable.</p><span class="lbl">CONTRE</span><p class="p">30 objectifs à écrire, régler et tester ; certains se ratent sans comprendre pourquoi.</p></div><div class="carte">
+  <div style="margin-bottom:10px"><span class="lettre">D</span><span class="nom" style="font-size:25px">L’applaudimètre</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">3 pops from the crowd</div><div style="font-size:13px;line-height:1.2">chaque beau geste remplit la jauge</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">6 pops from the crowd</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Paie le style, avec les 14 spectateurs comme jauge. Très « catch ».</p><span class="lbl">CONTRE</span><p class="p">Une jauge de plus pendant le combat. Doublon si la monnaie est POPS (planche 1, D).</p></div><div class="carte">
+  <div style="margin-bottom:10px"><span class="lettre">E</span><span class="nom" style="font-size:25px">Le chrono</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win in under 2:00</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win in under 1:15</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#B8956A" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Mesurable, clair, rejouable pour battre son temps.</p><span class="lbl">CONTRE</span><p class="p">Pousse à foncer, et contredit la parade qui demande d’attendre. Le temps n’est pas visible en combat (HUD A3).</p></div><div class="carte">
+  <div style="margin-bottom:10px"><span class="lettre">F</span><span class="nom" style="font-size:25px">Le contrat de Nigel</span></div>
+  <div style="background:#FFF6DA;border:3px solid var(--encre);border-radius:4px;padding:8px 12px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 rgba(43,29,20,.35);position:relative">
+  <div class="tape" style="left:42%;top:-12px;width:62px;height:20px"></div>
+  <div class="en" style="font-size:15px;color:var(--p1f);letter-spacing:.5px">TONIGHT’S CARD</div>
+  <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win the fight</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win as booked</div><div style="font-size:13px;line-height:1.2">sans « relevé »</div></div></div><div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px"><svg viewBox="0 0 48 48" width="26" height="26" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><div><div class="en" style="font-size:19px;line-height:1.1">Win against the script</div><div style="font-size:13px;line-height:1.2">avec le handicap que Nigel propose avant (ex. « no pan tonight »)</div></div></div>
+</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="font-size:13.5px">fin du combat :</span><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#F7C325" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 19l4-1" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" width="30" height="30" style="display:inline-block;vertical-align:middle"><polygon points="24.0,4.0 29.4,17.6 44.0,18.5 32.7,27.8 36.3,42.0 24.0,34.2 11.7,42.0 15.3,27.8 4.0,18.5 18.6,17.6"
+    fill="#B8956A" stroke="#2B1D14" stroke-width="3.4" stroke-linejoin="round"/></svg></div>
+  <span class="lbl">POUR</span><p class="p">Le joueur choisit sa difficulté ; le thème « booked to lose » devient une règle.</p><span class="lbl">CONTRE</span><p class="p">Un choix avant chaque combat, donc un écran de plus. Les handicaps sont à concevoir un par un.</p></div></div>
+<div class="carte" style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
+  <div><div class="t" style="font-size:24px">À quoi servent les étoiles (ma reco)</div>
+    <p class="p">• <b>30 étoiles au plus</b> sur les 10 combats.</p>
+    <p class="p">• Elles impriment des tenues : un palier de merch à 8, 16 et 24 étoiles (planche 5).</p>
+    <p class="p">• Chaque étoile ajoute 10 de scotch au gain du combat (20 contre un boss).</p>
+    <p class="p">• Elles ne bloquent jamais la route : on peut aller au boss avec 4 étoiles.</p></div>
+  <div><div class="t" style="font-size:24px">Ce que ça demande au moteur</div>
+    <p class="p">• A : compter les « relevés » (fiche #32) et deux événements déjà prévus, parade parfaite et K.O. au BRO SMASH.</p>
+    <p class="p">• Les étoiles s’enregistrent par combat dans la sauvegarde locale ; on garde le meilleur résultat.</p>
+    <p class="p">• Le joueur rejoue un combat gagné en touchant son nœud sur la route.</p></div>
+</div>
+<p class="refs"><b>Chez les autres :</b> Angry Birds et Royal Match, des étoiles au score ou aux coups restants ; Clash of Clans (solo), 3 étoiles = 50 %, hôtel de ville, 100 % ; Shadow Fight 2, des défis de combat (gagner sans arme, etc.) ; Brawl Stars, aucune étoile, des trophées. Les étoiles qui débloquent sans bloquer reprennent la règle R8 : aucun pic de difficulté imposé.</p>
+</body></html>

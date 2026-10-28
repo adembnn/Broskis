@@ -1,0 +1,182 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>BROSKIS · #17 · Fusion</title><style>
+@font-face { font-family: "Lilita One"; src: url(../../maquettes-accueil/img/lilita-one-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(../../maquettes-accueil/img/nunito-latin.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
+:root { --encre:#2B1D14; --vinyle:#F0E9DC; --papier:#F3E3C3; --carton:#C49A6C; --alerte:#F7C325; --lumiere:#FFF6DA;
+  --p1:#E0452B; --p1f:#A32A17; --vert:#3E9B5A; --aqua:#2FA7A0; --gris:#8A918F;
+  --titre:"Lilita One", sans-serif; --texte:"Nunito", sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1600px; padding: 34px 44px 30px; font-family: var(--texte); font-weight: 700; color: var(--encre); font-size: 17px; line-height: 1.32;
+  -webkit-font-smoothing: antialiased; background-color: var(--carton);
+  background-image: radial-gradient(circle, rgba(43,29,20,0.13) 1.6px, transparent 2px); background-size: 16px 16px; }
+.t { font-family: var(--titre); font-weight: 400; letter-spacing: 0.2px; }
+h1 { font-family: var(--titre); font-weight: 400; font-size: 50px; line-height: 1; margin: 0 0 8px; }
+.sous { font-size: 19px; max-width: 1380px; margin: 0 0 12px; }
+.principe { display: inline-block; background: var(--alerte); border: 3px solid var(--encre); border-radius: 9px; padding: 3px 12px;
+  font-family: var(--titre); font-size: 17px; transform: rotate(-1deg); box-shadow: 0 3px 0 rgba(43,29,20,.5); margin-bottom: 18px; }
+.carte { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 6px 0 rgba(43,29,20,.5);
+  padding: 16px 18px; position: relative; }
+.carte.reco { box-shadow: 0 0 0 5px var(--p1), 0 9px 0 rgba(43,29,20,.5); }
+.reco-tag { position: absolute; top: -17px; right: 16px; background: var(--p1); color: #fff; font-family: var(--titre); font-size: 18px;
+  padding: 2px 12px; border: 3px solid var(--encre); border-radius: 9px; transform: rotate(3deg); z-index: 3; }
+.lettre { font-family: var(--titre); font-size: 30px; color: var(--p1); margin-right: 6px; }
+.nom { font-family: var(--titre); font-size: 28px; line-height: 1.05; }
+.lbl { font-family: var(--titre); font-size: 15px; letter-spacing: .4px; color: var(--p1f); margin-top: 8px; display: block; }
+.p { margin: 2px 0 0; font-size: 16px; }
+.nigel { align-self: end; margin-top: 10px; background: var(--encre); color: var(--lumiere); border-radius: 12px; padding: 8px 12px; font-size: 15.5px; font-weight: 800; position: relative; }
+.nigel b { color: var(--alerte); font-family: var(--titre); font-weight: 400; margin-right: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--encre); color: var(--vinyle); border-radius: 999px; padding: 5px 16px 5px 7px;
+  font-family: var(--titre); font-size: 26px; line-height: 1; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.refs { margin-top: 18px; font-size: 13.5px; color: rgba(43,29,20,.85); font-weight: 700; }
+.refs b { font-family: var(--titre); font-weight: 400; color: var(--encre); }
+.en { font-family: var(--titre); font-weight: 400; }
+.grille { display: grid; gap: 24px; }
+.ecran { position: relative; width: 832px; height: 384px; border: 10px solid #1A120C; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 0 rgba(43,29,20,.55);
+  background-color: #D7B07E; background-image: radial-gradient(circle, rgba(43,29,20,0.12) 1.4px, transparent 1.8px); background-size: 14px 14px; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; font-family: var(--titre); color: var(--encre); background: var(--alerte);
+  border: 4px solid var(--encre); border-radius: 16px; box-shadow: 0 5px 0 var(--encre); }
+.bouton.sec { background: var(--vinyle); }
+.tape { position: absolute; height: 15%; border-top: 3px solid var(--encre); border-bottom: 3px solid var(--encre);
+  background: linear-gradient(#D5DDD9 0 30%, #AEB6B3 30% 100%);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 5% 25%); }
+.tape.or { background: linear-gradient(#FFE38A 0 30%, #E9AE1E 30% 100%); }
+.tape.rouge { background: linear-gradient(#F58C77 0 30%, #E0452B 30% 100%); }
+</style></head><body>
+<h1>2 · La fusion des doublons : ce qu’elle change, et combien de niveaux</h1>
+<p class="sous">Deux copies d’une même arme se scotchent ensemble à la table de l’équipe (le lore A l’appelait « la table du gaffer »). L’arme garde sa rareté, gagne un niveau, et le scotch se voit dessus. Le chiffre du niveau ne sert qu’au menu ; en combat, on lit le scotch.</p>
+<div class="principe">Maquette de principe : rien de visuel n’est retenu</div>
+<div class="carte reco" style="padding:20px 24px 18px"><div class="reco-tag">ma reco · A en détail</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+  <div style="height:150px;display:grid;place-items:center"><div style="position:relative;width:210px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"></div></div>
+  <div class="en" style="font-size:24px">1 · PLAIN</div>
+  <div style="display:inline-flex;align-items:center;gap:6px;background:var(--encre);color:var(--vinyle);border-radius:999px;padding:3px 12px 3px 6px;font-size:15px">Gagnée sur la route ou dans un carton</div>
+  <div style="font-size:15px;max-width:250px">L’arme telle que l’équilibrage la règle (#18 se cale sur ce niveau).</div></div><div style="align-self:center;font-family:var(--titre);font-size:44px;color:var(--p1);margin-top:-80px">›</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+  <div style="height:150px;display:grid;place-items:center"><div style="position:relative;width:210px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div></div></div>
+  <div class="en" style="font-size:24px">2 · TAPED</div>
+  <div style="display:inline-flex;align-items:center;gap:6px;background:var(--encre);color:var(--vinyle);border-radius:999px;padding:3px 12px 3px 6px;font-size:15px"><svg viewBox="0 0 40 40" width="22" height="22" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg>1 doublon + 50</div>
+  <div style="font-size:15px;max-width:250px">+10 % de dégâts. Une bande de scotch gris.</div></div><div style="align-self:center;font-family:var(--titre);font-size:44px;color:var(--p1);margin-top:-80px">›</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+  <div style="height:150px;display:grid;place-items:center"><div style="position:relative;width:210px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div><div class="tape" style="left:74%;top:14%;width:17%;transform:rotate(48deg)"></div><div class="tape" style="left:60%;top:66%;width:28%;transform:rotate(32deg)"></div></div></div>
+  <div class="en" style="font-size:24px">3 · DOUBLE TAPED</div>
+  <div style="display:inline-flex;align-items:center;gap:6px;background:var(--encre);color:var(--vinyle);border-radius:999px;padding:3px 12px 3px 6px;font-size:15px"><svg viewBox="0 0 40 40" width="22" height="22" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg>2 doublons + 150</div>
+  <div style="font-size:15px;max-width:250px">+10 % de dégâts encore, recharge −10 %. Trois bandes.</div></div><div style="align-self:center;font-family:var(--titre);font-size:44px;color:var(--p1);margin-top:-80px">›</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+  <div style="height:150px;display:grid;place-items:center"><div style="position:relative;width:210px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape or" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div><div class="tape or" style="left:74%;top:14%;width:17%;transform:rotate(48deg)"></div><div class="tape or" style="left:60%;top:66%;width:28%;transform:rotate(32deg)"></div><svg viewBox="0 0 40 40" style="position:absolute;right:-4%;top:-14%;width:24%"><path d="M20 2L24 16L38 20L24 24L20 38L16 24L2 20L16 16Z" fill="#FFE38A" stroke="#2B1D14" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+  <div class="en" style="font-size:24px">4 · GOLD TAPE</div>
+  <div style="display:inline-flex;align-items:center;gap:6px;background:var(--encre);color:var(--vinyle);border-radius:999px;padding:3px 12px 3px 6px;font-size:15px"><svg viewBox="0 0 40 40" width="22" height="22" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg>4 doublons + 400</div>
+  <div style="font-size:15px;max-width:250px">Son trait renforcé (poêle : bouclier plus large). Scotch doré. Hors de portée en 10 combats, sauf chance.</div></div>
+  </div>
+  <div class="nigel" style="max-width:1100px;margin:14px auto 0"><b>NIGEL</b>“Two pans, one roll of tape. That’s not cheating, kid. That’s ENGINEERING.”</div>
+</div>
+<div style="display:grid;grid-template-columns:852px 1fr;gap:26px;margin-top:30px;align-items:start">
+  <div><div class="t" style="font-size:24px;margin-bottom:8px">L’écran de fusion (téléphone en paysage, taille réelle d’un écran de 832 × 384 ; chiffres d’exemple)</div><div class="ecran">
+  <div style="position:absolute;left:16px;top:12px" class="bouton sec"><span style="font-size:26px;padding:0 14px">‹</span></div>
+  <div style="position:absolute;left:96px;top:14px;background:var(--papier);border:3px solid var(--encre);padding:2px 14px;transform:rotate(-2deg)" class="en"><span style="font-size:28px">THE TAPE TABLE</span></div>
+  <div style="position:absolute;right:18px;top:14px"><span class="pill"><svg viewBox="0 0 40 40" width="28" height="28" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>1,240</span></span></div>
+  <div style="position:absolute;left:56px;top:80px"><div style="width:190px;background:var(--vinyle);border:4px solid var(--encre);border-radius:16px;padding:8px;text-align:center;position:relative;">
+  <div style="background:#BDB6AA;border:3px solid var(--encre);border-radius:11px;height:112px;display:grid;place-items:center"><div style="position:relative;width:150px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"></div></div>
+  <div class="en" style="font-size:19px;margin-top:5px">Pan of Steel</div>
+  <div style="font-size:13px;font-weight:900">COMMON · PLAIN</div></div>
+    <div style="margin-top:8px;width:190px;height:22px;border:3px solid var(--encre);border-radius:10px;background:#fff;overflow:hidden;position:relative"><div style="width:100%;height:100%;background:var(--vert)"></div><span style="position:absolute;inset:0;text-align:center;font-size:13px;font-weight:900;line-height:16px;color:#fff">COPIES 2 / 2</span></div></div>
+  <div style="position:absolute;left:266px;top:142px;text-align:center" class="en"><div style="font-size:54px;line-height:1">+</div><span class="pill"><svg viewBox="0 0 40 40" width="26" height="26" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>50</span></span></div>
+  <div style="position:absolute;left:390px;top:80px"><div style="width:190px;background:var(--vinyle);border:4px solid var(--encre);border-radius:16px;padding:8px;text-align:center;position:relative;box-shadow:0 0 0 5px var(--alerte),0 0 26px 8px rgba(247,195,37,.7)">
+  <div style="background:#BDB6AA;border:3px solid var(--encre);border-radius:11px;height:112px;display:grid;place-items:center"><div style="position:relative;width:150px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div></div></div>
+  <div class="en" style="font-size:19px;margin-top:5px">Pan of Steel</div>
+  <div style="font-size:13px;font-weight:900">COMMON · TAPED</div></div></div>
+  <div style="position:absolute;left:606px;top:92px;width:200px;font-size:15px;font-weight:900">
+    <div class="en" style="font-size:20px;margin-bottom:4px">LEVEL 2</div>
+    <div style="display:flex;justify-content:space-between;border-bottom:2px dashed rgba(43,29,20,.35);padding:3px 0">Damage <span>20 › <b style="color:var(--vert)">22</b></span></div>
+    <div style="display:flex;justify-content:space-between;border-bottom:2px dashed rgba(43,29,20,.35);padding:3px 0">Reload <span>2.0 s</span></div>
+    <div style="display:flex;justify-content:space-between;padding:3px 0">Next <span>2 copies + 150</span></div></div>
+  <div class="bouton" style="position:absolute;left:606px;bottom:22px;width:196px;height:66px;font-size:30px">TAPE ’EM!</div>
+</div></div>
+  <div class="carte"><div class="t" style="font-size:24px">Pourquoi 4 niveaux et pas 9</div>
+    <p class="p">En 10 combats, environ <b>27 copies</b> tombent des cartons (planche 3). Réparties sur une douzaine d’armes, cela donne <b>6 à 8 fusions au niveau 2</b> et <b>2 ou 3 au niveau 3</b>. Le niveau 4 reste une promesse visible.</p>
+    <p class="p" style="margin-top:8px">Bonus total plafonné à <b>+20 % de dégâts</b> : le combat reste réglé pour une arme au niveau 1 (fiche #18). Une fusion rend plus à l’aise, jamais obligatoire.</p>
+    <p class="p" style="margin-top:8px">Le niveau d’une arme ramassée en combat, lâchée par un bot : toujours 1.</p></div>
+</div>
+<div class="t" style="font-size:30px;margin:30px 0 14px">Les 6 façons de faire, pour comparer</div>
+<div class="grille" style="grid-template-columns:repeat(3,1fr)"><div class="carte reco"><div class="reco-tag">ma reco</div>
+  <div><span class="lettre">A</span><span class="nom" style="font-size:24px">Les 4 tours de scotch</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:4px;align-items:center"><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"></div><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div></div><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div><div class="tape" style="left:74%;top:14%;width:17%;transform:rotate(48deg)"></div><div class="tape" style="left:60%;top:66%;width:28%;transform:rotate(32deg)"></div></div><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape or" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div><div class="tape or" style="left:74%;top:14%;width:17%;transform:rotate(48deg)"></div><div class="tape or" style="left:60%;top:66%;width:28%;transform:rotate(32deg)"></div><svg viewBox="0 0 40 40" style="position:absolute;right:-4%;top:-14%;width:24%"><path d="M20 2L24 16L38 20L24 24L20 38L16 24L2 20L16 16Z" fill="#FFE38A" stroke="#2B1D14" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div></div>
+  <span class="lbl">POUR</span><p class="p">Le geste (scotcher deux copies) et le prix (du scotch) racontent la même chose. 4 niveaux : la plupart des armes atteignent 2, quelques-unes 3 pendant le test.</p><span class="lbl">CONTRE</span><p class="p">Il faut dessiner le scotch sur chaque arme (3 bandes par arme, 20 armes).</p></div><div class="carte">
+  <div><span class="lettre">B</span><span class="nom" style="font-size:24px">Le look seul, zéro stat</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:4px;align-items:center"><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"></div><span class="en" style="font-size:22px">=</span><div style="position:relative;width:70px;aspect-ratio:512/326"><img src="../../../public/assets/armes/frying-pan.png" style="width:100%;display:block"><div class="tape or" style="left:22%;top:60%;width:30%;transform:rotate(-38deg)"></div><div class="tape or" style="left:74%;top:14%;width:17%;transform:rotate(48deg)"></div><div class="tape or" style="left:60%;top:66%;width:28%;transform:rotate(32deg)"></div><svg viewBox="0 0 40 40" style="position:absolute;right:-4%;top:-14%;width:24%"><path d="M20 2L24 16L38 20L24 24L20 38L16 24L2 20L16 16Z" fill="#FFE38A" stroke="#2B1D14" stroke-width="2.4" stroke-linejoin="round"/></svg></div><span style="font-size:13px;margin-left:6px">mêmes dégâts</span></div></div>
+  <span class="lbl">POUR</span><p class="p">Aucun risque d’équilibrage : un joueur sans fusion joue exactement le même jeu.</p><span class="lbl">CONTRE</span><p class="p">Peu de raison de fusionner ; la monnaie perd son seul usage.</p></div><div class="carte">
+  <div><span class="lettre">C</span><span class="nom" style="font-size:24px">Niveaux 1 à 9 (Clash Royale)</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:10px;align-items:center"><div style="width:62px;height:62px;border:3px solid var(--encre);border-radius:12px;background:#BDB6AA;display:grid;place-items:center"><img src="../../../public/assets/armes/frying-pan.png" style="width:52px"></div>
+      <div><div class="en" style="font-size:20px">LV 3 <span style="opacity:.5">/ 9</span></div><div style="width:120px;height:14px;border:3px solid var(--encre);border-radius:8px;background:#fff;overflow:hidden"><div style="width:75%;height:100%;background:var(--vert)"></div></div><div style="font-size:12.5px">3/4 copies</div></div></div></div>
+  <span class="lbl">POUR</span><p class="p">Système connu de tous, très long à épuiser.</p><span class="lbl">CONTRE</span><p class="p">En 10 combats, on n’atteint que le niveau 3 : 6 niveaux affichés et inaccessibles. Mur de puissance plus tard (R10).</p></div><div class="carte">
+  <div><span class="lettre">D</span><span class="nom" style="font-size:24px">Monter de rareté (Archero)</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:6px;align-items:center"><div style="width:42px;height:42px;border:3px solid var(--encre);border-radius:9px;background:#BDB6AA;display:grid;place-items:center"><img src="../../../public/assets/armes/rubber-duck.png" style="width:30px"></div><div style="width:42px;height:42px;border:3px solid var(--encre);border-radius:9px;background:#BDB6AA;display:grid;place-items:center"><img src="../../../public/assets/armes/rubber-duck.png" style="width:30px"></div><div style="width:42px;height:42px;border:3px solid var(--encre);border-radius:9px;background:#BDB6AA;display:grid;place-items:center"><img src="../../../public/assets/armes/rubber-duck.png" style="width:30px"></div>
+      <span class="en" style="font-size:24px;color:var(--p1)">›</span><div style="width:56px;height:56px;border:3px solid var(--encre);border-radius:11px;background:#3B8BE8;display:grid;place-items:center"><img src="../../../public/assets/armes/rubber-duck.png" style="width:42px"></div></div></div>
+  <span class="lbl">POUR</span><p class="p">Très désirable : on fabrique soi-même une arme Rare.</p><span class="lbl">CONTRE</span><p class="p">Contredit la #15 : la rareté est fixée par arme (8/6/4/2). Il faut 3 copies : rare en 10 combats.</p></div><div class="carte">
+  <div><span class="lettre">E</span><span class="nom" style="font-size:24px">Les doublons fondent en scotch</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:8px;align-items:center"><div style="width:52px;height:52px;border:3px solid var(--encre);border-radius:10px;background:#BDB6AA;display:grid;place-items:center"><img src="../../../public/assets/armes/rubber-duck.png" style="width:38px"></div>
+      <span class="en" style="font-size:24px;color:var(--p1)">›</span><span class="pill"><svg viewBox="0 0 40 40" width="26" height="26" style="display:block;overflow:visible"><g transform="rotate(-10 20 20)">
+      <path d="M21.5 31.6L28.5 30.8L30 37.4L28.4 36.6L27.4 39.2L25.8 37.4L24.2 39.6L23 37.6Z" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="18" rx="12.4" ry="15" fill="#8A918F" stroke="#2B1D14" stroke-width="2.6"/>
+      <rect x="16" y="3" width="8" height="30" fill="#8A918F"/>
+      <path d="M16 3H24M16 33H24" stroke="#2B1D14" stroke-width="2.6"/>
+      <path d="M27 6.5Q33 12 32 24" fill="none" stroke="#D5DDD9" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="16" cy="18" rx="12.4" ry="15" fill="#D5DDD9" stroke="#2B1D14" stroke-width="2.6"/>
+      <ellipse cx="16" cy="18" rx="9.4" ry="11.6" fill="none" stroke="#8A918F" stroke-width="1.2"/>
+      <ellipse cx="16" cy="18" rx="5.8" ry="7.2" fill="#C49A6C" stroke="#2B1D14" stroke-width="2.2"/>
+      <ellipse cx="16.6" cy="18" rx="3.4" ry="4.6" fill="#2B1D14"/>
+      <path d="M6.2 13a11 13 0 0 1 4.6 -7" fill="none" stroke="#FFF6DA" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>+25</span></span></div></div>
+  <span class="lbl">POUR</span><p class="p">Un seul flux : tout doublon devient de la monnaie, la monnaie achète les niveaux. Rien n’est jamais « inutile ».</p><span class="lbl">CONTRE</span><p class="p">On perd le geste de la fusion que tu as choisi (R12) : on n’assemble plus deux objets.</p></div><div class="carte">
+  <div><span class="lettre">F</span><span class="nom" style="font-size:24px">Le mash-up (hors piste)</span></div>
+  <div style="height:96px;display:flex;align-items:center;margin:4px 0"><div style="display:flex;gap:6px;align-items:center"><img src="../../../public/assets/armes/frying-pan.png" style="width:56px"><span class="en" style="font-size:22px">+</span><img src="../../../public/assets/armes/rubber-duck.png" style="width:34px"><span class="en" style="font-size:24px;color:var(--p1)">›</span>
+      <div style="position:relative;width:86px"><img src="../../../public/assets/armes/frying-pan.png" style="width:86px;display:block"><img src="../../../public/assets/armes/rubber-duck.png" style="position:absolute;width:34px;left:30px;top:6px;transform:rotate(-12deg)"><div class="tape" style="left:30%;top:46%;width:40%;transform:rotate(-20deg)"></div></div></div></div>
+  <span class="lbl">POUR</span><p class="p">Scotcher deux armes DIFFÉRENTES : une poêle à canard qui pare et explose. Le bricolage de tournée poussé au bout.</p><span class="lbl">CONTRE</span><p class="p">Chaque paire est un objet et un réglage neufs : impossible pour la v1. Idée de v2.</p></div></div>
+<p class="refs"><b>Chez les autres :</b> Clash Royale, cartes + or par niveau (jusqu’à 14-15) ; Archero, 3 objets identiques montent d’une rareté, puis les capacités s’arrêtent à Epic ; Brawl Stars, des « power points » et de l’or ; Shadow Fight 2, de l’argent seul. R10 met en garde contre le mur de puissance des chapitres 5 à 7.</p>
+</body></html>
