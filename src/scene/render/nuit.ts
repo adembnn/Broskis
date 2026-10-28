@@ -13,7 +13,7 @@ import { maps, rendu } from '../../art/tokens.js';
 import type { Ctx, MapId } from '../../core/types';
 import { construireDecor, lampesDecor, type DecorTok, type Lampe } from './nuitDecor';
 
-export type NuitId = 'A' | 'B' | 'C';
+export type NuitId = 'A' | 'B' | 'C' | 'D';
 type V3 = [number, number, number];
 
 interface SpotTok { pos: V3; cible: V3; couleur: string; intensite: number; angle: number; penombre: number; decroissance: number }
@@ -32,7 +32,13 @@ interface VarNuit {
   adversaire?: (Omit<SpotTok, 'pos' | 'cible'> & { hauteur: number }) | null;
   phares: { couleur: string; gain: number; opacite: number; doux?: number; demiAngle?: number; depuisVoitures?: boolean; lampes: string | null; liste?: PhareTok[]; calage: number } | null;
   anneau?: DecorTok | null;
-  bassin: { couleur: string; gain: number; sol: number } | null;
+  bassin: { couleur: string; gain: number; sol: number; props?: number } | null;
+  /** liseré clair sur les combattants : couleur, seuil de bord (0-1, plus petit = plus épais), intensité */
+  rim?: { couleur: string; largeur: number; intensite: number } | null;
+  /** flaques des phares seulement au-dessus de `yMin` (la plage, pas le fond du bassin), longueur de faisceau `portee` (m) */
+  flaques?: { yMin: number; portee: number } | null;
+  /** lignes du bitume qui s'effacent avec la distance à la caméra : début, fin (m), force 0-1 */
+  fondu?: { debut: number; fin: number; force: number } | null;
   sol: { bitume: string; joints: string; jointsForce: number; grillageGris: number; grillageGain: number };
 }
 
@@ -41,7 +47,7 @@ const tousLesMaps = maps as unknown as Record<string, any>;
 const demande = (): NuitId | null => {
   if (!import.meta.env.DEV || typeof location === 'undefined') return null;
   const q = (new URLSearchParams(location.search).get('nuit') ?? '').toUpperCase();
-  return q === 'A' || q === 'B' || q === 'C' ? q : null;
+  return q === 'A' || q === 'B' || q === 'C' || q === 'D' ? q : null;
 };
 export const NUIT: NuitId | null = demande();
 const VAR: VarNuit | null = NUIT ? (tousLesMaps.pool.nuit?.[NUIT] as VarNuit) ?? null : null;
@@ -85,17 +91,25 @@ function creerUniformes(): Uniforms {
     uNuitPhareB: { value: Array.from({ length: N_PHARES }, () => new THREE.Vector4()) }, // direction xyz, intensité
     uNuitPhareN: { value: 0 },
     uNuitDoux: { value: 0 },
+    uNuitPhareYMin: { value: -99 },
+    uNuitPhareTMax: { value: 58 },
+    uNuitAsphMoy: { value: new THREE.Color('#6B7599') },
+    uNuitAsphFade: { value: new THREE.Vector3(18, 40, 0) },
+    uNuitRimCol: { value: new THREE.Color() },
+    uNuitRimI: { value: 0 },
+    uNuitRimW: { value: 0.7 },
     uNuitBassinCol: { value: new THREE.Color() },
     uNuitBassinGain: { value: 0 },
     uNuitBassinSol: { value: 0 },
+    uNuitBassinProps: { value: 0 },
   };
 }
 
 const DECL = /* glsl */ `
 uniform vec3 uNuitBitume; uniform vec3 uNuitJoint; uniform float uNuitJointForce;
 uniform float uNuitGrillGris; uniform float uNuitGrillGain;
-uniform float uNuitDoux; uniform vec3 uNuitPhareCol; uniform vec4 uNuitPhareA[${N_PHARES}]; uniform vec4 uNuitPhareB[${N_PHARES}]; uniform int uNuitPhareN;
-uniform vec3 uNuitBassinCol; uniform float uNuitBassinGain; uniform float uNuitBassinSol;
+uniform float uNuitDoux; uniform float uNuitPhareYMin; uniform float uNuitPhareTMax; uniform vec3 uNuitAsphMoy; uniform vec3 uNuitAsphFade; uniform vec3 uNuitPhareCol; uniform vec4 uNuitPhareA[${N_PHARES}]; uniform vec4 uNuitPhareB[${N_PHARES}]; uniform int uNuitPhareN;
+uniform vec3 uNuitBassinCol; uniform float uNuitBassinGain; uniform float uNuitBassinSol; uniform float uNuitBassinProps;
 varying vec3 vNuitPos;
 `;
 
@@ -115,6 +129,14 @@ const MAP_FRAG = /* glsl */ `
   diffuseColor.rgb = mix(diffuseColor.rgb, uNuitBitume * (0.5 + 1.4 * lum), herbe);
 }
 #endif
+#ifdef NUIT_ASPHALTE
+{
+  float dc = length(vNuitPos - cameraPosition);
+  float fl = smoothstep(uNuitAsphFade.x, uNuitAsphFade.y, dc) * uNuitAsphFade.z;
+  float la = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, uNuitAsphMoy * (0.85 + 0.3 * smoothstep(0.1, 0.3, la)), fl);   // lignes et taches s'effacent au loin : plus de quadrillage
+}
+#endif
 #ifdef NUIT_PROPS
 {
   vec2 nu = vMapUv;
@@ -132,12 +154,13 @@ const EMISSIVE_FRAG = /* glsl */ `
   // Phares : cônes de lumière (calculés sur la position monde : sol, accessoires et grillage s'éclairent ; sans ombre, flaques à bord net, deux tons)
   vec3 nb = vec3(0.0);
 #ifndef NUIT_SANS_PHARES
+  if (vNuitPos.y > uNuitPhareYMin) {
   for (int i = 0; i < ${N_PHARES}; i++) {
     if (i >= uNuitPhareN) break;
     vec4 pa = uNuitPhareA[i]; vec4 pb = uNuitPhareB[i];
     vec3 d = vNuitPos - pa.xyz;
     float t = dot(d, pb.xyz);
-    if (t < 1.0 || t > 58.0) continue;
+    if (t < 1.0 || t > uNuitPhareTMax) continue;
     float R = t * pa.w;
     vec3 rv = d - t * pb.xyz;
     float e2 = dot(rv, rv) / (R * R);
@@ -146,8 +169,9 @@ const EMISSIVE_FRAG = /* glsl */ `
     float e = sqrt(e2);
     float dedans = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, e);
     float coeur = step(e, 0.55);
-    float lointain = (1.0 / (1.0 + t * 0.025)) * (1.0 - smoothstep(38.0, 58.0, t));
+    float lointain = (1.0 / (1.0 + t * 0.025)) * (1.0 - smoothstep(uNuitPhareTMax * 0.65, uNuitPhareTMax, t));
     nb += dedans * (0.55 + 0.45 * coeur) * lointain * pb.w;
+  }
   }
 #endif
   float lp = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -161,6 +185,12 @@ const EMISSIVE_FRAG = /* glsl */ `
     float prof = smoothstep(-1.5, -0.2, vNuitPos.y);
     totalEmissiveRadiance += diffuseColor.rgb * uNuitBassinCol * uNuitBassinGain * dans * (paroi * (0.5 + 0.5 * prof) + (1.0 - paroi) * uNuitBassinSol);
   }
+#else
+  // accessoires et décalques dans le bassin : éclairés eux aussi par les lampes immergées (D)
+  if (uNuitBassinGain > 0.0 && uNuitBassinProps > 0.0) {
+    float dd = (1.0 - smoothstep(12.4, 12.9, abs(vNuitPos.x))) * (1.0 - smoothstep(7.3, 7.8, abs(vNuitPos.z))) * (1.0 - smoothstep(0.8, 1.6, vNuitPos.y));
+    totalEmissiveRadiance += diffuseColor.rgb * uNuitBassinCol * uNuitBassinGain * uNuitBassinProps * dd;
+  }
 #endif
 }
 `;
@@ -168,7 +198,7 @@ const EMISSIVE_FRAG = /* glsl */ `
 function retoucher(mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial, u: Uniforms, sansPhares = false): void {
   if (mat.userData.nuit) return;
   mat.userData.nuit = true;
-  const terrain = mat.name === 'M_terrain', props = mat.name === 'M_props';
+  const terrain = mat.name === 'M_terrain', props = mat.name === 'M_props', asph = mat.name === 'M_nuit_asphalte';
   const avant = mat.onBeforeCompile;
   mat.onBeforeCompile = (sh, r) => {
     avant.call(mat, sh, r);
@@ -176,13 +206,32 @@ function retoucher(mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial, 
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vNuitPos;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvNuitPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    const defs = (terrain ? '#define NUIT_TERRAIN\n' : '') + (props ? '#define NUIT_PROPS\n' : '') + (sansPhares ? '#define NUIT_SANS_PHARES\n' : '');
+    const defs = (terrain ? '#define NUIT_TERRAIN\n' : '') + (props ? '#define NUIT_PROPS\n' : '') + (asph ? '#define NUIT_ASPHALTE\n' : '') + (sansPhares ? '#define NUIT_SANS_PHARES\n' : '');
     sh.fragmentShader = defs + sh.fragmentShader
       .replace('#include <common>', `#include <common>\n${DECL}`)
       .replace('#include <map_fragment>', MAP_FRAG)
       .replace('#include <emissivemap_fragment>', EMISSIVE_FRAG);
   };
   mat.customProgramCacheKey = () => `nuit-${mat.name}`;
+  mat.needsUpdate = true;
+}
+
+// ---- Liseré clair des combattants -----------------------------------------------------------------------------------
+// MeshToonMaterial des combattants (fighter-*) : une fine bande claire au bord de la silhouette (produit scalaire normale / vue), pour les détacher du sol clair.
+// largeur : seuil de 1 - N.V (plus petit = bande plus épaisse) ; intensité et couleur : tokens.
+function liserer(mat: THREE.MeshToonMaterial, u: Uniforms): void {
+  if (mat.userData.nuitRim) return;
+  mat.userData.nuitRim = true;
+  const avant = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, r) => {
+    avant.call(mat, sh, r);
+    sh.uniforms.uNuitRimCol = u.uNuitRimCol; sh.uniforms.uNuitRimI = u.uNuitRimI; sh.uniforms.uNuitRimW = u.uNuitRimW;
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uNuitRimCol; uniform float uNuitRimI; uniform float uNuitRimW;')
+      .replace('#include <opaque_fragment>', 'outgoingLight += uNuitRimCol * uNuitRimI * smoothstep(uNuitRimW, uNuitRimW + 0.05, 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0));\n#include <opaque_fragment>');
+  };
+  const cle = mat.customProgramCacheKey?.bind(mat);
+  mat.customProgramCacheKey = () => (cle ? cle() : '') + 'nuit-rim';
   mat.needsUpdate = true;
 }
 
@@ -210,8 +259,11 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     (u.uNuitBassinCol.value as THREE.Color).set(v.bassin.couleur);
     u.uNuitBassinGain.value = v.bassin.gain;
     u.uNuitBassinSol.value = v.bassin.sol;
+    u.uNuitBassinProps.value = v.bassin.props ?? 0;
   }
 
+  if (v.fondu) u.uNuitAsphFade.value.set(v.fondu.debut, v.fondu.fin, v.fondu.force);
+  if (v.rim) { (u.uNuitRimCol.value as THREE.Color).set(v.rim.couleur); u.uNuitRimI.value = v.rim.intensite; u.uNuitRimW.value = v.rim.largeur; }
   const rig = new THREE.Group();
   rig.name = 'nuit-rig';
   (window as unknown as { __nuit?: unknown }).__nuit = { u };   // outils de mesure (développement)
@@ -257,6 +309,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     (u.uNuitPhareCol.value as THREE.Color).set(ph.couleur).multiplyScalar(ph.gain);
     u.uNuitPhareN.value = n;
     u.uNuitDoux.value = ph.doux ?? 0;
+    if (v.flaques) { u.uNuitPhareYMin.value = v.flaques.yMin; u.uNuitPhareTMax.value = v.flaques.portee; }
     const cones: THREE.BufferGeometry[] = [];
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), unit = new THREE.Vector3(1, 1, 1);
     for (let i = 0; i < n; i++) {
@@ -264,7 +317,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
       const o = new THREE.Vector3(...p.pos), d = new THREE.Vector3(...p.cible).sub(o).normalize();
       u.uNuitPhareA.value[i].set(o.x, o.y, o.z, Math.tan(p.demiAngle));
       u.uNuitPhareB.value[i].set(d.x, d.y, d.z, p.gain ?? 1);
-      const L = new THREE.Vector3(...p.cible).distanceTo(o) * 1.3;
+      const L = Math.min(new THREE.Vector3(...p.cible).distanceTo(o) * 1.3, v.flaques ? v.flaques.portee : 1e9);
       const g = new THREE.ConeGeometry(L * Math.tan(p.demiAngle), L, 20, 1, true);
       g.translate(0, -L / 2, 0);                                        // pointe à l'origine, base vers -Y
       const pos = g.getAttribute('position'), col = new Float32Array(pos.count * 3);
@@ -297,6 +350,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     flick = { i: Math.min(n - 1, ph.calage) };
   }
 
+  let compteur = 0;
   const lissee = new THREE.Vector3();
   const lissee2 = new THREE.Vector3();
   let retouches = 0;
@@ -325,6 +379,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     },
     maj(temps) {
       if (!actif) return;
+      if (v.rim && (++compteur % 20 === 1)) scene.traverse((o) => { if (!o.name.startsWith('fighter-')) return; o.traverse((c) => { const m = (c as THREE.Mesh).material as THREE.Material | undefined; if (m && (m as THREE.MeshToonMaterial).isMeshToonMaterial) liserer(m as THREE.MeshToonMaterial, u); }); });
       if (retouches < MATS_DECOR.size) retoucherDecor();
       const h = ctx.state.players[0]?.pos;
       if (spotHeros && h && v.heros) {

@@ -32,6 +32,7 @@ const TAILLES = opt('--tailles', '832x384,1600x900').split(',').map((s) => s.spl
 const CAPS = opt('--caps', '0,90,180,270').split(',').map(Number);
 const EXTRA = opt('--extra', '');
 const PASSIF = args.includes('--passif');   // adversaire immobile (P2 humain sans entrée, vue solo) : ni tirs, ni secousses de caméra entre deux images de mesure
+const VERMILLON = args.includes('--vermillon');   // héros recoloré en vermillon #AF430B (le vrai héros n'existe pas encore : on repeint le rouge du Knight, le casque reste gris)
 const MESURE = args.includes('--mesure');   // ajoute, à 832x384, les images _nofond (panorama caché) et _nohero (héros caché) pour fond_mesures.py
 const QUERY = `?map=pool&demo=1&q=${opt('--q', 'high')}` + (DECOR3D ? '&decor=3d' : FOND ? `&fond=${FOND}` : '') + (NUIT === 'ref' ? '' : `&nuit=${NUIT}`) + EXTRA;
 const URL = `http://localhost:${PORT}/${QUERY}`;
@@ -65,6 +66,16 @@ async function demarrer(page) {
   await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
   await page.waitForFunction(() => window.__mapInfo?.()?.loaded === true, null, { timeout: 60000 });
   if (FOND) await page.waitForFunction(() => !!window.ctx.three.scene.getObjectByName('lsky-panorama'), null, { timeout: 60000 });
+  if (VERMILLON) await page.evaluate(() => {   // le rouge du torse est dans la texture de palette (teinte d'équipe) : on remplace ses texels rouges par du vermillon #AF430B (linéaire 0,429 / 0,056 / 0,0033), tons conservés
+    const done = new Set();
+    window.ctx.three.scene.traverse((o) => { if (!o.name.startsWith('fighter-')) return; o.traverse((c) => { for (const m of [].concat(c.material ?? [])) {
+      if (!m?.isMeshToonMaterial || done.has(m)) continue; done.add(m);
+      const prev = m.onBeforeCompile; const cle = m.customProgramCacheKey?.bind(m);
+      m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (diffuseColor.r > 1.5 * diffuseColor.g && diffuseColor.r > 2.0 * diffuseColor.b) diffuseColor.rgb = vec3(0.429, 0.056, 0.0033) * (diffuseColor.r / 0.745);'); };
+      m.customProgramCacheKey = () => (cle ? cle() : '') + 'vermillon'; m.needsUpdate = true;
+    } }); });
+    window.__vermillon = done.size;
+  });
   if (NUIT !== 'ref') await page.waitForFunction(() => !!window.__nuitDecor, null, { timeout: 60000 });   // anneau de décor chargé (textures)
   await sleep(1500);
 }

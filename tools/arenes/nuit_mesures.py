@@ -56,6 +56,16 @@ def cap(base, tag, c):
             if fond_px is not None:
                 fl = np.clip(fond_px @ M.T, 0, 1); Lf = fm.lum(fl)
                 cf[nom] = dict(fond_L_mediane=round(float(np.median(Lf)), 4), contraste_mediane=round(fm.ratio(Lh, float(np.median(Lf))), 2))
+    # torse : pixels du héros de teinte rouge (le torse repeint en vermillon avec --vermillon) ; le casque gris est exclu
+    mt = mh & (n[..., 0].astype(int) > 1.5 * n[..., 1]) & (n[..., 0].astype(int) > 2.0 * n[..., 2]) & (n[..., 0] > 90)   # R > 90 : exclut le dégradé sombre de l'arme rouge
+    ct, ctf = {}, {}
+    if mt.sum() >= 30:
+        torse = fm.lin(n[mt]); solp = fm.lin(n[sol]); fondp = fm.lin(n[mf]) if mf.sum() >= 50 else None
+        for nom, M in fm.MACHADO.items():
+            Lt = float(fm.lum(np.clip(torse @ M.T, 0, 1).mean(0))); Ls = float(np.median(fm.lum(np.clip(solp @ M.T, 0, 1))))
+            ct[nom] = dict(torse_L=round(Lt, 4), sol_L_mediane=round(Ls, 4), contraste_mediane=round(fm.ratio(Lt, Ls), 2))
+            if fondp is not None: ctf[nom] = dict(contraste_mediane=round(fm.ratio(Lt, float(np.median(fm.lum(np.clip(fondp @ M.T, 0, 1))))), 2))
+    out['pixels_torse'] = int(mt.sum()); out['contraste_torse_sol'] = ct or 'torse absent'; out['contraste_torse_fond'] = ctf or 'torse ou fond absent'
     out['contraste_heros_sol'] = cs or 'héros absent du cadre'
     out['contraste_heros_fond'] = cf or 'fond ou héros absent du cadre'
     s, v = fm.hsv_sv(n)

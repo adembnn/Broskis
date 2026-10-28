@@ -144,6 +144,19 @@ const ANNEAU_NUIT = {
 };
 const ANNEAU_NUIT_ETEINT = { ...ANNEAU_NUIT, voitures: ANNEAU_NUIT.voitures.map(({ cible, ...v }) => v) }; // mêmes voitures, phares éteints (variantes A et C)
 
+// Variante D : 16 voitures en deux teintes sourdes (gris-bleu 4, brique 3), cinq phares courts qui visent la plage (y = 0), pas le fond du bassin.
+const ANNEAU_NUIT_D = {
+  ...ANNEAU_NUIT,
+  voitures: [
+    { x: -8.22, z: 22.4, cap: -90, couleur: 4 }, { x: -2.74, z: 22.4, cap: -90, couleur: 3 }, { x: 2.74, z: 22.4, cap: -90, couleur: 4, cible: [-1, 0, 9.5] }, { x: 8.22, z: 22.4, cap: -90, couleur: 3 },
+    { x: -5.48, z: 30.6, cap: -90, couleur: 3 },
+    { x: -5.48, z: -22.4, cap: 90, couleur: 3, cible: [-7, 0, -9.5] }, { x: 0, z: -22.4, cap: 90, couleur: 4 }, { x: 5.48, z: -22.4, cap: 90, couleur: 3 }, { x: 10.96, z: -22.4, cap: 90, couleur: 4, cible: [8, 0, -9.5] },
+    { x: 2.74, z: -30.6, cap: 90, couleur: 3 },
+    { x: 28.9, z: -5.48, cap: 180, couleur: 4, cible: [14, 0, -3] }, { x: 28.9, z: 0, cap: 180, couleur: 3 }, { x: 28.9, z: 5.48, cap: 180, couleur: 4 },
+    { x: -28.9, z: -5.48, cap: 0, couleur: 3 }, { x: -28.9, z: 0, cap: 0, couleur: 4 }, { x: -28.9, z: 5.48, cap: 0, couleur: 3, cible: [-14, 0, 3] },
+  ],
+};
+
 // Joueurs face à face sur l'axe Z, lumière principale de côté (X) : les deux vues épaule se valent.
 // Distances en m (arène ≈ 24 m). palette = 5 rôles du décor ; joueurs, alerte, encre, vinyle sont communs.
 export const maps = {
@@ -291,6 +304,25 @@ export const maps = {
         phares: null,
         bassin: { couleur: '#3FE0E8', gain: 0.5, sol: 0.12 },
         sol: { bitume: '#2D3A62', joints: '#4FA9C4', jointsForce: 0.85, grillageGris: 0.5, grillageGain: 0.85 },
+      },
+      D: { // « phares et bassin éclairé » (à partir de B) : bassin aqua lumineux comme par des lampes immergées, alentours sombres, 5 phares courts sur la plage, liseré clair sur les combattants
+        nom: 'D · phares et bassin éclairé',
+        exposition: 1.0, environnement: 0.05,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.5, chroma: 0.45, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#2C4590', sol: '#1E2448', intensite: 0.3 },
+        principale: { couleur: '#7E9CFF', intensite: 0.45, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.2, teinte: '#FFFFFF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE9C0', intensite: 2.3, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFE9C0', intensite: 1.3, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        flaques: { yMin: -0.3, portee: 20 },
+        fondu: { debut: 14, fin: 36, force: 0.9 },
+        rim: { couleur: '#CFF8FF', largeur: 0.78, intensite: 0.6 },
+        anneau: ANNEAU_NUIT_D,
+        bassin: { couleur: '#B8F2FF', gain: 0.75, sol: 1.0, props: 0.75 },
+        sol: { bitume: '#1B2342', joints: '#74CCDF', jointsForce: 1.0, grillageGris: 0.45, grillageGain: 0.8 },
       },
     },
   },

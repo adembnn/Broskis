@@ -37,3 +37,21 @@ Une première série, lancée pendant que d'autres sessions chargeaient le PC, a
 - Autres maps (`tools/arenes/autres-maps.mjs`, 832×384, caméra posée, avant = `3bd7364`) : panoramas identiques (0 pixel de différence) pour archipel, galion (6 361 px dans les deux versions, eau animée), cuisine ; images complètes : archipel 981 px (bruit entre deux exécutions de l'avant : 2 141), galion 18 616 (bruit : 50 490), **cuisine 211 px d'écart de 1/255, alors que deux exécutions de l'avant donnent 0** : non expliqué (sans `?nuit`, `installerNuit` ne fait rien ; à revérifier à froid). Pas « au pixel près » démontré pour la cuisine.
 - Herbe : couleur de remplacement du gazon forcée en magenta puis captures aux 4 caps (832×384 et 1600×900) : 0 pixel de gazon sur le terrain (`nuit-herbe.mjs`, `herbe/`). Les 58 à 405 pixels « magenta » détectés sont le visage du héros.
 - Textures du bitume (1024, 16 cases) et du kit (8 cases) : 24 PASS / 0 FAIL à `tex_cartoon_audit.py` sans toucher à ses seuils (`audit-textures-nuit.txt`). Voitures : 20, 0 chevauchement (test de boîtes orientées au chargement).
+
+# Variante D « phares et bassin éclairé » (à partir de B)
+`?map=pool&fond=c4&nuit=D`. Images : `planche-nuit-D-832.png` et `planche-nuit-D-1600.png` (référence | B | D, caps 0/90/180/270), `D/fond-nuitD_*`. **Le héros est repeint en vermillon `#AF430B` dans les trois colonnes** (le vrai héros n'existe pas : seul le rouge de la texture de palette du Knight est remplacé par `--vermillon` de `nuit-captures.mjs`, le casque reste gris). Mesures du torse = pixels rouges du héros (R > 90, sans le dégradé sombre de l'arme), contre le sol (médiane du carrelage du bassin) et contre le fond ; pire des 4 caps ; `ref-v/`, `B-v/`, `D/` (`mesures-*.json`, `torse-D.txt`).
+
+| 832×384, 4 caps | Réf | B | **D** |
+|---|---|---|---|
+| luminance moyenne du sol (0-255) | 162,6 | 83,0 | **152,3** |
+| sol : 5e centile le plus bas / part sous 90 | 38,6 / 17 % | 10,7 / 67 % | 52,9 / 15 % |
+| torse / sol, normal · protan · deutan · tritan (pire cap) | 2,6 · 4,1 · 2,0 · 2,5 | 1,1 · 1,0 · 1,1 · 1,1 | **4,1 · 5,6 · 3,3 · 4,0** |
+| héros entier (casque gris compris) / sol, normal · deutan | 2,0 · 1,8 | 1,1 · 1,3 | 3,2 · 2,8 |
+| torse / fond, normal · protan · deutan · tritan | 2,9 · 2,0 · 3,4 · 3,2 | 2,5 · 1,9 · 2,9 · 2,7 | 2,0 · 1,6 · 2,3 · 2,1 |
+| saturation moyenne · pixels écrasés (moy. / max) | 0,59 · 8,4 / 10,8 % | 0,61 · 23,1 / 25,3 % | 0,64 · 13,8 / 15,9 % |
+| lumières dynamiques (hors hémisphère) | 2 | 3 | 3 (clé + 2 ronds, cartes d'ombre 1024) |
+
+Demandes : sol ≥ 150 en moyenne **tenu** (152) ; torse vermillon contre sol ≥ 3:1 en vision normale **tenu** (4,1 au pire cap) et ≥ 2,5 en deutéranopie **tenu** (3,3). Contre le **fond** (la nuit derrière la clôture), D n'a que 2,0:1 (la référence 2,9) : le torse est sombre (L ≈ 0,07) devant un fond sombre ; il n'était pas demandé, à décider.
+Perf (`telephone.mjs --map pool --secs 40`, A55 simulé, serveur de développement, PC calme) : D 142,6 i/s, 1 % bas 69,4, pire image 97 ms, appels p95 141 (max 166), triangles p95 73 500 (max 75 354 ; budget 80 000), PASSE ; référence 142,6 / 71,1 / 104 ms / 132 / 62 476. Deux autres passages de D : 145 appels / 73 542 triangles (PASSE) et un premier à 207 / 118 363 (PASSE au verdict mais hors budget triangles) **non reproduit et non expliqué** (la mesure en page, hors harnais, donne 119-127 appels / 69 200 triangles). Anneau de décor D : 10 800 triangles, 9 appels, 16 voitures, 0 chevauchement.
+`npm run verifier` : « Images/seconde : 61 », « Aucune erreur console. », `exit verifier=0` (`verifier-d.log`).
+**Cuisine (211 px)** : c'est du bruit. Quatre exécutions comparées (`autres-maps-d/`, `3bd7364` contre aujourd'hui, mêmes caméras) : avant1/avant2 20 px, après1/après2 307 px, avant/après 44 à 283 px, **tous d'un seul niveau (1/255)** ; panoramas identiques (0 px). Cause probable, non isolée : le vacillement des lumières (`la-light-flicker`, ±8 % sur `real`, le temps réel qui court même quand le monde est gelé) ; sans `?nuit`, `installerNuit` ne fait rien. Archipel et galion bougent bien plus d'une exécution à l'autre (467 / 88 413 px entre deux « avant »).

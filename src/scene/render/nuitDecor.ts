@@ -33,14 +33,16 @@ const bandeUV = (c: number, bande: 0 | 1 | 2): [number, number] => { const [u0, 
 
 /** Constructeur de maillage à facettes plates : une couleur de bande par triangle selon sa normale (3 tons, comme les accessoires de la piscine). */
 class Facettes {
-  pos: number[] = []; uv: number[] = []; corps: number[] = [];
+  pos: number[] = []; uv: number[] = []; corps: number[] = []; nrm: number[] = [];
+  /** centre de la pièce en cours : les normales sont orientées vers l'extérieur par rapport à lui (l'enroulement des faces n'a plus d'importance, matière à deux faces) */
+  centre: V3 | null = null;
   /** triangle (a, b, c) en sens trigonométrique vu de l'extérieur. cas : case de la planche ; corps : 1 = couleur de la voiture (décalée par instance). */
   tri(a: V3, b: V3, c: V3, cas: number, corps: number): void {
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), C = new THREE.Vector3(...c);
     const n = new THREE.Vector3().crossVectors(B.clone().sub(A), C.clone().sub(A)).normalize();
     const bande: 0 | 1 | 2 = n.y > 0.55 ? 0 : n.y < -0.35 ? 2 : 1;
     const [u, v] = bandeUV(cas, bande);
-    for (const p of [a, b, c]) { this.pos.push(...p); this.uv.push(u, v); this.corps.push(corps); }
+    for (const p of [a, b, c]) { this.pos.push(...p); this.uv.push(u, v); this.corps.push(corps); this.nrm.push(n.x, n.y, n.z); }
   }
   quad(a: V3, b: V3, c: V3, d: V3, cas: number, corps: number): void { this.tri(a, b, c, cas, corps); this.tri(a, c, d, cas, corps); }
   geo(): THREE.BufferGeometry {
@@ -65,28 +67,51 @@ function boite(f: Facettes, x0: number, x1: number, y0: number, y1: number, z0: 
   q('-z', P(x1, y0, z0), P(x0, y0, z0), P(x0, y1, z0), P(x1, y1, z0));
 }
 
-/** Voiture low poly : caisse, habitacle trapézoïdal vitré, quatre roues à 8 pans. Nez vers +x, roues au sol (y = 0). */
+/** Prisme à 8 sommets : bas et haut donnés dans le même ordre (arrière-gauche, arrière-droite, avant-droite, avant-gauche) ; `faces` choisit la case de chaque face. */
+function prisme(f: Facettes, bas: V3[], haut: V3[], cas: (face: 'haut' | 'avant' | 'arriere' | 'gauche' | 'droite') => [number, number], dessous = false): void {
+  const c: V3 = [0, 0, 0]; for (const p of [...bas, ...haut]) { c[0] += p[0] / 8; c[1] += p[1] / 8; c[2] += p[2] / 8; }
+  f.centre = c;
+  const q = (face: 'haut' | 'avant' | 'arriere' | 'gauche' | 'droite', a: V3, b: V3, cc: V3, d: V3): void => { const [k, corps] = cas(face); f.quad(a, b, cc, d, k, corps); };
+  q('haut', haut[0], haut[1], haut[2], haut[3]);
+  q('avant', bas[3], bas[2], haut[2], haut[3]);
+  q('arriere', bas[1], bas[0], haut[0], haut[1]);
+  q('gauche', bas[0], bas[3], haut[3], haut[0]);
+  q('droite', bas[2], bas[1], haut[1], haut[2]);
+  if (dessous) f.quad(bas[0], bas[1], bas[2], bas[3], 0, 1);
+  f.centre = null;
+}
+
+/** Voiture low poly (≈ 300 triangles) : caisse à capot incliné, habitacle caréné avec pare-brise et lunette, quatre roues à 8 pans avec enjoliveurs, rétroviseurs, pare-chocs, feux. Nez vers +x, roues au sol. */
 function voiture(): THREE.BufferGeometry {
-  const f = new Facettes();
-  boite(f, -2.1, 2.1, 0.3, 0.95, -0.95, 0.95, () => [0, 1], false);
-  // habitacle : bas x -1,5..1,0 / z ±0,85, haut x -1,1..0,55 / z ±0,72, y 0,95..1,5
-  const bx0 = -1.5, bx1 = 1.0, tx0 = -1.1, tx1 = 0.55, y0 = 0.95, y1 = 1.5, bz = 0.85, tz = 0.72;
-  const B = (x: number, z: number): V3 => [x, y0, z], T = (x: number, z: number): V3 => [x, y1, z];
-  f.quad(T(tx0, tz), T(tx1, tz), T(tx1, -tz), T(tx0, -tz), 0, 1);                         // toit
-  f.quad(B(bx1, bz), B(bx1, -bz), T(tx1, -tz), T(tx1, tz), CASE_VITRE, 0);                // pare-brise
-  f.quad(B(bx0, -bz), B(bx0, bz), T(tx0, tz), T(tx0, -tz), CASE_VITRE, 0);                // lunette
-  f.quad(B(bx0, bz), B(bx1, bz), T(tx1, tz), T(tx0, tz), CASE_VITRE, 0);                  // vitres côté +z
-  f.quad(B(bx1, -bz), B(bx0, -bz), T(tx0, -tz), T(tx1, -tz), CASE_VITRE, 0);              // vitres côté -z
-  // roues : cylindres à 8 pans, axe z, rayon 0,38, largeur 0,3
-  const r = 0.38, w = 0.15, N = 8;
-  for (const cx of [-1.3, 1.3]) for (const cz of [-0.92, 0.92]) {
+  const f = new Facettes(); const P = (x: number, y: number, z: number): V3 => [x, y, z];
+  // caisse : z ±0,92, capot plus bas devant
+  prisme(f, [P(-2.1, 0.3, -0.92), P(-2.1, 0.3, 0.92), P(2.1, 0.3, 0.92), P(2.1, 0.3, -0.92)], [P(-2.1, 0.92, -0.9), P(-2.1, 0.92, 0.9), P(2.1, 0.78, 0.86), P(2.1, 0.78, -0.86)], () => [0, 1]);
+  // habitacle : base x -1,55 à 1,15, toit x -0,95 à 0,4 ; vitres sur les quatre faces inclinées, toit en couleur de caisse
+  prisme(f, [P(-1.55, 0.92, -0.84), P(-1.55, 0.92, 0.84), P(1.15, 0.9, 0.84), P(1.15, 0.9, -0.84)], [P(-0.95, 1.5, -0.68), P(-0.95, 1.5, 0.68), P(0.4, 1.5, 0.68), P(0.4, 1.5, -0.68)], (face) => face === 'haut' ? [0, 1] : [CASE_VITRE, 0]);
+  // pare-chocs sombres, feux avant clairs, feux arrière rouges
+  prisme(f, [P(2.1, 0.3, -0.94), P(2.1, 0.3, 0.94), P(2.22, 0.3, 0.94), P(2.22, 0.3, -0.94)], [P(2.1, 0.5, -0.94), P(2.1, 0.5, 0.94), P(2.22, 0.5, 0.94), P(2.22, 0.5, -0.94)], () => [CASE_PNEU, 0]);
+  prisme(f, [P(-2.22, 0.3, -0.94), P(-2.22, 0.3, 0.94), P(-2.1, 0.3, 0.94), P(-2.1, 0.3, -0.94)], [P(-2.22, 0.5, -0.94), P(-2.22, 0.5, 0.94), P(-2.1, 0.5, 0.94), P(-2.1, 0.5, -0.94)], () => [CASE_PNEU, 0]);
+  for (const sz of [-1, 1]) {
+    prisme(f, [P(2.08, 0.58, sz * 0.8), P(2.08, 0.58, sz * 0.45), P(2.16, 0.58, sz * 0.45), P(2.16, 0.58, sz * 0.8)], [P(2.08, 0.74, sz * 0.8), P(2.08, 0.74, sz * 0.45), P(2.16, 0.74, sz * 0.45), P(2.16, 0.74, sz * 0.8)], () => [2, 0]);
+    prisme(f, [P(-2.16, 0.6, sz * 0.8), P(-2.16, 0.6, sz * 0.5), P(-2.08, 0.6, sz * 0.5), P(-2.08, 0.6, sz * 0.8)], [P(-2.16, 0.76, sz * 0.8), P(-2.16, 0.76, sz * 0.5), P(-2.08, 0.76, sz * 0.5), P(-2.08, 0.76, sz * 0.8)], () => [CASE_PLOT, 0]);
+    // rétroviseurs
+    prisme(f, [P(0.7, 0.98, sz * 0.86), P(0.7, 0.98, sz * 0.86 + 0.02), P(0.84, 0.98, sz * 0.86 + 0.02), P(0.84, 0.98, sz * 0.86)], [P(0.7, 1.1, sz * 0.86), P(0.7, 1.1, sz * 1.04), P(0.84, 1.1, sz * 1.04), P(0.84, 1.1, sz * 0.86)], () => [0, 1]);
+  }
+  // roues : cylindres à 8 pans (rayon 0,43, demi-largeur 0,15), enjoliveur clair en saillie
+  const r = 0.43, w = 0.15, N = 8;
+  for (const cx of [-1.3, 1.3]) for (const sz of [-1, 1]) {
+    const cz = sz * 0.9;
+    f.centre = [cx, r, cz];
     for (let i = 0; i < N; i++) {
       const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
-      const p = (a: number, dz: number): V3 => [cx + r * Math.cos(a), r + r * Math.sin(a), cz + dz];
+      const p = (a: number, dz: number, rr = r): V3 => [cx + rr * Math.cos(a), r + rr * Math.sin(a), cz + dz];
       f.quad(p(a0, -w), p(a1, -w), p(a1, w), p(a0, w), CASE_PNEU, 0);
       f.tri([cx, r, cz + w], p(a0, w), p(a1, w), CASE_PNEU, 0);
       f.tri([cx, r, cz - w], p(a1, -w), p(a0, -w), CASE_PNEU, 0);
+      const zc = cz + sz * (w + 0.02);                                               // enjoliveur, face extérieure
+      f.tri([cx, r, zc], [cx + 0.24 * Math.cos(a0), r + 0.24 * Math.sin(a0), zc], [cx + 0.24 * Math.cos(a1), r + 0.24 * Math.sin(a1), zc], CASE_METAL, 0);
     }
+    f.centre = null;
   }
   return f.geo();
 }
@@ -204,7 +229,7 @@ export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLa
   group.add(sol); appels++; triangles += sp.length / 9;
 
   // ---- kit : une matière lit, une matière d'encre, 4 géométries instanciées + leurs coques de contour
-  const matKit = new THREE.MeshLambertMaterial({ map: texKit, emissiveMap: texKit, emissive: new THREE.Color(0.18, 0.18, 0.18) });   // un peu d'émissif : les voitures restent lisibles dans la nuit (lampadaires lointains)
+  const matKit = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: texKit, emissiveMap: texKit, emissive: new THREE.Color(0.18, 0.18, 0.18) });   // un peu d'émissif : les voitures restent lisibles dans la nuit (lampadaires lointains)
   matKit.name = 'M_nuit_kit'; patcherInstances(matKit, true); retoucher(matKit);
   const matEncre = new THREE.MeshBasicMaterial({ color: '#201A2E', side: THREE.BackSide, fog: true });
   const e = tok.contour;
