@@ -85,8 +85,8 @@ function cuisine(): string {
     pawns(146, 110, 196, 106);
 }
 
-const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine };
+const DRAW: Partial<Record<MapId, () => string>> = { archipel, galion, cuisine }; // la piscine (hors sélecteur) n'a pas encore de vignette
 
 export function mapThumbSvg(id: MapId): string {
-  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]()}</svg>`;
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]?.() ?? ''}</svg>`;
 }

@@ -176,4 +176,21 @@ export const maps = {
     decor: { saturation: 0.55, teinte: '#F2ECE4' },
     cafe: { couleur: ENCRE, opacite: 0.35, rayon: 5.5, epaisseur: 0.6 }, // auréole de tasse = cercle central du ring
   },
+  // Chapitre 2 : la piscine municipale vidée, louée à Nigel le mardi (fiche #13, R-H). Plein air, nuit, projecteurs de chantier chauds ;
+  // le décor et son ciel sont dans le .glb (textures cartoon B2) : ni panorama LSKY, ni désaturation (decor.saturation 1), brume lointaine seulement.
+  pool: {
+    palette: {
+      fond: '#23346B',    // nuit bleue du dôme peint : fond et brouillard
+      sol: '#BFE6E4',     // carrelage aqua du bassin (héros vermillon dessus)
+      matiere: '#2B2F7F', // bleu marine : lignes de nage, panneaux
+      accent: '#FFC93C',  // jaune de chantier : étoiles, grillage, projecteurs
+      lumiere: '#FFC46B', // ampoules et projecteurs : sources chaudes, a droit au bloom
+    },
+    brouillard: { couleur: '#2C4686', debut: 90, fin: 330 }, // seulement le décor lointain (maisons, tours), pas la plage
+    hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.6 },
+    // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
+    principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.5, position: [-9, 15, 8], ombreRayon: 24 },
+    pratique: { couleur: '#3FD8E0', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.05 }, // reflet cyan du bassin : à 0 pour l'instant
+    decor: { saturation: 1, teinte: '#FFFFFF', vignette: 0.7 },
+  },
 };

@@ -62,6 +62,10 @@ const MAP_PATHS: Record<MapId, string> = {
   cuisine:
     '<rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
     '<path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.4"/>',
+  // bassin vu de dessus : 5 lignes de nage
+  pool:
+    '<rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<path d="M3 9.5h18M3 14.5h18" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>',
 };
 
 export function mapIconSvg(id: MapId): string {

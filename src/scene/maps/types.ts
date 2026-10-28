@@ -29,7 +29,9 @@ export type ColliderSpec =
   | { type: 'box'; hx: number; hy: number; hz: number; offset?: Vec3 }
   | { type: 'cylinder'; radius: number; halfHeight: number; offset?: Vec3; rollAxisZ?: boolean }
   /** Prisme convexe : contour XZ (le même que le visuel), dessus à y = 0, épaisseur `depth` vers le bas. */
-  | { type: 'convex'; outline: [number, number][]; depth: number; offset?: Vec3 };
+  | { type: 'convex'; outline: [number, number][]; depth: number; offset?: Vec3 }
+  /** Enveloppe convexe de points 3D (repère local du corps) : rampes, pentes, formes qu'un prisme à dessus plat ne rend pas. */
+  | { type: 'hull'; points: Vec3[]; offset?: Vec3 };
 
 export interface PropSpec {
   id: string;
@@ -97,6 +99,16 @@ export interface SpawnSpec { pos: Vec3; yawDeg: number }
 
 export type PeriodicEventKind = 'ring' | 'wave' | 'sponge';
 
+/** Arène décrite par un .glb (ex. la piscine) : le décor visible vient du fichier, le sol et les limites jouables restent
+ *  dans la MapDef (cotes), les accessoires `phys_` / `break_` / `move_` du fichier reçoivent un corps Rapier (extras `collider`, `mass`). */
+export interface GlbArenaSpec {
+  url: string;
+  /** Rectangle jouable (m) : un accessoire dont le centre est dedans a un corps ; dehors, c'est du décor sans collision. */
+  playBounds: { minX: number; maxX: number; minZ: number; maxZ: number };
+  /** Rayon (m) autour du centre du plateau au-delà duquel un objet fixe du fichier ne projette plus d'ombre (budget de la passe d'ombres). */
+  shadowRadius: number;
+}
+
 export interface MapDef {
   id: MapId;
   voidY: number;
@@ -104,7 +116,13 @@ export interface MapDef {
   arena: { center: Vec3; radius: number };
   /** Point de réapparition (au-dessus du centre, cf. règles v2). */
   respawn: Vec3;
+  /** Salle fermée : boîte monde (m) dont la caméra ne sort jamais (camera/bounds.ts). Absente : cadrage libre (archipel, galion, cuisine). */
+  cameraBounds?: { min: Vec3; max: Vec3 };
   spawns: [SpawnSpec, SpawnSpec];
+  /** Apparitions de la bande de 3 bots (Charger, Heavy, Shooter) : données seulement tant que le moteur à N combattants (#22) n'existe pas. */
+  bandSpawns?: SpawnSpec[];
+  /** Arène décrite par un .glb. */
+  glbArena?: GlbArenaSpec;
   crateSpots: Vec3[];
   tiles: TileSpec[];
   /** Modèle instancié pour toutes les tuiles (InstancedMesh unique). */
