@@ -158,7 +158,7 @@ def cell_info(key, rect):
             if best: info['flat'] = (best[1], best[2])
     _CELLS[k] = info; return info
 
-TILE_MARGIN = 8.0 / 256.0
+TILE_MARGIN = float(os.environ.get('BROSKIS_TILE_MARGIN', 0.014))      # retrait d'atlas des carreaux : 3,6 px PAR CONCEPTION (le joint blanc tombe sur le bord de la case ; un retrait de 8 px effacait les joints entre carreaux, voir artefacts/ab-bleeding.png) ; la variable d'environnement ne sert qu'aux tests A/B (artefacts_ab_bleed.py)
 
 # ------------------------------------------------------------------ accumulateur
 def rot_m(rot):
@@ -328,7 +328,7 @@ class Acc:
         base = [(u + 0.5, v + 0.5) for u, v in c]
         # partie de case utilisee si le quad est plus petit qu'1 m
         uvs = [(bu * u_len, bv * v_len) for bu, bv in base]
-        uvs = [(TILE_MARGIN + u * (1 - 2 * TILE_MARGIN), TILE_MARGIN + v * (1 - 2 * TILE_MARGIN)) for u, v in uvs]      # 8 px de retrait (les mipmaps a 8x de reduction ne melangent plus la case voisine)
+        uvs = [(TILE_MARGIN + u * (1 - 2 * TILE_MARGIN), TILE_MARGIN + v * (1 - 2 * TILE_MARGIN)) for u, v in uvs]
         return self.quad_uv(pts, surf, uvs)
 
     # -------- sortie

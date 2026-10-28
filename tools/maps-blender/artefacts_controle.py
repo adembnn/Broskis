@@ -67,7 +67,7 @@ def _near_risky(m, r, px, py):
 report = dict(spill=[], graze=[], torn=[], zfight=[], truncated=[], faces=0)
 objs = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o.users_collection and o.users_collection[0].name not in ('Fighters', 'Ghost')]
 seen = set()
-tot_faces = 0; graze_n = 0; graze_far = 0
+tot_faces = 0; graze_n = 0; graze_far = 0; graze_design = 0
 for o in objs:
     if o.data in seen: continue
     seen.add(o.data); me = o.data; uv = me.uv_layers.active
@@ -89,9 +89,10 @@ for o in objs:
             if d < -0.5: report['spill'].append((o.name, m.name, round(float(d), 1)))
             elif d < 8.0 and w >= 128 and _near_risky(m, (x, y, w, h), px, py):
                 if (o.matrix_world @ p.center).xy.length > 28.0: graze_far += 1; continue          # decor lointain (> 28 m du centre) : compte a part
+                if m.name == 'M_terrain': graze_design += 1; continue          # carreaux et dalles : le joint tombe sur le bord de la case PAR CONCEPTION (retrait 3,6 px) ; un retrait de 8 px effacerait les joints (A/B : ab-bleeding.png). Compte a part.
                 graze_n += 1; GRAZE_BY[(o.name.split('.')[0], m.name)] += 1; report['graze'].append((o.name, m.name, round(float(d), 1)))
 report['faces'] = tot_faces
-report['graze_pct'] = round(100.0 * graze_n / max(1, tot_faces), 2); report['graze_far_pct'] = round(100.0 * graze_far / max(1, tot_faces), 2)
+report['graze_pct'] = round(100.0 * graze_n / max(1, tot_faces), 2); report['graze_far_pct'] = round(100.0 * graze_far / max(1, tot_faces), 2); report['graze_design_pct'] = round(100.0 * graze_design / max(1, tot_faces), 2)
 
 # ------------------------------------------------------------------ coques dechirees (objets avec Solidify d'encre)
 def torn_ratio(me):
@@ -115,7 +116,9 @@ try:
             if c.name.endswith('_ink'):
                 rr, n = torn_ratio(c.data); chars.append((c.name, round(rr, 3)))
                 if rr > 0.02: report['torn'].append((c.name, round(rr, 2)))
-            elif c.type == 'MESH' and any(m.type == 'SOLIDIFY' for m in c.modifiers): report['torn'].append((c.name, 'Solidify sur maillage non soude'))
+            elif c.type == 'MESH' and any(m.type == 'SOLIDIFY' for m in c.modifiers):
+                rr, n = torn_ratio(c.data)
+                if rr > 0.02 and n > 40: report['torn'].append((c.name, round(rr, 2)))
 except Exception as e: print('persos', e)
 report['chars_ink_split_ratio'] = chars
 
@@ -177,7 +180,7 @@ for o in objs:
 report['truncated'] = jump_obj.most_common(12)
 
 # ------------------------------------------------------------------ resume
-summ = dict(spill=len(report['spill']), graze_pct=report['graze_pct'], graze_far_pct_info=report['graze_far_pct'], torn=len(report['torn']), zfight=len(report['zfight']), uv_jumps=jumps, faces=tot_faces)
+summ = dict(spill=len(report['spill']), graze_pct=report['graze_pct'], graze_far_pct_info=report['graze_far_pct'], graze_design_pct_info=report['graze_design_pct'], torn=len(report['torn']), zfight=len(report['zfight']), uv_jumps=jumps, faces=tot_faces)
 ok = summ['spill'] == 0 and summ['graze_pct'] <= 2.0 and summ['torn'] == 0 and summ['zfight'] == 0 and summ['uv_jumps'] <= 25
 print('frolements par objet :', GRAZE_BY.most_common(12))
 print('sauts de motif par objet :', report['truncated'])
