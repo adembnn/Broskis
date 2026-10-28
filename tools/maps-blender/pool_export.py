@@ -1,0 +1,121 @@
+"""Piscine #13, integration moteur : construit la scene D3 / palette B2 (comme pool_density_run4.sh), prepare les materiaux pour le glTF
+(un Principled par materiau, culling des faces arriere pour l'encre) et exporte public/assets/arenas/pool.glb.
+Lancer depuis ce dossier (apres `tex pal=B2` et tex_cartoon_normalize.py) :
+  blender -b --factory-startup --python pool_export.py -- dump          # liste les objets (nom, type, triangles, boite) sans exporter
+  blender -b --factory-startup --python pool_export.py -- export        # ecrit pool.glb + pool.manifest.json
+Repere : le jeu est y haut (x est, z sud) ; Blender (x, -z, y) ; l'exporteur glTF (y haut) redonne le repere du jeu.
+Ne touche pas aux scripts de la piscine : pool_density.py est lu et execute en memoire (comme pool_density.py le fait pour pool.py).
+"""
+import bpy, os, sys, json, math
+
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'pool.glb')
+OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'integration', 'pool.manifest.json')
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+MODE = argv[0] if argv else 'dump'
+
+# On rejoue exactement la commande `pool_density.py -- stats D3 pal=B2` (eco=1 : economies de triangles et d'appels de dessin).
+sys.argv = [sys.argv[0], '--', 'stats', 'D3', 'pal=B2']
+if HERE not in sys.path: sys.path.insert(0, HERE)
+src = open(os.path.join(HERE, 'pool_density.py'), encoding='utf8').read().rsplit('\nmain()', 1)[0]
+D = {'__file__': os.path.join(HERE, 'pool_density.py'), '__name__': 'pool_density_exec'}
+exec(compile(src, 'pool_density.py', 'exec'), D)
+
+def build_scene():
+    ns = D['load_pool'](); D['NS'] = ns; D['prepare'](ns, D['ECO'])
+    D['place_houses'](); D['layers']('D3'); D['extra_lights']('D3')
+    D['strip_thin_outlines']()
+    D['REDUCE'].update(D['reduce_calls']())
+    return ns
+
+# ------------------------------------------------------------------ collisions des elements statiques (decrites ici, lues par le moteur dans les extras du glb)
+# Le moteur construit : static_terrain en maillage triangulaire (sol + parois du bassin), static_coping/margelle incluse dans le terrain si elle y est,
+# et les extras `collider` des objets phys_/break_/move_ (box, cylinder, convex, sphere) avec `mass`.
+STATIC_COLLIDERS = {
+    'static_terrain': 'trimesh',
+}
+
+def normalise_materials():
+    """Un materiau glTF lisible : Principled BSDF avec image en Base Color ; les emissifs passent en Emission (image ou couleur) ;
+    l'encre reste noire, mate, avec culling des faces arriere (la coque inversee du contour est cuite dans le maillage)."""
+    done = {}
+    for m in list(bpy.data.materials):
+        if not m.users or not m.use_nodes: continue
+        nt = m.node_tree; nodes = nt.nodes
+        out = next((n for n in nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        tex = next((n for n in nodes if n.type == 'TEX_IMAGE'), None)
+        emi = next((n for n in nodes if n.type == 'EMISSION'), None)
+        prin = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        kind = 'principled'
+        if m.name == 'M_ink':
+            col = tuple(emi.inputs[0].default_value) if emi else (0.026, 0.012, 0.006, 1)
+            nodes.clear(); out = nodes.new('ShaderNodeOutputMaterial'); bs = nodes.new('ShaderNodeBsdfPrincipled')
+            bs.inputs['Base Color'].default_value = col; bs.inputs['Roughness'].default_value = 1.0
+            nt.links.new(bs.outputs[0], out.inputs[0]); m.use_backface_culling = True; kind = 'ink'
+        elif emi and not prin:
+            strength = float(emi.inputs['Strength'].default_value)
+            col = tuple(emi.inputs['Color'].default_value)
+            teximg = tex.image if tex else None
+            nodes.clear(); out = nodes.new('ShaderNodeOutputMaterial'); bs = nodes.new('ShaderNodeBsdfPrincipled')
+            bs.inputs['Base Color'].default_value = (0, 0, 0, 1)
+            if teximg is not None:
+                tx = nodes.new('ShaderNodeTexImage'); tx.image = teximg
+                nt.links.new(tx.outputs['Color'], bs.inputs['Emission Color'])
+            else: bs.inputs['Emission Color'].default_value = col
+            bs.inputs['Emission Strength'].default_value = 1.0
+            nt.links.new(bs.outputs[0], out.inputs[0]); kind = 'emissive'
+        done[m.name] = kind
+    return done
+
+def clean_objects():
+    """Garde seulement ce qui sert au jeu : maillages visibles hors collections Fighters/Ghost. Les lumieres et camera ne sont pas exportees."""
+    keep = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        if o.hide_render or o.hide_viewport: continue
+        if o.users_collection and o.users_collection[0].name in ('Fighters', 'Ghost'): continue
+        keep.append(o)
+    return keep
+
+def dump(objs):
+    dg = bpy.context.evaluated_depsgraph_get()
+    rows = []
+    for o in objs:
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); t = sum(len(p.vertices) - 2 for p in me.polygons); ev.to_mesh_clear()
+        bb = [o.matrix_world @ __import__('mathutils').Vector(c) for c in o.bound_box]
+        mn = (min(v.x for v in bb), min(-v.y for v in bb), min(v.z for v in bb)); mx = (max(v.x for v in bb), max(-v.y for v in bb), max(v.z for v in bb))
+        rows.append(dict(name=o.name, tris=t, mats=[m.name if m else '' for m in o.data.materials], mass=o.get('mass'), collider=o.get('collider'),
+                         min=[round(x, 2) for x in mn], max=[round(x, 2) for x in mx], mods=[m.type for m in o.modifiers], data=o.data.name, coll=o.users_collection[0].name if o.users_collection else ''))
+    return rows
+
+def main():
+    ns = build_scene()
+    objs = clean_objects()
+    rows = dump(objs)
+    if MODE == 'dump':
+        for r in sorted(rows, key=lambda r: r['name']):
+            print('%-34s %6d tri  %-9s mass=%s coll=%s  min=%s max=%s  mats=%s mods=%s' % (r['name'], r['tris'], r['coll'], r['mass'], r['collider'], r['min'], r['max'], ','.join(r['mats']), ','.join(r['mods'])))
+        print('TOTAL objets', len(rows), 'triangles', sum(r['tris'] for r in rows))
+        for o in bpy.data.objects:
+            if o.type == 'EMPTY': print('EMPTY', o.name, tuple(round(v, 2) for v in o.location), dict(o.items()))
+        return
+    mk = normalise_materials()
+    for n, c in STATIC_COLLIDERS.items():
+        o = bpy.data.objects.get(n)
+        if o: o['collider'] = c
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    for o in bpy.data.objects:
+        if o.type == 'EMPTY' and o.name.split('_')[0] in ('static', 'phys', 'break', 'move'): o.select_set(True)
+    os.makedirs(os.path.dirname(OUT_GLB), exist_ok=True)
+    kw = dict(filepath=OUT_GLB, export_format='GLB', use_selection=True, export_apply=True, export_extras=True, export_yup=True,
+              export_image_format='WEBP', export_texcoords=True, export_normals=True, export_materials='EXPORT', export_cameras=False, export_lights=False,
+              export_animations=False, export_skins=False, export_morph=False, export_texture_dir='')
+    try: bpy.ops.export_scene.gltf(**kw)
+    except TypeError as e:
+        print('param inconnu', e); kw.pop('export_texture_dir', None); bpy.ops.export_scene.gltf(**kw)
+    os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
+    json.dump(dict(objects=rows, materials=mk), open(OUT_MANIFEST, 'w'), indent=1)
+    print('EXPORT OK', OUT_GLB, os.path.getsize(OUT_GLB), 'octets;', len(rows), 'objets;', sum(r['tris'] for r in rows), 'triangles')
+
+main()
