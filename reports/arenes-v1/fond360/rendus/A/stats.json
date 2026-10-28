@@ -1,0 +1,48 @@
+{
+ "triangles_scene": 70562,
+ "draw_calls_scene": 59,
+ "materials_scene": 10,
+ "scene_images": {
+  "props.png": [
+   1024,
+   1024
+  ],
+  "decals.png": [
+   1024,
+   1024
+  ],
+  "density.png": [
+   1024,
+   1024
+  ],
+  "terrain.png": [
+   1024,
+   1024
+  ],
+  "glowatlas": [
+   256,
+   256
+  ],
+  "dd.png": [
+   1024,
+   1024
+  ],
+  "city.png": [
+   1024,
+   1024
+  ],
+  "hsA.png": [
+   1024,
+   1024
+  ],
+  "sky.png": [
+   4096,
+   2048
+  ]
+ },
+ "scene_img_px": 15794176,
+ "objects": 197,
+ "draw_calls_pano": 0,
+ "draw_calls_total": 59,
+ "panos": []
+}
