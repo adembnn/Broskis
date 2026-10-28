@@ -17,6 +17,16 @@ import os, sys, json, math, glob, argparse
 import numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+def _racine_principale():
+    """Racine du depot principal (les worktrees partagent le dossier captures/, comme fond360_generer.mjs)."""
+    try:
+        import subprocess
+        out = subprocess.run(['git', 'rev-parse', '--git-common-dir'], cwd=HERE, capture_output=True, text=True, timeout=10).stdout.strip()
+        ab = os.path.abspath(os.path.join(HERE, out))
+        if os.path.basename(ab) == '.git': return os.path.dirname(ab)
+    except Exception: pass
+    return REPO
+MAIN = _racine_principale()
 SEAM_OK = 1.5          # raccord accepte quand l'ecart des bords <= 1.5 x l'ecart typique entre deux colonnes voisines
 SAT_RANGE = (0.40, 0.55)
 TOL_RECOUVREMENT = 20    # ecart moyen (0-255) entre les deux bords recouverts au-dela duquel on refuse la coupe (fantomes) et on prend le miroir
@@ -187,8 +197,8 @@ def process(path, a, outdir):
     return rep
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('images', nargs='*'); ap.add_argument('--entree', default=os.path.join(REPO, 'captures', 'fond360-brut'))
-    ap.add_argument('--sortie', default=os.path.join(REPO, 'captures', 'fond360-final')); ap.add_argument('--horizon', type=float, default=0.62); ap.add_argument('--horizon-in', type=float, default=0.5)
+    ap = argparse.ArgumentParser(); ap.add_argument('images', nargs='*'); ap.add_argument('--entree', default=os.path.join(MAIN, 'captures', 'fond360-brut'))
+    ap.add_argument('--sortie', default=os.path.join(MAIN, 'captures', 'fond360-final')); ap.add_argument('--horizon', type=float, default=0.62); ap.add_argument('--horizon-in', type=float, default=0.5)
     ap.add_argument('--auto-horizon', action='store_true'); ap.add_argument('--repetitions', type=int, default=3); ap.add_argument('--largeur', type=int, default=0)
     ap.add_argument('--saturation', type=float, default=0.47); ap.add_argument('--bouclage', default='auto', choices=['auto', 'coupe', 'miroir', 'aucun']); ap.add_argument('--nom-moteur', default='')
     ap.add_argument('--rapport', default='RAPPORT-post.md')

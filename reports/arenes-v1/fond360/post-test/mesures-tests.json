@@ -208,7 +208,8 @@
    "gpu_rgba8_Mo": 9.6,
    "gpu_compresse_8bpp_Mo": 2.4
   },
-  "tokens_panorama": "panorama: { image: '/assets/sky/03-horizon-decale.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#1D4189', bas: '#3D4462' }",
+  "note_miroir": "l'image est suivie de son reflet (largeur x2) : pour garder l'echelle voulue (3 repetitions de l'image d'origine) il faudrait 1.5 repetitions ; le token prend l'entier le plus proche (2), les batiments paraissent un peu plus petits",
+  "tokens_panorama": "panorama: { image: '/assets/sky/03-horizon-decale.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 2, horizon: 0.6200, haut: '#1D4189', bas: '#3D4462' }",
   "verifications": {
    "raccord <= 1.5": "OK",
    "saturation moyenne 0.40-0.55": "OK",
@@ -281,7 +282,8 @@
    "gpu_rgba8_Mo": 13.5,
    "gpu_compresse_8bpp_Mo": 3.4
   },
-  "tokens_panorama": "panorama: { image: '/assets/sky/04-dominante-rose.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#2F3E9B', bas: '#3A3A75' }",
+  "note_miroir": "l'image est suivie de son reflet (largeur x2) : pour garder l'echelle voulue (3 repetitions de l'image d'origine) il faudrait 1.5 repetitions ; le token prend l'entier le plus proche (2), les batiments paraissent un peu plus petits",
+  "tokens_panorama": "panorama: { image: '/assets/sky/04-dominante-rose.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 2, horizon: 0.6200, haut: '#2F3E9B', bas: '#3A3A75' }",
   "verifications": {
    "raccord <= 1.5": "OK",
    "saturation moyenne 0.40-0.55": "OK",
@@ -354,7 +356,8 @@
    "gpu_rgba8_Mo": 13.5,
    "gpu_compresse_8bpp_Mo": 3.4
   },
-  "tokens_panorama": "panorama: { image: '/assets/sky/05-ne-boucle-pas.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 3, horizon: 0.6200, haut: '#183581', bas: '#3D4461' }",
+  "note_miroir": "l'image est suivie de son reflet (largeur x2) : pour garder l'echelle voulue (3 repetitions de l'image d'origine) il faudrait 1.5 repetitions ; le token prend l'entier le plus proche (2), les batiments paraissent un peu plus petits",
+  "tokens_panorama": "panorama: { image: '/assets/sky/05-ne-boucle-pas.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 2, horizon: 0.6200, haut: '#183581', bas: '#3D4461' }",
   "verifications": {
    "raccord <= 1.5": "OK",
    "saturation moyenne 0.40-0.55": "OK",
