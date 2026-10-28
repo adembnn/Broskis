@@ -1,0 +1,72 @@
+{
+ "fichier": "01-tour-complet-propre.png",
+ "entree": {
+  "W": 4096,
+  "H": 722,
+  "rapport": 5.673,
+  "saturation_moyenne": 0.625,
+  "histogramme_teintes_12": [
+   0.061,
+   0.104,
+   0.005,
+   0.026,
+   0.047,
+   0.024,
+   0.049,
+   0.68,
+   0.002,
+   0.0,
+   0.0,
+   0.002
+  ],
+  "part_rose_violet_pct": 0.3
+ },
+ "raccord": {
+  "raccord_avant": 1.06,
+  "ecart_bord_avant": 7.1,
+  "methode": "aucune",
+  "raccord_apres": 1.06,
+  "raccord_final": 1.08
+ },
+ "horizon": {
+  "source": 0.758,
+  "voulu": 0.7576,
+  "estime": false,
+  "hauteur_gardee": 1.0
+ },
+ "etalonnage": {
+  "gain_saturation": 0.848,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 4096,
+  "H": 722,
+  "saturation_moyenne": 0.53,
+  "histogramme_teintes_12": [
+   0.062,
+   0.104,
+   0.005,
+   0.026,
+   0.047,
+   0.024,
+   0.05,
+   0.681,
+   0.001,
+   0.0,
+   0.0,
+   0.001
+  ],
+  "part_rose_violet_pct": 0.0,
+  "webp_Mo": 0.288,
+  "gpu_rgba8_Mo": 15.8,
+  "gpu_compresse_8bpp_Mo": 3.9
+ },
+ "tokens_panorama": "panorama: { image: '/assets/sky/piscine.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 1, horizon: 0.7576, haut: '#283D7D', bas: '#596168' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}

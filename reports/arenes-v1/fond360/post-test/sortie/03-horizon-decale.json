@@ -1,0 +1,74 @@
+{
+ "fichier": "03-horizon-decale.png",
+ "entree": {
+  "W": 1536,
+  "H": 874,
+  "rapport": 1.757,
+  "saturation_moyenne": 0.48,
+  "histogramme_teintes_12": [
+   0.044,
+   0.206,
+   0.003,
+   0.018,
+   0.056,
+   0.041,
+   0.043,
+   0.585,
+   0.003,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.1
+ },
+ "raccord": {
+  "raccord_avant": 4.97,
+  "ecart_bord_avant": 40.7,
+  "methode": "miroir (les deux bords ne se ressemblent pas : ecart 27 > 20 ; image suivie de son reflet, largeur x2)",
+  "ecart_recouvrement": 27.0,
+  "raccord_apres": 0.0,
+  "raccord_final": 0.0
+ },
+ "horizon": {
+  "source": 0.414,
+  "voulu": 0.62,
+  "estime": false,
+  "hauteur_gardee": 0.667
+ },
+ "etalonnage": {
+  "gain_saturation": 1.0,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 3072,
+  "H": 583,
+  "saturation_moyenne": 0.511,
+  "histogramme_teintes_12": [
+   0.055,
+   0.252,
+   0.005,
+   0.022,
+   0.069,
+   0.049,
+   0.054,
+   0.492,
+   0.001,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "part_rose_violet_pct": 0.0,
+  "webp_Mo": 0.295,
+  "gpu_rgba8_Mo": 9.6,
+  "gpu_compresse_8bpp_Mo": 2.4
+ },
+ "note_miroir": "l'image est suivie de son reflet (largeur x2) : pour garder l'echelle voulue (3 repetitions de l'image d'origine) il faudrait 1.5 repetitions ; le token prend l'entier le plus proche (2), les batiments paraissent un peu plus petits",
+ "tokens_panorama": "panorama: { image: '/assets/sky/03-horizon-decale.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 2, horizon: 0.6200, haut: '#1D4189', bas: '#3D4462' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}

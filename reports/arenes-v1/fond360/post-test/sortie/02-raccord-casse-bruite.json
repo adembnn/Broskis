@@ -1,0 +1,73 @@
+{
+ "fichier": "02-raccord-casse-bruite.png",
+ "entree": {
+  "W": 4036,
+  "H": 722,
+  "rapport": 5.59,
+  "saturation_moyenne": 0.628,
+  "histogramme_teintes_12": [
+   0.061,
+   0.1,
+   0.01,
+   0.029,
+   0.044,
+   0.024,
+   0.057,
+   0.657,
+   0.012,
+   0.001,
+   0.001,
+   0.004
+  ],
+  "part_rose_violet_pct": 0.9
+ },
+ "raccord": {
+  "raccord_avant": 6.78,
+  "ecart_bord_avant": 48.5,
+  "methode": "egalisation + coupe minimale",
+  "ecart_recouvrement": 18.8,
+  "raccord_apres": 1.4,
+  "raccord_final": 1.39
+ },
+ "horizon": {
+  "source": 0.758,
+  "voulu": 0.7576,
+  "estime": false,
+  "hauteur_gardee": 1.0
+ },
+ "etalonnage": {
+  "gain_saturation": 0.856,
+  "cible": 0.47
+ },
+ "sortie": {
+  "W": 3633,
+  "H": 722,
+  "saturation_moyenne": 0.53,
+  "histogramme_teintes_12": [
+   0.07,
+   0.114,
+   0.008,
+   0.029,
+   0.044,
+   0.026,
+   0.041,
+   0.664,
+   0.001,
+   0.0,
+   0.0,
+   0.002
+  ],
+  "part_rose_violet_pct": 0.01,
+  "webp_Mo": 0.429,
+  "gpu_rgba8_Mo": 14.0,
+  "gpu_compresse_8bpp_Mo": 3.5
+ },
+ "tokens_panorama": "panorama: { image: '/assets/sky/02-raccord-casse-bruite.webp', rotation: 0, intensite: 1.1, chroma: 0.9, brume: 0.12, repetitions: 1, horizon: 0.7576, haut: '#263B7C', bas: '#5A6268' }",
+ "verifications": {
+  "raccord <= 1.5": "OK",
+  "saturation moyenne 0.40-0.55": "OK",
+  "part rose/violet <= 1 %": "OK",
+  "WebP <= 2 Mo": "OK"
+ },
+ "tout_ok": true
+}
