@@ -135,6 +135,24 @@ def fansign(w, h, kind):
         p.disc(w / 2 - 20, h / 2 - 8, 24, C['yellow']); p.disc(w / 2 + 20, h / 2 - 8, 24, C['yellow'])
     return p.done()
 
+def fan_face(w, h, kind):
+    """Fan en carton decoupe (lot 1, M4) : carte creme a plat (pas de bande ni de degrade), tete a contour d'encre, cheveux ou casquette, buste en couleur franche. 3 variantes."""
+    p = Pen(w, h); cx = w / 2
+    p.rbox(3, 3, w - 3, h - 3, 12, C['cream'], ink=4)
+    shirt = (C['blue'], C['teal'], C['green'])[kind]
+    p.poly([(14, h - 8), (18, 112), (cx - 16, 100), (cx + 16, 100), (w - 18, 112), (w - 14, h - 8)], shirt, ink=4)
+    p.disc(cx, 66, 34, C['skin'], ink=4)
+    if kind == 0:
+        p.ell(cx, 40, 36, 20, C['brown'], ink=4); p.disc(cx, 66, 34, C['skin']); p.ell(cx, 36, 36, 17, C['brown'])
+        p.disc(cx - 13, 66, 8, C['white'], ink=3); p.disc(cx + 13, 66, 8, C['white'], ink=3); p.disc(cx - 12, 67, 3.5, INK); p.disc(cx + 14, 67, 3.5, INK); p.ell(cx, 86, 11, 8, C['coral'], ink=3)
+    elif kind == 1:
+        p.poly([(cx - 36, 50), (cx - 30, 22), (cx + 30, 22), (cx + 36, 50)], C['yellow'], ink=4); p.rbox(cx - 20, 44, cx + 50, 60, 7, C['yellow'], ink=3)
+        p.disc(cx - 13, 70, 7, INK); p.disc(cx + 13, 70, 7, INK); p.line((cx - 14, 88), (cx, 94), 5, INK); p.line((cx, 94), (cx + 14, 88), 5, INK)
+    else:
+        p.ell(cx, 60, 42, 44, C['brown'], ink=4); p.disc(cx, 68, 31, C['skin']); p.poly([(cx - 34, 50), (cx, 30), (cx + 34, 50), (cx + 20, 44), (cx - 20, 44)], C['brown'])
+        p.disc(cx - 12, 70, 6, INK); p.disc(cx + 12, 70, 6, INK); p.ell(cx, 88, 10, 7, C['coral'], ink=3)
+    return p.done()
+
 def sign_back5(w, h):
     p = Pen(w, h); p.rbox(5, 5, w - 5, h - 5, 12, C['cream'], ink=4); p.rbox(5, 5, w - 5, h * 0.3, 12, C['creamD'])
     cx, cy = w / 2, h / 2 + 2; p.disc(cx, cy, 36, C['white'], ink=5); p.line((cx, cy), (cx, cy - 24), 8, C['ink']); p.line((cx, cy), (cx + 18, cy + 10), 8, C['ink']); p.disc(cx, cy, 5, C['red']); return p.done()
@@ -144,13 +162,13 @@ def gull_tag(w, h):
     p.text(w / 2, h / 2 + 2, 'GULLY', 46, C['cream'], 3.5); return p.done()
 
 def moon(w, h):
-    p = Pen(w, h); p.disc(w / 2, h / 2, w / 2 - 6, C['moon'], ink=5)
+    p = Pen(w, h); p.disc(w / 2, h / 2, w / 2 - 6, C['moon'], ink=9)
     for (x, y, r) in ((0.34, 0.34, 0.14), (0.62, 0.52, 0.18), (0.4, 0.7, 0.1), (0.7, 0.26, 0.07)): p.disc(w * x, h * y, w * r, C['moonD'])
     return p.done()
 
 CELLS = dict(sign_closed=sign_closed, banner_nigel=banner_nigel, sign_norunning=sign_norunning, sign_deepend=sign_deepend, board_soldout=board_soldout, sticker_tuesday=sticker_tuesday,
              sign_snack=sign_snack, poster_nigel=poster_nigel, poster_kid=poster_kid, sign_wetfloor=sign_wetfloor, fansign_a=lambda w, h: fansign(w, h, 'a'), fansign_b=lambda w, h: fansign(w, h, 'b'),
-             sign_back5=sign_back5, gull_tag=gull_tag, moon=moon)
+             fan_a=lambda w, h: fan_face(w, h, 0), fan_b=lambda w, h: fan_face(w, h, 1), fan_c=lambda w, h: fan_face(w, h, 2), sign_back5=sign_back5, gull_tag=gull_tag, moon=moon)
 
 def paint_decals(dec, lay):
     for k, fn in CELLS.items():
