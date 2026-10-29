@@ -3,11 +3,11 @@
 // Le sol : camera au zenith a 5 m, combattants hors champ ; la mesure de couleur se fait avec tools/arenes/lot5-mesures.py.
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const ROOT = join(import.meta.dirname, '..', '..');
-const OUT = join(ROOT, opt('--out', 'reports/arenes-v1/assets-3d/lot5/apres'));
+const OUT = resolve(ROOT, opt('--out', 'reports/arenes-v1/assets-3d/lot5/apres'));
 const PORT = +opt('--port', '5196');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default'] });
