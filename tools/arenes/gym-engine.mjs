@@ -45,7 +45,7 @@ async function demarrer(page, opts) {
 }
 async function placer(page, p0, p1) {
   await page.evaluate(([a, b]) => { const s = window.ctx.state; s.players[0].pos = a; s.players[1].pos = b; }, [p0, p1]);
-  await sleep(2200);
+  await sleep(4200);
 }
 
 if (MODE === 'proof' || MODE === 'tout') {
