@@ -50,7 +50,7 @@ if __name__ == '__main__':
     src = {t: Image.open(os.path.join(build, f'tex_{t}.png')).convert('RGBA') for t in TEXTURES}
     for t, im in src.items():
         l, n = run(im, TEXTURES[t], scale, f'source {t}'); out += l; fails += n['FAIL']
-    for glb in ('local-kid', 'local-kid-up'):
+    for glb in ('local-kid', 'local-kid-up', 'local-kid-girl'):
         p = os.path.join(ROOT, 'public', 'assets', 'characters', glb + '.glb')
         if not os.path.exists(p): continue
         for im in glb_images(p):

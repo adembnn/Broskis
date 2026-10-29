@@ -49,3 +49,20 @@
     mask             PASS couleurs 5 grain 0.2 motif 80 encre 27.76%/49.7px tons 2  
     ramp_paper       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
     ramp_band        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+[livree main dans local-kid-girl.glb] 512x512 : 12 PASS / 0 FAIL / 0 VIDE sur 12 cases
+    face             PASS couleurs 3 grain 3.8 motif 48 encre 9.12%/27.3px tons 3  
+    star             PASS couleurs 3 grain 1.7 motif 285 encre 8.59%/17.3px tons 2  
+    pocket           PASS couleurs 3 grain 0.0 motif 236 encre 29.01%/20.3px tons 3  
+    ramp_hoodie      PASS couleurs 2 grain 3.4 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_lining      PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_skin        PASS couleurs 2 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_hair        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_denim       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sneaker     PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sole        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_glove       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_paper       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+[livree mask dans local-kid-girl.glb] 512x512 : 3 PASS / 0 FAIL / 0 VIDE sur 3 cases
+    mask             PASS couleurs 5 grain 0.2 motif 80 encre 27.76%/49.7px tons 2  
+    ramp_paper       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_band        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  

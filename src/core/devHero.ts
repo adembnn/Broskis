@@ -1,11 +1,12 @@
 // Paramètre d'URL de développement `?hero=localkid` (fiche #36) : remplace le héros par défaut (joueur 1) par The Local Kid.
-// `?hero=localkid-up` : même héros, masque relevé sur le front. Sans le paramètre, rien ne change : ni les autres persos,
+// `?hero=localkid-up` : masque relevé sur le front ; `?hero=localkid-girl` : version fille (même corps, queue de cheval). Sans le paramètre, rien ne change : ni les autres persos,
 // ni les autres maps. Sert aux captures et aux mesures (tools/heros/*) tant que le catalogue des persos n'a pas décidé.
 import type { FighterDef } from './types';
 
 const HEROES: Record<string, string> = {
   localkid: '/assets/characters/local-kid.glb',
   'localkid-up': '/assets/characters/local-kid-up.glb',
+  'localkid-girl': '/assets/characters/local-kid-girl.glb',
 };
 
 export function devHeroUrl(): string | null {

@@ -30,7 +30,7 @@ computing gzip size...
 dist/index.html                             1.21 kB │ gzip:     0.62 kB
 dist/assets/atelier.worker-gk2Vh6O3.js    148.48 kB
 dist/assets/index-PARnujQ_.css              0.47 kB │ gzip:     0.31 kB
-dist/assets/index-C4r-_kFJ.js             439.69 kB │ gzip:   153.17 kB
+dist/assets/index-DsgxPHIE.js             439.75 kB │ gzip:   153.18 kB
 dist/assets/three-CXmPxe55.js             731.80 kB │ gzip:   186.98 kB
 dist/assets/rapier-BR_-CEU_.js          4,332.81 kB │ gzip: 1,669.30 kB
 
@@ -38,10 +38,10 @@ dist/assets/rapier-BR_-CEU_.js          4,332.81 kB │ gzip: 1,669.30 kB
 [39m
 [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/core/haptics.ts is dynamically imported by src/main.ts but also statically imported by src/ui/touch/index.ts, dynamic import will not move module into another chunk.
 [39m
-[32m✓ built in 1.01s[39m
+[32m✓ built in 1.03s[39m
 Serveur absent : lancement de Vite…
 Captures : captures/01-arrivee.png, captures/02-apres-interaction.png, captures/03-final.png
-Images/seconde : 62 (navigateur automatique : peut être plus bas que le vrai navigateur)
+Images/seconde : 61 (navigateur automatique : peut être plus bas que le vrai navigateur)
 gameState exposé : oui
 Aucune erreur console.
 Détail : captures/rapport.json — regarde les images avec Read.

@@ -1,6 +1,6 @@
 // Reconstruit The Local Kid de bout en bout (fiche #36) : texture (Python) -> Blender (2 variantes de masque) -> glTF-Transform -> public/.
-// Usage : node tools/heros/build-localkid.mjs [--only worn|up]   (texture livrée : PNG 512 px sans perte, voir make_atlas.py)
-// Sorties : public/assets/characters/local-kid.glb (masque porté, défaut) et local-kid-up.glb (masque relevé sur le front).
+// Usage : node tools/heros/build-localkid.mjs [--only worn|up|girl]   (texture livrée : PNG 512 px sans perte, voir make_atlas.py)
+// Sorties : public/assets/characters/local-kid.glb (garçon, masque porté, défaut), local-kid-up.glb (masque relevé) et local-kid-girl.glb (fille, masque porté).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -20,10 +20,10 @@ const run = (cmd, a, opts = {}) => {
 };
 
 run('python', ['-W', 'ignore', 'make_atlas.py']);
-const variants = [['worn', 'local-kid.glb'], ['up', 'local-kid-up.glb']].filter(([m]) => !ONLY || ONLY === m);
-for (const [mask, out] of variants) {
-  const raw = join(BUILD, `local-kid-${mask}.glb`);
-  run(BLENDER, ['-b', '--factory-startup', '--python', 'build_localkid.py', '--', '--mask', mask, '--out', raw]);
+const variants = [['boy', 'worn', 'local-kid.glb'], ['boy', 'up', 'local-kid-up.glb'], ['girl', 'worn', 'local-kid-girl.glb']].filter(([v, m]) => !ONLY || ONLY === m || ONLY === v);
+for (const [who, mask, out] of variants) {
+  const raw = join(BUILD, `local-kid-${who}-${mask}.glb`);
+  run(BLENDER, ['-b', '--factory-startup', '--python', 'build_localkid.py', '--', '--variant', who, '--mask', mask, '--out', raw]);
   const dest = join(ROOT, 'public', 'assets', 'characters', out);
   // --prune false : garde tous les os (dont handslot) ; --flatten/--join false : garde la hiérarchie du squelette
   run('npx', ['-y', '@gltf-transform/cli@4', 'optimize', `"${raw}"`, `"${dest}"`, '--compress', 'meshopt', '--simplify', 'false', '--palette', 'false',

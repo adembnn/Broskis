@@ -1,0 +1,46 @@
+Etirement des aretes, Local Kid / Knight, clip par clip (42 clips ; ok = pas pire que le Knight a 10 % pres)
+clip                            max LK/Knight        p99 LK/Knight        min LK/Knight
+Cheering                   max  1.63 /  2.16   p99  1.45 /  1.76   min  0.50 /  0.45   ok
+Death_B                    max  1.67 /  2.15   p99  1.50 /  2.00   min  0.48 /  0.39   ok
+Dodge_Forward              max  1.81 /  1.85   p99  1.57 /  1.45   min  0.53 /  0.40   ok
+Hit_A                      max  1.77 /  1.78   p99  1.51 /  1.40   min  0.48 /  0.56   PIRE
+Hit_B                      max  1.69 /  1.95   p99  1.39 /  1.60   min  0.53 /  0.39   ok
+Holding_A                  max  1.70 /  1.51   p99  1.34 /  1.34   min  0.60 /  0.67   PIRE
+Holding_B                  max  1.77 /  1.85   p99  1.50 /  1.37   min  0.49 /  0.54   ok
+Holding_C                  max  1.79 /  1.89   p99  1.59 /  1.51   min  0.51 /  0.53   ok
+Interact                   max  1.59 /  1.88   p99  1.45 /  1.52   min  0.53 /  0.46   ok
+Jump_Idle                  max  1.77 /  1.72   p99  1.49 /  1.52   min  0.54 /  0.46   ok
+Jump_Land                  max  1.80 /  2.08   p99  1.59 /  1.51   min  0.52 /  0.44   ok
+Jump_Start                 max  1.73 /  1.93   p99  1.58 /  1.47   min  0.52 /  0.40   ok
+Melee_2H_Attack_Chop       max  2.42 /  2.13   p99  1.76 /  1.65   min  0.49 /  0.48   PIRE
+Melee_2H_Idle              max  1.84 /  1.94   p99  1.56 /  1.70   min  0.55 /  0.50   ok
+Melee_Block                max  1.62 /  1.89   p99  1.47 /  1.60   min  0.49 /  0.53   ok
+Melee_Block_Attack         max  1.69 /  1.91   p99  1.49 /  1.60   min  0.50 /  0.38   ok
+Melee_Block_Hit            max  1.61 /  1.85   p99  1.47 /  1.60   min  0.50 /  0.49   ok
+Melee_Blocking             max  1.62 /  1.87   p99  1.47 /  1.60   min  0.50 /  0.53   ok
+Ranged_1H_Aiming           max  1.59 /  1.82   p99  1.46 /  1.56   min  0.54 /  0.50   ok
+Ranged_1H_Shoot            max  1.57 /  1.87   p99  1.45 /  1.54   min  0.56 /  0.45   ok
+Ranged_Bow_Aiming_Idle     max  1.93 /  1.90   p99  1.60 /  1.30   min  0.56 /  0.55   PIRE
+Ranged_Magic_Raise         max  1.62 /  2.02   p99  1.48 /  1.71   min  0.50 /  0.50   ok
+Running_A                  max  1.91 /  1.93   p99  1.53 /  1.48   min  0.53 /  0.36   ok
+Running_Strafe_Left        max  1.92 /  1.90   p99  1.57 /  1.66   min  0.47 /  0.37   ok
+Running_Strafe_Right       max  1.94 /  1.90   p99  1.74 /  1.66   min  0.47 /  0.36   ok
+Spawn_Air                  max  1.65 /  2.00   p99  1.50 /  1.65   min  0.00 /  0.00   ok
+Throw                      max  1.74 /  2.09   p99  1.50 /  1.78   min  0.47 /  0.34   ok
+Use_Item                   max  1.58 /  1.98   p99  1.42 /  1.51   min  0.54 /  0.43   ok
+Walking_Backwards          max  1.76 /  1.80   p99  1.60 /  1.47   min  0.52 /  0.39   ok
+block                      max  1.62 /  1.89   p99  1.47 /  1.60   min  0.49 /  0.53   ok
+cast                       max  1.60 /  1.90   p99  1.41 /  1.49   min  0.52 /  0.49   ok
+castLong                   max  1.62 /  1.89   p99  1.41 /  1.56   min  0.53 /  0.49   ok
+cheer                      max  1.63 /  2.16   p99  1.45 /  1.76   min  0.50 /  0.45   ok
+death                      max  1.63 /  2.24   p99  1.36 /  1.82   min  0.62 /  0.44   ok
+dodge                      max  1.84 /  1.75   p99  1.55 /  1.60   min  0.44 /  0.40   ok
+hit                        max  1.77 /  1.78   p99  1.51 /  1.40   min  0.48 /  0.56   PIRE
+hitB                       max  1.69 /  1.95   p99  1.39 /  1.60   min  0.53 /  0.39   ok
+idle                       max  1.49 /  1.76   p99  1.37 /  1.41   min  0.60 /  0.55   ok
+jump                       max  1.78 /  2.05   p99  1.59 /  1.52   min  0.52 /  0.45   ok
+raise                      max  1.62 /  2.02   p99  1.48 /  1.71   min  0.50 /  0.50   ok
+run                        max  1.89 /  1.85   p99  1.55 /  1.62   min  0.53 /  0.36   ok
+throw                      max  1.74 /  2.10   p99  1.48 /  1.81   min  0.44 /  0.45   ok
+
+clips au moins aussi bons que le Knight : 37 / 42

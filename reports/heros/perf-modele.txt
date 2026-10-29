@@ -1,3 +1,3 @@
-Knight (défaut)  archipel : une image = 94 appels de dessin, 46378 triangles | modèle du J1 : 6 meshes + 6 coques, 4148 triangles de géométrie, 41 os, 1 texture(s), ~5.32 Mo de mémoire vidéo
-localkid  archipel : une image = 46 appels de dessin, 28244 triangles | modèle du J1 : 4 meshes + 4 coques, 4434 triangles de géométrie, 41 os, 1 texture(s), ~1.33 Mo de mémoire vidéo
-localkid-up  archipel : une image = 48.9 appels de dessin, 27392 triangles | modèle du J1 : 4 meshes + 4 coques, 4434 triangles de géométrie, 41 os, 1 texture(s), ~1.33 Mo de mémoire vidéo
+Knight (défaut)  archipel : une image = 55 appels de dessin, 28172 triangles | modèle du J1 : 6 meshes + 6 coques, 4148 triangles de géométrie, 41 os, 1 texture(s), ~5.32 Mo de mémoire vidéo
+localkid  archipel : une image = 51.8 appels de dessin, 28318 triangles | modèle du J1 : 4 meshes + 4 coques, 4748 triangles de géométrie, 41 os, 2 texture(s), ~2.66 Mo de mémoire vidéo
+localkid-girl  archipel : une image = 46 appels de dessin, 28386 triangles | modèle du J1 : 4 meshes + 4 coques, 4924 triangles de géométrie, 41 os, 2 texture(s), ~2.66 Mo de mémoire vidéo

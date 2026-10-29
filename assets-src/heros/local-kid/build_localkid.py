@@ -4,7 +4,7 @@
     blender -b --factory-startup --python build_localkid.py -- --mask worn --out _build/local-kid-worn.glb
 
 Options (apres `--`) :
-    --variant boy|girl    boy seul est livre ; girl = meme corps, autre tete / cheveux / silhouette (a decider avec Adem : voir VARIANTS)
+    --variant boy|girl    meme corps et meme squelette ; girl = queue de cheval + capuche un peu plus petite (voir VARIANTS)
     --mask worn|up        masque de papier sur le visage (worn) ou releve sur le front (up) : les deux sont livrables, Adem choisit
     --out chemin.glb      glb brut (non optimise ; l'optimisation est faite par build-localkid.mjs)
 
@@ -33,7 +33,7 @@ LK = {'boy': 'LocalKid', 'girl': 'LocalKid'}
 
 
 # =============================================================================================== TETE
-def head_parts():
+def head_parts(girl=False):
     parts = []
     C, R = Vector(HEAD_C), HEAD_R
     # crane : ellipsoide pur, visage peint (projection de face) sur la zone avant
@@ -62,7 +62,7 @@ def head_parts():
         L.finish_closed(q.bm); parts.append(q)
     # cheveux : calotte dont le bord suit EXACTEMENT la ligne de naissance (grille en azimut / elevation, pas de marches),
     # un peu plus grande que le crane
-    HAIRLINE = [(0, 46), (50, 35), (90, 16), (130, 2), (180, -18)]
+    HAIRLINE = [(0, 46), (50, 35), (90, 12), (130, -8), (180, -30)] if girl else [(0, 46), (50, 35), (90, 16), (130, 2), (180, -18)]
     def hl(az):
         az = abs(az)
         for (a0, e0), (a1, e1) in zip(HAIRLINE, HAIRLINE[1:]):
@@ -76,6 +76,11 @@ def head_parts():
         da = (az - az0 + 180) % 360 - 180
         return amp * math.exp(-((da / waz) ** 2 + ((el - el0) / wel) ** 2))
     def hair_h(az, el):
+        if girl:
+            # cheveux longs ramasses en queue de cheval : meche de devant balayee de l'autre cote, meches laterales plus longues qui encadrent le visage,
+            # volume en haut de la nuque (la queue s'y attache)
+            return (bump(az, el, 20, 58, 30, 15, 0.10) + bump(az, el, 100, 24, 26, 24, 0.075) + bump(az, el, -100, 24, 26, 24, 0.075)
+                    + bump(az, el, 180, 50, 26, 20, 0.06) + bump(az, el, -30, 68, 22, 12, 0.04))
         # coupe courte : une meche de devant balayee vers le cote droit du perso, deux petits volumes au-dessus des oreilles, un epi de couronne
         return (0.005 * math.sin(math.radians(az) * 3) * max(0.0, (el - 40) / 50) + bump(az, el, -22, 58, 30, 15, 0.115) + bump(az, el, 100, 34, 22, 14, 0.06)
                 + bump(az, el, -100, 34, 22, 14, 0.06) + bump(az, el, 172, 66, 24, 14, 0.075) + bump(az, el, 28, 68, 22, 12, 0.05))
@@ -105,6 +110,21 @@ def head_parts():
     bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
     p.bm.normal_update()
     parts.append(p)
+    if girl:
+        # queue de cheval : elastique rouge (meme rouge que le sweat) puis une queue epaisse qui part en arriere et retombe dans le dos de la tete
+        base = Vector(head_point(180, 38, 0.06))
+        q = L.Part('tie', 'head', 'hoodie', rigid='head', shade=False)
+        L.ellipsoid(q.bm, base + Vector((0, 0.04, 0.0)), (0.10, 0.07, 0.075), segs=10, rings=5)
+        L.finish_closed(q.bm); q.rule_ramp(lambda f: True, 'hoodie', 1.0); parts.append(q)
+        q = L.Part('ponytail', 'head', 'hair', rigid='head')
+        pts = [(0.00, 0.07, 0.00), (0.00, 0.16, -0.08), (0.01, 0.22, -0.22), (0.02, 0.25, -0.40), (0.00, 0.25, -0.58), (-0.02, 0.23, -0.74)]
+        rad = [0.085, 0.105, 0.112, 0.102, 0.085, 0.040]
+        st = []
+        for (dx, dy, dz), r in zip(pts, rad):
+            c = base + Vector((dx, dy, dz))
+            st.append(dict(c=c, a=X, b=Y, ra=r, rb=r * 0.9))
+        L.loft(q.bm, st, segs=8, cap0=0.02, cap1=0.05)
+        L.finish_closed(q.bm); parts.append(q)
     return parts
 
 
@@ -216,7 +236,7 @@ def mask_parts():
 
 
 # =============================================================================================== SWEAT
-def hoodie_parts():
+def hoodie_parts(girl=False):
     parts = []
     # torse : superellipses empilees ; bande de bas cotelee (un peu plus large), epaules, col
     stt = []
@@ -244,7 +264,7 @@ def hoodie_parts():
     parts.append(p)
     # capuche retombee en bourrelet autour de la nuque, dans le dos ; la doublure se voit par le dessus
     p = L.Part('hood', 'hoodie', 'hoodie', rigid='chest')
-    L.ellipsoid(p.bm, (0, 0.30, 1.27), (0.40, 0.22, 0.115), segs=14, rings=6)
+    L.ellipsoid(p.bm, (0, 0.30, 1.28), (0.36, 0.20, 0.10) if girl else (0.40, 0.22, 0.115), segs=14, rings=6)    # fille : capuche un peu plus petite et plus haute
     L.finish_closed(p.bm)
     p.rule_ramp(lambda f: f.normal.z > 0.45, 'lining', 1.0)
     parts.append(p)
@@ -321,18 +341,17 @@ def limb_parts():
 
 
 VARIANTS = {
-    # Meme corps, meme squelette, memes poids : la fille differe par la tete (menton, cheveux), la coupe du sweat et les proportions des
-    # jambes. Rien de tout cela n'est decide : voir la question 2 du rapport. Le script reste prepare : head_parts / hoodie_parts /
-    # limb_parts sont les trois points d'entree a surcharger.
+    # Un seul corps, un seul squelette, memes poids, meme sweat, meme masque, memes textures : la fille ne change que la coiffure (cheveux longs en queue de cheval)
+    # et la coupe de la capuche (un peu plus petite et plus haute). Tenues, animations et textures restent donc partagees.
     'boy': dict(head=head_parts, hoodie=hoodie_parts, limbs=limb_parts),
-    'girl': None,
+    'girl': dict(head=lambda: head_parts(True), hoodie=lambda: hoodie_parts(True), limbs=limb_parts),
 }
 
 
 # =============================================================================================== ASSEMBLAGE
 def main():
-    if VARIANTS.get(VARIANT) is None:
-        raise SystemExit(f'variante {VARIANT!r} non livree : a decider avec Adem (tete, cheveux, silhouette sur le meme corps)')
+    if VARIANT not in VARIANTS:
+        raise SystemExit(f'variante inconnue : {VARIANT!r}')
     v = VARIANTS[VARIANT]
     arm, ref = L.load_rig()
     arm['inkScale'] = INK_SCALE    # extras du noeud Rig : epaisseur du contour d'encre du moteur x INK_SCALE pour ce modele (voir loader.ts / toon.ts)

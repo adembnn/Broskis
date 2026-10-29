@@ -21,7 +21,7 @@ if (!(await up())) {
 }
 const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=default'] });
 const lines = [];
-for (const hero of ['none', 'localkid', 'localkid-up']) {
+for (const hero of ['none', 'localkid', 'localkid-girl']) {
   const ctx = await browser.newContext({ viewport: { width: 832, height: 384 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.goto(url(hero), { waitUntil: 'load', timeout: 60000 });
