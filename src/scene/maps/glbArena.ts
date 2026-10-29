@@ -10,6 +10,7 @@ import type RAPIER from '@dimforge/rapier3d-compat';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Ctx, Vec3 } from '../../core/types';
 import { excludeFromOcclusion } from '../registry';
+import { patchCutaway } from '../camera/cutaway';
 import { loadGltf } from './loader';
 import type { GlbArenaSpec } from './types';
 
@@ -41,15 +42,17 @@ function modeOf(m: THREE.Material): Mode {
   const name = m.name;
   if (name === 'M_ink') return 'ink';
   if (name === 'M_sky') return 'sky';
-  if (name === 'M_glow') return 'glow';
+  if (name === 'M_glow' || name.startsWith('M_glow_')) return 'glow';
   if (name === 'M_decals' || name === 'M_dd') return 'decal';
   return 'lit';
 }
 
+// Clé = NOM du matériau : le chargeur peut en produire deux copies (l'une avec vertexColors quand un maillage porte COLOR_0), qui doivent fusionner ensemble.
 const converted = new Map<string, { mat: THREE.Material; mode: Mode }>();
+let cutawayOn = false;
 
 function convert(src: THREE.Material): { mat: THREE.Material; mode: Mode } {
-  const hit = converted.get(src.uuid);
+  const hit = converted.get(src.name);
   if (hit) return hit;
   const s = src as THREE.MeshStandardMaterial;
   const mode = modeOf(src);
@@ -62,8 +65,10 @@ function convert(src: THREE.Material): { mat: THREE.Material; mode: Mode } {
     const b = new THREE.MeshBasicMaterial({ map: tex(s.emissiveMap), side: THREE.DoubleSide, fog: false, toneMapped: false, depthWrite: false });
     mat = b;
   } else if (mode === 'glow') {
-    const b = new THREE.MeshBasicMaterial({ map: tex(s.emissiveMap), side: s.side });
-    b.color.setScalar(GLOW_GAIN);
+    // Deux sources d'émissifs : une feuille d'images (piscine : `emissiveMap`) ou la couleur cuite dans COLOR_0 (gymnase : force relative, gain en extras `gain`).
+    const gain = Number(s.userData?.gain);
+    const b = new THREE.MeshBasicMaterial({ map: tex(s.emissiveMap), side: s.side, vertexColors: !s.emissiveMap });
+    b.color.setScalar(Number.isFinite(gain) && gain > 0 ? gain : GLOW_GAIN);
     mat = b;
   } else {
     const l = new THREE.MeshStandardMaterial({ map: tex(s.map), roughness: 0.92, metalness: 0, side: s.side });
@@ -73,8 +78,9 @@ function convert(src: THREE.Material): { mat: THREE.Material; mode: Mode } {
     mat = l;
   }
   mat.name = src.name;
+  if (cutawayOn && mode !== 'sky') patchCutaway(mat);
   const out = { mat, mode };
-  converted.set(src.uuid, out);
+  converted.set(src.name, out);
   return out;
 }
 
@@ -120,6 +126,9 @@ function colliderFor(R: typeof RAPIER, shape: string, box: THREE.Box3, points: n
 
 /** Charge le .glb de l'arène : visuels fusionnés dans `group`, un corps Rapier par accessoire jouable. */
 export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Group, isCurrent: () => boolean): Promise<GlbArenaResult> {
+  cutawayOn = !!spec.cutaway;
+  converted.clear();
+  const tag = spec.url.split('/').pop()!.replace(/\.glb$/, '');
   const gltf = await loadGltf(spec.url);
   if (!isCurrent()) return { pieces: [], stats: { statics: 0, merged: 0, pieces: 0, decorPieces: 0 } };
   const root = gltf.scene.clone(true);   // copie de travail : le cache du chargeur reste intact pour le match suivant
@@ -149,12 +158,13 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
   for (const node of tagged) {
     const kind = TAGGED.exec(node.name)![1] as GlbPiece['kind'];
     const { p, q, box, points } = localFrame(node);
+    const ex = node.userData as { collider?: string; mass?: number; friction?: number };
     const inside = p.x >= b.minX && p.x <= b.maxX && p.z >= b.minZ && p.z <= b.maxZ;
-    if (!inside) {                                  // décor lointain : reste visuel, rejoint les fixes
+    // Hors du rectangle jouable (décor lointain) ou collider `none` (gradins du gymnase : marches fixes dans la MapDef) : reste visuel, rejoint les fixes.
+    if (!inside || String(ex.collider ?? 'box').toLowerCase() === 'none') {
       taggedSet.delete(node); decorPieces++;
       continue;
     }
-    const ex = node.userData as { collider?: string; mass?: number; friction?: number };
     const mass = Math.max(0.1, Number(ex.mass) || 10);
     const desc = colliderFor(R, String(ex.collider ?? 'box').toLowerCase(), box, points)
       .setMass(mass).setFriction(Number.isFinite(Number(ex.friction)) && ex.friction !== undefined ? Number(ex.friction) : 0.7).setRestitution(0.08);
@@ -170,9 +180,9 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     node.removeFromParent();
     node.position.set(0, 0, 0); node.quaternion.identity();
     holder.add(node);
-    node.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { const mode = modeOf(m.material as THREE.Material); m.castShadow = mode === 'lit'; m.receiveShadow = mode === 'lit'; } });
+    node.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { const mode = modeOf(m.material as THREE.Material); m.castShadow = mode === 'lit'; m.receiveShadow = mode === 'lit'; if (spec.cutaway) excludeFromOcclusion(m); } });
     const sz = box.getSize(new THREE.Vector3());
-    pieces.push({ id: `pool:${node.name}`, kind, holder, body, collider, pos: [p.x, p.y, p.z], size: Math.max(sz.x, sz.y, sz.z), mass });
+    pieces.push({ id: `${tag}:${node.name}`, kind, holder, body, collider, pos: [p.x, p.y, p.z], size: Math.max(sz.x, sz.y, sz.z), mass });
   }
 
   // 3. Décor fixe : tout le reste, fusionné par (matériau, zone). Les accessoires hors du rectangle jouable en font partie.
@@ -189,7 +199,8 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     if (mats.length !== 1) return;
     const mat = mats[0] as THREE.Material;
     const geo = m.geometry.clone();
-    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') geo.deleteAttribute(k);
+    const keepColor = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+    for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv' && !(k === 'color' && modeOf(keepColor) === 'glow')) geo.deleteAttribute(k);
     if (!geo.getAttribute('uv')) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(geo.getAttribute('position').count * 2), 2));
     if (!geo.getAttribute('normal')) geo.computeVertexNormals();
     geo.applyMatrix4(m.matrixWorld);
@@ -216,7 +227,7 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     if (!geo) continue;
     geo.computeBoundingSphere();
     const mesh = new THREE.Mesh(geo, bk.mat);
-    mesh.name = `pool-${bk.mat.name}-${bk.near ? 'proche' : 'loin'}`;
+    mesh.name = `${tag}-${bk.mat.name}-${bk.near ? 'proche' : 'loin'}`;
     const lit = bk.mode === 'lit' || bk.mode === 'decal';
     mesh.receiveShadow = bk.near && lit;
     mesh.castShadow = bk.near && bk.mode === 'lit';

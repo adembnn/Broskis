@@ -2,6 +2,7 @@
 la prepare pour le glTF et ecrit public/assets/arenas/gym.glb (textures WebP embarquees) + src/scene/maps/gymColliders.ts (collisions statiques, lues par la MapDef).
 Quand un lot (C, F, G, I...) change la scene ou les textures, relancer ce script suffit :
   blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- export [--tex]     ecrit le glb, gymColliders.ts et le manifeste
+  blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- occl               rayons camera -> combattants sur une grille de poses : quels objets du decor masquent (a rendre estompables)
   blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- dump               liste les objets (nom, triangles, materiaux, extras) sans ecrire
   --tex : rejoue d'abord gym3_tex.py (feuilles terrain / props / decals + layout.json) ; sinon les PNG deja versionnes dans gym3-tex/ servent tels quels.
 Ce que fait la preparation :
@@ -19,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-MODE = next((a for a in argv if a in ('export', 'dump')), 'dump')
+MODE = next((a for a in argv if a in ('export', 'dump', 'occl')), 'dump')
 OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'gym.glb')
 OUT_TS = os.path.join(REPO, 'src', 'scene', 'maps', 'gymColliders.ts')
 OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'assets-3d', 'lotK-gym.manifest.json')
@@ -212,6 +213,63 @@ def write_ts(colliders):
     open(OUT_TS, 'w', encoding='utf8', newline='\n').write('\n'.join(lines) + '\n')
 
 
+# ------------------------------------------------------------------ occlusion : quels objets du decor se retrouvent entre la camera du jeu et un combattant ?
+CAM_BOUNDS = ((-HX + 0.6, 0.6, -10.3), (HX - 0.6, 5.6, 12.8))     # = cameraBounds de la MapDef (gym.ts)
+
+
+def fit_in_bounds(chest, want, leve=0.7, leve_max=3.5):                # miroir de src/scene/camera/bounds.ts
+    (x0, y0, z0), (x1, y1, z1) = CAM_BOUNDS
+    ox = min(max(chest[0], x0), x1); oz = min(max(chest[2], z0), z1)
+    dx, dz = want[0] - ox, want[2] - oz; t = 1.0
+    if dx > 0 and want[0] > x1: t = min(t, (x1 - ox) / dx)
+    elif dx < 0 and want[0] < x0: t = min(t, (x0 - ox) / dx)
+    if dz > 0 and want[2] > z1: t = min(t, (z1 - oz) / dz)
+    elif dz < 0 and want[2] < z0: t = min(t, (z0 - oz) / dz)
+    lost = (1 - t) * math.hypot(dx, dz)
+    y = min(max(want[1] + min(lost * leve, leve_max), y0), y1)
+    return (ox + dx * t, y, oz + dz * t)
+
+
+def floor_y(x, z):
+    if abs(x) < 8 and abs(z) < 8: return RING_Y
+    if z > 13.0 and abs(x) < 10: return STAGE_Y
+    return 0.0
+
+
+def occlusion_scan():
+    import collections
+    from pool_lib import G
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    hits = collections.Counter(); first = {}; n = 0; blocked = 0
+    xs = [-17 + 3.4 * i for i in range(11)]; zs = [-9.5 + 3.1 * j for j in range(8)] + [14.2]
+    dirs = [(math.cos(a * math.pi / 4), math.sin(a * math.pi / 4)) for a in range(8)]
+    for x in xs:
+        for z in zs:
+            for dxn, dzn in dirs:
+                ox, oz = x + 3.5 * dxn, z + 3.5 * dzn
+                if abs(ox) > HX - 1 or oz < -HZ + 1 or oz > HZ - 1: continue
+                P = (x, floor_y(x, z), z); O = (ox, floor_y(ox, oz), oz)
+                if P[1] > 0.01 and (O[1] < 0.01): continue         # pas de duel de part et d'autre d'une marche : cas rare
+                for me_, op_ in ((P, O), (O, P)):
+                    f = Vector((op_[0] - me_[0], 0, op_[2] - me_[2])); f.normalize(); right = Vector((-f.z, 0, f.x))
+                    want = Vector(me_) - f * 6.5 + right * 2.0 + Vector((0, 3.6, 0))
+                    cam = fit_in_bounds((me_[0], me_[1] + 1.2, me_[2]), (want.x, want.y, want.z))
+                    n += 1; seen = set()
+                    for T in (P, O):
+                        for hh in (0.8, 1.5):
+                            o = G(*cam); tgt = G(T[0], T[1] + hh, T[2]); d = tgt - o; dist = d.length; d.normalize()
+                            org = o.copy(); remain = dist - 0.05
+                            while remain > 0.02:                       # traverse les surfaces non pertinentes : on veut TOUS les objets sur le trajet
+                                hit, loc, nrm, idx, ob, mat = bpy.context.scene.ray_cast(dg, org, d, distance=remain)
+                                if not hit: break
+                                seen.add(ob.name); step = (loc - org).length + 0.01; org = loc + d * 0.01; remain -= step
+                    if seen: blocked += 1
+                    for nme in seen:
+                        hits[nme] += 1; first.setdefault(nme, (round(me_[0], 1), round(me_[2], 1), tuple(round(c, 1) for c in cam)))
+    print('OCCLUSION : %d vues testees, %d avec au moins un objet entre la camera et un combattant' % (n, blocked))
+    for nme, c in hits.most_common(): print('  %-28s %4d vues  (1re : joueur %s camera %s)' % (nme, c, first[nme][:2], first[nme][2]))
+
+
 def main():
     clean()
     orphans = strip_orphans()
@@ -224,6 +282,8 @@ def main():
             print('%-30s %6d tri  mass=%s coll=%s fr=%s  min=%s max=%s  mats=%s parent=%s' % (r['name'], r['tris'], r['mass'], r['collider'], r['friction'], r['min'], r['max'], ','.join(r['mats']), r['parent']))
         print('TOTAL objets', len(data), 'triangles', total, 'sommets orphelins supprimes', orphans, 'polygones emissifs', st['glow_polys'])
         return
+    if MODE == 'occl':
+        occlusion_scan(); return
     cols = static_colliders()
     bad = check_against_scene(cols)
     if bad:

@@ -825,7 +825,7 @@ async function buildVisuals(ctx: Ctx, map: LoadedMap) {
   if (map.def.id === 'archipel') await buildCatapult(map);
   else if (map.def.id === 'galion') buildSea(map);
   else if (map.def.id === 'cuisine') buildSponge(map);
-  else if (map.def.id === 'gym' || map.def.id === 'underground') addTaggedPropColliders(ctx, map);
+  else if (map.def.id === 'underground') addTaggedPropColliders(ctx, map);
   void ctx;
 }
 

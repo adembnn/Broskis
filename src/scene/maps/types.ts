@@ -107,6 +107,8 @@ export interface GlbArenaSpec {
   playBounds: { minX: number; maxX: number; minZ: number; maxZ: number };
   /** Rayon (m) autour du centre du plateau au-delà duquel un objet fixe du fichier ne projette plus d'ombre (budget de la passe d'ombres). */
   shadowRadius: number;
+  /** Découpe de vue du décor entre la caméra et les combattants (camera/cutaway.ts) : pour les salles fermées dont le décor est fusionné. */
+  cutaway?: boolean;
 }
 
 export interface MapDef {
