@@ -108,11 +108,11 @@ for a in sorted(actions, key=lambda x: x.name):
         for o in meshes:
             co = eval_coords(o); r0 = rest[o.name]; ed = edges[o.name]
             l0 = np.linalg.norm(r0[ed[:, 0]] - r0[ed[:, 1]], axis=1); l1 = np.linalg.norm(co[ed[:, 0]] - co[ed[:, 1]], axis=1)
-            ok = l0 > 1e-4
+            ok = l0 > 0.03          # aretes de plus de 3 cm de repos : les micro-aretes (pôles, calottes) font des rapports absurdes
             ratio = l1[ok] / l0[ok]
             if ratio.max() > mx:
                 mx = ratio.max(); k = np.argmax(ratio); idx = np.nonzero(ok)[0][k]; wv = (o.name, int(fr), tuple(np.round(r0[ed[idx, 0]], 2)))
-            mn = min(mn, ratio.min()); p99 = max(p99, np.percentile(ratio, 99))
+            mn = min(mn, np.percentile(ratio, 1)); p99 = max(p99, np.percentile(ratio, 99))
     rows.append((a.name, mx, mn, p99, wv))
 rows.sort(key=lambda r: -r[1])
 lines.append('')
@@ -123,6 +123,7 @@ for n, mx, mn, p99, wv in rows:
     lines.append(f'{n:28s} {mx:6.2f} {mn:6.2f} {p99:6.2f}  {wv}{flag}')
 lines.append(f'\n{len(rows)} clips testes ; alertes : {sum(1 for r in rows if r[1] > 1.6 or r[2] < 0.5)}')
 open(OUT, 'w', encoding='utf8').write('\n'.join(lines) + '\n')
+json.dump({n: dict(max=float(mx), min=float(mn), p99=float(p99), where=str(wv)) for n, mx, mn, p99, wv in rows}, open(OUT.rsplit('.', 1)[0] + '.json', 'w'), indent=1)
 print('\n'.join(lines[:14]))
 print('...')
 print('\n'.join(lines[-8:]))

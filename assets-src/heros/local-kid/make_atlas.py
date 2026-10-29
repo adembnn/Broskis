@@ -5,7 +5,7 @@ encre epaisse, motifs >= 24 px. Python systeme (numpy, scipy, Pillow), pas Blend
 
 Contenu : 10 rampes de 3 tons (ombre | base | lumiere) que la modelisation echantillonne par sommet (voir build_localkid.py :
 l'ombre et la lumiere sont posees par la direction de la normale, avec une frontiere nette), plus 3 decalques peints
-(visage, masque de papier, etoile du sweat). Ecrit uniquement sous _build/ (non commite) ; la texture finale est
+(visage, masque de papier, etoile du sweat, poche). Ecrit uniquement sous _build/ (non commite) ; la texture finale est
 embarquee dans le .glb.
 """
 import os, json, math
@@ -86,33 +86,32 @@ def paint_face():
     return down(im, W, H)
 
 
-# ------------------------------------------------------------------ masque de papier (patch (s, t) -> case)
+# ------------------------------------------------------------------ masque de papier (patch (s, t) -> case de 384 px)
 def paint_mask():
-    W = H = 256
+    W = H = 384
+    k = W / 256.0                                         # les constantes ci-dessous sont celles du dessin a 256 px
     P = RAMPS['paper']; R = RAMPS['hoodie']; ink = hexrgb(INK)
     im, d = new_decal(W, H, P[1])
-    f = lambda v: v * SS
+    f = lambda v: v * k * SS
     # tons du papier : lumiere en haut a gauche, ombre en bas (pli)
     d.ellipse([f(-60), f(-70), f(170), f(60)], fill=hexrgb(P[2]))
     d.polygon([(f(0), f(212)), (f(256), f(190)), (f(256), f(256)), (f(0), f(256))], fill=hexrgb(P[0]))
     # grande etoile rouge sur le front et le nez, ton d'ombre decale puis ton de base
     cx, cy = 128, 104
-    d.polygon([(f(x + 7), f(y + 7)) for x, y in star(cx, cy, 104, 50, -8)], fill=hexrgb(R[0]))
-    d.polygon([(f(x), f(y)) for x, y in star(cx, cy, 104, 50, -8)], fill=hexrgb(R[1]))
-    d.polygon([(f(x), f(y)) for x, y in star(cx, cy, 104, 50, -8)], outline=ink, width=f(8))
-    # lumiere sur la pointe haute de l'etoile
     pts = star(cx, cy, 104, 50, -8)
+    d.polygon([(f(x + 7), f(y + 7)) for x, y in pts], fill=hexrgb(R[0]))
+    d.polygon([(f(x), f(y)) for x, y in pts], fill=hexrgb(R[1]))
     d.polygon([(f(pts[0][0]), f(pts[0][1] + 6)), (f(pts[1][0] - 6), f(pts[1][1] + 6)), (f(pts[9][0] + 6), f(pts[9][1] + 6))], fill=hexrgb(R[2]))
-    d.polygon([(f(x), f(y)) for x, y in pts], outline=ink, width=f(8))
+    d.polygon([(f(x), f(y)) for x, y in pts], outline=ink, width=int(8 * k * SS))
     # anneaux d'encre autour des trous d'oeil (les trous eux-memes sont dans la geometrie)
     e = EYEHOLE
     for sx in (-1, 1):
-        ex = (sx * e['s'] + 1) / 2 * W; ey = (1 - e['t']) * H
-        rx, ry = e['rs'] * W / 2, e['rt'] * H
+        ex = (sx * e['s'] + 1) / 2 * 256; ey = (1 - e['t']) * 256
+        rx, ry = e['rs'] * 128, e['rt'] * 256
         d.ellipse([f(ex - rx - 9), f(ey - ry - 9), f(ex + rx + 9), f(ey + ry + 9)], fill=ink)
         d.ellipse([f(ex - rx + 2), f(ey - ry + 2), f(ex + rx - 2), f(ey + ry - 2)], fill=hexrgb(P[1]))
     # bord du papier : cadre d'encre
-    d.rectangle([0, 0, f(W) - 1, f(H) - 1], outline=ink, width=f(10))
+    d.rectangle([0, 0, W * SS - 1, H * SS - 1], outline=ink, width=int(10 * k * SS))
     return down(im, W, H)
 
 
@@ -128,6 +127,21 @@ def paint_star():
     return down(im, W, H)
 
 
+# ------------------------------------------------------------------ poche kangourou peinte (pas de geometrie : plus de coussin ni de coin d'encre)
+def paint_pocket():
+    W, H = 192, 80
+    R = RAMPS['hoodie']; ink = hexrgb(INK)
+    im, d = new_decal(W, H, R[1])
+    f = lambda v: v * SS
+    # poche : trapeze un peu plus sombre cerne d'encre (traits epais : pas de coutures fines), deux ouvertures en biais
+    poly = [(14, 10), (178, 10), (190, 74), (2, 74)]
+    d.polygon([(f(x), f(y)) for x, y in poly], fill=hexrgb(R[0]))
+    d.line([(f(x), f(y)) for x, y in poly + [poly[0]]], fill=ink, width=f(8), joint='curve')
+    for (x0, y0, x1, y1) in ((28, 30, 14, 62), (164, 30, 178, 62)):
+        d.line([(f(x0), f(y0)), (f(x1), f(y1))], fill=ink, width=f(9))
+    return down(im, W, H)
+
+
 # ------------------------------------------------------------------ rampes
 def paint_ramp(name):
     cols = RAMPS[name]
@@ -138,27 +152,29 @@ def paint_ramp(name):
     return im
 
 
-def build():
-    os.makedirs(BUILD, exist_ok=True)
-    canvas = Image.new('RGBA', (ATLAS, ATLAS), (0, 0, 0, 0))
-    canvas.paste(paint_face().convert('RGBA'), LAYOUT['face'][:2])
-    canvas.paste(paint_mask().convert('RGBA'), LAYOUT['mask'][:2])
-    canvas.paste(paint_star().convert('RGBA'), LAYOUT['star'][:2])
-    for n in RAMPS:
-        canvas.paste(paint_ramp(n).convert('RGBA'), LAYOUT['ramp_' + n][:2])
+def finish(canvas, path):
     a = np.asarray(canvas).copy()
     # remplissage des marges : chaque pixel vide prend la couleur du plus proche pixel peint (pas de fuite de noir aux mips)
     empty = a[..., 3] == 0
     idx = nd.distance_transform_edt(empty, return_distances=False, return_indices=True)
     a = a[tuple(idx)]
     a[..., 3] = 255
-    out = os.path.join(BUILD, 'localkid_atlas.png')
-    full = Image.fromarray(a, 'RGBA')
-    full.save(out)
-    # texture LIVREE : 512 px (1,3 Mo de memoire video, mips compris, contre 5,3 Mo a 1024), reduite sans perte de nettete des aplats
-    full.resize((ATLAS // 2, ATLAS // 2), Image.BOX).save(os.path.join(BUILD, 'localkid_atlas_512.png'))
-    json.dump({'atlas': ATLAS, 'layout': LAYOUT, 'ramps': {n: list(RAMPS[n]) for n in RAMPS}, 'sw': SW}, open(os.path.join(BUILD, 'layout.json'), 'w'), indent=1)
-    print('atlas ->', out)
+    Image.fromarray(a, 'RGBA').save(path)
+
+
+def build():
+    os.makedirs(BUILD, exist_ok=True)
+    painters = {'face': paint_face, 'star': paint_star, 'pocket': paint_pocket, 'mask': paint_mask}
+    for tex, layout in TEXTURES.items():
+        canvas = Image.new('RGBA', (TEX_SIZE, TEX_SIZE), (0, 0, 0, 0))
+        for name, rect in layout.items():
+            im = painters[name]() if name in painters else paint_ramp(name[5:])
+            assert im.size == (rect[2], rect[3]), (name, im.size, rect)
+            canvas.paste(im.convert('RGBA'), rect[:2])
+        out = os.path.join(BUILD, f'tex_{tex}.png')
+        finish(canvas, out)
+        print('texture ->', out)
+    json.dump({'size': TEX_SIZE, 'textures': TEXTURES, 'ramps': {n: list(RAMPS[n]) for n in RAMPS}, 'sw': SW}, open(os.path.join(BUILD, 'layout.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

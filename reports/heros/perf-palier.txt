@@ -1,0 +1,6 @@
+knight    run 1 : palier page prete low|banc=- (apres 1866 ms) | debut du combat medium|banc=0.95 | fin medium@0.6|banc=0.95 | triangles p50 46818 p95 60329 (2048 images)
+localkid  run 1 : palier page prete low|banc=- (apres 1169 ms) | debut du combat low|banc=0.97 | fin low|banc=0.97 | triangles p50 28774 p95 33416 (1940 images)
+knight    run 2 : palier page prete low|banc=- (apres 937 ms) | debut du combat low|banc=1.45 | fin low@0.85|banc=1.45 | triangles p50 29310 p95 32914 (2168 images)
+localkid  run 2 : palier page prete low|banc=- (apres 1278 ms) | debut du combat low|banc=0.95 | fin low@0.85|banc=0.95 | triangles p50 29576 p95 33904 (1950 images)
+knight    run 3 : palier page prete medium|banc=0.30 (apres 1815 ms) | debut du combat medium@0.85|banc=0.30 | fin medium@0.6|banc=0.30 | triangles p50 52137 p95 61127 (1043 images)
+localkid  run 3 : palier page prete low|banc=- (apres 1767 ms) | debut du combat medium@0.85|banc=0.52 | fin medium@0.6|banc=0.52 | triangles p50 54700 p95 59883 (921 images)

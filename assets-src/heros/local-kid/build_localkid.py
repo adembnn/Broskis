@@ -44,17 +44,22 @@ def head_parts():
         c = f.calc_center_median()
         return c.y < -0.17 and abs(c.x) < 0.455 and 1.28 < c.z < 2.27
     def face_uv(co, f):
-        return L.ATL.decal_uv('face', 0.5 + co.x / FACE_W, 0.5 + (co.z - FACE_ZC) / FACE_W)
+        return L.ATL['main'].decal_uv('face', 0.5 + co.x / FACE_W, 0.5 + (co.z - FACE_ZC) / FACE_W)
     p.rule_decal(face_zone, face_uv)
     parts.append(p)
-    # oreilles, nez
+    # nez : un leger renflement de la peau du crane (pas de piece a part : le contour d'encre ne cerne pas un bouton)
+    Nz = Vector((0.0, HEAD_C[1] - 0.494, 1.69))
+    for v in p.bm.verts:
+        dist = (v.co - Nz).length
+        if dist < 0.16:
+            n = Vector(((v.co.x - C.x) / R[0] ** 2, (v.co.y - C.y) / R[1] ** 2, (v.co.z - C.z) / R[2] ** 2)).normalized()
+            v.co += n * 0.05 * math.exp(-(dist / 0.075) ** 2)
+    p.bm.normal_update()
+    # oreilles
     for sx in (1, -1):
-        p = L.Part('ear', 'head', 'skin', rigid='head')
-        L.ellipsoid(p.bm, (sx * 0.535, 0.0, 1.75), (0.085, 0.10, 0.125), segs=8, rings=5)
-        L.finish_closed(p.bm); parts.append(p)
-    p = L.Part('nose', 'head', 'skin', rigid='head')
-    L.ellipsoid(p.bm, (0, -0.495, 1.69), (0.07, 0.055, 0.06), segs=8, rings=5)
-    L.finish_closed(p.bm); parts.append(p)
+        q = L.Part('ear', 'head', 'skin', rigid='head')
+        L.ellipsoid(q.bm, (sx * 0.535, 0.0, 1.75), (0.085, 0.10, 0.125), segs=8, rings=5)
+        L.finish_closed(q.bm); parts.append(q)
     # cheveux : calotte dont le bord suit EXACTEMENT la ligne de naissance (grille en azimut / elevation, pas de marches),
     # un peu plus grande que le crane
     HAIRLINE = [(0, 46), (50, 35), (90, 16), (130, 2), (180, -18)]
@@ -65,17 +70,24 @@ def head_parts():
                 u = (az - a0) / (a1 - a0); u = u * u * (3 - 2 * u); return e0 + (e1 - e0) * u
         return HAIRLINE[-1][1]
     p = L.Part('hair', 'head', 'hair', rigid='head')
-    NAZ, NEL = 24, 5
-    OFF = 0.04
+    NAZ, NEL = 32, 8
+    OFF = 0.05
+    def bump(az, el, az0, el0, waz, wel, amp):
+        da = (az - az0 + 180) % 360 - 180
+        return amp * math.exp(-((da / waz) ** 2 + ((el - el0) / wel) ** 2))
+    def hair_h(az, el):
+        # coupe courte : une meche de devant balayee vers le cote droit du perso, deux petits volumes au-dessus des oreilles, un epi de couronne
+        return (0.005 * math.sin(math.radians(az) * 3) * max(0.0, (el - 40) / 50) + bump(az, el, -22, 58, 30, 15, 0.115) + bump(az, el, 100, 34, 22, 14, 0.06)
+                + bump(az, el, -100, 34, 22, 14, 0.06) + bump(az, el, 172, 66, 24, 14, 0.075) + bump(az, el, 28, 68, 22, 12, 0.05))
     rowsv = []
     for j in range(NEL + 1):
         row = []
         for i in range(NAZ):
             az = -180 + 360.0 * i / NAZ
             el = hl(az) + (88.0 - hl(az)) * j / NEL
-            row.append(p.bm.verts.new(Vector(head_point(az, el, OFF))))
+            row.append(p.bm.verts.new(Vector(head_point(az, el, OFF + hair_h(az, el)))))
         rowsv.append(row)
-    pole = p.bm.verts.new(Vector(head_point(0, 90, OFF)))
+    pole = p.bm.verts.new(Vector(head_point(0, 90, OFF + hair_h(0, 90))))
     for j in range(NEL):
         for i in range(NAZ):
             i2 = (i + 1) % NAZ
@@ -93,20 +105,6 @@ def head_parts():
     bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
     p.bm.normal_update()
     parts.append(p)
-    # epis : pointes epaisses (cones arrondis) plantees dans la calotte, penchees comme des cheveux en bataille
-    spikes = [(0, 64, 0.30, 0.0, 18), (38, 68, 0.25, 0.25, 8), (-42, 63, 0.27, -0.2, 14), (100, 56, 0.24, 0.3, -6), (-108, 52, 0.24, -0.3, 12),
-              (170, 60, 0.27, 0.0, -14), (-150, 38, 0.21, -0.2, 6)]
-    for az, el, ln, side, lean in spikes:
-        p = L.Part('spike', 'head', 'hair', rigid='head')
-        base = Vector(head_point(az, el, 0.0))
-        d = (base - C).normalized()
-        d = (d + Vector((side, 0, 0)) + Vector((0, 0, 0.0))).normalized()
-        d = (Matrix.Rotation(math.radians(lean), 3, 'Z') @ d).normalized()
-        a_ = d.cross(Z); a_ = a_ if a_.length > 1e-3 else X; a_.normalize(); b_ = d.cross(a_).normalized()
-        st = [dict(c=base - d * 0.03, a=a_, b=b_, ra=0.125, rb=0.125), dict(c=base + d * ln * 0.45, a=a_, b=b_, ra=0.095, rb=0.095),
-              dict(c=base + d * ln * 0.85, a=a_, b=b_, ra=0.045, rb=0.045)]
-        L.loft(p.bm, st, segs=7, cap0=0.0, cap1=0.06)
-        L.finish_closed(p.bm); parts.append(p)
     return parts
 
 
@@ -175,7 +173,7 @@ def mask_parts():
         t = (el - MASK_EL0) / (MASK_EL1 - MASK_EL0)
         w = mask_az(max(0.0, min(1.0, t)))
         s = max(-1.0, min(1.0, az / w))
-        return L.ATL.decal_uv('mask', (s + 1) / 2, max(0.0, min(1.0, t)))
+        return L.ATL['mask'].decal_uv('mask', (s + 1) / 2, max(0.0, min(1.0, t)))
     # face exterieure : decalque ; murs et face interieure : papier ombre (a plat)
     def ring_outer(f):
         d = f.calc_center_median() - Vector(HEAD_C)
@@ -222,29 +220,34 @@ def hoodie_parts():
     parts = []
     # torse : superellipses empilees ; bande de bas cotelee (un peu plus large), epaules, col
     stt = []
-    prof_torso = prof = [(0.34, 0.425, 0.385, 2.5), (0.38, 0.455, 0.415, 2.5), (0.46, 0.440, 0.398, 2.5), (0.62, 0.442, 0.40, 2.4),
-            (0.85, 0.452, 0.405, 2.4), (1.05, 0.468, 0.402, 2.4), (1.20, 0.448, 0.37, 2.4), (1.30, 0.34, 0.30, 2.2)]
+    # stations calees sur les decalques : poche entre 0,46 et 0,64, etoile entre 0,64 et 1,06
+    prof_torso = prof = [(0.34, 0.425, 0.385, 2.5), (0.38, 0.455, 0.415, 2.5), (0.46, 0.440, 0.398, 2.5), (0.64, 0.442, 0.40, 2.4),
+            (0.85, 0.452, 0.405, 2.4), (0.95, 0.460, 0.404, 2.4), (1.06, 0.468, 0.402, 2.4), (1.20, 0.448, 0.37, 2.4), (1.30, 0.34, 0.30, 2.2)]
     for z, rx, ry, n in prof:
         stt.append(dict(c=(0, 0.01, z), a=X, b=Y, ra=rx, rb=ry, n=n))
     p = L.Part('torso', 'hoodie', 'hoodie')
     p.wfn = L.torso_weights
     L.loft(p.bm, stt, segs=20, cap0=0.0, cap1=0.05)
     L.finish_closed(p.bm)
-    S, SZ = 0.38, 0.85
+    # decalques peints sur le torse : etoile devant, poche devant, grande etoile derriere (le signe qui se lit de DOS)
+    S, SZ = 0.42, 0.85
     def star_zone(f):
         c = f.calc_center_median()
         return abs(c.x) < S / 2 + 0.02 and c.y < -0.10 and SZ - S / 2 - 0.02 < c.z < SZ + S / 2 + 0.02 and f.normal.y < -0.25
-    p.rule_decal(star_zone, lambda co, f: L.ATL.decal_uv('star', 0.5 + co.x / S, 0.5 + (co.z - SZ) / S))
+    p.rule_decal(star_zone, lambda co, f: L.ATL['main'].decal_uv('star', 0.5 + co.x / S, 0.5 + (co.z - SZ) / S))
+    PW, PH, PZ = 0.54, 0.225, 0.55
+    p.rule_decal(lambda f: abs(f.calc_center_median().x) < PW / 2 + 0.02 and f.calc_center_median().y < -0.10 and 0.44 < f.calc_center_median().z < 0.64 and f.normal.y < -0.25,
+                 lambda co, f: L.ATL['main'].decal_uv('pocket', 0.5 + co.x / PW, 0.5 + (co.z - PZ) / PH))
+    BS, BZ = 0.62, 0.72
+    p.rule_decal(lambda f: abs(f.calc_center_median().x) < BS / 2 + 0.02 and f.calc_center_median().y > 0.10 and BZ - BS / 2 - 0.02 < f.calc_center_median().z < BZ + BS / 2 + 0.02 and f.normal.y > 0.25,
+                 lambda co, f: L.ATL['main'].decal_uv('star', 0.5 - co.x / BS, 0.5 + (co.z - BZ) / BS))
     parts.append(p)
-    # poche kangourou
-    p = L.Part('pocket', 'hoodie', 'hoodie')
-    p.wfn = L.torso_weights
-    L.ellipsoid(p.bm, (0, -0.347, 0.585), (0.30, 0.072, 0.13), segs=14, rings=6, n=2.0)
-    L.finish_closed(p.bm); parts.append(p)
-    # capuche retombee dans le dos (soufflet), doublure visible par le haut
+    # capuche retombee en bourrelet autour de la nuque, dans le dos ; la doublure se voit par le dessus
     p = L.Part('hood', 'hoodie', 'hoodie', rigid='chest')
-    L.ellipsoid(p.bm, (0, 0.40, 1.07), (0.34, 0.17, 0.27), segs=12, rings=6)
-    L.finish_closed(p.bm); parts.append(p)
+    L.ellipsoid(p.bm, (0, 0.30, 1.27), (0.40, 0.22, 0.115), segs=14, rings=6)
+    L.finish_closed(p.bm)
+    p.rule_ramp(lambda f: f.normal.z > 0.45, 'lining', 1.0)
+    parts.append(p)
     # cordons et embouts : suivent la surface du torse (sinon ils s'enfoncent dans le sweat)
     def torso_y(x, z):
         zs = [q[0] for q in prof_torso]
@@ -265,7 +268,7 @@ def hoodie_parts():
     # manches : tubes un peu plus gros que le bras du Knight, poignet cotele
     for sx in (1, -1):
         p = L.Part('sleeve', 'hoodie', 'hoodie')
-        prof = [(0.20, 0.215), (0.38, 0.200), (0.55, 0.186), (0.69, 0.178), (0.715, 0.186), (0.83, 0.172)]
+        prof = [(0.20, 0.190), (0.38, 0.175), (0.46, 0.168), (0.54, 0.162), (0.62, 0.159), (0.69, 0.158), (0.715, 0.166), (0.83, 0.155)]
         p.wfn = L.arm_weights(sx)
         st3 = [dict(c=(sx * x, 0.0, 1.107), a=Y, b=Z, ra=r, rb=r, n=2.0) for x, r in prof]
         L.loft(p.bm, st3, segs=12, cap0=0.0, cap1=0.0)
@@ -283,7 +286,7 @@ def limb_parts():
         # jambe de jean
         p = L.Part('leg', 'limbs', 'denim')
         p.wfn = L.leg_weights(sx)
-        prof = [(0.60, 0.205), (0.42, 0.194), (0.27, 0.186), (0.20, 0.205), (0.165, 0.212)]
+        prof = [(0.60, 0.190), (0.48, 0.182), (0.40, 0.176), (0.34, 0.172), (0.29, 0.169), (0.24, 0.170), (0.20, 0.188), (0.165, 0.198)]
         st = [dict(c=(sx * 0.171, 0.0, z), a=X, b=Y, ra=r, rb=r) for z, r in prof]
         L.loft(p.bm, st, segs=12, cap0=0.0, cap1=0.0)
         L.finish_closed(p.bm); parts.append(p)
@@ -300,16 +303,19 @@ def limb_parts():
         p = L.Part('shoecollar', 'limbs', 'sneaker', rigid='foot.l' if sx > 0 else 'foot.r')
         L.ellipsoid(p.bm, (sx * 0.171, 0.045, 0.215), (0.150, 0.155, 0.095), segs=10, rings=5)
         L.finish_closed(p.bm); parts.append(p)
-        # gant sans doigts : poing, pouce, bouts de doigts nus
+        # poing : peau au bout (articulations), gant sans doigts sur le dos de la main cote poignet, 3 doigts replies et un pouce
         hb = 'hand.l' if sx > 0 else 'hand.r'
-        p = L.Part('glove', 'limbs', 'glove', rigid=hb)
-        L.ellipsoid(p.bm, (sx * 0.955, 0.0, 1.107), (0.135, 0.125, 0.120), segs=10, rings=6)
+        p = L.Part('fist', 'limbs', 'glove', rigid=hb)
+        L.ellipsoid(p.bm, (sx * 0.945, 0.0, 1.107), (0.125, 0.12, 0.115), segs=10, rings=6)
         L.finish_closed(p.bm)
-        # gant sans doigts : le bout du poing (cote opposé au poignet) montre la peau, la jonction est une frontiere nette de ton
-        p.rule_ramp(lambda f, sx=sx: sx * f.normal.x > 0.50, 'skin', 1.0)
+        p.rule_ramp(lambda f, sx=sx: sx * f.normal.x > 0.30, 'skin', 1.0)
         parts.append(p)
-        p = L.Part('thumb', 'limbs', 'glove', rigid=hb)
-        L.ellipsoid(p.bm, (sx * 0.93, -0.125, 1.125), (0.060, 0.075, 0.060), segs=6, rings=4)
+        for dz in (-0.062, 0.0, 0.062):
+            p = L.Part('finger', 'limbs', 'skin', rigid=hb)
+            L.ellipsoid(p.bm, (sx * 1.04, -0.015, 1.107 + dz), (0.055, 0.05, 0.036), segs=6, rings=4)
+            L.finish_closed(p.bm); parts.append(p)
+        p = L.Part('thumb', 'limbs', 'skin', rigid=hb)
+        L.ellipsoid(p.bm, (sx * 0.95, -0.122, 1.14), (0.058, 0.07, 0.048), segs=6, rings=4)
         L.finish_closed(p.bm); parts.append(p)
     return parts
 
@@ -333,7 +339,7 @@ def main():
     arm['teamGlow'] = 0.0      # extras du noeud Rig : le moteur coupe la lueur d'equipe pour ce modele (voir loader.ts)
     arm['hero'] = 'The Local Kid ' + VARIANT + ' mask-' + MASK
     base_actions = {a.name for a in bpy.data.actions}
-    mat = L.make_material(os.path.join(L.BUILD, 'localkid_atlas_512.png'))
+    mats = {t: L.make_material(os.path.join(L.BUILD, f'tex_{t}.png'), t) for t in TEXTURES}
     all_parts = v['head']() + mask_parts() + v['hoodie']() + v['limbs']()
     groups = {}
     for pt in all_parts:
@@ -346,7 +352,7 @@ def main():
     objs = []
     for g, lst in groups.items():
         o = L.join_objects(lst, 'LocalKid_' + g)
-        o.data.materials.clear(); o.data.materials.append(mat)
+        o.data.materials.clear(); o.data.materials.append(mats[GROUP_TEX[g]])
         objs.append(o)
     for o in objs:
         L.transfer_weights(o, ref, arm)

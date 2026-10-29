@@ -46,7 +46,10 @@ def measure(entry):
     ok = np.array([lum(p) for p in px]) > 0.85 * lum(med)         # hors ombre portee
     floor = np.median(px[ok], axis=0) if ok.sum() > 30 else med
     row = {m: contrast(simulate(hood, m), simulate(floor, m)) for m in MODES}
-    return dict(file=entry['file'], hood=hexs(hood), floor=hexs(floor), contrast=row, hero_px=(x1 - x0, y1 - y0), n_hood=int(sel.sum()))
+    dark = np.array([lum(p) for p in hero]) < 0.012                    # pixels d'encre (le contour) dans la boite du heros
+    ink = np.median(hero[dark], axis=0) if dark.sum() > 20 else np.array([0.17, 0.11, 0.08])
+    rowi = {m: contrast(simulate(ink, m), simulate(floor, m)) for m in MODES}
+    return dict(file=entry['file'], hood=hexs(hood), floor=hexs(floor), contrast=row, ink=hexs(ink), contrast_ink=rowi, hero_px=(x1 - x0, y1 - y0), n_hood=int(sel.sum()))
 
 if __name__ == '__main__':
     data = json.load(open(sys.argv[1]))
@@ -56,7 +59,7 @@ if __name__ == '__main__':
         if r is None:
             out.append(f"{e['file'].split('/')[-1]}: heros masque par le decor ou hors cadre (aucune mesure)"); continue
         c = r['contrast']
-        out.append(f"{r['file'].split('/')[-1]}  sweat {r['hood']}  sol {r['floor']}  heros {r['hero_px'][0]}x{r['hero_px'][1]} px  contraste normal {c['normal']:.2f}:1 | protan {c['protan']:.2f}:1 | deutan {c['deutan']:.2f}:1 | tritan {c['tritan']:.2f}:1")
+        out.append(f"{r['file'].split('/')[-1]}  sweat {r['hood']}  sol {r['floor']}  heros {r['hero_px'][0]}x{r['hero_px'][1]} px  contraste normal {c['normal']:.2f}:1 | protan {c['protan']:.2f}:1 | deutan {c['deutan']:.2f}:1 | tritan {c['tritan']:.2f}:1  || contour {r['ink']} : normal {r['contrast_ink']['normal']:.1f} | protan {r['contrast_ink']['protan']:.1f} | deutan {r['contrast_ink']['deutan']:.1f} | tritan {r['contrast_ink']['tritan']:.1f}")
     txt = '\n'.join(out)
     print(txt)
     if '--out' in sys.argv:

@@ -5,7 +5,7 @@ Unites KayKit (perso = 2,3 de haut, pieds a z = 0), Z vers le haut, le perso reg
 """
 import math, colorsys, os
 
-ATLAS = 1024
+TEX_SIZE = 512                   # chaque texture livree fait 512 x 512 ; deux textures : `main` (visage, etoile, rampes) et `mask` (masque seul, 4x plus de pixels qu'avant)
 
 # ------------------------------------------------------------------ couleurs (albedo stocke dans la texture)
 # Chaque matiere = rampe de 3 tons nets (ombre, base, lumiere), teinte decalee : lumiere plus chaude, ombre plus froide.
@@ -29,9 +29,9 @@ RAMPS = {
     #            ombre      base       lumiere
     'hoodie':   ramp3(HOODIE_BASE, dv_dark=0.72, dv_light=1.04),
     'lining':   ('#4E1D07', '#8A3510', '#C25A22'),
-    'skin':     ('#B67A52', '#D69868', '#EAB584'),
-    'hair':     ('#7A4D2E', '#94623A', '#B58352'),
-    'denim':    ('#3E5878', '#547396', '#6F8FB3'),
+    'skin':     ('#C98C5E', '#E0A474', '#F0BE90'),
+    'hair':     ('#5C3A24', '#744A2C', '#946238'),
+    'denim':    ('#36527E', '#4B70A6', '#6C94C8'),
     'sneaker':  ('#C7BCA4', '#ECE4D0', '#FFF9EA'),
     'sole':     ('#5E554C', '#7A6F64', '#968A7C'),
     'glove':    ('#5C524A', '#7E7268', '#A09488'),
@@ -40,17 +40,17 @@ RAMPS = {
 }
 INK = '#2B1D14'                  # encre du jeu (tokens.js)
 
-# ------------------------------------------------------------------ disposition de la texture (pixels, origine en haut a gauche)
-SW = 64                          # largeur d'un ton de rampe
-RAMP_W, RAMP_H = 3 * SW, 64
-LAYOUT = {
-    'face':  (0, 0, 256, 256),
-    'mask':  (256, 0, 256, 256),
-    'star':  (512, 0, 192, 192),
+# ------------------------------------------------------------------ disposition des textures (pixels de la texture LIVREE, origine en haut a gauche)
+SW = 32                          # largeur d'un ton de rampe
+RAMP_W, RAMP_H = 3 * SW, 32
+def _ramps(names, x0, y0, cols, dx, dy):
+    return {'ramp_' + n: (x0 + (i % cols) * dx, y0 + (i // cols) * dy, RAMP_W, RAMP_H) for i, n in enumerate(names)}
+TEXTURES = {
+    'main': dict(face=(0, 0, 256, 256), star=(256, 0, 192, 192), pocket=(0, 262, 192, 80),
+                 **_ramps(['hoodie', 'lining', 'skin', 'hair', 'denim', 'sneaker', 'sole', 'glove', 'paper'], 0, 360, 3, 128, 44)),
+    'mask': dict(mask=(0, 0, 384, 384), **_ramps(['paper', 'band'], 0, 400, 2, 128, 44)),
 }
-_names = list(RAMPS)
-for i, n in enumerate(_names):
-    LAYOUT['ramp_' + n] = (16 + (i % 2) * (RAMP_W + 40), 300 + (i // 2) * (RAMP_H + 24), RAMP_W, RAMP_H)
+GROUP_TEX = {'head': 'main', 'hoodie': 'main', 'limbs': 'main', 'mask': 'mask'}
 
 # ------------------------------------------------------------------ tete (ellipsoide pure : le masque et les cheveux s'y accrochent)
 HEAD_C = (0.0, -0.02, 1.77)

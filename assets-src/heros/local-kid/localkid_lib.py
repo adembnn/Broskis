@@ -124,22 +124,22 @@ def finish_closed(bm):
 
 # ------------------------------------------------------------------ UV : rampes de tons et decalques
 class Atlas:
-    def __init__(self):
-        self.L = LAYOUT
+    def __init__(self, tex):
+        self.L = TEXTURES[tex]
 
     def ramp_uv(self, name, k):
         """k dans [0, 2] : 0 = ombre, 1 = base, 2 = lumiere (centres des trois tons)."""
         x, y, w, h = self.L['ramp_' + name]
-        return ((x + SW * 0.5 + SW * k) / ATLAS, 1.0 - (y + h * 0.5) / ATLAS)
+        return ((x + SW * 0.5 + SW * k) / TEX_SIZE, 1.0 - (y + h * 0.5) / TEX_SIZE)
 
     def decal_uv(self, name, fx, fy):
         """fx, fy dans [0, 1] (fy vers le haut) -> UV dans la case du decalque."""
         x, y, w, h = self.L[name]
         fx = min(max(fx, 0.012), 0.988); fy = min(max(fy, 0.012), 0.988)     # jamais hors de la case : pas de fuite vers la case voisine
-        return ((x + fx * w) / ATLAS, 1.0 - (y + (1.0 - fy) * h) / ATLAS)
+        return ((x + fx * w) / TEX_SIZE, 1.0 - (y + (1.0 - fy) * h) / TEX_SIZE)
 
 
-ATL = Atlas()
+ATL = {t: Atlas(t) for t in TEXTURES}
 LIGHT = Vector((0.0, -0.25, 1.0)).normalized()     # lumiere peinte : du dessus (invariante par rotation du perso autour de la verticale)
 T_S, T_L = -0.60, 0.95                              # intervalle des tons ; frontieres a 25 % et 75 % : t = -0,21 et 0,56 (une normale horizontale reste franchement en ton de base)
 
@@ -181,7 +181,7 @@ class Part:
                 else:
                     ramp = rule[1] if kind == 'ramp' else self.ramp
                     k = rule[2] if (kind == 'ramp' and rule[2] is not None) else (tone_k(lp.vert.normal.dot(LIGHT)) if self.shade else 1.0)
-                    lp[uvl].uv = ATL.ramp_uv(ramp, k)
+                    lp[uvl].uv = ATL[GROUP_TEX[self.group]].ramp_uv(ramp, k)
         me = bpy.data.meshes.new(self.name)
         bm.to_mesh(me)
         bm.free()
@@ -215,7 +215,7 @@ def arm_weights(side):
     s = '.l' if side > 0 else '.r'
     def fn(co):
         ax = abs(co.x)
-        up = ramp(ax, 0.14, 0.34); elb = ramp(ax, 0.38, 0.54); wr = ramp(ax, 0.64, 0.78)
+        up = ramp(ax, 0.08, 0.42); elb = ramp(ax, 0.28, 0.64); wr = ramp(ax, 0.64, 0.80)
         return {'chest': 1 - up, 'upperarm' + s: up * (1 - elb), 'lowerarm' + s: elb * (1 - wr), 'wrist' + s: wr}
     return fn
 
@@ -226,7 +226,7 @@ def leg_weights(side):
     s = '.l' if side > 0 else '.r'
     def fn(co):
         z = co.z
-        hip = ramp(z, 0.50, 0.64); knee = ramp(z, 0.23, 0.36)
+        hip = ramp(z, 0.34, 0.70); knee = ramp(z, 0.12, 0.46)
         return {'hips': hip, 'upperleg' + s: (1 - hip) * knee, 'lowerleg' + s: (1 - knee)}
     return fn
 
@@ -234,7 +234,7 @@ def leg_weights(side):
 def torso_weights(co):
     """Torse du sweat : hanches -> colonne -> poitrine par la hauteur (le transfert depuis le Knight etirait le haut de la poitrine)."""
     z = co.z
-    hip = 1 - ramp(z, 0.45, 0.65); chest = ramp(z, 0.88, 1.05)
+    hip = 1 - ramp(z, 0.40, 0.70); chest = ramp(z, 0.76, 1.12)
     return {'hips': hip, 'spine': (1 - hip) * (1 - chest), 'chest': (1 - hip) * chest}
 
 
@@ -344,11 +344,11 @@ def transfer_weights(obj, ref, arm, smooth_passes=3, max_influence=4):
 
 
 # ------------------------------------------------------------------ matiere (une seule : l'atlas)
-def make_material(png_path):
+def make_material(png_path, name):
     img = bpy.data.images.load(png_path)
     img.colorspace_settings.name = 'sRGB'
     img.pack()
-    m = bpy.data.materials.new('LocalKid_atlas')
+    m = bpy.data.materials.new('LocalKid_' + name)
     m.use_nodes = True
     nt = m.node_tree
     for nd_ in list(nt.nodes):

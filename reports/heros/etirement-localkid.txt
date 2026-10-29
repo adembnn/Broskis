@@ -1,54 +1,54 @@
 os : 41 (Knight : 41) ; manquants parmi 14 indispensables : aucun
 clips du glb : block, cast, castLong, cheer, death, dodge, hit, hitB, idle, jump, raise, run, throw
-LocalKid_head: 736 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
-LocalKid_hoodie: 492 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
-LocalKid_limbs: 624 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+LocalKid_head: 693 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+LocalKid_hoodie: 551 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+LocalKid_limbs: 816 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
 LocalKid_mask: 728 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
-triangles : 4434
+triangles : 4748
 
 ETIREMENT (longueur posee / longueur au repos des aretes ; 9 images par clip ; alerte au-dessus de 1,6 ou sous 0,5)
 clip                            max    min    p99  arete la plus etiree (piece, image, position au repos)
-Melee_2H_Attack_Chop           2.52   0.09   2.17  ('LocalKid_hoodie', 24, (0.2, 0.19, 1.21)) <== ALERTE
-Melee_Block_Attack             2.30   0.05   1.73  ('LocalKid_hoodie', 19, (0.38, 0.2, 1.11)) <== ALERTE
-Ranged_Bow_Aiming_Idle         2.27   0.11   1.73  ('LocalKid_hoodie', 0, (-0.38, 0.2, 1.11)) <== ALERTE
-Running_Strafe_Left            2.26   0.07   2.00  ('LocalKid_hoodie', 9, (0.29, 0.35, 0.46)) <== ALERTE
-Running_Strafe_Right           2.26   0.07   2.07  ('LocalKid_hoodie', 9, (-0.29, 0.35, 0.46)) <== ALERTE
-Holding_C                      2.24   0.15   1.90  ('LocalKid_hoodie', 12, (0.38, 0.2, 1.11)) <== ALERTE
-castLong                       2.24   0.06   1.61  ('LocalKid_hoodie', 45, (-0.38, 0.2, 1.11)) <== ALERTE
-block                          2.24   0.06   1.73  ('LocalKid_hoodie', 6, (0.38, 0.2, 1.11)) <== ALERTE
-Melee_Block                    2.24   0.06   1.73  ('LocalKid_hoodie', 6, (0.38, 0.2, 1.11)) <== ALERTE
-run                            2.24   0.05   1.71  ('LocalKid_limbs', 4, (-0.17, -0.19, 0.42)) <== ALERTE
-raise                          2.23   0.04   1.71  ('LocalKid_hoodie', 6, (-0.38, 0.2, 1.11)) <== ALERTE
-Ranged_Magic_Raise             2.23   0.05   1.71  ('LocalKid_hoodie', 6, (-0.38, 0.2, 1.11)) <== ALERTE
-Dodge_Forward                  2.23   0.04   1.62  ('LocalKid_limbs', 3, (-0.17, -0.19, 0.42)) <== ALERTE
-Jump_Land                      2.23   0.03   1.59  ('LocalKid_limbs', 4, (0.17, -0.19, 0.42)) <== ALERTE
-Running_A                      2.23   0.02   1.71  ('LocalKid_limbs', 4, (-0.17, -0.19, 0.42)) <== ALERTE
-jump                           2.21   0.03   1.61  ('LocalKid_limbs', 17, (0.17, -0.19, 0.42)) <== ALERTE
-Jump_Idle                      2.21   0.09   1.53  ('LocalKid_limbs', 12, (-0.17, -0.19, 0.42)) <== ALERTE
-Melee_Blocking                 2.20   0.07   1.71  ('LocalKid_hoodie', 12, (0.38, 0.2, 1.11)) <== ALERTE
-Walking_Backwards              2.19   0.08   1.89  ('LocalKid_hoodie', 0, (0.27, -0.38, 0.58)) <== ALERTE
-hitB                           2.18   0.03   1.60  ('LocalKid_hoodie', 10, (0.38, 0.2, 1.11)) <== ALERTE
-Hit_B                          2.18   0.03   1.60  ('LocalKid_hoodie', 10, (0.38, 0.2, 1.11)) <== ALERTE
-Melee_Block_Hit                2.18   0.08   1.76  ('LocalKid_hoodie', 0, (0.38, 0.2, 1.11)) <== ALERTE
-cast                           2.17   0.03   1.60  ('LocalKid_hoodie', 16, (-0.38, 0.2, 1.11)) <== ALERTE
-Holding_B                      2.17   0.16   1.67  ('LocalKid_hoodie', 12, (-0.38, 0.2, 1.11)) <== ALERTE
-cheer                          2.17   0.03   1.60  ('LocalKid_hoodie', 35, (0.38, 0.2, 1.11)) <== ALERTE
-Cheering                       2.17   0.03   1.60  ('LocalKid_hoodie', 35, (0.38, 0.2, 1.11)) <== ALERTE
-throw                          2.16   0.04   1.71  ('LocalKid_hoodie', 24, (-0.38, 0.2, 1.11)) <== ALERTE
-Jump_Start                     2.15   0.03   1.58  ('LocalKid_limbs', 9, (-0.17, -0.19, 0.42)) <== ALERTE
-Throw                          2.14   0.05   1.68  ('LocalKid_hoodie', 16, (0.38, 0.2, 1.11)) <== ALERTE
-Interact                       2.13   0.05   1.68  ('LocalKid_hoodie', 19, (-0.38, 0.2, 1.11)) <== ALERTE
-Ranged_1H_Aiming               2.13   0.02   1.60  ('LocalKid_hoodie', 6, (-0.38, 0.2, 1.11)) <== ALERTE
-Ranged_1H_Shoot                2.10   0.03   1.60  ('LocalKid_hoodie', 3, (-0.38, 0.2, 1.11)) <== ALERTE
-dodge                          2.08   0.04   1.68  ('LocalKid_limbs', 2, (0.17, -0.19, 0.42)) <== ALERTE
-Use_Item                       2.07   0.03   1.68  ('LocalKid_hoodie', 19, (-0.38, 0.2, 1.11)) <== ALERTE
-Spawn_Air                      2.04   0.00   1.55  ('LocalKid_hoodie', 23, (-0.38, 0.2, 1.11)) <== ALERTE
-Death_B                        2.04   0.06   1.66  ('LocalKid_hoodie', 7, (0.38, 0.2, 1.11)) <== ALERTE
-Melee_2H_Idle                  2.04   0.10   1.79  ('LocalKid_hoodie', 12, (0.38, 0.2, 1.11)) <== ALERTE
-hit                            1.99   0.03   1.60  ('LocalKid_hoodie', 2, (0.0, 0.41, 0.85)) <== ALERTE
-Hit_A                          1.99   0.03   1.60  ('LocalKid_hoodie', 2, (0.0, 0.41, 0.85)) <== ALERTE
-idle                           1.90   0.04   1.61  ('LocalKid_hoodie', 9, (-0.38, 0.2, 1.11)) <== ALERTE
-death                          1.88   0.02   1.60  ('LocalKid_hoodie', 4, (0.2, 0.11, 1.29)) <== ALERTE
-Holding_A                      1.87   0.37   1.42  ('LocalKid_hoodie', 0, (-0.2, 0.19, 1.21)) <== ALERTE
+Melee_2H_Attack_Chop           2.42   0.49   1.76  ('LocalKid_hoodie', 24, (0.2, 0.16, 1.2)) <== ALERTE
+Running_Strafe_Right           1.94   0.47   1.74  ('LocalKid_limbs', 7, (-0.17, 0.19, 0.6)) <== ALERTE
+Ranged_Bow_Aiming_Idle         1.93   0.56   1.60  ('LocalKid_hoodie', 0, (0.2, 0.19, 1.11)) <== ALERTE
+Running_Strafe_Left            1.92   0.47   1.57  ('LocalKid_limbs', 16, (0.17, 0.19, 0.6)) <== ALERTE
+Running_A                      1.91   0.53   1.53  ('LocalKid_limbs', 7, (-0.17, 0.19, 0.6)) <== ALERTE
+run                            1.89   0.53   1.55  ('LocalKid_limbs', 7, (-0.17, 0.19, 0.6)) <== ALERTE
+dodge                          1.84   0.44   1.55  ('LocalKid_limbs', 3, (0.17, 0.19, 0.6)) <== ALERTE
+Melee_2H_Idle                  1.84   0.55   1.56  ('LocalKid_hoodie', 0, (-0.2, 0.16, 1.2)) <== ALERTE
+Dodge_Forward                  1.81   0.53   1.57  ('LocalKid_limbs', 3, (-0.17, -0.19, 0.2)) <== ALERTE
+Jump_Land                      1.80   0.52   1.59  ('LocalKid_limbs', 4, (0.17, -0.19, 0.2)) <== ALERTE
+Holding_C                      1.79   0.51   1.59  ('LocalKid_hoodie', 0, (-0.2, 0.09, 1.27)) <== ALERTE
+jump                           1.78   0.52   1.59  ('LocalKid_limbs', 17, (0.17, -0.19, 0.2)) <== ALERTE
+Jump_Idle                      1.77   0.54   1.49  ('LocalKid_limbs', 12, (-0.17, -0.19, 0.2)) <== ALERTE
+Holding_B                      1.77   0.49   1.50  ('LocalKid_hoodie', 0, (0.2, 0.09, 1.27)) <== ALERTE
+hit                            1.77   0.48   1.51  ('LocalKid_hoodie', 2, (0.0, 0.41, 0.85)) <== ALERTE
+Hit_A                          1.77   0.48   1.51  ('LocalKid_hoodie', 2, (0.0, 0.41, 0.85)) <== ALERTE
+Walking_Backwards              1.76   0.52   1.60  ('LocalKid_limbs', 22, (-0.17, -0.18, 0.4)) <== ALERTE
+Throw                          1.74   0.47   1.50  ('LocalKid_hoodie', 20, (0.17, 0.39, 0.46)) <== ALERTE
+throw                          1.74   0.44   1.48  ('LocalKid_hoodie', 20, (0.17, 0.39, 0.46)) <== ALERTE
+Jump_Start                     1.73   0.52   1.58  ('LocalKid_limbs', 9, (-0.17, -0.17, 0.34)) <== ALERTE
+Holding_A                      1.70   0.60   1.34  ('LocalKid_hoodie', 0, (-0.2, 0.16, 1.2)) <== ALERTE
+Melee_Block_Attack             1.69   0.50   1.49  ('LocalKid_hoodie', 12, (-0.17, 0.39, 0.46)) <== ALERTE
+Hit_B                          1.69   0.53   1.39  ('LocalKid_limbs', 5, (0.17, -0.17, 0.34)) <== ALERTE
+hitB                           1.69   0.53   1.39  ('LocalKid_limbs', 5, (0.17, -0.17, 0.34)) <== ALERTE
+Death_B                        1.67   0.48   1.50  ('LocalKid_limbs', 23, (-0.17, -0.17, 0.34)) <== ALERTE
+Spawn_Air                      1.65   0.00   1.50  ('LocalKid_limbs', 19, (-0.17, -0.17, 0.29)) <== ALERTE
+death                          1.63   0.62   1.36  ('LocalKid_hoodie', 4, (0.2, 0.09, 1.27)) <== ALERTE
+Cheering                       1.63   0.50   1.45  ('LocalKid_hoodie', 30, (0.2, 0.16, 1.01)) <== ALERTE
+cheer                          1.63   0.50   1.45  ('LocalKid_hoodie', 30, (0.2, 0.16, 1.01)) <== ALERTE
+castLong                       1.62   0.53   1.41  ('LocalKid_hoodie', 45, (-0.46, 0.17, 1.11)) <== ALERTE
+block                          1.62   0.49   1.47  ('LocalKid_hoodie', 6, (0.46, 0.17, 1.11)) <== ALERTE
+Melee_Block                    1.62   0.49   1.47  ('LocalKid_hoodie', 6, (0.46, 0.17, 1.11)) <== ALERTE
+raise                          1.62   0.50   1.48  ('LocalKid_hoodie', 6, (-0.46, 0.17, 1.11)) <== ALERTE
+Ranged_Magic_Raise             1.62   0.50   1.48  ('LocalKid_hoodie', 6, (-0.46, 0.17, 1.11)) <== ALERTE
+Melee_Blocking                 1.62   0.50   1.47  ('LocalKid_hoodie', 16, (0.38, 0.18, 1.11)) <== ALERTE
+Melee_Block_Hit                1.61   0.50   1.47  ('LocalKid_hoodie', 22, (0.38, 0.18, 1.11)) <== ALERTE
+cast                           1.60   0.52   1.41  ('LocalKid_hoodie', 16, (-0.38, 0.17, 1.11)) <== ALERTE
+Interact                       1.59   0.53   1.45  ('LocalKid_hoodie', 19, (-0.38, 0.17, 1.11))
+Ranged_1H_Aiming               1.59   0.54   1.46  ('LocalKid_hoodie', 6, (-0.46, 0.17, 1.11))
+Use_Item                       1.58   0.54   1.42  ('LocalKid_hoodie', 19, (-0.38, 0.17, 1.11))
+Ranged_1H_Shoot                1.57   0.56   1.45  ('LocalKid_hoodie', 3, (-0.46, 0.17, 1.11))
+idle                           1.49   0.60   1.37  ('LocalKid_hoodie', 9, (-0.46, 0.17, 1.11))
 
-42 clips testes ; alertes : 42
+42 clips testes ; alertes : 37
