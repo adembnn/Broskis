@@ -158,6 +158,7 @@ def run(which):
     return res
 
 def write_report(av, ap):
+    os.makedirs(STYLE, exist_ok=True)
     def summ(r):
         n = {'PASS': 0, 'FAIL': 0, 'VIDE': 0}
         for v in r.values(): n[v['verdict']] += 1
@@ -183,7 +184,9 @@ def write_report(av, ap):
 
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'tout'; out = {}
-    if mode in ('avant', 'tout'): out['avant'] = run('avant')
+    if mode in ('avant', 'tout'):
+        if os.path.exists(os.path.join(B1, 'layout.json')): out['avant'] = run('avant')
+        else: out['avant'] = {}; print('(ancien etat B1 absent du depot : seul l etat actuel est audite ; seuils inchanges)')
     if mode in ('apres', 'tout'): out['apres'] = run('apres')
     if mode == 'tout': write_report(out['avant'], out['apres'])
     else:

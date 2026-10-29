@@ -60,12 +60,12 @@ def awning(n=256):
 def dalle_sans_tache(cell):
     """Dalle de plage : retire la tache sombre du milieu. Les pixels de l'interieur (y 56..200) qui ne sont ni base ni encre et plus proches de l'ombre que de la base prennent la base."""
     c = cell.copy(); rgb = c[..., :3].astype(np.float64)
-    reg = (rgb[60:200, 30:226].reshape(-1, 3) * 255).round().astype(np.int32); keys, cnt = np.unique(reg, axis=0, return_counts=True); base = keys[cnt.argmax()] / 255.0
+    reg = (rgb[192:204, 40:216].reshape(-1, 3) * 255).round().astype(np.int32); keys, cnt = np.unique(reg, axis=0, return_counts=True); base = keys[cnt.argmax()] / 255.0
     bot = rgb[226, 128]
     d = lambda col: np.sqrt(((rgb - col[None, None, :]) ** 2).sum(-1))
     yy = np.arange(256)[:, None] * np.ones((1, 256)); xx = np.ones((256, 1)) * np.arange(256)[None, :]
-    inner = (yy >= 56) & (yy <= 200) & (xx >= 18) & (xx <= 238)
-    tache = inner & (d(base) > 0.02) & (d(base) < 0.16) & (d(bot) < d(base) + 0.02)
+    inner = (yy >= 44) & (yy <= 200) & (xx >= 18) & (xx <= 238)
+    tache = inner & (d(base) > 0.02) & (d(base) < 0.30) & (d(bot) < d(base) + 0.02)
     # pixels de bord de tache (teintes intermediaires) : proches de la base et pas de l'encre
     tache |= inner & (d(base) > 0.02) & (d(base) < 0.10)
     c[tache, :3] = base
