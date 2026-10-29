@@ -1,0 +1,12 @@
+terrain     1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+city        1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+props       1024 x 1024  RGBA     5.6 Mo decodes (avec mipmaps)
+glowatlas    256 x 256   RGB      0.3 Mo decodes (avec mipmaps)
+sky         2048 x 1024  RGB     11.2 Mo decodes (avec mipmaps)
+hsB         1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+hsC         1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+density     1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+hsA         1024 x 1024  RGB      5.6 Mo decodes (avec mipmaps)
+dd          1024 x 1024  RGBA     5.6 Mo decodes (avec mipmaps)
+decals      1024 x 1024  RGBA     5.6 Mo decodes (avec mipmaps)
+TOTAL 61.9 Mo decodes, 11 images, GLB 4.69 Mo

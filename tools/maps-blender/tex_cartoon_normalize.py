@@ -167,9 +167,12 @@ def main():
     hsr = [tuple(r) for r in json.load(open(os.path.join(XDIR, 'hs.json'))).values()]
     for v in 'ABC': do_sheet(os.path.join(XDIR, 'hs%s.png' % v), hsr)
     do_sheet(os.path.join(DENS, 'density.png'), [tuple(r) for r in json.load(open(os.path.join(DENS, 'layout.json'))).values()])
+    import tex_cartoon_lot1 as L1; L1.cells()                 # lot 1 : cases floues redessinees nettes (distributeur, panneaux, buvette, dalles)
+    import tex_cartoon_gouttieres as GU; GU.appliquer()       # lot 1 : gouttieres de 4 px entre cases (plus de bavure d'une case voisine)
     sky = load(os.path.join(XDIR, 'sky.png')); sk = np.asarray(Image.fromarray((sky * 255).astype(np.uint8), 'RGBA').resize((1024, 512), Image.LANCZOS), np.float32) / 255
     if AU.audit_cell(sk, 1.0)['verdict'] == 'FAIL':
         small = sky[::2, ::2]; ns = normalize(small, kmax=5, minarea=1600); big = np.repeat(np.repeat(ns, 2, axis=0), 2, axis=1); big[..., 3] = 1; save(os.path.join(XDIR, 'sky.png'), big)
+    L1.sky()
     print('normalise', STATS['normalisees'], 'cases sur', STATS['cases'], '(bords nets, faute de mieux :', len(STATS.get('nets', [])), ') ratees :', STATS['ratees']); [print('   ', n) for n in STATS.get('noms', []) if n[0].startswith(('terrain', 'city', 'props'))]
 
 if __name__ == '__main__': main()
