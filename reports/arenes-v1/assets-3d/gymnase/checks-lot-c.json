@@ -2,7 +2,7 @@
  "meta": {
   "script": "tools/maps-blender/gym3_checks.py",
   "blender": "5.0.1",
-  "secondes": 19.4,
+  "secondes": 8.1,
   "seuils": {
    "z_fighting_ecart_max_m": 0.0119,
    "z_fighting_aire_min_m2": 1e-05,
@@ -16,13 +16,13 @@
  "totaux": {
   "objets": 117,
   "groupes": 64,
-  "triangles_scene_hors_persos": 81738,
+  "triangles_scene_hors_persos": 73290,
   "coplanaires_12mm": 3112,
   "paires_inter_objets": 346,
-  "pieces_flottantes": 228,
+  "pieces_flottantes": 233,
   "coque_pointes": 0,
-  "coque_plis": 5933,
-  "facettes_60": 16215
+  "coque_plis": 5622,
+  "facettes_60": 16255
  },
  "comparaison_objets_json": {
   "groupes_compares": 64,
@@ -31,17 +31,17 @@
    [
     "static_ring_posts",
     8224,
-    12168
+    6912
    ],
    [
     "static_ring_ropes",
     2112,
-    5472
+    3936
    ],
    [
     "static_ring_structure",
     5248,
-    6292
+    4636
    ]
   ]
  },
@@ -164,7 +164,7 @@
   },
   {
    "groupe": "static_ring_posts",
-   "tris_total": 12168
+   "tris_total": 6912
   },
   {
    "groupe": "static_ring_rig",
@@ -172,11 +172,11 @@
   },
   {
    "groupe": "static_ring_ropes",
-   "tris_total": 5472
+   "tris_total": 3936
   },
   {
    "groupe": "static_ring_structure",
-   "tris_total": 6292
+   "tris_total": 4636
   },
   {
    "groupe": "static_roof",
@@ -2808,35 +2808,60 @@
   },
   "static_ring_posts": {
    "groupe": "static_ring_posts",
-   "triangles": 12168,
-   "faces": 6256,
-   "sommets": 6500,
-   "pieces_flottantes": 3,
-   "composantes": 68,
+   "triangles": 6912,
+   "faces": 3544,
+   "sommets": 3744,
+   "pieces_flottantes": 8,
+   "composantes": 48,
    "decalques": 0,
    "flottantes_positions_monde": [
     [
-     -5.6,
-     -5.95,
-     1.33
+     -7.91,
+     7.69,
+     3.39
     ],
     [
-     -5.5,
-     -5.7,
-     1.33
+     -7.86,
+     -7.65,
+     3.29
     ],
     [
-     -5.4,
-     -5.45,
-     1.33
+     -7.69,
+     -7.91,
+     3.39
+    ],
+    [
+     -7.65,
+     7.86,
+     3.29
+    ],
+    [
+     7.65,
+     -7.86,
+     3.29
+    ],
+    [
+     7.69,
+     7.91,
+     3.39
+    ],
+    [
+     7.86,
+     7.65,
+     3.29
+    ],
+    [
+     7.91,
+     -7.69,
+     3.39
     ]
    ],
    "coque_pointes": 0,
-   "coque_plis": 278,
+   "coque_plis": 95,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 3250,
+   "coque_sommets": 1872,
    "coque_epaisseur_monde_m": 0.035,
-   "facettes_60": 152,
+   "facettes_60": 144,
    "coplanaires_12mm": 0,
    "coplanaires_inter": 0,
    "dont_coque": 0,
@@ -2917,9 +2942,9 @@
   },
   "static_ring_ropes": {
    "groupe": "static_ring_ropes",
-   "triangles": 5472,
-   "faces": 2304,
-   "sommets": 3120,
+   "triangles": 3936,
+   "faces": 1680,
+   "sommets": 2352,
    "pieces_flottantes": 0,
    "composantes": 48,
    "decalques": 0,
@@ -2927,7 +2952,7 @@
    "coque_pointes": 0,
    "coque_plis": 360,
    "coque_epaisseur_locale_m": 0.02,
-   "coque_sommets": 1560,
+   "coque_sommets": 1176,
    "coque_epaisseur_monde_m": 0.02,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -2937,19 +2962,19 @@
   },
   "static_ring_structure": {
    "groupe": "static_ring_structure",
-   "triangles": 6292,
-   "faces": 2866,
-   "sommets": 3652,
+   "triangles": 4636,
+   "faces": 2110,
+   "sommets": 2660,
    "pieces_flottantes": 0,
-   "composantes": 59,
+   "composantes": 44,
    "decalques": 8,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 360,
+   "coque_plis": 232,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 1826,
+   "coque_sommets": 1330,
    "coque_epaisseur_monde_m": 0.035,
-   "facettes_60": 0,
+   "facettes_60": 48,
    "coplanaires_12mm": 0,
    "coplanaires_inter": 0,
    "dont_coque": 0,

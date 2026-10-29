@@ -1,8 +1,8 @@
 # Controles geometriques du gymnase v3 : checks-lot-c
 
-Genere par `tools/maps-blender/gym3_checks.py` (Blender 5.0.1, 19.4 s). Rejouer : `blender -b --factory-startup --python tools/maps-blender/gym3_checks.py -- --out=checks --vs=checks-depart`. Definitions et seuils : en-tete du script.
+Genere par `tools/maps-blender/gym3_checks.py` (Blender 5.0.1, 8.1 s). Rejouer : `blender -b --factory-startup --python tools/maps-blender/gym3_checks.py -- --out=checks --vs=checks-depart`. Definitions et seuils : en-tete du script.
 
-Totaux : 117 objets (dont les 4 personnages en pieces), 81738 triangles de scene hors personnages ; paires coplanaires < 12 mm : 3112 dans les objets + 346 entre objets ; pieces flottantes : 228 ; pointes de coque : 0 ; plis de coque (diagnostic) : 5933 ; facettes > 60 degres : 16215.
+Totaux : 117 objets (dont les 4 personnages en pieces), 73290 triangles de scene hors personnages ; paires coplanaires < 12 mm : 3112 dans les objets + 346 entre objets ; pieces flottantes : 233 ; pointes de coque : 0 ; plis de coque (diagnostic) : 5622 ; facettes > 60 degres : 16255.
 
 Comparaison avec `objets.json` : 64 groupes compares, 3 difference(s) de `tris_total`.
 
@@ -96,10 +96,10 @@ Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qu
 | `static_ceiling` | 12 | 0 | 22 | 22 | 0 | 1 | 0 | 0 | 0 | 12 |
 | `static_fans_cardboard` | 1268 | 6 | 88 | 47 | 45 | 45 | 45 | 0 | 1 | 543 |
 | `static_floor_decals` | 246 | 149 | 0 | 0 | 2 | 92 | 31 | 0 | 0 | 0 |
-| `static_ring_posts` | 12168 | 0 | 0 | 0 | 3 | 68 | 0 | 0 | 278 | 152 |
+| `static_ring_posts` | 6912 | 0 | 0 | 0 | 8 | 48 | 0 | 0 | 95 | 144 |
 | `static_ring_rig` | 5128 | 348 | 0 | 328 | 0 | 184 | 0 | 0 | 616 | 1640 |
-| `static_ring_ropes` | 5472 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 360 | 0 |
-| `static_ring_structure` | 6292 | 0 | 0 | 0 | 0 | 59 | 8 | 0 | 360 | 0 |
+| `static_ring_ropes` | 3936 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 360 | 0 |
+| `static_ring_structure` | 4636 | 0 | 0 | 0 | 0 | 44 | 8 | 0 | 232 | 48 |
 | `static_roof` | 5744 | 544 | 2 | 436 | 12 | 162 | 0 | 0 | 516 | 2190 |
 | `static_set_dressing` | 10360 | 181 | 65 | 202 | 35 | 355 | 33 | 0 | 438 | 2290 |
 | `static_stage` | 3044 | 137 | 28 | 86 | 8 | 100 | 7 | 0 | 171 | 0 |
@@ -144,7 +144,7 @@ Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qu
 - `phys_wetfloor` : 4 sur 4 composantes ; ex. [-12.6, -6.67, 0.31], [-12.5, -6.6, 0.62], [-12.5, -6.6, 0.64], [-12.4, -6.53, 0.31]
 - `static_fans_cardboard` : 45 sur 45 composantes ; ex. [-11.84, 13.97, 2.35], [-11.82, 14.87, 2.8], [-11.51, 13.07, 1.89], [-11.45, 12.17, 1.44], [-10.05, 11.27, 1.0], [-10.03, 13.97, 2.35]
 - `static_floor_decals` : 2 sur 92 composantes ; ex. [-12.1, 0.0, 0.01], [12.1, 0.0, 0.01]
-- `static_ring_posts` : 3 sur 68 composantes ; ex. [-5.6, -5.95, 1.33], [-5.5, -5.7, 1.33], [-5.4, -5.45, 1.33]
+- `static_ring_posts` : 8 sur 48 composantes ; ex. [-7.91, 7.69, 3.39], [-7.86, -7.65, 3.29], [-7.69, -7.91, 3.39], [-7.65, 7.86, 3.29], [7.65, -7.86, 3.29], [7.69, 7.91, 3.39]
 - `static_roof` : 12 sur 162 composantes ; ex. [-13.0, -9.0, 6.4], [-13.0, 0.0, 6.4], [-13.0, 9.0, 6.4], [-4.5, -9.0, 6.4], [-4.5, 0.0, 6.4], [-4.5, 9.0, 6.4]
 - `static_set_dressing` : 35 sur 355 composantes ; ex. [-18.69, 4.27, 2.69], [-18.69, 4.3, 2.15], [-18.69, 4.72, 2.3], [-18.69, 4.72, 2.78], [-18.69, 5.28, 2.68], [-18.69, 5.29, 2.25]
 - `static_stage` : 8 sur 100 composantes ; ex. [-8.3, -14.42, 1.5], [-6.2, -14.07, 1.5], [-4.2, -14.47, 1.5], [-1.55, -14.5, 3.3], [1.55, -14.5, 3.3], [4.4, -14.27, 1.5]
