@@ -1,0 +1,1044 @@
+[
+ {
+  "groupe": "static_wall_dressing",
+  "tris_total": 6720,
+  "parts": [
+   {
+    "name": "static_wall_dressing",
+    "collection": "Static",
+    "tris": 6720,
+    "verts": 6808,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     37.985,
+     32.385,
+     9.014
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E0",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_E0",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E1",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_E1",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E2",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_E2",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E3",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_E3",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E4",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_E4",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N0",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N0",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N1",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N1",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N2",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N2",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N3",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N3",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N4",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N4",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N5",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_N5",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S0",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S0",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S1",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S1",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S2",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S2",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S3",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S3",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S4",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S4",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S5",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_S5",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.331,
+     0.51,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W0",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_W0",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W1",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_W1",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W2",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_W2",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W3",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_W3",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W4",
+  "tris_total": 122,
+  "parts": [
+   {
+    "name": "static_wallpanel_W4",
+    "collection": "Walls",
+    "tris": 122,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_murs",
+      "images": [
+       "murs.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.51,
+     6.465,
+     9.022
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ }
+]

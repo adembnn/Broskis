@@ -1,0 +1,4 @@
+AUDIT cartoon des textures de murs (gym3_tex_murs.py audit -> tex_cartoon_audit.audit_cell, seuils inchanges) : 3 PASS / 0 FAIL sur 3 cases
+murs/wall_yellow  PASS  couleurs 3 grain 0.1 motif 42 (carreau de 448 px, echelle 1.75) encre 15.1%/5.3px tons 1  
+murs/wall_green   PASS  couleurs 3 grain 0.1 motif 42 (carreau de 448 px, echelle 1.75) encre 15.09%/5.3px tons 1  
+murs/wall_blue    PASS  couleurs 3 grain 0.1 motif 42 (carreau de 448 px, echelle 1.75) encre 15.11%/5.3px tons 1  
