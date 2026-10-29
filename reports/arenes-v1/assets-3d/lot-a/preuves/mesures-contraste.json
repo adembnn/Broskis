@@ -1,0 +1,181 @@
+{
+ "persos": {
+  "hero": {
+   "px_masque": 47267,
+   "px_etoile_anneau": 24039,
+   "corps_rgb": [
+    238,
+    114,
+    40
+   ],
+   "corps_etoile_normal": 1.0610046015780046,
+   "contour_etoile_normal": 5.694182768836625,
+   "corps_etoile_protan": 1.26945432066304,
+   "contour_etoile_protan": 5.908787356470509,
+   "corps_etoile_deutan": 1.2196114243210414,
+   "contour_etoile_deutan": 5.575545365394592,
+   "corps_etoile_tritan": 1.140131048724908,
+   "contour_etoile_tritan": 5.971589228091645,
+   "corps_etoile_gray": 1.0610046015780046,
+   "contour_etoile_gray": 5.694182768836625
+  },
+  "charger": {
+   "px_masque": 33172,
+   "px_etoile_anneau": 23527,
+   "corps_rgb": [
+    161,
+    133,
+    117
+   ],
+   "corps_etoile_normal": 1.1885967252110574,
+   "contour_etoile_normal": 6.109151162396668,
+   "corps_etoile_protan": 1.3202603823686954,
+   "contour_etoile_protan": 6.344351367692224,
+   "corps_etoile_deutan": 1.132604875683157,
+   "contour_etoile_deutan": 5.979138752969657,
+   "corps_etoile_tritan": 1.2380383695903143,
+   "contour_etoile_tritan": 6.312251983406909,
+   "corps_etoile_gray": 1.1885967252110579,
+   "contour_etoile_gray": 6.109151162396669
+  },
+  "heavy": {
+   "px_masque": 131478,
+   "px_etoile_anneau": 36763,
+   "corps_rgb": [
+    167,
+    180,
+    155
+   ],
+   "corps_etoile_normal": 2.1486112297723694,
+   "contour_etoile_normal": 3.963935564074921,
+   "corps_etoile_protan": 1.9936632569539825,
+   "contour_etoile_protan": 4.101810935326707,
+   "corps_etoile_deutan": 2.24157386306298,
+   "contour_etoile_deutan": 3.8613597219920814,
+   "corps_etoile_tritan": 1.9588916318621343,
+   "contour_etoile_tritan": 4.263501327468426,
+   "corps_etoile_gray": 2.1486112297723694,
+   "contour_etoile_gray": 3.9639355640749208
+  },
+  "shooter": {
+   "px_masque": 49824,
+   "px_etoile_anneau": 24457,
+   "corps_rgb": [
+    127,
+    109,
+    99
+   ],
+   "corps_etoile_normal": 1.5165739849295259,
+   "contour_etoile_normal": 5.441247779791045,
+   "corps_etoile_protan": 1.6401117005213253,
+   "contour_etoile_protan": 5.65199821531866,
+   "corps_etoile_deutan": 1.452085299611849,
+   "contour_etoile_deutan": 5.328359632984817,
+   "corps_etoile_tritan": 1.6076840537984023,
+   "contour_etoile_tritan": 5.744331964632922,
+   "corps_etoile_gray": 1.5165739849295259,
+   "contour_etoile_gray": 5.441247779791044
+  },
+  "lobber": {
+   "px_masque": 54065,
+   "px_etoile_anneau": 26862,
+   "corps_rgb": [
+    209,
+    180,
+    158
+   ],
+   "corps_etoile_normal": 1.643877761352016,
+   "contour_etoile_normal": 5.3692826618672616,
+   "corps_etoile_protan": 1.5108374904282773,
+   "contour_etoile_protan": 5.5616486615828835,
+   "corps_etoile_deutan": 1.71760143267609,
+   "contour_etoile_deutan": 5.262917783807336,
+   "corps_etoile_tritan": 1.5374200103173457,
+   "contour_etoile_tritan": 5.697678616561218,
+   "corps_etoile_gray": 1.643877761352016,
+   "contour_etoile_gray": 5.36928266186726
+  }
+ },
+ "paires": {
+  "hero/charger": {
+   "normal": 1.1754450415914846,
+   "protan": 1.032396094729133,
+   "deutan": 1.2880971894811448,
+   "tritan": 1.0272707687944185,
+   "gray": 1.175445041591485,
+   "dist_deutan": 32.40915034067522
+  },
+  "hero/heavy": {
+   "normal": 1.4097294004078602,
+   "protan": 1.756896430863023,
+   "deutan": 1.2728712536791782,
+   "tritan": 1.5945629184781842,
+   "gray": 1.4097294004078602,
+   "dist_deutan": 45.82228765836673
+  },
+  "hero/shooter": {
+   "normal": 1.6838901990289046,
+   "protan": 1.3506806985161302,
+   "deutan": 1.8531366143614412,
+   "tritan": 1.4658729387646319,
+   "gray": 1.6838901990289046,
+   "dist_deutan": 36.43183675416167
+  },
+  "hero/lobber": {
+   "normal": 1.4609559373296306,
+   "protan": 1.8052610849174435,
+   "deutan": 1.3293524541524921,
+   "tritan": 1.6724584031546799,
+   "gray": 1.4609559373296304,
+   "dist_deutan": 47.33991574567163
+  },
+  "charger/heavy": {
+   "normal": 1.6570594336951556,
+   "protan": 1.7017658627660495,
+   "deutan": 1.6395818844354908,
+   "tritan": 1.6380478751561558,
+   "gray": 1.6570594336951563,
+   "dist_deutan": 27.65328288985951
+  },
+  "charger/shooter": {
+   "normal": 1.4325554487422183,
+   "protan": 1.3944374783740703,
+   "deutan": 1.4386621052312818,
+   "tritan": 1.4269586785623687,
+   "gray": 1.4325554487422179,
+   "dist_deutan": 17.07105968827626
+  },
+  "charger/lobber": {
+   "normal": 1.717273412517754,
+   "protan": 1.7486128571525497,
+   "deutan": 1.7123351600236876,
+   "tritan": 1.7180676295853934,
+   "gray": 1.7172734125177542,
+   "dist_deutan": 29.96570573281702
+  },
+  "heavy/shooter": {
+   "normal": 2.37382952062969,
+   "protan": 2.373006098458564,
+   "deutan": 2.3588043255610356,
+   "tritan": 2.337426631354724,
+   "gray": 2.37382952062969,
+   "dist_deutan": 44.611339314222384
+  },
+  "heavy/lobber": {
+   "normal": 1.036337851013783,
+   "protan": 1.027528460531201,
+   "deutan": 1.0443730662547823,
+   "tritan": 1.0488506811326312,
+   "gray": 1.0363378510137828,
+   "dist_deutan": 2.3243171130404234
+  },
+  "shooter/lobber": {
+   "normal": 2.4600893840824516,
+   "protan": 2.43833130318028,
+   "deutan": 2.4634717061812226,
+   "tritan": 2.4516115143939543,
+   "gray": 2.460089384082451,
+   "dist_deutan": 46.932946802166505
+  }
+ }
+}
