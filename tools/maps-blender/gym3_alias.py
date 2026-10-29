@@ -8,7 +8,7 @@ d'escalier d'un texel (bord « poilu » des cercles et des etoiles) ; un bord do
   ECART : l'alpha est agrandi 8 fois en bilineaire, seuille a 0,5 (masque M8), lisse par un flou gaussien de sigma 2 px de feuille ; l'ecart d'un pixel de contour de M8 au contour lisse vaut |S - 0,5| * sigma * sqrt(2 pi)
           (pente d'un echelon gaussien) ; ECART = mediane en pixels de feuille. Etalonnage sur formes synthetiques (disque de 20 a 46 px, etoile) : alpha binaire 0,10 a 0,17 px ; couverture exacte 0,04 a 0,08 px
           (le reste vient de la courbure et des pointes). SEUIL : ECART <= 0.09 px.
-Seuils fixes AVANT toute correction (mesure de depart sur gym3-tex/ de la branche assets/gym-lot0 : 9 decalques sur 30 depassaient 0,08 px, DUR de 70 a 100 % sur les formes rondes).
+Seuils (DUR 25 %, ECART 0.09 px) fixes avant toute correction des textures. La premiere version de DUR comptait comme durs les pixels opaques voisins d'une rampe ; elle a ete corrigee (paires de voisins) avant les corrections, puis les deux mesures ont ete refaites sur l'etat de depart de assets/gym-lot0 : 15 decalques sur 30 au-dessus d'un seuil (decoupes en carton et autocollants du sol : DUR de 32 a 48 %).
 Limite assumee : seuls les bords de silhouette (alpha) sont mesures ; les bords entre deux couleurs plates a l'interieur d'un decalque (lettres, encre) se jugent aux gros plans a 100 %.
 """
 import os, sys, json
@@ -30,19 +30,25 @@ def ecart(alpha):
     return float(np.median(dev)), float(np.percentile(dev, 90)), int(bd.sum())
 
 def dur(alpha):
-    c = (alpha > 0.5).astype(np.int32); H, W = c.shape
-    p = np.pad(c, 1, mode='constant'); al = np.pad(alpha, 1)
-    nb = [p[1 + dy:1 + dy + H, 1 + dx:1 + dx + W] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
-    d = sum((n != c).astype(np.int32) for n in nb)                             # cases voisines de l'autre classe
-    edge = d > 0
-    top = (nb[0] != c) & (nb[1] != c) & (nb[2] != c); bot = (nb[6] != c) & (nb[7] != c) & (nb[8] != c)
-    lef = (nb[0] != c) & (nb[3] != c) & (nb[6] != c); rig = (nb[2] != c) & (nb[5] != c) & (nb[8] != c)
-    straight = (d == 3) & (top | bot | lef | rig)
-    stair = edge & ~straight
-    n = int(stair.sum())
+    """Paires de pixels voisins (horizontales et verticales) dont la classe change (alpha > 0,5 d'un cote, <= 0,5 de l'autre) : le bord passe entre les deux. DURE si les deux alphas sont tout ou rien,
+    DOUCE si l'un des deux est une rampe (l'information sous-pixel est dans l'alpha). Les paires dures qui forment une file droite de 6 ou plus, horizontale ou verticale, sont un bord aligne sur la grille : exclues."""
+    c = alpha > 0.5; hard = (alpha <= 0.02) | (alpha >= 0.98)
+    tot_h = tot_s = 0
+    for ax in (0, 1):
+        sl0 = [slice(None)] * 2; sl1 = [slice(None)] * 2; sl0[ax] = slice(0, -1); sl1[ax] = slice(1, None)
+        sl0 = tuple(sl0); sl1 = tuple(sl1)
+        cross = c[sl0] != c[sl1]; hp = cross & hard[sl0] & hard[sl1]; sp = cross & ~hp
+        st = np.zeros((3, 3), bool)
+        if ax == 0: st[1, :] = True                                                  # voisins verticaux qui changent de classe : bord horizontal, la file court en x
+        else: st[:, 1] = True
+        lab, n = nd.label(hp, structure=st)
+        if n:
+            size = np.bincount(lab.ravel()); straight = size[lab] >= 6; straight[lab == 0] = False
+            hp = hp & ~straight
+        tot_h += int(hp.sum()); tot_s += int(sp.sum())
+    n = tot_h + tot_s
     if n < 8: return None, n
-    hard = (al[1:-1, 1:-1] <= 0.02) | (al[1:-1, 1:-1] >= 0.98)
-    return float((stair & hard).sum() / n), n
+    return tot_h / n, n
 
 def main():
     tex = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'gym3-tex')

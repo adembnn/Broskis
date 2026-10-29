@@ -27,31 +27,51 @@ K = 4        # facteur de suréchantillonnage
 PW = float(os.environ.get('GYM_PW', '3.0'))     # affutage des poids a la reduction
 
 class SC:
-    """Canevas suréchantillonné : memes appels que Canvas (coordonnees en pixels de sortie), dessin a K fois la resolution (bord franc), reduction par moyenne a la lecture de .a."""
-    def __init__(s, w, h): s.w, s.h = w, h; s.c = Canvas(w * K, h * K)
+    """Canevas suréchantillonné : memes appels que Canvas (coordonnees en pixels de CONCEPTION), dessin a k fois la resolution de sortie (bord franc), reduction a la lecture de .a.
+    k : facteur de suréchantillonnage (defaut K = 4 ; les decalques de sol et les petits decalques utilisent 8) ; z : zoom de sortie (la conception reste a l'echelle 1, la sortie fait w*z x h*z : meilleure resolution sans redessiner) ;
+    pw : puissance des poids de melange a la reduction (3 = bord quasi tout ou rien, historique ; 1 = couverture exacte du pixel, vrai anti-crenelage) ; aa : l'alpha de sortie est la couverture exacte (rampe) au lieu du tout ou rien."""
+    def __init__(s, w, h, k=None, z=1.0, pw=None, aa=False):
+        s.k = k or K; s.z = z; s.pw = PW if pw is None else pw; s.aa = aa; s.m = s.k * z
+        s.w, s.h = int(round(w * z)), int(round(h * z)); s.c = Canvas(s.w * s.k, s.h * s.k)
     def fill(s, col): s.c.a[..., :3] = col; s.c.a[..., 3] = 1
-    def rect(s, x0, y0, x1, y1, col, r=0, alpha=1.0, soft=1.0): s.c.rect(x0 * K, y0 * K, x1 * K, y1 * K, col, r=r * K, alpha=alpha)
-    def disk(s, cx, cy, rx, ry, col, alpha=1.0, rot=0.0): s.c.disk(cx * K, cy * K, rx * K, ry * K, col, alpha, rot)
-    def seg(s, p0, p1, w, col, alpha=1.0): s.c.seg((p0[0] * K, p0[1] * K), (p1[0] * K, p1[1] * K), w * K, col, alpha)
-    def poly(s, pts, col, alpha=1.0): s.c.poly([(x * K, y * K) for x, y in pts], col, alpha)
-    def line_poly(s, pts, w, col, alpha=1.0, wob=0, rng=None): s.c.line_poly([(x * K, y * K) for x, y in pts], w * K, col, alpha)
+    def rect(s, x0, y0, x1, y1, col, r=0, alpha=1.0, soft=1.0): s.c.rect(x0 * s.m, y0 * s.m, x1 * s.m, y1 * s.m, col, r=r * s.m, alpha=alpha)
+    def disk(s, cx, cy, rx, ry, col, alpha=1.0, rot=0.0): s.c.disk(cx * s.m, cy * s.m, rx * s.m, ry * s.m, col, alpha, rot)
+    def seg(s, p0, p1, w, col, alpha=1.0): s.c.seg((p0[0] * s.m, p0[1] * s.m), (p1[0] * s.m, p1[1] * s.m), w * s.m, col, alpha)
+    def poly(s, pts, col, alpha=1.0): s.c.poly([(x * s.m, y * s.m) for x, y in pts], col, alpha)
+    def line_poly(s, pts, w, col, alpha=1.0, wob=0, rng=None): s.c.line_poly([(x * s.m, y * s.m) for x, y in pts], w * s.m, col, alpha)
     def text(s, txt, h, x, y, col, **kw):
-        W, H = s.c.text(txt, h * K, x * K, y * K, col, **kw); return W / K, H / K
+        W, H = s.c.text(txt, h * s.m, x * s.m, y * s.m, col, **kw); return W / s.m, H / s.m
     @property
     def a(s):
-        """Reduction K x K : chaque pixel de sortie melange les couleurs PLATES presentes dans son bloc (aucune couleur intermediaire inventee), avec des poids affutes (puissance PW) :
-        bord lisse sur 1 pixel environ, sans escalier, et sans frange de teintes parasites."""
-        A = s.c.a; H, W = A.shape[:2]
+        """Reduction k x k : chaque pixel de sortie melange les couleurs PLATES presentes dans son bloc (aucune couleur intermediaire inventee), avec des poids affutes (puissance pw) :
+        bord lisse sur 1 pixel environ, sans escalier, et sans frange de teintes parasites. Avec aa, l'alpha est la couverture exacte du bloc (le jeu le seuille a 0,5 apres filtrage bilineaire : contour lisse)."""
+        A = s.c.a; H, W = A.shape[:2]; k = s.k
         key = np.where(A[..., 3] > 0.5, (np.round(A[..., 0] * 255).astype(np.int64) << 16) | (np.round(A[..., 1] * 255).astype(np.int64) << 8) | np.round(A[..., 2] * 255).astype(np.int64), -1)
         uk, inv = np.unique(key.ravel(), return_inverse=True); inv = inv.reshape(H, W)
-        fr = np.stack([(inv == i).reshape(s.h, K, s.w, K).mean((1, 3)) for i in range(len(uk))], axis=-1) ** PW
+        fr = np.stack([(inv == i).reshape(s.h, k, s.w, k).mean((1, 3)) for i in range(len(uk))], axis=-1) ** s.pw
         fr = fr / np.maximum(fr.sum(-1, keepdims=True), 1e-9)
-        cols = np.array([[0, 0, 0] if k < 0 else [(k >> 16) & 255, (k >> 8) & 255, k & 255] for k in uk], np.float64) / 255; op = np.array([0.0 if k < 0 else 1.0 for k in uk])
+        cols = np.array([[0, 0, 0] if kk < 0 else [(kk >> 16) & 255, (kk >> 8) & 255, kk & 255] for kk in uk], np.float64) / 255; op = np.array([0.0 if kk < 0 else 1.0 for kk in uk])
         al = (fr * op).sum(-1); rgb = (fr[..., :, None] * (cols * op[:, None])[None, None]).sum(-2) / np.maximum(al[..., None], 1e-9)
+        if s.aa: al = (A[..., 3] > 0.5).reshape(s.h, k, s.w, k).mean((1, 3))
         return np.concatenate([rgb, al[..., None]], axis=2)
 
-def newc(w, h, col=None):
-    c = SC(w, h)
+def bleed(a, iters=6):
+    """Etale la couleur des pixels opaques dans les pixels transparents voisins (alpha = 0) : le filtrage bilineaire du jeu ne melange plus l'encre avec du noir au bord d'un decalque."""
+    a = a.copy(); done = a[..., 3] > 0
+    for _ in range(iters):
+        if done.all(): break
+        acc = np.zeros(a.shape[:2] + (3,)); cnt = np.zeros(a.shape[:2])
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy == 0 and dx == 0: continue
+                sd = np.roll(np.roll(done, dy, 0), dx, 1); sc = np.roll(np.roll(a[..., :3], dy, 0), dx, 1)
+                acc += sc * sd[..., None]; cnt += sd
+        new = (~done) & (cnt > 0)
+        a[new, :3] = acc[new] / cnt[new][:, None]; done = done | new
+    return a
+
+def newc(w, h, col=None, **kw):
+    c = SC(w, h, **kw)
     if col is not None: c.fill(col)
     return c
 
