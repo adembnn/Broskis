@@ -109,6 +109,8 @@ export interface GlbArenaSpec {
   shadowRadius: number;
   /** Découpe de vue du décor entre la caméra et les combattants (camera/cutaway.ts) : pour les salles fermées dont le décor est fusionné. */
   cutaway?: boolean;
+  /** Seuls les nœuds du fichier marqués `shadow` (extras) projettent une ombre ; le reste du décor fixe n'en projette pas (perf : la passe d'ombres ne redessine pas toute la salle). */
+  shadowOnlyTagged?: boolean;
 }
 
 export interface MapDef {

@@ -17,8 +17,8 @@ export function buildGymDef(): MapDef {
     // Diagonale du parquet 37,6 x 32 m : couvre toute la surface, même aux coins.
     arena: { center: [0, 0, 0], radius: 25 },
     respawn: [0, GYM_RING_Y + 3, 0],
-    // La caméra reste dans la salle : murs, gradins (z > -10,3) et scène (z < 12,8) exclus, sous la ferme d'éclairage du ring (5,6 m).
-    cameraBounds: { min: [-GYM_HALF_X + 0.6, 0.6, -10.3], max: [GYM_HALF_X - 0.6, 5.6, 12.8] },
+    // La caméra reste dans la salle : murs, gradins (z > -10,3) et scène (z < 12,8) exclus, sous la rampe d'éclairage du ring (bas à 4,95 m : la caméra ne monte pas au-dessus de 4,8 m).
+    cameraBounds: { min: [-GYM_HALF_X + 0.6, 0.6, -10.3], max: [GYM_HALF_X - 0.6, 4.8, 12.8] },
     // Duel : sur le ring, face à face (plan R-I : joueur (0 ; 1,13 ; -4)).
     spawns: [sp(0, GYM_RING_Y, -3.5, 0), sp(0, GYM_RING_Y, 3.5, 180)],
     // Bande (plan R-I) : Charger (-5 ; 10,5), Heavy (5 ; 10,5), Shooter sur la scène (0 ; 13,5), tous à plus de 12 m du joueur. Aucun tir avant 2,5 s.
@@ -28,6 +28,7 @@ export function buildGymDef(): MapDef {
       playBounds: { minX: -GYM_HALF_X, maxX: GYM_HALF_X, minZ: -GYM_HALF_Z, maxZ: GYM_HALF_Z },
       shadowRadius: 24,
       cutaway: true,
+      shadowOnlyTagged: true,
     },
     crateSpots: [[-12, 0.3, -3], [12, 0.3, 3], [0, GYM_RING_Y + 0.3, 0]],
     tiles: [],

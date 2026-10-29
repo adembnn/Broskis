@@ -186,7 +186,7 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
   }
 
   // 3. Décor fixe : tout le reste, fusionné par (matériau, zone). Les accessoires hors du rectangle jouable en font partie.
-  const buckets = new Map<string, { mat: THREE.Material; mode: Mode; near: boolean; geos: THREE.BufferGeometry[] }>();
+  const buckets = new Map<string, { mat: THREE.Material; mode: Mode; near: boolean; cast: boolean; geos: THREE.BufferGeometry[] }>();
   let statics = 0;
   const live = new Set<THREE.Object3D>();
   for (const pc of pieces) live.add(pc.holder);
@@ -208,9 +208,13 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     const c = geo.boundingBox!.getCenter(new THREE.Vector3());
     const near = Math.abs(c.x) <= NEAR_X && Math.abs(c.z) <= NEAR_Z && c.y < 40;
     const mode = modeOf(mat);
-    const key = `${mat.uuid}|${near ? 'n' : 'f'}`;
+    // Ombres : par défaut tout le décor proche en projette ; avec `shadowOnlyTagged`, seuls les nœuds marqués `shadow` (extras) le font
+    // (gymnase : le ring ; ni la charpente, ni les murs, ni les gradins : la passe d'ombres ne redessine plus toute la salle).
+    let tagged = !spec.shadowOnlyTagged;
+    if (spec.shadowOnlyTagged) for (let p: THREE.Object3D | null = o; p && !tagged; p = p.parent) if (p.userData?.shadow) tagged = true;
+    const key = `${mat.name}|${near ? 'n' : 'f'}|${tagged ? 'c' : 'x'}`;
     let bk = buckets.get(key);
-    if (!bk) { bk = { mat, mode, near, geos: [] }; buckets.set(key, bk); }
+    if (!bk) { bk = { mat, mode, near, cast: tagged, geos: [] }; buckets.set(key, bk); }
     bk.geos.push(geo);
     statics++;
   });
@@ -227,10 +231,10 @@ export async function loadGlbArena(ctx: Ctx, spec: GlbArenaSpec, group: THREE.Gr
     if (!geo) continue;
     geo.computeBoundingSphere();
     const mesh = new THREE.Mesh(geo, bk.mat);
-    mesh.name = `${tag}-${bk.mat.name}-${bk.near ? 'proche' : 'loin'}`;
+    mesh.name = `${tag}-${bk.mat.name}-${bk.near ? 'proche' : 'loin'}${bk.cast ? '' : '-sans-ombre'}`;
     const lit = bk.mode === 'lit' || bk.mode === 'decal';
     mesh.receiveShadow = bk.near && lit;
-    mesh.castShadow = bk.near && bk.mode === 'lit';
+    mesh.castShadow = bk.near && bk.cast && bk.mode === 'lit';
     mesh.userData.lointain = !bk.near;           // palier graphique bas : caché (quality.ts)
     if (bk.mode === 'sky') { mesh.renderOrder = -1000; mesh.frustumCulled = false; }
     mesh.raycast = () => {};

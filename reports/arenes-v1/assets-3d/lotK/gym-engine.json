@@ -17,7 +17,7 @@
       "url": "?map=gym&demo=1&q=high",
       "calls": 1,
       "triangles": 1,
-      "programs": 83,
+      "programs": 80,
       "apres": {
         "phase": "fight",
         "calls": 1,

@@ -25,6 +25,7 @@ OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'gym.glb')
 OUT_TS = os.path.join(REPO, 'src', 'scene', 'maps', 'gymColliders.ts')
 OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'assets-3d', 'lotK-gym.manifest.json')
 GLOW_NORM = 4.0           # le moteur multiplie le COLOR_0 du materiau M_glow par cette valeur (extras `gain` du materiau)
+SHADOW_CASTERS = ('static_ring_structure', 'static_ring_posts')   # le ring : seul decor fixe qui projette une ombre (perf mobile)
 TOL = 0.05                # ecart toleré entre les cotes de gymColliders.ts et la scene (m)
 
 os.environ['GYM_NOCLIP'] = '1'                      # l'alpha-clip de Blender (noeud Math) n'existe pas en glTF : le moteur decoupe a 0,5 (alphaTest)
@@ -131,6 +132,7 @@ def tag_extras():
     for o in bpy.data.objects:
         if o.name.endswith('cart'): o['friction'] = 0.12          # chariots a roulettes : glissent (le moteur combine au minimum)
         if o.name == 'move_bleachers': o['collider'] = 'none'; o['mass'] = 0.0   # fixes : leurs marches sont des collisions statiques
+        if o.name in SHADOW_CASTERS: o['shadow'] = 1                              # seuls ces decors fixes projettent une ombre dans le moteur (spec.shadowOnlyTagged)
     for m in bpy.data.materials:
         if m.name == 'M_props': m['alphaClip'] = 0.5
 
@@ -214,7 +216,7 @@ def write_ts(colliders):
 
 
 # ------------------------------------------------------------------ occlusion : quels objets du decor se retrouvent entre la camera du jeu et un combattant ?
-CAM_BOUNDS = ((-HX + 0.6, 0.6, -10.3), (HX - 0.6, 5.6, 12.8))     # = cameraBounds de la MapDef (gym.ts)
+CAM_BOUNDS = ((-HX + 0.6, 0.6, -10.3), (HX - 0.6, 4.8, 12.8))     # = cameraBounds de la MapDef (gym.ts)
 
 
 def fit_in_bounds(chest, want, leve=0.7, leve_max=3.5):                # miroir de src/scene/camera/bounds.ts
