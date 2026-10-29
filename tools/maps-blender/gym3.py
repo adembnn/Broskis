@@ -25,4 +25,6 @@ from gym3_salle import *
 from gym3_scene import *
 from gym3_rendu import *
 
+import gym3_casse; gym3_casse.install()      # lot J : morceaux et etat casse des break_*, colliders multi-boites (apres la construction)
+
 if __name__ == '__main__': main()
