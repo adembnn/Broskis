@@ -3,7 +3,7 @@ Les murs en panneaux et les plinthes sont dans gym3_murs.py, le ring dans gym3_r
 """
 from gym3_common import *
 from gym3_props_base import *
-from gym3_props_fans import nigel
+from gym3_props_fans import nigel, build_stage_fans
 
 # ================================================================== sol : parquet, lignes de terrain, peinture, traces
 def build_terrain():
@@ -153,9 +153,9 @@ def spot(A, p, d, rc=0.28, body='yellow'):
     """Projecteur : corps octogonal, culot, lentille emissive (glow_lens) de 5 cm et halo en anneau (glow_halo) entre la face du corps et celle de la lentille.
     Plans de face (le long de l'axe, depuis le centre p) : corps 0,40 ; halo 0,425 ; lentille 0,45 (ecarts de 25 mm)."""
     p = Vector(p); d = Vector(d).normalized()
-    A.tube(p - d * 0.3, p + d * 0.4, rc, body, seg=7)
-    A.tube(p - d * 0.3, p - d * 0.6, rc * 0.64, 'steel', seg=7)
-    A.tube(p + d * 0.4, p + d * 0.45, rc * 0.82, 'glow_lens', seg=9)
+    A.tube(p - d * 0.3, p + d * 0.4, rc, body, seg=6)
+    A.tube(p - d * 0.3, p - d * 0.6, rc * 0.64, 'steel', seg=5)
+    A.tube(p + d * 0.4, p + d * 0.45, rc * 0.82, 'glow_lens', seg=8)
     ring_disc(A, p + d * 0.425, d, rc * 0.6, rc * 1.45, 'glow_halo', seg=10)
 
 # ================================================================== scene au sud (rideau = entree des adversaires)
@@ -186,7 +186,7 @@ def build_stage():
     for px in (-8.75, -6.25, -3.75, -1.25, 1.25, 3.75, 6.25, 8.75):                       # pilastres : relief de la facade
         A.box((0.36, 0.12, 0.955), (px, -13.0, 0.5225), 'navy')              # de 4,5 cm a 1,00 m : les chanfreins de ses coins ne tombent pas dans les plans de ceux de la contremarche
     for k in range(9):                                                                     # rampe d'ampoules sur le nez de scene (la moitie basse mord dans le nez)
-        A.sphere(0.12, (-9.0 + 2.25 * k, -13.09, S + 0.1), 'glow_halo', seg=8, rings=5)
+        A.sphere(0.12, (-9.0 + 2.25 * k, -13.09, S + 0.1), 'glow_halo', seg=6, rings=4)
     # plancher : planches le long de la scene ; chaque carreau lit la case de bois en entier (3 planches), donc les joints sont reguliers tous les 0,32 m
     ys = [-15.9 + 2.9 * i / 3 for i in range(4)]
     for i in range(-10, 10):
@@ -209,13 +209,13 @@ def build_stage():
         rope(A, [V(sx * 1.45, -14.45, S + 4.7), V(sx * 1.45, -14.45, S - 0.04)], 0.035, 'yellow', sides=8)     # passepoil jaune le long du bord du rideau
     # lampadaire de coulisse et fans en carton sur socle
     A.cyl(0.25, 0.25, 0.08, (-7.4, -15.45, S + 0.01), 'steel', seg=10); A.cyl(0.06, 0.06, 3.2, (-7.4, -15.45, S + 1.65), 'steel', seg=8); A.sphere(0.2, (-7.4, -15.45, S + 3.3), 'glow_warm', seg=8, rings=6)
-    for k, (cx_, cz_, ss) in enumerate(((-8.3, 14.35, 1.15), (-6.2, 14.0, 1.0), (-4.2, 14.4, 1.1), (4.4, 14.2, 1.05), (6.4, 14.4, 1.15), (8.5, 14.0, 1.0))):
-        A.box((0.55 * ss, 0.26, 0.1), (cx_, -cz_ - 0.03, S + 0.02), 'wood')
-        A.tube((cx_, -cz_ - 0.03, S - 0.12), (cx_, -cz_ - 0.03, S + 0.6), 0.025, 'wood', seg=4)
-        A.decal('cut_' + 'abcdef'[(k * 5 + 2) % 6], (cx_, -cz_ + 0.03, S + 0.9 * ss), 1.15 * ss, 1.77 * ss, (0, 1, 0), up=(0, 0, 1), off=0.01)
+    fans = []                                                                                  # 6 cartons epais (lot B : build_stage_fans) debout sur le plancher, face au public ; plus de decalque, de socle ni de piquet
+    for k, (cx_, cy_, ss, fl) in enumerate(((-6.2, -14.0, 1.15, False), (-4.4, -13.95, 1.0, True), (-2.9, -14.05, 1.1, False), (3.0, -14.0, 1.05, True), (5.0, -13.95, 1.15, False), (7.2, -14.05, 1.0, True))):
+        fans.append(((k * 3 + 1) % 16, cx_, cy_, S, 1.2 * ss, fl, math.pi))
     for sx in (-1, 1): A.cyl(0.06, 0.06, 4.83, (sx * 9.8, -13.6, S + 2.385), 'steel', seg=8)
-    garland(A, V(-9.8, -13.6, S + 4.3), V(9.8, -13.6, S + 4.3), 0.4, 18)       # sous le manteau (S + 4,4) : les fanions ne cachent pas l'affiche du manteau
+    garland(A, V(-9.8, -13.6, S + 4.3), V(9.8, -13.6, S + 4.3), 0.4, 14, steps_=8)       # sous le manteau (S + 4,4) : les fanions ne cachent pas l'affiche du manteau
     ob = A.build('stage', coll='Stage', kind='static', mass=0, collider='box', smooth=False)
+    build_stage_fans(fans, name='stage_fans')
     terr = {i for i, m in enumerate(ob.data.materials) if m and m.name == 'M_terrain'}
     for p in ob.data.polygons:
         if p.material_index in terr: p.use_smooth = True                                  # plis lisses ; le reste de la scene reste a facettes
@@ -230,12 +230,12 @@ def build_roof():
     A = Acc(); yt, yb = 8.7, 7.2
     for x in TRUSS_X:
         nodes = steps(-HZ + 0.4, HZ - 0.4, 5.4)
-        rope(A, [V(x, -z, yt) for z in nodes], 0.14, 'steel', sides=6); rope(A, [V(x, -z, yb) for z in nodes], 0.14, 'steel', sides=6)
+        rope(A, [V(x, -nodes[0], yt), V(x, -nodes[-1], yt)], 0.14, 'steel', sides=6); rope(A, [V(x, -nodes[0], yb), V(x, -nodes[-1], yb)], 0.14, 'steel', sides=6)      # membrures droites : deux points suffisent
         for i in range(len(nodes) - 1):
             za, zb = nodes[i], nodes[i + 1]
             if i % 2 == 0: A.tube(V(x, -za, yt), V(x, -zb, yb), 0.04, 'navy', seg=5)
             else: A.tube(V(x, -za, yb), V(x, -zb, yt), 0.04, 'navy', seg=5)
-        for zz in nodes[::2]: A.tube(V(x, -zz, yb), V(x, -zz, yt), 0.06, 'navy', seg=8)
+        for zz in nodes[::2]: A.tube(V(x, -zz, yb), V(x, -zz, yt), 0.06, 'navy', seg=7)
     for z in (-12.0, 0.0, 12.0): rope(A, [V(-HX + 0.3, -z, yt + 0.15), V(HX - 0.3, -z, yt + 0.15)], 0.12, 'steel', sides=8)
     A.cyl(0.55, 0.55, 36.0, (0, -12.8, 6.6), 'navy', rot=(0, math.pi / 2, 0), seg=10)
     for x in TRUSS_X: A.box((0.16, 1.5, 0.12), (x, -12.8, 7.17), 'steel')                # colliers du conduit
@@ -245,7 +245,7 @@ def build_roof():
             A.box((2.4, 0.5, 0.22), (x, -z, 6.55), 'rubber')
             A.box((2.7, 0.62, 0.04), (x, -z, 6.42), 'glow_halo')                           # halo : plaque plus large et plus sombre sous le boitier (plans espaces de 20 mm : coque comprise)
             A.box((2.2, 0.34, 0.04), (x, -z, 6.38), 'glow_flick' if fl else 'glow_white')   # tube : plus bas que le halo
-            for dx in (-0.6, 0.6): A.tube((x + dx, -z, 6.6), (x + dx, -z, HH + 0.12), 0.02, 'rubber', seg=4)
+            for dx in (-0.6, 0.6): A.tube((x + dx, -z, 6.6), (x + dx, -z, HH + 0.12), 0.02, 'rubber', seg=3)
     ob = A.build('roof', coll='Roof', kind='static', mass=0, collider='none', outline=0.035)
     C = Acc()
     C.box((2 * HX, 2 * HZ, 0.1), (0, 0, HH + 0.11), 'navy')
@@ -275,8 +275,8 @@ def build_rig():
         p = V(px, py, yb - 0.2); tgt = V(px * 0.15, py * 0.15, RING_Y); d = (tgt - p).normalized()
         spot(A, p, d); A.tube(V(p.x, p.y, yb), p, 0.04, 'steel', seg=5)
         cans.append(p)
-    garland(A, V(R, R, yt - 0.14), V(R, -R, yt - 0.14), 0.5, 9)
-    garland(A, V(-R, R, yt - 0.14), V(-R, -R, yt - 0.14), 0.5, 9)
+    garland(A, V(R, R, yt - 0.14), V(R, -R, yt - 0.14), 0.5, 8, steps_=6)
+    garland(A, V(-R, R, yt - 0.14), V(-R, -R, yt - 0.14), 0.5, 8, steps_=6)
     A.build('ring_rig', coll='Rig', kind='static', mass=0, collider='none', outline=0.035)
     return cans
 
@@ -299,9 +299,9 @@ def clock(A, wall, u, z=4.1, mins=2, hours=7.17):
 def build_set_dressing():
     A = Acc(); rng = random.Random(15); S = STAGE_Y
     # tableau d'affichage (mur nord) : caisson, barre de tete, decalque a 12 mm de la face, deux fils jusqu'au plafond
-    wbox(A, 'N', 0, 5.9, 5.8, 2.5, 0.3, 'steel'); wbox(A, 'N', 0, 7.2, 6.0, 0.16, 0.2, 'steel', off=0.1)
-    wdecal(A, 'N', 'scoreboard', 0, 5.9, 5.6, 2.3, off=0.35)
-    for sx in (-2.6, 2.6): rope(A, [V(sx, HZ - 0.2, 7.2), V(sx * 1.04, HZ - 0.2, 8.9)], 0.022, 'steel', sides=5)
+    wbox(A, 'N', 0, 5.9, 5.5, 2.5, 0.3, 'steel'); wbox(A, 'N', 0, 7.22, 5.9, 0.16, 0.2, 'steel', off=0.1)
+    wdecal(A, 'N', 'scoreboard', 0, 5.9, 5.3, 2.3, off=0.35)
+    for sx in (-2.6, 2.6): rope(A, [V(sx, HZ - 0.2, 7.22), V(sx * 1.04, HZ - 0.2, 8.9)], 0.022, 'steel', sides=5)
     # banderoles de club, fresque : decalques poses a 7 cm des murs
     kinds = ['banner_champs', 'banner_b', 'flag_a', 'banner_c', 'flag_b', 'banner_d', 'banner_e']
     for i, z in enumerate((-14.0, -11.0, -5.0, -2.0, 1.0, 4.0, 7.5, 10.5, 13.5)): wdecal(A, 'W', kinds[(i + 2) % 7], -z, 5.6, 1.4, 2.5)
@@ -314,7 +314,7 @@ def build_set_dressing():
         A.box((0.32, 0.32, 0.25), (bx, -14.0, S + 0.095), 'wood')
         for k, cn in enumerate(cols):
             px, pz = bx + (k - 1) * 0.35, S + 4.0 + 0.5 * (k % 2)
-            A.sphere(0.32, (px, -14.0, pz), cn, seg=14, rings=9); rope(A, [V(px, -14.0, pz - 0.3), V(bx, -14.0, S + 0.2)], 0.02, 'cream', sides=4)
+            A.sphere(0.32, (px, -14.0, pz), cn, seg=10, rings=7); rope(A, [V(px, -14.0, pz - 0.3), V(bx, -14.0, S + 0.2)], 0.02, 'cream', sides=4)
     # etagere a trophees (mur est) : fond, trois planches en retrait de 2 cm, six coupes
     wbox(A, 'E', 12.5, 2.1, 1.7, 1.8, 0.06, 'cream')
     for zz in (1.45, 2.1, 2.75): wbox(A, 'E', 12.5, zz, 1.76, 0.06, 0.38, 'cream', off=0.07)
@@ -374,9 +374,9 @@ def build_set_dressing():
         pa = V(a[0], a[1], 0.86); pb = V(b[0], b[1], 0.86); loop += [pa, (pa + pb) / 2 + V(0, 0, -0.05)]
     ribbon(A, loop, 0.14, 0.02, 'yellow', closed=True)                          # un seul ruban ferme sur les quatre poteaux (anneaux partages : aucun bout ouvert)
     # guirlandes de fanions epais d'un mur a l'autre, accrochees a des pitons de mur
-    for yy, zz in ((13.4, 7.0), (-12.6, 7.0)):
+    for yy, zz in ((13.4, 6.6), (-11.4, 6.6)):
         wbox(A, 'W', yy, zz, 0.25, 0.25, 0.12, 'steel'); wbox(A, 'E', yy, zz, 0.25, 0.25, 0.12, 'steel')
-        garland(A, wpos('W', yy, zz, 0.11), wpos('E', yy, zz, 0.11), 0.75, 24)
+        garland(A, wpos('W', yy, zz, 0.11), wpos('E', yy, zz, 0.11), 0.75, 18, steps_=10)
     # Nigel (static), debout derriere sa cabine
     A.build('set_dressing', coll='Static', kind='static', mass=0, collider='none', outline=OL)
     N = Acc(); nigel(N, V(13.8, 9.8, 0.0), yaw_to((13.8, -9.8), (0, 0)))              # objet a part : nigel() (gym3_props_fans.py, lot B) a ses propres pieces, comptees a part
