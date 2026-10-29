@@ -12,6 +12,7 @@ import { WEAPON_FX } from './tokens';
 import { lookOf } from './physics';
 import { tipLength } from './grip';
 import { releaseWeaponModel, takeWeaponModel, type WeaponModel } from './visual';
+import { squashScale } from './spring';
 
 interface Held {
   model: WeaponModel | null;
@@ -89,8 +90,9 @@ export function installHands(ctx: Ctx) {
   }
 
   /** Position et orientation monde de la main (ou repli devant le perso). */
-  function handFrame(p: PlayerId, pos: THREE.Vector3, quat: THREE.Quaternion): boolean {
-    const slot = registry.handSlots[p];
+  function handFrame(p: PlayerId, pos: THREE.Vector3, quat: THREE.Quaternion, cat?: Weapon['category']): boolean {
+    // Fiche #31 : catégorie à main gauche (bouclier) → handslot.l ; sinon .r. Repli : le slot enregistré.
+    const slot = cat && WEAPON_FX.hand[cat] === 'l' && registry.handSlotsL[p] ? registry.handSlotsL[p] : registry.handSlots[p];
     if (slot && slot.parent) {
       slot.getWorldPosition(pos);
       slot.getWorldQuaternion(quat);
@@ -117,16 +119,18 @@ export function installHands(ctx: Ctx) {
     h.weaponId = w?.id ?? '';
     if (!w) return;
     h.model = takeWeaponModel(w);
-    h.size = lookOf(w).size;
+    h.size = (w.model3d && WEAPON_FX.sizeByModel[w.model3d]) || lookOf(w).size;
     root.add(h.model.root);
     h.pop = 0;
+    h.model.spring.kick(WEAPON_FX.spring.pop);
   }
 
   /** Lancé ou posé, l'objet a quitté la main : elle reste vide tant que l'arme recharge (temps réel). */
   function thrownAway(p: PlayerId): boolean {
     const ps = ctx.state.players[p];
     const w = ps.weapons[ps.selected];
-    if (!w || w.category === 'blaster') return false;
+    // Fiche #31 : une catégorie « tenue » ne quitte jamais la main (cooldown = simple réarmement).
+    if (!w || w.category === 'blaster' || WEAPON_FX.tenu[w.category]) return false;
     return (ps.cooldowns?.[ps.selected] ?? 0) > 0;
   }
 
@@ -137,14 +141,25 @@ export function installHands(ctx: Ctx) {
     held[player].power = getRuntime()?.players?.[player]?.charging ? power : 0;
   });
   ctx.bus.on('fire', ({ player, dir }) => {
-    held[player].power = 0;
-    held[player].aim.set(dir[0], dir[1], dir[2]).normalize();
+    const h = held[player];
+    h.power = 0;
+    h.aim.set(dir[0], dir[1], dir[2]).normalize();
+    h.model?.spring.kick(WEAPON_FX.spring.tir); // recul cartoon : l'objet en main s'écrase un instant
+    h.model?.playClip('fire');
+  });
+  // Choc encaissé en garde : le bouclier s'écrase (squash), son clip `squeeze` si le glb en a un.
+  ctx.bus.on('block', ({ player }) => {
+    held[player].model?.spring.kick(WEAPON_FX.spring.parade);
+    held[player].model?.playClip('impact');
+  });
+  ctx.bus.on('weapon:pick', ({ player }) => {
+    held[player].model?.spring.kick(WEAPON_FX.spring.pop);
   });
 
   function handPos(p: PlayerId, muzzle: boolean): THREE.Vector3 | null {
     const h = held[p];
     if (!h.model || !h.model.root.visible) {
-      if (!handFrame(p, _p, _q)) return null;
+      if (!handFrame(p, _p, _q, held[p].model?.weapon.category)) return null;
       return _p.clone();
     }
     const out = h.model.root.position.clone();
@@ -187,27 +202,53 @@ export function installHands(ctx: Ctx) {
       const rt = getRuntime()?.players?.[p];
       const fighter = registry.fighterRoots[p];
       const alive = !rt?.dead && !!fighter && fighter.visible && fighter.scale.x > 0.2;
-      const ok = alive && handFrame(p, _p, _q);
+      const ok = alive && handFrame(p, _p, _q, m.weapon.category);
       const stowed = thrownAway(p);
-      if (h.stowed && !stowed) h.pop = 0; // l'arme est rechargée : l'objet revient dans la main
+      if (h.stowed && !stowed) { h.pop = 0; m.spring.kick(WEAPON_FX.spring.pop); } // rechargée : l'objet revient en main
       h.stowed = stowed;
       m.root.visible = ok && !stowed;
       if (!m.root.visible) continue;
       // Fiche #30 : un modèle avec nœud `grip` (vrai 3D) n'est pas un billboard — il suit la main avec sa
       // rotation de tenue par catégorie (`glbHold`), au lieu de HOLD_ROT pensé pour les stickers.
-      if (m.hasGripNode) {
-        const slot = registry.handSlots[p];
-        if (slot?.parent) {
-          slot.getWorldQuaternion(_q);
-          const e = WEAPON_FX.glbHold[m.weapon.category] ?? [0, 0, 0];
-          _q.multiply(_qHold.setFromEuler(_eHold.set(e[0], e[1], e[2])));
-        }
-      }
-      // Visée verrouillée : le canon regarde l'adversaire.
+      // Visée verrouillée : le canon regarde l'adversaire (servie aux règles d'orientation `aim`/`aimFace`).
       const me = ctx.state.players[p].pos, them = ctx.state.players[p === 0 ? 1 : 0].pos;
       h.aim.set(them[0] - me[0], 0, them[2] - me[2]);
       if (h.aim.lengthSq() < 1e-6) h.aim.set(1, 0, 0);
       h.aim.normalize();
+      if (m.hasGripNode) {
+        // Fiche #31 : convention KayKit — le modèle suit le handslot (os animé) avec une pose locale
+        // fixe `slotPose`, exactement comme les armes intégrées au rig (1H_Sword / Round_Shield).
+        const slot = (WEAPON_FX.hand[m.weapon.category] === 'l' ? registry.handSlotsL : registry.handSlots)[p];
+        if (slot?.parent) {
+          slot.getWorldPosition(_p);
+          slot.getWorldQuaternion(_q);
+          slot.getWorldScale(_s);
+          const cat = m.weapon.category;
+          const rule = ctx.state.players[p].blocking && cat === 'shield' ? WEAPON_FX.orient.shieldGuard
+            : WEAPON_FX.orient[cat as keyof typeof WEAPON_FX.orient] ?? 'slot';
+          if (rule === 'aim') {
+            // +X modèle (canon) = visée horizontale, +Y = haut monde : canon toujours vers la cible.
+            _m.makeBasis(h.aim, UP, _o.crossVectors(h.aim, UP).normalize());
+            _q.setFromRotationMatrix(_m);
+          } else if (rule === 'aimFace') {
+            // +Z modèle (face/intérieur du bol) = visée, +Y = haut monde : le bouclier se dresse face à l'ennemi.
+            // `slotPoseGuard.pos` (repère slot) centre le bol sur le buste, la poignée reste au poing.
+            const gp = WEAPON_FX.slotPoseGuard[cat].pos;
+            _o.set(gp[0], gp[1], gp[2]).multiply(_s).applyQuaternion(_q);
+            _p.add(_o);
+            _m.makeBasis(_o.crossVectors(UP, h.aim).normalize(), UP, h.aim);
+            _q.setFromRotationMatrix(_m);
+          }
+          const fix = WEAPON_FX.rotFix[m.weapon.model3d ?? ''];
+          if ((rule === 'aim' || rule === 'aimFace') && fix) _q.multiply(_qHold.setFromEuler(_eHold.set(fix[0], fix[1], fix[2])));
+          if (rule !== 'aim' && rule !== 'aimFace') {
+            const pose = WEAPON_FX.poseByModel[m.weapon.model3d ?? ''] ?? WEAPON_FX.slotPose[cat];
+            _o.set(pose.pos[0], pose.pos[1], pose.pos[2]).multiply(_s).applyQuaternion(_q);
+            _p.add(_o);
+            _q.multiply(_qHold.setFromEuler(_eHold.set(pose.rot[0], pose.rot[1], pose.rot[2])));
+          }
+        }
+      }
       // Fiche #30 : l'objet est TENU — son point de préhension (grip) reste dans la main, plus de décalage latéral.
       h.pop = Math.min(1, h.pop + real * 1000 / WEAPON_FX.main.pop);
       const pop = h.pop < 1 ? 1 + 0.25 * Math.sin(h.pop * Math.PI) : 1;
@@ -226,7 +267,9 @@ export function installHands(ctx: Ctx) {
       }
       m.root.position.copy(_p);
       m.root.quaternion.copy(_q);
-      m.root.scale.setScalar(h.size * pop * (1 + 0.12 * k));
+      const sq = squashScale(m.spring.step(real, WEAPON_FX.spring.raideur, WEAPON_FX.spring.amorti));
+      m.updateMixer(real);
+      m.root.scale.set(h.size * pop * (1 + 0.12 * k) * sq[0], h.size * pop * (1 + 0.12 * k) * sq[1], h.size * pop * (1 + 0.12 * k) * sq[2]);
       // Éclair de bouche : 70 ms.
       h.flashT += real;
       const fu = h.flashT / 0.07;

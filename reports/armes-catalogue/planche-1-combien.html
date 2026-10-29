@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 1 · combien d'armes</title>
+<link rel="stylesheet" href="commun.css"><script src="data.js"></script>
+<style>.colonnes { grid-template-columns: 1.15fr 1fr .8fr; } .g6 { grid-template-columns: repeat(6, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.col.reco-col { outline: 6px solid var(--rouge); outline-offset: 4px; }</style></head>
+<body>
+<h1 class="titre">1 · Combien d'armes dans la v1 ?</h1>
+<p class="sous">Les 8 armes déjà modélisées en 3D sont de vrais rendus du jeu. Les autres sont des cartes « à modéliser » : noms de travail, catégorie et trait proposés, rangés par salle du lore A (une arme appartient à la salle où on la trouve) plus les 2 armes de boss. Les 20 de la colonne B sont la liste de départ ; A l'allonge de 10 objets à inventer, C la réduit à 14.</p>
+<span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
+<div class="colonnes" id="cols"></div>
+<p class="pied">Chiffres d'ensemble : budget d'une arme ≤ 6 000 triangles, 1 texture 512, 2 appels de dessin (R14) ; les glb déjà faits pèsent 61 à 118 Ko chacun. Le poids ne limite donc pas : 30 armes ≈ 3 Mo. Ce qui limite, c'est le travail par arme (script Blender, rendu validé, réglage des stats, 4 répliques de Nigel, une voix enregistrée) et la dilution décrite sous chaque colonne.</p>
+<script>
+const row = (ws, g, lib) => `<div class="rang"><div class="lib">${lib}</div><div class="grille ${g}">${ws.map((w) => carte(w)).join('')}</div></div>`;
+const inconnues = (n) => Array.from({ length: n }, () => `<div class="carte inconnue"><div class="vide">?</div><div class="n">à inventer</div></div>`).join('');
+const nouv = (f) => W.filter((w) => !w.have && f(w));
+const POOL = (ws) => { const c = { throwable: 0, blaster: 0, shield: 0, grenade: 0 }; ws.forEach((w) => c[w.cat]++); return c; };
+function colonne(L, titre, ws, extra, reco, notes, pool) {
+  const G = L === 'C' ? 'g4' : 'g5'; const have = ws.filter((w) => w.have), gym = ws.filter((w) => !w.have && w.v === 'gym'), hall = ws.filter((w) => !w.have && w.v === 'hall'), boss = ws.filter((w) => w.v.startsWith('boss'));
+  const drops = (c) => (8 / pool[c]).toFixed(1).replace('.', ',');
+  return `<div class="col ${reco ? 'reco-col' : ''}"><div class="tete"><span class="lettre">${L}</span><h2 class="titre">${titre}</h2>${reco ? '<span class="reco">ma reco</span>' : ''}</div>
+  <p>${notes}</p>
+  ${row(have, 'g4', 'Déjà modélisées en 3D (8)')}
+  ${gym.length ? row(gym, G, 'Gymnase · chapitre 1') : ''}${hall.length ? row(hall, G, 'Salle des fêtes · chapitre 2') : ''}
+  ${boss.length ? row(boss, G, 'Armes de boss, gagnées en les battant') : ''}
+  ${extra ? `<div class="rang"><div class="lib">Encore à inventer</div><div class="grille g5">${inconnues(extra)}</div></div>` : ''}
+  <div class="chiffres"><div>À modéliser : <b>${ws.length - 8 + extra}</b></div>
+  <div>Dans une partie test (8 combats de bande), un bot K.O. lâche une arme de sa catégorie : chaque <b>lancer</b> tombe ≈ <b>${drops('throwable')}</b> fois, chaque <b>tir</b> ≈ <b>${drops('blaster')}</b>, chaque <b>bouclier</b> ≈ <b>${drops('shield')}</b>.</div></div>
+  <div class="petit">Estimation arithmétique, pas une mesure. Hypothèses : 1 bot de chaque type par bande (8 par type), tirage au hasard dans la catégorie du bot. Ces chiffres ignorent le 4e type de bot (Lobber, qui tient une grenade) : la composition des bandes est à refaire (fiches #14 et #18).</div></div>`;
+}
+const B = W, A = W, C = W.filter((w) => w.have || w.c14);
+const poolA = { throwable: 9, blaster: 8, shield: 6, grenade: 7 }, poolB = POOL(B), poolC = POOL(C);
+$('#cols').innerHTML =
+  colonne('A', '30 armes', A, 10, false, 'La cible de départ de la bible. 10 objets de plus à trouver et à régler. Sur un test de 10 combats, chaque arme tombe environ une fois : la fusion des doublons n’a presque rien à fusionner.', poolA) +
+  colonne('B', '20 armes', B, 0, true, '8 existantes + 5 par salle + 2 de boss. Chaque arme revient 1 à 2 fois dans un test de 10 combats, ce qui donne du sens à la fusion. Les chapitres suivants ajoutent chacun une salle de 5 objets : on arrive à 30 sans refaire le catalogue.', poolB) +
+  colonne('C', '14 armes', C, 0, false, 'Le minimum qui garde 2 salles, 2 boss et 3 à 4 armes par catégorie. Très répété, très lisible, mais on retrouve presque toujours les mêmes armes : on perd la surprise du « un bot lâche un objet inattendu ».', poolC);
+</script></body></html>

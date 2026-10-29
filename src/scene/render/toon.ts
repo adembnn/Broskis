@@ -158,9 +158,10 @@ export interface VinylShells {
  * chaque frame) pour intercaler les combattants du plus loin au plus proche — sinon la marge du perso de
  * devant est mangée par le corps de celui de derrière.
  */
-export function addVinylShells(mesh: THREE.Mesh): VinylShells {
+export function addVinylShells(mesh: THREE.Mesh, thicknessScale = 1): VinylShells {
   const e = rendu.contour.epaisseur;
-  const encre = buildShell(mesh, e.lisere, rendu.contour.encre, true);
+  // `thicknessScale` : un modèle peut demander un trait plus épais (extras `inkScale` du noeud Rig, voir fighters/loader.ts) ; 1 = inchangé.
+  const encre = buildShell(mesh, e.lisere * thicknessScale, rendu.contour.encre, true);
   encre.name = `${mesh.name || 'mesh'}__encre`;
   return { lisere: encre, vinyle: encre, encre };
 }

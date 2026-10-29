@@ -5,6 +5,7 @@
 // `window.__lsmash` : aides de test des règles v2 (%, BRO SMASH, éjection), jamais utilisées en jeu.
 import type { Ctx, PlayerId, StartMatchOptions, Vec3 } from '../core/types';
 import { createPlayer } from '../core/state';
+import { applyDevHero } from '../core/devHero';
 import { getSpawnPoints } from '../scene/maps/api';
 import { getArena } from './arena';
 import { forceSuperReady } from './bro';
@@ -31,7 +32,7 @@ function startMatch(ctx: Ctx, opts: StartMatchOptions = {}): void {
   clearProjectiles();
   clearInputs();
 
-  const fighters = opts.fighters ?? defaultFighters();
+  const fighters = applyDevHero(opts.fighters ?? defaultFighters()); // `?hero=localkid` : voir core/devHero.ts
   const weapons = opts.weapons ?? [defaultArsenal(), defaultArsenal()];
   const stocks = Math.max(1, Math.round(opts.stocks ?? (ctx.demo ? STOCKS_DEMO : STOCKS_DEFAULT)));
 

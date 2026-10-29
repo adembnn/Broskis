@@ -73,6 +73,8 @@ export interface Weapon {
   palette: [string, string];
   /** PNG détouré (data URL ou chemin public) une fois le sticker prêt. */
   stickerUrl?: string;
+  /** Modèle 3D optimisé (glb, noeud `grip`) tenu en main ; le sticker reste l'icône du HUD. */
+  model3d?: string;
   lines: WeaponLines;
   source: 'preset';
   /** Tours de recharge restants (0 = prête). */

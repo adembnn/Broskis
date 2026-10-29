@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 5 · les 8 armes au crible</title>
+<link rel="stylesheet" href="commun.css"><script src="data.js"></script>
+<style>
+.g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+.k { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 12px 14px 14px; box-shadow: 0 5px 0 var(--encre); }
+.k .vue { background: #D9C39B; border: 3px solid var(--encre); border-radius: 12px; display: grid; place-items: center; height: 230px; }
+.k .vue img { height: 210px; width: 210px; object-fit: contain; }
+.k h3 { font: 400 26px var(--titre); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+.k .petit2 { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+.k .petit2 img { width: 52px; height: 52px; object-fit: contain; background: #D9C39B; border: 2.5px solid var(--encre); border-radius: 10px; }
+.k .petit2 span { font-size: 13px; font-weight: 700; opacity: .75; }
+.k p { font-size: 16px; font-weight: 600; line-height: 1.3; margin-top: 8px; } .k p b { font: 400 17px var(--titre); }
+.synth { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.synth > div { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 18px; box-shadow: 0 5px 0 var(--encre); font-size: 18px; font-weight: 600; line-height: 1.35; } .synth h3 { font: 400 28px var(--titre); }
+</style></head>
+<body>
+<h1 class="titre">5 · Les 8 armes déjà faites, au crible</h1>
+<p class="sous">Tu dis qu'elles sont à améliorer grandement : je ne sais pas encore ce qui te gêne, donc voici <b>mon avis de lecture</b>, arme par arme, à 210 px et à la taille réelle du téléphone (52 px). Corrige-moi : dis-moi celles que tu aimes, et ce qui cloche dans les autres. Rendu 3/4 sans le contour d'encre du jeu.</p>
+<span class="mention">Mon avis, pas un verdict · rien de visuel n'est retenu</span>
+<div class="g" id="g"></div>
+<div class="synth">
+  <div><h3>Ce qui revient partout</h3>Niveau de détail inégal d'une arme à l'autre (le gnome est sculpté comme de la pâte à modeler, la poêle est un disque nu). Aucune n'a d'usure ni de trace de combat. Presque aucune ne dit « arme » : on lit « objet » avant « danger ».</div>
+  <div><h3>Pourquoi ça compte pour la rareté</h3>Une arme Epic ou Legendary doit se voir <b>plus travaillée</b> que les Common : plus de détails, de volume, une pièce ajoutée. Aujourd'hui les 8 ont le même niveau de finition, donc la rareté ne pourrait être portée que par un cadre, pas par l'objet.</div>
+  <div><h3>Piste pour la suite</h3>Un test de style sur <b>une seule arme</b> (la poêle), en 3 directions, avant de refaire les 8. À faire dans Blender par un agent, dans une session à part. Je ne le lance pas sans ton choix de direction.</div>
+</div>
+<script>
+const AVIS = {
+  duck: ['Plutôt réussi, mais le ventre en pavés est étrange.', 'Ajouter de l’attitude : casque, sourcils, expression.'],
+  pan: ['Un disque et un manche fin : à 52 px on lit un miroir ou une sucette.', 'Épaissir, bosseler, donner du poids.'],
+  stapler: ['On lit « pistolet laser » avant « agrafeuse ».', 'Garder la forme de l’agrafeuse (charnière, ressort) et ajouter un seul détail d’arme.'],
+  baguette: ['Un pistolet orange qui a la forme d’une baguette : on lit « pistolet ».', 'Le pain doit dominer, le pistolet être discret.'],
+  phone: ['Trop chargé : téléphone, goupille, coques, écran cassé. Vert et orange sans rapport avec un téléphone.', 'Une idée par objet. Choisir : grenade ou téléphone.'],
+  banana: ['Banane nue, aucune attitude, rien ne dit « arme ».', 'Lui donner un air de boomerang : arc plus net, peau tachée, pointe.'],
+  chair: ['La plus aboutie (piques, accoudoirs), mais le cuir marron est terne et les roulettes sont invisibles à 52 px.', 'Couleur plus franche, simplifier les roulettes.'],
+  gnome: ['Une figurine sur son socle : on lit « bibelot », pas « projectile ».', 'Le sortir de son socle, l’animer (bouche, bras), le rendre plus lourd.'],
+};
+document.getElementById('g').innerHTML = W.filter((w) => w.have).map((w) => `<div class="k"><div class="vue"><img src="img/${w.id}.png" alt=""></div><h3>${w.n}<span class="puce">${CAT[w.cat]}</span></h3>
+ <div class="petit2"><img src="img/${w.id}.png" alt=""><span>à 52 px, taille réelle du HUD</span></div>
+ <p><b>Je vois</b> ${AVIS[w.id][0]}<br><b>À reprendre</b> ${AVIS[w.id][1]}</p></div>`).join('');
+</script></body></html>
