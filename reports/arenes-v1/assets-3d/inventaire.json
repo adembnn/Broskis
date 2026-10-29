@@ -1,0 +1,8090 @@
+{
+ "totalTris": 70562,
+ "nNodes": 193,
+ "nMeshes": 133,
+ "images": [
+  "terrain",
+  "city",
+  "props",
+  "glowatlas",
+  "sky",
+  "hsB",
+  "hsC",
+  "density",
+  "hsA",
+  "dd",
+  "decals"
+ ],
+ "nodes": [
+  {
+   "node": 0,
+   "name": "static_terrain",
+   "prefix": "static",
+   "tris": 2294,
+   "meshes": [
+    0
+   ],
+   "extras": {
+    "collider": "trimesh"
+   },
+   "near": [
+    -0.5,
+    -0.92,
+    0.13
+   ],
+   "center": [
+    0,
+    -0.6,
+    0
+   ],
+   "size": [
+    35,
+    1.2,
+    22
+   ]
+  },
+  {
+   "node": 1,
+   "name": "static_coping",
+   "prefix": "static",
+   "tris": 984,
+   "meshes": [
+    1
+   ],
+   "extras": null,
+   "near": [
+    -0.5,
+    -0.09,
+    7.46
+   ],
+   "center": [
+    0,
+    -0.02,
+    0
+   ],
+   "size": [
+    25.6,
+    0.14,
+    15.68
+   ]
+  },
+  {
+   "node": 2,
+   "name": "static_ground_outer",
+   "prefix": "static",
+   "tris": 2258,
+   "meshes": [
+    2
+   ],
+   "extras": null,
+   "near": [
+    0,
+    -0.02,
+    -11
+   ],
+   "center": [
+    0,
+    -0.01,
+    0
+   ],
+   "size": [
+    340,
+    0.02,
+    340
+   ]
+  },
+  {
+   "node": 3,
+   "name": "static_puddle_bonde",
+   "prefix": "static",
+   "tris": 26,
+   "meshes": [
+    3
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    7.16,
+    -1.19,
+    4.81
+   ],
+   "size": [
+    2.69,
+    0,
+    2.02
+   ]
+  },
+  {
+   "node": 4,
+   "name": "static_stands",
+   "prefix": "static",
+   "tris": 184,
+   "meshes": [
+    4
+   ],
+   "extras": null,
+   "near": [
+    0,
+    2,
+    15.32
+   ],
+   "center": [
+    0,
+    1.47,
+    13.61
+   ],
+   "size": [
+    22.7,
+    2.93,
+    4.18
+   ]
+  },
+  {
+   "node": 5,
+   "name": "static_fans_real",
+   "prefix": "static",
+   "tris": 2196,
+   "meshes": [
+    5
+   ],
+   "extras": null,
+   "near": [
+    -4.75,
+    0.71,
+    11.67
+   ],
+   "center": [
+    -0.03,
+    2.21,
+    13.29
+   ],
+   "size": [
+    18.19,
+    3,
+    3.49
+   ]
+  },
+  {
+   "node": 6,
+   "name": "static_fans_cardboard",
+   "prefix": "static",
+   "tris": 160,
+   "meshes": [
+    6
+   ],
+   "extras": null,
+   "near": [
+    0.43,
+    0.56,
+    11.83
+   ],
+   "center": [
+    -0.05,
+    2.11,
+    13.29
+   ],
+   "size": [
+    17.95,
+    3.1,
+    2.93
+   ]
+  },
+  {
+   "node": 7,
+   "name": "static_fence",
+   "prefix": "static",
+   "tris": 952,
+   "meshes": [
+    7
+   ],
+   "extras": null,
+   "near": [
+    0.13,
+    0.05,
+    -11
+   ],
+   "center": [
+    0,
+    1.05,
+    0
+   ],
+   "size": [
+    35.05,
+    2.03,
+    22.05
+   ]
+  },
+  {
+   "node": 8,
+   "name": "static_fence_posts",
+   "prefix": "static",
+   "tris": 820,
+   "meshes": [
+    8
+   ],
+   "extras": null,
+   "near": [
+    -0.69,
+    0,
+    -10.97
+   ],
+   "center": [
+    0,
+    1.06,
+    0
+   ],
+   "size": [
+    35.08,
+    2.12,
+    22.07
+   ]
+  },
+  {
+   "node": 9,
+   "name": "static_snack",
+   "prefix": "static",
+   "tris": 72,
+   "meshes": [
+    9
+   ],
+   "extras": null,
+   "near": [
+    -18,
+    0,
+    3.6
+   ],
+   "center": [
+    -20.25,
+    1.55,
+    0
+   ],
+   "size": [
+    4.7,
+    3.1,
+    7.4
+   ]
+  },
+  {
+   "node": 10,
+   "name": "static_snack_dressing",
+   "prefix": "static",
+   "tris": 960,
+   "meshes": [
+    10
+   ],
+   "extras": null,
+   "near": [
+    -16.87,
+    0,
+    1.7
+   ],
+   "center": [
+    -19.15,
+    2.49,
+    0.08
+   ],
+   "size": [
+    4.64,
+    5.02,
+    6.65
+   ]
+  },
+  {
+   "node": 11,
+   "name": "static_nigel",
+   "prefix": "static",
+   "tris": 1960,
+   "meshes": [
+    11
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    -19.46,
+    3.75,
+    1.53
+   ],
+   "size": [
+    0.96,
+    1.97,
+    1.03
+   ]
+  },
+  {
+   "node": 12,
+   "name": "static_beach_shower",
+   "prefix": "static",
+   "tris": 192,
+   "meshes": [
+    12
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    16.25,
+    1.17,
+    -1
+   ],
+   "size": [
+    0.83,
+    2.39,
+    0.74
+   ]
+  },
+  {
+   "node": 13,
+   "name": "static_tarp_pile",
+   "prefix": "static",
+   "tris": 512,
+   "meshes": [
+    13
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    16.2,
+    0.7,
+    9.5
+   ],
+   "size": [
+    1.7,
+    1.47,
+    1.47
+   ]
+  },
+  {
+   "node": 14,
+   "name": "static_pool_ladder",
+   "prefix": "static",
+   "tris": 380,
+   "meshes": [
+    14
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    -9,
+    -0.03,
+    7.58
+   ],
+   "size": [
+    0.64,
+    2,
+    0.57
+   ]
+  },
+  {
+   "node": 15,
+   "name": "static_pool_ladder.001",
+   "prefix": "static",
+   "tris": 380,
+   "meshes": [
+    15
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    9.2,
+    -0.03,
+    -7.58
+   ],
+   "size": [
+    0.64,
+    2,
+    0.57
+   ]
+  },
+  {
+   "node": 16,
+   "name": "static_flood_A_mast",
+   "prefix": "static",
+   "tris": 320,
+   "meshes": [
+    16
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    -15.62,
+    2.05,
+    9.54
+   ],
+   "size": [
+    3.12,
+    4.15,
+    2.94
+   ]
+  },
+  {
+   "node": 17,
+   "name": "static_flood_B_mast",
+   "prefix": "static",
+   "tris": 320,
+   "meshes": [
+    17
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    15.98,
+    2.05,
+    -10.06
+   ],
+   "size": [
+    3.12,
+    4.15,
+    2.94
+   ]
+  },
+  {
+   "node": 18,
+   "name": "static_extension_cord",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    18
+   ],
+   "extras": null,
+   "near": [
+    -13.49,
+    0.02,
+    -7
+   ],
+   "center": [
+    -15.6,
+    0.4,
+    -3.14
+   ],
+   "size": [
+    4.83,
+    0.78,
+    13.12
+   ]
+  },
+  {
+   "node": 19,
+   "name": "static_lane_line_floats",
+   "prefix": "static",
+   "tris": 440,
+   "meshes": [
+    19
+   ],
+   "extras": null,
+   "near": [
+    2.43,
+    0.07,
+    -8.18
+   ],
+   "center": [
+    9.25,
+    0.07,
+    -8.5
+   ],
+   "size": [
+    13.63,
+    0.12,
+    0.73
+   ]
+  },
+  {
+   "node": 20,
+   "name": "static_pipes_valve",
+   "prefix": "static",
+   "tris": 1624,
+   "meshes": [
+    20
+   ],
+   "extras": null,
+   "near": [
+    12.9,
+    0.13,
+    1.96
+   ],
+   "center": [
+    13.85,
+    0.32,
+    -0.94
+   ],
+   "size": [
+    1.94,
+    0.71,
+    15.93
+   ]
+  },
+  {
+   "node": 21,
+   "name": "static_pool_fittings",
+   "prefix": "static",
+   "tris": 1136,
+   "meshes": [
+    21
+   ],
+   "extras": null,
+   "near": [
+    -2.86,
+    -0.75,
+    7.45
+   ],
+   "center": [
+    0,
+    -0.7,
+    0
+   ],
+   "size": [
+    24.97,
+    0.99,
+    14.97
+   ]
+  },
+  {
+   "node": 22,
+   "name": "static_skyline",
+   "prefix": "static",
+   "tris": 6138,
+   "meshes": [
+    22
+   ],
+   "extras": null,
+   "near": [
+    -4,
+    0,
+    -14.5
+   ],
+   "center": [
+    0.62,
+    25.46,
+    -4.03
+   ],
+   "size": [
+    263.21,
+    51.07,
+    250.11
+   ]
+  },
+  {
+   "node": 23,
+   "name": "static_bunting",
+   "prefix": "static",
+   "tris": 1224,
+   "meshes": [
+    23
+   ],
+   "extras": null,
+   "near": [
+    -2.73,
+    2.47,
+    9.16
+   ],
+   "center": [
+    -3.5,
+    2.13,
+    7.7
+   ],
+   "size": [
+    29.01,
+    1.95,
+    8.41
+   ]
+  },
+  {
+   "node": 24,
+   "name": "static_bulb_string",
+   "prefix": "static",
+   "tris": 1872,
+   "meshes": [
+    24
+   ],
+   "extras": null,
+   "near": [
+    -0.5,
+    1.38,
+    10.63
+   ],
+   "center": [
+    -2.73,
+    2.26,
+    0.55
+   ],
+   "size": [
+    39.47,
+    1.9,
+    22.64
+   ]
+  },
+  {
+   "node": 25,
+   "name": "static_tower5m",
+   "prefix": "static",
+   "tris": 872,
+   "meshes": [
+    25
+   ],
+   "extras": null,
+   "near": [
+    14.2,
+    0,
+    4.6
+   ],
+   "center": [
+    15.4,
+    3.19,
+    5.6
+   ],
+   "size": [
+    2.44,
+    6.42,
+    3.24
+   ]
+  },
+  {
+   "node": 26,
+   "name": "static_skydome",
+   "prefix": "static",
+   "tris": 624,
+   "meshes": [
+    26
+   ],
+   "extras": null,
+   "near": [
+    0,
+    -320,
+    0
+   ],
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    640,
+    640,
+    640
+   ]
+  },
+  {
+   "node": 27,
+   "name": "static_house_m1",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    27
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0396642711823523
+   },
+   "near": [
+    -43.84,
+    0,
+    -26.32
+   ],
+   "center": [
+    -48,
+    7.02,
+    -31
+   ],
+   "size": [
+    9.36,
+    14.04,
+    10.4
+   ]
+  },
+  {
+   "node": 28,
+   "name": "static_house_m4",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0586859182817168
+   },
+   "near": [
+    -34.77,
+    0,
+    -26.24
+   ],
+   "center": [
+    -39,
+    6.25,
+    -30.89
+   ],
+   "size": [
+    8.89,
+    12.49,
+    9.74
+   ]
+  },
+  {
+   "node": 29,
+   "name": "static_house_m8",
+   "prefix": "static",
+   "tris": 116,
+   "meshes": [
+    29
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0672309704905114
+   },
+   "near": [
+    -25.73,
+    0,
+    -26.73
+   ],
+   "center": [
+    -30,
+    10.59,
+    -30.89
+   ],
+   "size": [
+    8.96,
+    21.18,
+    8.75
+   ]
+  },
+  {
+   "node": 30,
+   "name": "static_house_m3",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.090792045404328
+   },
+   "near": [
+    -16.64,
+    0,
+    -26.64
+   ],
+   "center": [
+    -21,
+    8.4,
+    -31
+   ],
+   "size": [
+    9.38,
+    16.8,
+    9.38
+   ]
+  },
+  {
+   "node": 31,
+   "name": "static_house_m7",
+   "prefix": "static",
+   "tris": 172,
+   "meshes": [
+    31
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.058383771958389
+   },
+   "near": [
+    -7.77,
+    0,
+    -26.77
+   ],
+   "center": [
+    -12,
+    5.97,
+    -30.94
+   ],
+   "size": [
+    9.53,
+    11.95,
+    9.65
+   ]
+  },
+  {
+   "node": 32,
+   "name": "static_house_m2",
+   "prefix": "static",
+   "tris": 216,
+   "meshes": [
+    32
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0875719994664668
+   },
+   "near": [
+    -6.89,
+    0,
+    -24.41
+   ],
+   "center": [
+    -4.31,
+    10.11,
+    -29.59
+   ],
+   "size": [
+    11.75,
+    20.23,
+    11.53
+   ]
+  },
+  {
+   "node": 33,
+   "name": "static_house_m6",
+   "prefix": "static",
+   "tris": 176,
+   "meshes": [
+    33
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9446408365253783
+   },
+   "near": [
+    3.17,
+    0,
+    -27.69
+   ],
+   "center": [
+    6,
+    9.02,
+    -31
+   ],
+   "size": [
+    6.42,
+    18.03,
+    7.37
+   ]
+  },
+  {
+   "node": 34,
+   "name": "static_house_m1.001",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    27
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.014499624700497
+   },
+   "near": [
+    10.94,
+    0,
+    -26.43
+   ],
+   "center": [
+    15,
+    6.85,
+    -31
+   ],
+   "size": [
+    9.13,
+    13.7,
+    10.14
+   ]
+  },
+  {
+   "node": 35,
+   "name": "static_house_m4.001",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0909370747197302
+   },
+   "near": [
+    19.64,
+    0,
+    -26.09
+   ],
+   "center": [
+    24,
+    6.44,
+    -30.89
+   ],
+   "size": [
+    9.16,
+    12.87,
+    10.04
+   ]
+  },
+  {
+   "node": 36,
+   "name": "static_house_m8.001",
+   "prefix": "static",
+   "tris": 116,
+   "meshes": [
+    34
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0438359285019079
+   },
+   "near": [
+    28.82,
+    0,
+    -26.82
+   ],
+   "center": [
+    33,
+    10.36,
+    -30.9
+   ],
+   "size": [
+    8.77,
+    20.72,
+    8.56
+   ]
+  },
+  {
+   "node": 37,
+   "name": "static_house_m3.001",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0841440786800998
+   },
+   "near": [
+    37.66,
+    0,
+    -26.66
+   ],
+   "center": [
+    42,
+    8.35,
+    -31
+   ],
+   "size": [
+    9.32,
+    16.7,
+    9.32
+   ]
+  },
+  {
+   "node": 38,
+   "name": "static_house_m7.001",
+   "prefix": "static",
+   "tris": 172,
+   "meshes": [
+    31
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.958112954344503
+   },
+   "near": [
+    46.69,
+    7.66,
+    -26.69
+   ],
+   "center": [
+    51,
+    5.41,
+    -30.94
+   ],
+   "size": [
+    8.62,
+    10.82,
+    8.74
+   ]
+  },
+  {
+   "node": 39,
+   "name": "static_house_m4.002",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0150510476451462
+   },
+   "near": [
+    -45.94,
+    0,
+    29.43
+   ],
+   "center": [
+    -50,
+    5.99,
+    33.9
+   ],
+   "size": [
+    8.53,
+    11.98,
+    9.34
+   ]
+  },
+  {
+   "node": 40,
+   "name": "static_house_m8.002",
+   "prefix": "static",
+   "tris": 116,
+   "meshes": [
+    29
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9794516532191728
+   },
+   "near": [
+    -35.08,
+    0,
+    30.08
+   ],
+   "center": [
+    -39,
+    9.72,
+    33.9
+   ],
+   "size": [
+    8.23,
+    19.44,
+    8.03
+   ]
+  },
+  {
+   "node": 41,
+   "name": "static_house_m3.002",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.027001737477749
+   },
+   "near": [
+    -23.89,
+    0,
+    29.89
+   ],
+   "center": [
+    -28,
+    7.91,
+    34
+   ],
+   "size": [
+    8.83,
+    15.82,
+    8.83
+   ]
+  },
+  {
+   "node": 42,
+   "name": "static_house_m7.002",
+   "prefix": "static",
+   "tris": 172,
+   "meshes": [
+    31
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.031830590068496
+   },
+   "near": [
+    -12.87,
+    0,
+    29.87
+   ],
+   "center": [
+    -17,
+    5.82,
+    33.94
+   ],
+   "size": [
+    9.29,
+    11.65,
+    9.41
+   ]
+  },
+  {
+   "node": 43,
+   "name": "static_house_m2.001",
+   "prefix": "static",
+   "tris": 216,
+   "meshes": [
+    32
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9420982703342243
+   },
+   "near": [
+    -1.26,
+    0,
+    28.3
+   ],
+   "center": [
+    -4.87,
+    8.76,
+    32.78
+   ],
+   "size": [
+    10.17,
+    17.52,
+    9.99
+   ]
+  },
+  {
+   "node": 44,
+   "name": "static_house_m6.001",
+   "prefix": "static",
+   "tris": 176,
+   "meshes": [
+    33
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9746767680742157
+   },
+   "near": [
+    2.08,
+    0,
+    30.59
+   ],
+   "center": [
+    5,
+    9.3,
+    34
+   ],
+   "size": [
+    6.63,
+    18.61,
+    7.6
+   ]
+  },
+  {
+   "node": 45,
+   "name": "static_house_m1.002",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    27
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9847171785617777
+   },
+   "near": [
+    12.06,
+    0,
+    29.57
+   ],
+   "center": [
+    16,
+    6.65,
+    34
+   ],
+   "size": [
+    8.86,
+    13.29,
+    9.85
+   ]
+  },
+  {
+   "node": 46,
+   "name": "static_house_m4.003",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0866152594893683
+   },
+   "near": [
+    22.65,
+    0,
+    29.11
+   ],
+   "center": [
+    27,
+    6.41,
+    33.89
+   ],
+   "size": [
+    9.13,
+    12.82,
+    10
+   ]
+  },
+  {
+   "node": 47,
+   "name": "static_house_m8.003",
+   "prefix": "static",
+   "tris": 116,
+   "meshes": [
+    34
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0625160722606628
+   },
+   "near": [
+    33.75,
+    0,
+    29.75
+   ],
+   "center": [
+    38,
+    10.55,
+    33.89
+   ],
+   "size": [
+    8.93,
+    21.09,
+    8.71
+   ]
+  },
+  {
+   "node": 48,
+   "name": "static_house_m3.003",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.965536673977286
+   },
+   "near": [
+    45.14,
+    0,
+    30.14
+   ],
+   "center": [
+    49,
+    7.43,
+    34
+   ],
+   "size": [
+    8.3,
+    14.87,
+    8.3
+   ]
+  },
+  {
+   "node": 49,
+   "name": "static_parasol",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    35
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -11.8,
+    1.44,
+    -9.4
+   ],
+   "size": [
+    2.54,
+    2.94,
+    2.54
+   ]
+  },
+  {
+   "node": 50,
+   "name": "static_parasol.001",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    36
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -5.5,
+    1.44,
+    9.7
+   ],
+   "size": [
+    3.51,
+    2.94,
+    3.51
+   ]
+  },
+  {
+   "node": 51,
+   "name": "static_vending",
+   "prefix": "static",
+   "tris": 96,
+   "meshes": [
+    37
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    9.4,
+    0.96,
+    10
+   ],
+   "size": [
+    1,
+    1.98,
+    0.9
+   ]
+  },
+  {
+   "node": 52,
+   "name": "static_sign_swim",
+   "prefix": "static",
+   "tris": 80,
+   "meshes": [
+    38
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    12,
+    0.99,
+    8.9
+   ],
+   "size": [
+    0.85,
+    2.04,
+    0.41
+   ]
+  },
+  {
+   "node": 53,
+   "name": "static_towel",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    39
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -4.4,
+    0.01,
+    8.8
+   ],
+   "size": [
+    1.06,
+    0.02,
+    0.78
+   ]
+  },
+  {
+   "node": 54,
+   "name": "static_towel.001",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    39
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -3.6,
+    0.01,
+    9.3
+   ],
+   "size": [
+    0.89,
+    0.02,
+    1.08
+   ]
+  },
+  {
+   "node": 55,
+   "name": "static_towel.002",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    39
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    5.6,
+    0.01,
+    -8.5
+   ],
+   "size": [
+    0.87,
+    0.02,
+    1.08
+   ]
+  },
+  {
+   "node": 56,
+   "name": "static_garland_s",
+   "prefix": "static",
+   "tris": 740,
+   "meshes": [
+    40
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": [
+    0.49,
+    1.16,
+    -10.14
+   ],
+   "center": [
+    0,
+    1.91,
+    -10.21
+   ],
+   "size": [
+    32,
+    1.6,
+    0.14
+   ]
+  },
+  {
+   "node": 57,
+   "name": "static_parasol.002",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    41
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -9,
+    1.44,
+    -9.9
+   ],
+   "size": [
+    3.32,
+    2.94,
+    3.32
+   ]
+  },
+  {
+   "node": 58,
+   "name": "static_parasol.003",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    42
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3,
+    1.44,
+    9.9
+   ],
+   "size": [
+    2.54,
+    2.94,
+    2.54
+   ]
+  },
+  {
+   "node": 59,
+   "name": "static_parasol.004",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    43
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    13.5,
+    1.44,
+    -9.8
+   ],
+   "size": [
+    3.59,
+    2.94,
+    3.59
+   ]
+  },
+  {
+   "node": 60,
+   "name": "static_sign_star",
+   "prefix": "static",
+   "tris": 80,
+   "meshes": [
+    44
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -13,
+    0.99,
+    -10.3
+   ],
+   "size": [
+    0.95,
+    2.04,
+    0.34
+   ]
+  },
+  {
+   "node": 61,
+   "name": "static_sign_star.001",
+   "prefix": "static",
+   "tris": 80,
+   "meshes": [
+    45
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    15.8,
+    0.99,
+    -6
+   ],
+   "size": [
+    0.45,
+    2.04,
+    0.94
+   ]
+  },
+  {
+   "node": 62,
+   "name": "static_sign_swim2",
+   "prefix": "static",
+   "tris": 80,
+   "meshes": [
+    46
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -16.4,
+    0.74,
+    6
+   ],
+   "size": [
+    0.19,
+    1.54,
+    0.94
+   ]
+  },
+  {
+   "node": 63,
+   "name": "static_towel.003",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    39
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -11,
+    0.01,
+    -8.4
+   ],
+   "size": [
+    0.95,
+    0.02,
+    0.52
+   ]
+  },
+  {
+   "node": 64,
+   "name": "static_towel.004",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    39
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    12,
+    0.01,
+    9.6
+   ],
+   "size": [
+    1.08,
+    0.02,
+    0.97
+   ]
+  },
+  {
+   "node": 65,
+   "name": "static_towel_roll",
+   "prefix": "static",
+   "tris": 32,
+   "meshes": [
+    47
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3.4,
+    0.08,
+    8.9
+   ],
+   "size": [
+    1.08,
+    0.16,
+    0.85
+   ]
+  },
+  {
+   "node": 66,
+   "name": "static_towel_line",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    48
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -1.25,
+    1,
+    -10
+   ],
+   "size": [
+    4.57,
+    2,
+    0.06
+   ]
+  },
+  {
+   "node": 67,
+   "name": "static_garland_n",
+   "prefix": "static",
+   "tris": 852,
+   "meshes": [
+    49
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    1.5,
+    1.56,
+    10.42
+   ],
+   "center": [
+    0,
+    2.36,
+    10.49
+   ],
+   "size": [
+    34,
+    1.69,
+    0.14
+   ]
+  },
+  {
+   "node": 68,
+   "name": "static_billboard",
+   "prefix": "static",
+   "tris": 548,
+   "meshes": [
+    50
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    33.63,
+    6.43,
+    10.93
+   ],
+   "center": [
+    33.94,
+    5.09,
+    15
+   ],
+   "size": [
+    0.62,
+    10.18,
+    8.5
+   ]
+  },
+  {
+   "node": 69,
+   "name": "static_billboard2",
+   "prefix": "static",
+   "tris": 468,
+   "meshes": [
+    51
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    37.82,
+    0,
+    -14.76
+   ],
+   "center": [
+    37.94,
+    5.49,
+    -17
+   ],
+   "size": [
+    0.62,
+    10.98,
+    7.5
+   ]
+  },
+  {
+   "node": 70,
+   "name": "static_pylon",
+   "prefix": "static",
+   "tris": 268,
+   "meshes": [
+    52
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    29.65,
+    0,
+    -12.5
+   ],
+   "center": [
+    29.93,
+    8.44,
+    -12.5
+   ],
+   "size": [
+    0.95,
+    16.89,
+    5.4
+   ]
+  },
+  {
+   "node": 71,
+   "name": "static_pylon2",
+   "prefix": "static",
+   "tris": 268,
+   "meshes": [
+    53
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    40.77,
+    0,
+    14.24
+   ],
+   "center": [
+    40.94,
+    10.44,
+    14.5
+   ],
+   "size": [
+    1.99,
+    20.89,
+    5.45
+   ]
+  },
+  {
+   "node": 72,
+   "name": "static_water_tower_big",
+   "prefix": "static",
+   "tris": 492,
+   "meshes": [
+    54
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    82.53,
+    0.03,
+    -20.15
+   ],
+   "center": [
+    88,
+    18.23,
+    -20
+   ],
+   "size": [
+    13.85,
+    36.53,
+    14.56
+   ]
+  },
+  {
+   "node": 73,
+   "name": "static_tower0",
+   "prefix": "static",
+   "tris": 292,
+   "meshes": [
+    55
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    78,
+    0,
+    23
+   ],
+   "center": [
+    84,
+    22.7,
+    30
+   ],
+   "size": [
+    12.8,
+    45.4,
+    14.8
+   ]
+  },
+  {
+   "node": 74,
+   "name": "static_tower1",
+   "prefix": "static",
+   "tris": 324,
+   "meshes": [
+    56
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    94,
+    0,
+    2
+   ],
+   "center": [
+    100,
+    28.7,
+    8
+   ],
+   "size": [
+    12.8,
+    57.4,
+    12.8
+   ]
+  },
+  {
+   "node": 75,
+   "name": "static_tower2",
+   "prefix": "static",
+   "tris": 264,
+   "meshes": [
+    57
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    90,
+    0,
+    -38.5
+   ],
+   "center": [
+    96,
+    20.7,
+    -46
+   ],
+   "size": [
+    12.8,
+    41.4,
+    15.8
+   ]
+  },
+  {
+   "node": 76,
+   "name": "static_tower3",
+   "prefix": "static",
+   "tris": 320,
+   "meshes": [
+    58
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    104,
+    0,
+    41
+   ],
+   "center": [
+    110,
+    24.7,
+    48
+   ],
+   "size": [
+    12.8,
+    49.4,
+    14.8
+   ]
+  },
+  {
+   "node": 77,
+   "name": "static_hill_a",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    59
+   ],
+   "extras": {
+    "ground": -4,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    70,
+    -4,
+    10
+   ],
+   "center": [
+    130,
+    -4,
+    10
+   ],
+   "size": [
+    120,
+    32,
+    84
+   ]
+  },
+  {
+   "node": 78,
+   "name": "static_hill_b",
+   "prefix": "static",
+   "tris": 120,
+   "meshes": [
+    60
+   ],
+   "extras": {
+    "ground": -4,
+    "zone": "Z2",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": [
+    81.7,
+    -4,
+    -37.5
+   ],
+   "center": [
+    125,
+    -4,
+    -55
+   ],
+   "size": [
+    100,
+    24,
+    70
+   ]
+  },
+  {
+   "node": 79,
+   "name": "static_tree_platane",
+   "prefix": "static",
+   "tris": 430,
+   "meshes": [
+    61
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.15
+   },
+   "near": [
+    17.78,
+    0.02,
+    -12.93
+   ],
+   "center": [
+    22.95,
+    4.25,
+    -12.92
+   ],
+   "size": [
+    10.35,
+    8.98,
+    9.94
+   ]
+  },
+  {
+   "node": 80,
+   "name": "static_tree_palmier",
+   "prefix": "static",
+   "tris": 294,
+   "meshes": [
+    62
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.2
+   },
+   "near": [
+    23.15,
+    0.02,
+    -5.53
+   ],
+   "center": [
+    26.71,
+    2.32,
+    -7.46
+   ],
+   "size": [
+    7.12,
+    5.05,
+    7.72
+   ]
+  },
+  {
+   "node": 81,
+   "name": "static_tree_sapin",
+   "prefix": "static",
+   "tris": 234,
+   "meshes": [
+    63
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.15
+   },
+   "near": [
+    21.09,
+    0.02,
+    4.67
+   ],
+   "center": [
+    24.99,
+    3.33,
+    4.33
+   ],
+   "size": [
+    7.8,
+    6.71,
+    7.58
+   ]
+  },
+  {
+   "node": 82,
+   "name": "static_tree_platane_swing",
+   "prefix": "static",
+   "tris": 484,
+   "meshes": [
+    64
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.1
+   },
+   "near": [
+    19.79,
+    0.02,
+    13.31
+   ],
+   "center": [
+    24.69,
+    4.07,
+    12.6
+   ],
+   "size": [
+    9.8,
+    8.59,
+    9.8
+   ]
+  },
+  {
+   "node": 83,
+   "name": "static_tree_arbuste",
+   "prefix": "static",
+   "tris": 314,
+   "meshes": [
+    65
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    16.7,
+    0.02,
+    -9.21
+   ],
+   "center": [
+    18.7,
+    0.71,
+    -11.17
+   ],
+   "size": [
+    5.07,
+    1.63,
+    3.92
+   ]
+  },
+  {
+   "node": 84,
+   "name": "static_tree_arbuste.001",
+   "prefix": "static",
+   "tris": 314,
+   "meshes": [
+    65
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    17.98,
+    0.02,
+    9.39
+   ],
+   "center": [
+    18.73,
+    0.71,
+    12.09
+   ],
+   "size": [
+    4.54,
+    1.63,
+    5.4
+   ]
+  },
+  {
+   "node": 85,
+   "name": "static_tree_arbuste.002",
+   "prefix": "static",
+   "tris": 314,
+   "meshes": [
+    65
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9
+   },
+   "near": [
+    14.92,
+    0.02,
+    11.95
+   ],
+   "center": [
+    17.31,
+    0.64,
+    12.74
+   ],
+   "size": [
+    4.78,
+    1.47,
+    5.04
+   ]
+  },
+  {
+   "node": 86,
+   "name": "static_tree_platane_swing.001",
+   "prefix": "static",
+   "tris": 484,
+   "meshes": [
+    64
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.1
+   },
+   "near": [
+    -6.62,
+    0.02,
+    -7.68
+   ],
+   "center": [
+    -7.79,
+    4.07,
+    -12.48
+   ],
+   "size": [
+    8.58,
+    8.59,
+    9.62
+   ]
+  },
+  {
+   "node": 87,
+   "name": "static_tree_sapin.001",
+   "prefix": "static",
+   "tris": 234,
+   "meshes": [
+    63
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.1
+   },
+   "near": [
+    -2.52,
+    0.02,
+    -9.02
+   ],
+   "center": [
+    -2.45,
+    3.19,
+    -12.77
+   ],
+   "size": [
+    7.41,
+    6.42,
+    7.49
+   ]
+  },
+  {
+   "node": 88,
+   "name": "static_tree_arbuste.003",
+   "prefix": "static",
+   "tris": 314,
+   "meshes": [
+    65
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.95
+   },
+   "near": null,
+   "center": [
+    1.79,
+    0.68,
+    -12.29
+   ],
+   "size": [
+    4.53,
+    1.55,
+    3.28
+   ]
+  },
+  {
+   "node": 89,
+   "name": "static_tree_palmier.001",
+   "prefix": "static",
+   "tris": 294,
+   "meshes": [
+    62
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.15
+   },
+   "near": [
+    5.3,
+    0.02,
+    -9.11
+   ],
+   "center": [
+    5.97,
+    2.23,
+    -12.71
+   ],
+   "size": [
+    7.75,
+    4.84,
+    7.72
+   ]
+  },
+  {
+   "node": 90,
+   "name": "static_tree_platane.001",
+   "prefix": "static",
+   "tris": 430,
+   "meshes": [
+    61
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.05
+   },
+   "near": [
+    6.47,
+    0.02,
+    -11.83
+   ],
+   "center": [
+    10.8,
+    3.88,
+    -12.63
+   ],
+   "size": [
+    9.18,
+    8.2,
+    9.44
+   ]
+  },
+  {
+   "node": 91,
+   "name": "static_tree_platane_swing.002",
+   "prefix": "static",
+   "tris": 484,
+   "meshes": [
+    64
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.1
+   },
+   "near": [
+    -14.7,
+    0.02,
+    -8.2
+   ],
+   "center": [
+    -15.7,
+    4.07,
+    -12.69
+   ],
+   "size": [
+    8.94,
+    8.59,
+    9.77
+   ]
+  },
+  {
+   "node": 92,
+   "name": "static_house_m1.003",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    27
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0504743230743971
+   },
+   "near": [
+    40.39,
+    8.4,
+    -37.27
+   ],
+   "center": [
+    45.64,
+    7.09,
+    -42
+   ],
+   "size": [
+    10.5,
+    14.18,
+    9.45
+   ]
+  },
+  {
+   "node": 93,
+   "name": "static_house_m2.002",
+   "prefix": "static",
+   "tris": 216,
+   "meshes": [
+    66
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9745754217205964
+   },
+   "near": [
+    40.66,
+    0,
+    -24.1
+   ],
+   "center": [
+    43.29,
+    9.06,
+    -29.17
+   ],
+   "size": [
+    10.33,
+    18.13,
+    10.53
+   ]
+  },
+  {
+   "node": 94,
+   "name": "static_house_m3.004",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0791999913795773
+   },
+   "near": [
+    41.54,
+    0,
+    -9.68
+   ],
+   "center": [
+    45.86,
+    8.31,
+    -14
+   ],
+   "size": [
+    9.28,
+    16.62,
+    9.28
+   ]
+  },
+  {
+   "node": 95,
+   "name": "static_house_m4.004",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0853796999313583
+   },
+   "near": [
+    39.36,
+    0,
+    0
+   ],
+   "center": [
+    44.13,
+    6.4,
+    0
+   ],
+   "size": [
+    9.99,
+    12.81,
+    9.12
+   ]
+  },
+  {
+   "node": 96,
+   "name": "static_house_m5",
+   "prefix": "static",
+   "tris": 82,
+   "meshes": [
+    67
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0818531183886502
+   },
+   "near": [
+    39.04,
+    3.25,
+    7.51
+   ],
+   "center": [
+    44.18,
+    4.54,
+    14
+   ],
+   "size": [
+    10.28,
+    9.09,
+    13.41
+   ]
+  },
+  {
+   "node": 97,
+   "name": "static_house_m6.002",
+   "prefix": "static",
+   "tris": 176,
+   "meshes": [
+    33
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0879706245082892
+   },
+   "near": [
+    41.07,
+    0,
+    24.74
+   ],
+   "center": [
+    44.88,
+    10.38,
+    28
+   ],
+   "size": [
+    8.49,
+    20.77,
+    7.4
+   ]
+  },
+  {
+   "node": 98,
+   "name": "static_house_m7.003",
+   "prefix": "static",
+   "tris": 172,
+   "meshes": [
+    31
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0963828332144654
+   },
+   "near": [
+    42.89,
+    6.12,
+    37.75
+   ],
+   "center": [
+    47.89,
+    6.19,
+    42
+   ],
+   "size": [
+    10,
+    12.38,
+    9.87
+   ]
+  },
+  {
+   "node": 99,
+   "name": "static_house_m4.005",
+   "prefix": "static",
+   "tris": 194,
+   "meshes": [
+    28
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.1118490934157343
+   },
+   "near": [
+    57.88,
+    0,
+    -37.55
+   ],
+   "center": [
+    62.77,
+    6.56,
+    -42
+   ],
+   "size": [
+    10.23,
+    13.12,
+    9.34
+   ]
+  },
+  {
+   "node": 100,
+   "name": "static_house_m5.001",
+   "prefix": "static",
+   "tris": 82,
+   "meshes": [
+    67
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9542560437218514
+   },
+   "near": [
+    58.45,
+    2.86,
+    -22.27
+   ],
+   "center": [
+    62.99,
+    4.01,
+    -28
+   ],
+   "size": [
+    9.07,
+    8.02,
+    11.83
+   ]
+  },
+  {
+   "node": 101,
+   "name": "static_house_m6.003",
+   "prefix": "static",
+   "tris": 176,
+   "meshes": [
+    33
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0142626653388458
+   },
+   "near": [
+    58.44,
+    0,
+    -10.96
+   ],
+   "center": [
+    61.99,
+    9.68,
+    -14
+   ],
+   "size": [
+    7.91,
+    19.36,
+    6.9
+   ]
+  },
+  {
+   "node": 102,
+   "name": "static_house_m7.004",
+   "prefix": "static",
+   "tris": 172,
+   "meshes": [
+    31
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.035210673447679
+   },
+   "near": [
+    56.53,
+    5.78,
+    -1.26
+   ],
+   "center": [
+    61.25,
+    5.84,
+    0
+   ],
+   "size": [
+    9.44,
+    11.69,
+    9.32
+   ]
+  },
+  {
+   "node": 103,
+   "name": "static_house_m8.004",
+   "prefix": "static",
+   "tris": 116,
+   "meshes": [
+    29
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.015009013059162
+   },
+   "near": [
+    57.89,
+    0,
+    9.94
+   ],
+   "center": [
+    61.84,
+    10.07,
+    14
+   ],
+   "size": [
+    8.32,
+    20.15,
+    8.53
+   ]
+  },
+  {
+   "node": 104,
+   "name": "static_house_m1.004",
+   "prefix": "static",
+   "tris": 88,
+   "meshes": [
+    27
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0228339089376632
+   },
+   "near": [
+    54.72,
+    8.18,
+    23.4
+   ],
+   "center": [
+    59.83,
+    6.9,
+    28
+   ],
+   "size": [
+    10.23,
+    13.81,
+    9.21
+   ]
+  },
+  {
+   "node": 105,
+   "name": "static_house_m2.003",
+   "prefix": "static",
+   "tris": 216,
+   "meshes": [
+    66
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1.0949248904728728
+   },
+   "near": [
+    54.23,
+    1.75,
+    36.31
+   ],
+   "center": [
+    59.44,
+    10.18,
+    40.69
+   ],
+   "size": [
+    11.61,
+    20.37,
+    11.83
+   ]
+  },
+  {
+   "node": 106,
+   "name": "static_house_m3.005",
+   "prefix": "static",
+   "tris": 108,
+   "meshes": [
+    30
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 0.9725874067669537
+   },
+   "near": [
+    55.23,
+    0,
+    52.11
+   ],
+   "center": [
+    59.12,
+    7.49,
+    56
+   ],
+   "size": [
+    8.36,
+    14.98,
+    8.36
+   ]
+  },
+  {
+   "node": 107,
+   "name": "static_beach_ball_giant",
+   "prefix": "static",
+   "tris": 248,
+   "meshes": [
+    68
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 3.6
+   },
+   "near": null,
+   "center": [
+    20.4,
+    1.94,
+    7.6
+   ],
+   "size": [
+    3.9,
+    4.39,
+    4.1
+   ]
+  },
+  {
+   "node": 108,
+   "name": "static_banner",
+   "prefix": "static",
+   "tris": 42,
+   "meshes": [
+    69
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    17.18,
+    0.75,
+    -3.4
+   ],
+   "center": [
+    17.2,
+    2.63,
+    -4.2
+   ],
+   "size": [
+    0.1,
+    5.26,
+    1.7
+   ]
+  },
+  {
+   "node": 109,
+   "name": "static_banner.001",
+   "prefix": "static",
+   "tris": 42,
+   "meshes": [
+    69
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    17.18,
+    0.75,
+    3.6
+   ],
+   "center": [
+    17.2,
+    2.63,
+    4.4
+   ],
+   "size": [
+    0.1,
+    5.26,
+    1.7
+   ]
+  },
+  {
+   "node": 110,
+   "name": "static_banner.002",
+   "prefix": "static",
+   "tris": 42,
+   "meshes": [
+    69
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    -14.2,
+    0.75,
+    -10.67
+   ],
+   "center": [
+    -15,
+    2.63,
+    -10.7
+   ],
+   "size": [
+    1.7,
+    5.26,
+    0.1
+   ]
+  },
+  {
+   "node": 111,
+   "name": "static_banner.003",
+   "prefix": "static",
+   "tris": 42,
+   "meshes": [
+    69
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    0.03,
+    0,
+    -10.66
+   ],
+   "center": [
+    0,
+    2.63,
+    -10.7
+   ],
+   "size": [
+    1.7,
+    5.26,
+    0.1
+   ]
+  },
+  {
+   "node": 112,
+   "name": "static_banner.004",
+   "prefix": "static",
+   "tris": 42,
+   "meshes": [
+    69
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    14.2,
+    0.75,
+    -10.67
+   ],
+   "center": [
+    15,
+    2.63,
+    -10.7
+   ],
+   "size": [
+    1.7,
+    5.26,
+    0.1
+   ]
+  },
+  {
+   "node": 113,
+   "name": "static_garland_w",
+   "prefix": "static",
+   "tris": 556,
+   "meshes": [
+    70
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    -16.93,
+    2.57,
+    1.2
+   ],
+   "center": [
+    -17,
+    3.22,
+    0
+   ],
+   "size": [
+    0.15,
+    1.39,
+    18
+   ]
+  },
+  {
+   "node": 114,
+   "name": "static_garland_e",
+   "prefix": "static",
+   "tris": 556,
+   "meshes": [
+    71
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    16.93,
+    2.57,
+    1.2
+   ],
+   "center": [
+    17,
+    3.22,
+    0
+   ],
+   "size": [
+    0.15,
+    1.39,
+    18
+   ]
+  },
+  {
+   "node": 115,
+   "name": "static_fan_extra0",
+   "prefix": "static",
+   "tris": 252,
+   "meshes": [
+    72
+   ],
+   "extras": {
+    "ground": 0.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3.34,
+    1.49,
+    11.86
+   ],
+   "size": [
+    1.16,
+    1.45,
+    0.88
+   ]
+  },
+  {
+   "node": 116,
+   "name": "static_fan_extra1",
+   "prefix": "static",
+   "tris": 220,
+   "meshes": [
+    73
+   ],
+   "extras": {
+    "ground": 0.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    5,
+    1.41,
+    11.86
+   ],
+   "size": [
+    1.14,
+    1.31,
+    0.92
+   ]
+  },
+  {
+   "node": 117,
+   "name": "static_fan_extra2",
+   "prefix": "static",
+   "tris": 212,
+   "meshes": [
+    74
+   ],
+   "extras": {
+    "ground": 0.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -3.38,
+    1.49,
+    11.86
+   ],
+   "size": [
+    1.09,
+    1.45,
+    0.86
+   ]
+  },
+  {
+   "node": 118,
+   "name": "static_fan_extra3",
+   "prefix": "static",
+   "tris": 232,
+   "meshes": [
+    75
+   ],
+   "extras": {
+    "ground": 1.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -5.11,
+    2.47,
+    13.76
+   ],
+   "size": [
+    1.13,
+    1.42,
+    0.84
+   ]
+  },
+  {
+   "node": 119,
+   "name": "static_fan_extra4",
+   "prefix": "static",
+   "tris": 220,
+   "meshes": [
+    76
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -6.73,
+    1.98,
+    12.81
+   ],
+   "size": [
+    1.07,
+    1.45,
+    0.82
+   ]
+  },
+  {
+   "node": 120,
+   "name": "static_fan_extra0.001",
+   "prefix": "static",
+   "tris": 252,
+   "meshes": [
+    72
+   ],
+   "extras": {
+    "ground": 1.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -3.34,
+    2.48,
+    13.76
+   ],
+   "size": [
+    1.14,
+    1.45,
+    0.85
+   ]
+  },
+  {
+   "node": 121,
+   "name": "static_fan_extra1.001",
+   "prefix": "static",
+   "tris": 220,
+   "meshes": [
+    73
+   ],
+   "extras": {
+    "ground": 1.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3.5,
+    2.41,
+    13.76
+   ],
+   "size": [
+    1.06,
+    1.31,
+    0.82
+   ]
+  },
+  {
+   "node": 122,
+   "name": "static_fan_extra2.001",
+   "prefix": "static",
+   "tris": 212,
+   "meshes": [
+    74
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    5,
+    1.98,
+    12.81
+   ],
+   "size": [
+    1.13,
+    1.45,
+    0.91
+   ]
+  },
+  {
+   "node": 123,
+   "name": "static_fan_extra3.001",
+   "prefix": "static",
+   "tris": 232,
+   "meshes": [
+    75
+   ],
+   "extras": {
+    "ground": 1.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    1.75,
+    2.47,
+    13.76
+   ],
+   "size": [
+    1.17,
+    1.42,
+    0.9
+   ]
+  },
+  {
+   "node": 124,
+   "name": "static_fan_extra4.001",
+   "prefix": "static",
+   "tris": 220,
+   "meshes": [
+    76
+   ],
+   "extras": {
+    "ground": 0.56,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -1.65,
+    1.49,
+    11.86
+   ],
+   "size": [
+    1.08,
+    1.45,
+    0.84
+   ]
+  },
+  {
+   "node": 125,
+   "name": "static_fan_extra0.002",
+   "prefix": "static",
+   "tris": 252,
+   "meshes": [
+    72
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3.24,
+    1.98,
+    12.81
+   ],
+   "size": [
+    1.16,
+    1.45,
+    0.89
+   ]
+  },
+  {
+   "node": 126,
+   "name": "static_fan_extra1.002",
+   "prefix": "static",
+   "tris": 220,
+   "meshes": [
+    73
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -0.14,
+    1.91,
+    12.81
+   ],
+   "size": [
+    1.13,
+    1.31,
+    0.91
+   ]
+  },
+  {
+   "node": 127,
+   "name": "static_fan_extra2.002",
+   "prefix": "static",
+   "tris": 212,
+   "meshes": [
+    74
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    1.8,
+    1.98,
+    12.81
+   ],
+   "size": [
+    1.11,
+    1.45,
+    0.89
+   ]
+  },
+  {
+   "node": 128,
+   "name": "static_fan_extra3.002",
+   "prefix": "static",
+   "tris": 232,
+   "meshes": [
+    75
+   ],
+   "extras": {
+    "ground": 1.06,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -1.66,
+    1.97,
+    12.81
+   ],
+   "size": [
+    1.16,
+    1.42,
+    0.87
+   ]
+  },
+  {
+   "node": 129,
+   "name": "static_ferris_wheel",
+   "prefix": "static",
+   "tris": 2112,
+   "meshes": [
+    77
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    68.02,
+    0.08,
+    9.89
+   ],
+   "center": [
+    70,
+    14.58,
+    18
+   ],
+   "size": [
+    3.96,
+    29.52,
+    27.71
+   ]
+  },
+  {
+   "node": 130,
+   "name": "static_pylon3",
+   "prefix": "static",
+   "tris": 268,
+   "meshes": [
+    78
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    27.67,
+    0,
+    6.9
+   ],
+   "center": [
+    27.94,
+    6.95,
+    7
+   ],
+   "size": [
+    2.48,
+    13.89,
+    5.4
+   ]
+  },
+  {
+   "node": 131,
+   "name": "static_billboard3",
+   "prefix": "static",
+   "tris": 588,
+   "meshes": [
+    79
+   ],
+   "extras": {
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 1
+   },
+   "near": [
+    51.82,
+    0,
+    -3.12
+   ],
+   "center": [
+    51.94,
+    6.19,
+    -6
+   ],
+   "size": [
+    0.62,
+    12.38,
+    9.5
+   ]
+  },
+  {
+   "node": 132,
+   "name": "static_moon",
+   "prefix": "static",
+   "tris": 2,
+   "meshes": [
+    80
+   ],
+   "extras": null,
+   "near": [
+    264.54,
+    12.07,
+    -8.16
+   ],
+   "center": [
+    262,
+    26,
+    -22
+   ],
+   "size": [
+    5.09,
+    27.86,
+    28.13
+   ]
+  },
+  {
+   "node": 133,
+   "name": "static_fans_decals",
+   "prefix": "static",
+   "tris": 28,
+   "meshes": [
+    81
+   ],
+   "extras": null,
+   "near": [
+    0.4,
+    0.63,
+    11.83
+   ],
+   "center": [
+    -0.05,
+    2.26,
+    13.26
+   ],
+   "size": [
+    17.89,
+    3.27,
+    2.85
+   ]
+  },
+  {
+   "node": 134,
+   "name": "static_fence_signs",
+   "prefix": "static",
+   "tris": 12,
+   "meshes": [
+    82
+   ],
+   "extras": null,
+   "near": [
+    -2.32,
+    0.43,
+    10.91
+   ],
+   "center": [
+    4.03,
+    1.17,
+    0
+   ],
+   "size": [
+    26.8,
+    1.48,
+    21.85
+   ]
+  },
+  {
+   "node": 135,
+   "name": "static_snack_decals",
+   "prefix": "static",
+   "tris": 4,
+   "meshes": [
+    83
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    -17.9,
+    2.18,
+    0.94
+   ],
+   "size": [
+    0.05,
+    1.34,
+    3.88
+   ]
+  },
+  {
+   "node": 136,
+   "name": "static_banner_nigel",
+   "prefix": "static",
+   "tris": 4,
+   "meshes": [
+    84
+   ],
+   "extras": null,
+   "near": null,
+   "center": [
+    14.43,
+    5.8,
+    5.6
+   ],
+   "size": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "node": 137,
+   "name": "static_waterline_v2",
+   "prefix": "static",
+   "tris": 152,
+   "meshes": [
+    85
+   ],
+   "extras": null,
+   "near": [
+    0,
+    -0.58,
+    7.49
+   ],
+   "center": [
+    0,
+    -0.45,
+    0
+   ],
+   "size": [
+    24.99,
+    0.25,
+    14.99
+   ]
+  },
+  {
+   "node": 138,
+   "name": "static_floor_marks",
+   "prefix": "static",
+   "tris": 16,
+   "meshes": [
+    86
+   ],
+   "extras": null,
+   "near": [
+    -0.25,
+    -0.94,
+    -0.75
+   ],
+   "center": [
+    0,
+    -0.89,
+    -0.83
+   ],
+   "size": [
+    19.7,
+    0.6,
+    12.35
+   ]
+  },
+  {
+   "node": 139,
+   "name": "phys_pa_nigel",
+   "prefix": "phys",
+   "tris": 784,
+   "meshes": [
+    87
+   ],
+   "extras": {
+    "mass": 22,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -19,
+    3.44,
+    -0.91
+   ],
+   "size": [
+    1.48,
+    1.29,
+    0.7
+   ]
+  },
+  {
+   "node": 140,
+   "name": "phys_K1_cart",
+   "prefix": "phys",
+   "tris": 1248,
+   "meshes": [
+    88
+   ],
+   "extras": {
+    "mass": 45,
+    "collider": "box",
+    "friction": 0.04
+   },
+   "near": null,
+   "center": [
+    -6.14,
+    0.14,
+    3.52
+   ],
+   "size": [
+    2.46,
+    1.53,
+    1.38
+   ]
+  },
+  {
+   "node": 141,
+   "name": "phys_K2_cart",
+   "prefix": "phys",
+   "tris": 824,
+   "meshes": [
+    89
+   ],
+   "extras": {
+    "mass": 45,
+    "collider": "box",
+    "friction": 0.04
+   },
+   "near": null,
+   "center": [
+    -6.14,
+    0.18,
+    -3.54
+   ],
+   "size": [
+    2.51,
+    1.6,
+    1.59
+   ]
+  },
+  {
+   "node": 143,
+   "name": "phys_lifeguard_chair_L",
+   "prefix": "phys",
+   "tris": 282,
+   "meshes": [
+    91,
+    90
+   ],
+   "extras": {
+    "mass": 60,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    0,
+    1.74,
+    9.55
+   ],
+   "size": [
+    1.7,
+    3.5,
+    1.4
+   ]
+  },
+  {
+   "node": 144,
+   "name": "phys_cone0",
+   "prefix": "phys",
+   "tris": 168,
+   "meshes": [
+    92
+   ],
+   "extras": {
+    "mass": 1.2,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    -3,
+    0.28,
+    10.2
+   ],
+   "size": [
+    0.49,
+    0.56,
+    0.49
+   ]
+  },
+  {
+   "node": 145,
+   "name": "phys_cone1",
+   "prefix": "phys",
+   "tris": 168,
+   "meshes": [
+    93
+   ],
+   "extras": {
+    "mass": 1.2,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    10.2,
+    0.28,
+    -9.3
+   ],
+   "size": [
+    0.53,
+    0.56,
+    0.53
+   ]
+  },
+  {
+   "node": 146,
+   "name": "phys_chlorine",
+   "prefix": "phys",
+   "tris": 532,
+   "meshes": [
+    94
+   ],
+   "extras": {
+    "mass": 30,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    13.9,
+    0.48,
+    8.6
+   ],
+   "size": [
+    0.84,
+    0.96,
+    0.84
+   ]
+  },
+  {
+   "node": 147,
+   "name": "phys_chlorine2",
+   "prefix": "phys",
+   "tris": 532,
+   "meshes": [
+    95
+   ],
+   "extras": {
+    "mass": 30,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    14.6,
+    0.48,
+    8.2
+   ],
+   "size": [
+    0.85,
+    0.96,
+    0.85
+   ]
+  },
+  {
+   "node": 148,
+   "name": "phys_mop_bucket",
+   "prefix": "phys",
+   "tris": 544,
+   "meshes": [
+    96
+   ],
+   "extras": {
+    "mass": 6,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    1.68,
+    0.73,
+    9.45
+   ],
+   "size": [
+    1.01,
+    1.45,
+    1.02
+   ]
+  },
+  {
+   "node": 149,
+   "name": "phys_nigel_table",
+   "prefix": "phys",
+   "tris": 280,
+   "meshes": [
+    97
+   ],
+   "extras": {
+    "mass": 12,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -13.2,
+    0.55,
+    9.4
+   ],
+   "size": [
+    1.89,
+    1.12,
+    1.01
+   ]
+  },
+  {
+   "node": 151,
+   "name": "phys_easel",
+   "prefix": "phys",
+   "tris": 94,
+   "meshes": [
+    99,
+    98
+   ],
+   "extras": {
+    "mass": 8,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -9.4,
+    0.85,
+    9.66
+   ],
+   "size": [
+    1.42,
+    1.71,
+    0.79
+   ]
+  },
+  {
+   "node": 152,
+   "name": "phys_cooler",
+   "prefix": "phys",
+   "tris": 132,
+   "meshes": [
+    100
+   ],
+   "extras": {
+    "mass": 6,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -14.39,
+    0.23,
+    8.92
+   ],
+   "size": [
+    0.77,
+    0.45,
+    0.67
+   ]
+  },
+  {
+   "node": 153,
+   "name": "phys_chair0",
+   "prefix": "phys",
+   "tris": 184,
+   "meshes": [
+    101
+   ],
+   "extras": {
+    "mass": 3,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -7.01,
+    0.46,
+    -9.37
+   ],
+   "size": [
+    0.64,
+    0.93,
+    0.62
+   ]
+  },
+  {
+   "node": 154,
+   "name": "phys_chair1",
+   "prefix": "phys",
+   "tris": 184,
+   "meshes": [
+    102
+   ],
+   "extras": {
+    "mass": 3,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -5.8,
+    0.46,
+    -9.67
+   ],
+   "size": [
+    0.6,
+    0.93,
+    0.59
+   ]
+  },
+  {
+   "node": 155,
+   "name": "phys_chair2",
+   "prefix": "phys",
+   "tris": 184,
+   "meshes": [
+    103
+   ],
+   "extras": {
+    "mass": 3,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -4.6,
+    0.46,
+    -9.47
+   ],
+   "size": [
+    0.6,
+    0.93,
+    0.58
+   ]
+  },
+  {
+   "node": 156,
+   "name": "phys_bin1",
+   "prefix": "phys",
+   "tris": 392,
+   "meshes": [
+    104
+   ],
+   "extras": {
+    "mass": 9,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    -14.8,
+    0.61,
+    -8.8
+   ],
+   "size": [
+    0.89,
+    1.22,
+    0.9
+   ]
+  },
+  {
+   "node": 157,
+   "name": "phys_bin2",
+   "prefix": "phys",
+   "tris": 392,
+   "meshes": [
+    105
+   ],
+   "extras": {
+    "mass": 9,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    -13.9,
+    0.61,
+    -9.3
+   ],
+   "size": [
+    0.84,
+    1.22,
+    0.83
+   ]
+  },
+  {
+   "node": 159,
+   "name": "phys_wetfloor_sign",
+   "prefix": "phys",
+   "tris": 158,
+   "meshes": [
+    107,
+    106
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -3.4,
+    0.42,
+    -8.6
+   ],
+   "size": [
+    0.67,
+    0.8,
+    0.78
+   ]
+  },
+  {
+   "node": 160,
+   "name": "phys_lane_reel",
+   "prefix": "phys",
+   "tris": 424,
+   "meshes": [
+    108
+   ],
+   "extras": {
+    "mass": 35,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    15.2,
+    0.61,
+    5.6
+   ],
+   "size": [
+    1.66,
+    1.21,
+    1.58
+   ]
+  },
+  {
+   "node": 161,
+   "name": "phys_bench",
+   "prefix": "phys",
+   "tris": 48,
+   "meshes": [
+    109
+   ],
+   "extras": {
+    "mass": 25,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -10,
+    0.45,
+    -10.3
+   ],
+   "size": [
+    1.8,
+    0.9,
+    0.41
+   ]
+  },
+  {
+   "node": 162,
+   "name": "phys_bench.001",
+   "prefix": "phys",
+   "tris": 48,
+   "meshes": [
+    109
+   ],
+   "extras": {
+    "mass": 25,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -1.5,
+    0.45,
+    -10.3
+   ],
+   "size": [
+    1.8,
+    0.9,
+    0.41
+   ]
+  },
+  {
+   "node": 163,
+   "name": "phys_buoy_post",
+   "prefix": "phys",
+   "tris": 224,
+   "meshes": [
+    110
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "cylinder"
+   },
+   "near": null,
+   "center": [
+    14.2,
+    1.1,
+    9.3
+   ],
+   "size": [
+    0.7,
+    0.69,
+    0.34
+   ]
+  },
+  {
+   "node": 164,
+   "name": "phys_cable_ramp",
+   "prefix": "phys",
+   "tris": 132,
+   "meshes": [
+    111
+   ],
+   "extras": {
+    "mass": 3,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    -15.2,
+    0.02,
+    3.2
+   ],
+   "size": [
+    0.43,
+    0.06,
+    0.92
+   ]
+  },
+  {
+   "node": 165,
+   "name": "phys_cover_rings",
+   "prefix": "phys",
+   "tris": 864,
+   "meshes": [
+    112
+   ],
+   "extras": {
+    "mass": 30,
+    "collider": "box",
+    "ground": -0.96,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -0.19,
+    -0.4,
+    2.79
+   ],
+   "size": [
+    2.28,
+    1.16,
+    2.27
+   ]
+  },
+  {
+   "node": 166,
+   "name": "phys_cover_boards",
+   "prefix": "phys",
+   "tris": 192,
+   "meshes": [
+    113
+   ],
+   "extras": {
+    "mass": 35,
+    "collider": "box",
+    "ground": -1.1775,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    2.7,
+    -0.59,
+    -5.4
+   ],
+   "size": [
+    1.6,
+    1.24,
+    1.17
+   ]
+  },
+  {
+   "node": 167,
+   "name": "phys_cover_mats",
+   "prefix": "phys",
+   "tris": 96,
+   "meshes": [
+    114
+   ],
+   "extras": {
+    "mass": 40,
+    "collider": "box",
+    "ground": -1.2,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    11.99,
+    -0.68,
+    1.98
+   ],
+   "size": [
+    2.22,
+    1.08,
+    1.56
+   ]
+  },
+  {
+   "node": 168,
+   "name": "phys_cover_barrier",
+   "prefix": "phys",
+   "tris": 120,
+   "meshes": [
+    115
+   ],
+   "extras": {
+    "mass": 80,
+    "collider": "box",
+    "ground": -1.2,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    7,
+    -0.69,
+    5.9
+   ],
+   "size": [
+    2.16,
+    1.08,
+    1.09
+   ]
+  },
+  {
+   "node": 169,
+   "name": "phys_cover_planter",
+   "prefix": "phys",
+   "tris": 304,
+   "meshes": [
+    116
+   ],
+   "extras": {
+    "mass": 25,
+    "collider": "box",
+    "ground": -0.9299999999999999,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -0.6,
+    -0.26,
+    -3
+   ],
+   "size": [
+    1.69,
+    1.4,
+    1.05
+   ]
+  },
+  {
+   "node": 170,
+   "name": "phys_cover_crate",
+   "prefix": "phys",
+   "tris": 72,
+   "meshes": [
+    117
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": -1.2,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    11.4,
+    -0.64,
+    -6.2
+   ],
+   "size": [
+    1.5,
+    1.19,
+    1.5
+   ]
+  },
+  {
+   "node": 171,
+   "name": "phys_high_palm",
+   "prefix": "phys",
+   "tris": 848,
+   "meshes": [
+    118
+   ],
+   "extras": {
+    "mass": 60,
+    "collider": "box",
+    "ground": -1.2,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    11.93,
+    -0.26,
+    6.26
+   ],
+   "size": [
+    2.85,
+    1.94,
+    2.92
+   ]
+  },
+  {
+   "node": 172,
+   "name": "phys_high_board",
+   "prefix": "phys",
+   "tris": 160,
+   "meshes": [
+    119
+   ],
+   "extras": {
+    "mass": 50,
+    "collider": "box",
+    "ground": -0.8625,
+    "zone": "Z0",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -1.48,
+    0.23,
+    -6.4
+   ],
+   "size": [
+    0.24,
+    2.25,
+    1.84
+   ]
+  },
+  {
+   "node": 173,
+   "name": "phys_ring_pile",
+   "prefix": "phys",
+   "tris": 128,
+   "meshes": [
+    120
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    3.54,
+    0.18,
+    -9.24
+   ],
+   "size": [
+    1.13,
+    0.36,
+    1.09
+   ]
+  },
+  {
+   "node": 174,
+   "name": "phys_board_rack",
+   "prefix": "phys",
+   "tris": 112,
+   "meshes": [
+    121
+   ],
+   "extras": {
+    "mass": 10,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    7,
+    0.51,
+    -9.67
+   ],
+   "size": [
+    1.1,
+    1.04,
+    0.71
+   ]
+  },
+  {
+   "node": 175,
+   "name": "phys_planter_beach",
+   "prefix": "phys",
+   "tris": 152,
+   "meshes": [
+    122
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -8,
+    0.59,
+    -10.2
+   ],
+   "size": [
+    1.43,
+    1.17,
+    0.8
+   ]
+  },
+  {
+   "node": 176,
+   "name": "phys_planter_beach.001",
+   "prefix": "phys",
+   "tris": 152,
+   "meshes": [
+    122
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    4.2,
+    0.59,
+    10.2
+   ],
+   "size": [
+    1.43,
+    1.17,
+    0.8
+   ]
+  },
+  {
+   "node": 177,
+   "name": "phys_toy_duck",
+   "prefix": "phys",
+   "tris": 356,
+   "meshes": [
+    123
+   ],
+   "extras": {
+    "mass": 1,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -0.13,
+    0.68,
+    -9.14
+   ],
+   "size": [
+    2.04,
+    1.2,
+    1.72
+   ]
+  },
+  {
+   "node": 178,
+   "name": "phys_ring_pile.001",
+   "prefix": "phys",
+   "tris": 128,
+   "meshes": [
+    120
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    14.61,
+    0.18,
+    3.15
+   ],
+   "size": [
+    1.16,
+    0.36,
+    1.18
+   ]
+  },
+  {
+   "node": 179,
+   "name": "phys_ring_pile.002",
+   "prefix": "phys",
+   "tris": 128,
+   "meshes": [
+    120
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -12.64,
+    0.18,
+    -6.24
+   ],
+   "size": [
+    1.11,
+    0.36,
+    1.14
+   ]
+  },
+  {
+   "node": 180,
+   "name": "phys_board_rack2",
+   "prefix": "phys",
+   "tris": 112,
+   "meshes": [
+    121
+   ],
+   "extras": {
+    "mass": 10,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -13.7,
+    0.51,
+    3.37
+   ],
+   "size": [
+    1.1,
+    1.04,
+    0.71
+   ]
+  },
+  {
+   "node": 181,
+   "name": "phys_bench2",
+   "prefix": "phys",
+   "tris": 48,
+   "meshes": [
+    124
+   ],
+   "extras": {
+    "mass": 25,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    6.8,
+    0.47,
+    10.5
+   ],
+   "size": [
+    1.7,
+    0.93,
+    0.5
+   ]
+  },
+  {
+   "node": 182,
+   "name": "phys_bin_a",
+   "prefix": "phys",
+   "tris": 72,
+   "meshes": [
+    125
+   ],
+   "extras": {
+    "mass": 8,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    11,
+    0.43,
+    10.4
+   ],
+   "size": [
+    0.67,
+    0.87,
+    0.7
+   ]
+  },
+  {
+   "node": 183,
+   "name": "phys_bin_b",
+   "prefix": "phys",
+   "tris": 72,
+   "meshes": [
+    125
+   ],
+   "extras": {
+    "mass": 8,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -1.9,
+    0.43,
+    -10.2
+   ],
+   "size": [
+    0.67,
+    0.87,
+    0.7
+   ]
+  },
+  {
+   "node": 184,
+   "name": "phys_planter_beach.002",
+   "prefix": "phys",
+   "tris": 152,
+   "meshes": [
+    122
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -4.2,
+    0.59,
+    -10.3
+   ],
+   "size": [
+    1.43,
+    1.17,
+    0.8
+   ]
+  },
+  {
+   "node": 185,
+   "name": "phys_planter_beach.003",
+   "prefix": "phys",
+   "tris": 152,
+   "meshes": [
+    122
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    8.8,
+    0.59,
+    -10.3
+   ],
+   "size": [
+    1.43,
+    1.17,
+    0.8
+   ]
+  },
+  {
+   "node": 186,
+   "name": "phys_planter_beach.004",
+   "prefix": "phys",
+   "tris": 152,
+   "meshes": [
+    122
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    15,
+    0.59,
+    10.2
+   ],
+   "size": [
+    1.43,
+    1.17,
+    0.8
+   ]
+  },
+  {
+   "node": 187,
+   "name": "phys_toy_turtle",
+   "prefix": "phys",
+   "tris": 428,
+   "meshes": [
+    126
+   ],
+   "extras": {
+    "mass": 1,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    12.48,
+    0.35,
+    -8.38
+   ],
+   "size": [
+    2.27,
+    0.6,
+    2.28
+   ]
+  },
+  {
+   "node": 188,
+   "name": "phys_toy_whale",
+   "prefix": "phys",
+   "tris": 344,
+   "meshes": [
+    127
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -13.56,
+    0.7,
+    -8.35
+   ],
+   "size": [
+    2.41,
+    1.21,
+    1.78
+   ]
+  },
+  {
+   "node": 189,
+   "name": "phys_toy_duck.001",
+   "prefix": "phys",
+   "tris": 356,
+   "meshes": [
+    123
+   ],
+   "extras": {
+    "mass": 1,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D1",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    15.95,
+    0.68,
+    7.24
+   ],
+   "size": [
+    1.85,
+    1.2,
+    2.02
+   ]
+  },
+  {
+   "node": 190,
+   "name": "phys_noodles",
+   "prefix": "phys",
+   "tris": 160,
+   "meshes": [
+    128
+   ],
+   "extras": {
+    "mass": 5,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z1",
+    "level": "D2",
+    "scale": 1
+   },
+   "near": null,
+   "center": [
+    -8.4,
+    0.75,
+    10.19
+   ],
+   "size": [
+    0.59,
+    1.5,
+    0.58
+   ]
+  },
+  {
+   "node": 191,
+   "name": "phys_toy_duck.002",
+   "prefix": "phys",
+   "tris": 356,
+   "meshes": [
+    123
+   ],
+   "extras": {
+    "mass": 1,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 5.2
+   },
+   "near": [
+    15.56,
+    4.6,
+    -8.22
+   ],
+   "center": [
+    20.18,
+    3.54,
+    -8.98
+   ],
+   "size": [
+    9.26,
+    6.24,
+    5.16
+   ]
+  },
+  {
+   "node": 192,
+   "name": "phys_toy_whale.001",
+   "prefix": "phys",
+   "tris": 344,
+   "meshes": [
+    127
+   ],
+   "extras": {
+    "mass": 2,
+    "collider": "box",
+    "ground": 0,
+    "zone": "Z2",
+    "level": "D3",
+    "scale": 5.2
+   },
+   "near": [
+    17.48,
+    2.18,
+    -1.02
+   ],
+   "center": [
+    20.6,
+    3.67,
+    0.39
+   ],
+   "size": [
+    6.24,
+    6.29,
+    11.19
+   ]
+  },
+  {
+   "node": 194,
+   "name": "break_GULLY",
+   "prefix": "break",
+   "tris": 1052,
+   "meshes": [
+    130,
+    129
+   ],
+   "extras": {
+    "mass": 20,
+    "collider": "convex"
+   },
+   "near": null,
+   "center": [
+    4.91,
+    -0.13,
+    0
+   ],
+   "size": [
+    4.33,
+    2.13,
+    3.21
+   ]
+  },
+  {
+   "node": 195,
+   "name": "move_diving_board_S",
+   "prefix": "move",
+   "tris": 384,
+   "meshes": [
+    131
+   ],
+   "extras": {
+    "mass": 120,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    13.28,
+    0.5,
+    -4
+   ],
+   "size": [
+    3.65,
+    1,
+    1
+   ]
+  },
+  {
+   "node": 196,
+   "name": "move_robot_R",
+   "prefix": "move",
+   "tris": 1336,
+   "meshes": [
+    132
+   ],
+   "extras": {
+    "mass": 25,
+    "collider": "box"
+   },
+   "near": null,
+   "center": [
+    7.47,
+    -0.9,
+    -4.49
+   ],
+   "size": [
+    1.57,
+    0.66,
+    1.5
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "mesh": 0,
+   "tris": 2294,
+   "mats": [
+    "M_terrain"
+   ],
+   "sheets": [
+    "terrain"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 67.7,
+   "uvOutPct": 0,
+   "localSize": [
+    35,
+    1.203,
+    22
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 1,
+   "tris": 984,
+   "mats": [
+    "M_terrain"
+   ],
+   "sheets": [
+    "terrain"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 82.5,
+   "uvOutPct": 0,
+   "localSize": [
+    25.6,
+    0.14,
+    15.68
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 2,
+   "tris": 2258,
+   "mats": [
+    "M_terrain",
+    "M_city"
+   ],
+   "sheets": [
+    "terrain",
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 47.7,
+   "uvOutPct": 0,
+   "localSize": [
+    340,
+    0.02,
+    340
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 3,
+   "tris": 26,
+   "mats": [
+    "M_city"
+   ],
+   "sheets": [
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    2.69,
+    0,
+    2.023
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 4,
+   "tris": 184,
+   "mats": [
+    "M_terrain",
+    "M_props"
+   ],
+   "sheets": [
+    "terrain",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 62.5,
+   "uvOutPct": 0,
+   "localSize": [
+    22.7,
+    2.93,
+    4.175
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 5,
+   "tris": 2196,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 71,
+   "uvOutPct": 0,
+   "localSize": [
+    18.186,
+    3,
+    3.489
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 6,
+   "tris": 160,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65,
+   "uvOutPct": 0,
+   "localSize": [
+    17.953,
+    3.1,
+    2.93
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 7,
+   "tris": 952,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 78.5,
+   "uvOutPct": 0,
+   "localSize": [
+    35.05,
+    2.03,
+    22.05
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 8,
+   "tris": 820,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 70.3,
+   "uvOutPct": 0,
+   "localSize": [
+    35.076,
+    2.12,
+    22.072
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 9,
+   "tris": 72,
+   "mats": [
+    "M_terrain"
+   ],
+   "sheets": [
+    "terrain"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.2,
+   "uvOutPct": 0,
+   "localSize": [
+    4.7,
+    3.1,
+    7.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 10,
+   "tris": 960,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 480,
+   "inkDupPct": 64.2,
+   "dupPct": 64.2,
+   "uvOutPct": 0,
+   "localSize": [
+    4.635,
+    5.021,
+    6.653
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 11,
+   "tris": 1960,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 980,
+   "inkDupPct": 67.1,
+   "dupPct": 68,
+   "uvOutPct": 0,
+   "localSize": [
+    0.959,
+    1.969,
+    1.03
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 12,
+   "tris": 192,
+   "mats": [
+    "M_terrain",
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "terrain",
+    "props"
+   ],
+   "inkTris": 96,
+   "inkDupPct": 65.2,
+   "dupPct": 65.2,
+   "uvOutPct": 0,
+   "localSize": [
+    0.833,
+    2.385,
+    0.74
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 13,
+   "tris": 512,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 256,
+   "inkDupPct": 66.7,
+   "dupPct": 69.2,
+   "uvOutPct": 0,
+   "localSize": [
+    1.445,
+    1.466,
+    1.087
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 14,
+   "tris": 380,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 57.8,
+   "uvOutPct": 0,
+   "localSize": [
+    0.64,
+    2,
+    0.57
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 15,
+   "tris": 380,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 57.8,
+   "uvOutPct": 0,
+   "localSize": [
+    0.64,
+    2,
+    0.57
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 16,
+   "tris": 320,
+   "mats": [
+    "M_props",
+    "M_glow",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "glowatlas"
+   ],
+   "inkTris": 160,
+   "inkDupPct": 61.4,
+   "dupPct": 61.4,
+   "uvOutPct": 0,
+   "localSize": [
+    2.475,
+    4.155,
+    1.926
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 17,
+   "tris": 320,
+   "mats": [
+    "M_props",
+    "M_glow",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "glowatlas"
+   ],
+   "inkTris": 160,
+   "inkDupPct": 61.4,
+   "dupPct": 61.4,
+   "uvOutPct": 0,
+   "localSize": [
+    2.475,
+    4.155,
+    1.926
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 18,
+   "tris": 108,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 51.9,
+   "uvOutPct": 0,
+   "localSize": [
+    4.828,
+    0.782,
+    13.116
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 19,
+   "tris": 440,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65,
+   "uvOutPct": 0,
+   "localSize": [
+    13.63,
+    0.121,
+    0.732
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 20,
+   "tris": 1624,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 812,
+   "inkDupPct": 72.2,
+   "dupPct": 72.2,
+   "uvOutPct": 0,
+   "localSize": [
+    1.936,
+    0.71,
+    15.925
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 21,
+   "tris": 1136,
+   "mats": [
+    "M_props",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    24.97,
+    0.99,
+    14.97
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 22,
+   "tris": 6138,
+   "mats": [
+    "M_terrain",
+    "M_props",
+    "M_city",
+    "M_glow"
+   ],
+   "sheets": [
+    "terrain",
+    "props",
+    "city",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 61.7,
+   "uvOutPct": 0,
+   "localSize": [
+    263.214,
+    51.07,
+    250.114
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 23,
+   "tris": 1224,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 60.8,
+   "uvOutPct": 0,
+   "localSize": [
+    29.007,
+    1.946,
+    8.413
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 24,
+   "tris": 1872,
+   "mats": [
+    "M_props",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 70.7,
+   "uvOutPct": 0,
+   "localSize": [
+    39.471,
+    1.899,
+    22.64
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 25,
+   "tris": 872,
+   "mats": [
+    "M_terrain",
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "terrain",
+    "props"
+   ],
+   "inkTris": 436,
+   "inkDupPct": 63.5,
+   "dupPct": 63.5,
+   "uvOutPct": 0,
+   "localSize": [
+    2.44,
+    6.421,
+    3.24
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 26,
+   "tris": 624,
+   "mats": [
+    "M_sky"
+   ],
+   "sheets": [
+    "sky"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 75.8,
+   "uvOutPct": 1.5,
+   "localSize": [
+    640,
+    640,
+    640
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 27,
+   "tris": 88,
+   "mats": [
+    "M_hsB",
+    "M_props"
+   ],
+   "sheets": [
+    "hsB",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 58.3,
+   "uvOutPct": 0,
+   "localSize": [
+    9,
+    13.5,
+    10
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 28,
+   "tris": 194,
+   "mats": [
+    "M_hsC",
+    "M_props",
+    "M_dens"
+   ],
+   "sheets": [
+    "hsC",
+    "props",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 60.5,
+   "uvOutPct": 0,
+   "localSize": [
+    8.4,
+    11.8,
+    9.2
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 29,
+   "tris": 116,
+   "mats": [
+    "M_hs",
+    "M_dens"
+   ],
+   "sheets": [
+    "hsA",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.5,
+   "uvOutPct": 0,
+   "localSize": [
+    8.4,
+    19.85,
+    8.2
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 30,
+   "tris": 108,
+   "mats": [
+    "M_hsB"
+   ],
+   "sheets": [
+    "hsB"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 61.1,
+   "uvOutPct": 0,
+   "localSize": [
+    8.6,
+    15.4,
+    8.6
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 31,
+   "tris": 172,
+   "mats": [
+    "M_hsC",
+    "M_props",
+    "M_dens"
+   ],
+   "sheets": [
+    "hsC",
+    "props",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 62.8,
+   "uvOutPct": 0,
+   "localSize": [
+    9,
+    11.29,
+    9.12
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 32,
+   "tris": 216,
+   "mats": [
+    "M_hs",
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "hsA",
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 64.1,
+   "uvOutPct": 0,
+   "localSize": [
+    10.8,
+    18.6,
+    10.6
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 33,
+   "tris": 176,
+   "mats": [
+    "M_hsB"
+   ],
+   "sheets": [
+    "hsB"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 64.9,
+   "uvOutPct": 0,
+   "localSize": [
+    6.8,
+    19.09,
+    7.8
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 34,
+   "tris": 116,
+   "mats": [
+    "M_hsB",
+    "M_dens"
+   ],
+   "sheets": [
+    "hsB",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.5,
+   "uvOutPct": 0,
+   "localSize": [
+    8.4,
+    19.85,
+    8.2
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 35,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 42.6,
+   "dupPct": 57,
+   "uvOutPct": 0,
+   "localSize": [
+    2.537,
+    2.942,
+    2.537
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 36,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 42.6,
+   "dupPct": 57,
+   "uvOutPct": 0,
+   "localSize": [
+    2.537,
+    2.942,
+    2.537
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 37,
+   "tris": 96,
+   "mats": [
+    "M_dens",
+    "M_glow",
+    "M_ink"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 48,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.998,
+    1.978,
+    0.903
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 38,
+   "tris": 80,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 40,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.838,
+    2.044,
+    0.159
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 39,
+   "tris": 12,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.95,
+    0.025,
+    0.52
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 40,
+   "tris": 740,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.7,
+   "uvOutPct": 0,
+   "localSize": [
+    32.003,
+    1.601,
+    0.141
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 41,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 42.6,
+   "dupPct": 57,
+   "uvOutPct": 0,
+   "localSize": [
+    2.537,
+    2.942,
+    2.537
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 42,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 42.6,
+   "dupPct": 57,
+   "uvOutPct": 0,
+   "localSize": [
+    2.537,
+    2.942,
+    2.537
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 43,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 42.6,
+   "dupPct": 57,
+   "uvOutPct": 0,
+   "localSize": [
+    2.537,
+    2.942,
+    2.537
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 44,
+   "tris": 80,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 40,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.938,
+    2.044,
+    0.159
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 45,
+   "tris": 80,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 40,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.938,
+    2.044,
+    0.159
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 46,
+   "tris": 80,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 40,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.938,
+    1.544,
+    0.159
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 47,
+   "tris": 32,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.95,
+    0.16,
+    0.52
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 48,
+   "tris": 88,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65.1,
+   "uvOutPct": 0,
+   "localSize": [
+    4.567,
+    2,
+    0.063
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 49,
+   "tris": 852,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 69,
+   "uvOutPct": 0,
+   "localSize": [
+    34.003,
+    1.694,
+    0.141
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 50,
+   "tris": 548,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 74,
+   "uvOutPct": 0,
+   "localSize": [
+    8.5,
+    10.18,
+    0.621
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 51,
+   "tris": 468,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 73.7,
+   "uvOutPct": 0,
+   "localSize": [
+    7.5,
+    10.98,
+    0.621
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 52,
+   "tris": 268,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.4,
+   "uvOutPct": 0,
+   "localSize": [
+    5.4,
+    16.89,
+    0.948
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 53,
+   "tris": 268,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.4,
+   "uvOutPct": 0,
+   "localSize": [
+    5.4,
+    20.89,
+    0.948
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 54,
+   "tris": 492,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 67.5,
+   "uvOutPct": 0,
+   "localSize": [
+    13.847,
+    36.535,
+    14.56
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 55,
+   "tris": 292,
+   "mats": [
+    "M_dens",
+    "M_city"
+   ],
+   "sheets": [
+    "density",
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.8,
+   "uvOutPct": 0,
+   "localSize": [
+    14.8,
+    45.4,
+    12.8
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 56,
+   "tris": 324,
+   "mats": [
+    "M_dens",
+    "M_city"
+   ],
+   "sheets": [
+    "density",
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 73.3,
+   "uvOutPct": 0,
+   "localSize": [
+    12.8,
+    57.4,
+    12.8
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 57,
+   "tris": 264,
+   "mats": [
+    "M_dens",
+    "M_city"
+   ],
+   "sheets": [
+    "density",
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.6,
+   "uvOutPct": 0,
+   "localSize": [
+    15.8,
+    41.4,
+    12.8
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 58,
+   "tris": 320,
+   "mats": [
+    "M_dens",
+    "M_city"
+   ],
+   "sheets": [
+    "density",
+    "city"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 73,
+   "uvOutPct": 0,
+   "localSize": [
+    14.8,
+    49.4,
+    12.8
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 59,
+   "tris": 120,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 76.5,
+   "uvOutPct": 0,
+   "localSize": [
+    120,
+    32,
+    84
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 60,
+   "tris": 120,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 76.5,
+   "uvOutPct": 0,
+   "localSize": [
+    100,
+    24,
+    70
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 61,
+   "tris": 430,
+   "mats": [
+    "M_dd",
+    "M_dens"
+   ],
+   "sheets": [
+    "dd",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 45.8,
+   "uvOutPct": 0,
+   "localSize": [
+    7.2,
+    7.806,
+    5.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 62,
+   "tris": 294,
+   "mats": [
+    "M_dd",
+    "M_dens"
+   ],
+   "sheets": [
+    "dd",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 45.9,
+   "uvOutPct": 0,
+   "localSize": [
+    5.2,
+    4.206,
+    4.314
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 63,
+   "tris": 234,
+   "mats": [
+    "M_dd",
+    "M_dens"
+   ],
+   "sheets": [
+    "dd",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 63.2,
+   "uvOutPct": 0,
+   "localSize": [
+    5.2,
+    5.839,
+    4.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 64,
+   "tris": 484,
+   "mats": [
+    "M_dd",
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "dd",
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 48.7,
+   "uvOutPct": 0,
+   "localSize": [
+    7.2,
+    7.806,
+    5.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 65,
+   "tris": 314,
+   "mats": [
+    "M_dd",
+    "M_dens"
+   ],
+   "sheets": [
+    "dd",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 57.1,
+   "uvOutPct": 0,
+   "localSize": [
+    4.6,
+    1.63,
+    3.2
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 66,
+   "tris": 216,
+   "mats": [
+    "M_hsC",
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "hsC",
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 64.1,
+   "uvOutPct": 0,
+   "localSize": [
+    10.8,
+    18.6,
+    10.6
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 67,
+   "tris": 82,
+   "mats": [
+    "M_hsC",
+    "M_props"
+   ],
+   "sheets": [
+    "hsC",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 58.5,
+   "uvOutPct": 0,
+   "localSize": [
+    12.4,
+    8.4,
+    9.5
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 68,
+   "tris": 248,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 124,
+   "inkDupPct": 76.4,
+   "dupPct": 76.4,
+   "uvOutPct": 0,
+   "localSize": [
+    1.084,
+    1.22,
+    1.14
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 69,
+   "tris": 42,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65.5,
+   "uvOutPct": 0,
+   "localSize": [
+    1.7,
+    5.26,
+    0.1
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 70,
+   "tris": 556,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.5,
+   "uvOutPct": 0,
+   "localSize": [
+    0.148,
+    1.389,
+    18.004
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 71,
+   "tris": 556,
+   "mats": [
+    "M_props",
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "props",
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.5,
+   "uvOutPct": 0,
+   "localSize": [
+    0.148,
+    1.389,
+    18.004
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 72,
+   "tris": 252,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.4,
+   "uvOutPct": 0,
+   "localSize": [
+    0.8,
+    1.45,
+    1.115
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 73,
+   "tris": 220,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.6,
+   "uvOutPct": 0,
+   "localSize": [
+    0.8,
+    1.31,
+    1.05
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 74,
+   "tris": 212,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.6,
+   "uvOutPct": 0,
+   "localSize": [
+    0.8,
+    1.45,
+    1.05
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 75,
+   "tris": 232,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.5,
+   "uvOutPct": 0,
+   "localSize": [
+    0.8,
+    1.42,
+    1.115
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 76,
+   "tris": 220,
+   "mats": [
+    "M_dens",
+    "M_props"
+   ],
+   "sheets": [
+    "density",
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.6,
+   "uvOutPct": 0,
+   "localSize": [
+    0.8,
+    1.45,
+    1.05
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 77,
+   "tris": 2112,
+   "mats": [
+    "M_dens",
+    "M_props",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "props",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 73.6,
+   "uvOutPct": 0,
+   "localSize": [
+    3.963,
+    29.519,
+    27.714
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 78,
+   "tris": 268,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 72.4,
+   "uvOutPct": 0,
+   "localSize": [
+    5.4,
+    13.89,
+    0.948
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 79,
+   "tris": 588,
+   "mats": [
+    "M_dens",
+    "M_glow"
+   ],
+   "sheets": [
+    "density",
+    "glowatlas"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 74.2,
+   "uvOutPct": 0,
+   "localSize": [
+    9.5,
+    12.38,
+    0.621
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 80,
+   "tris": 2,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    5.089,
+    27.864,
+    28.132
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 81,
+   "tris": 28,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    17.893,
+    3.27,
+    2.85
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 82,
+   "tris": 12,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    26.801,
+    1.478,
+    21.852
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 83,
+   "tris": 4,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    0.05,
+    1.34,
+    3.875
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 84,
+   "tris": 4,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 50,
+   "uvOutPct": 0,
+   "localSize": [
+    0,
+    1,
+    3
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 85,
+   "tris": 152,
+   "mats": [
+    "M_dd"
+   ],
+   "sheets": [
+    "dd"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 47.4,
+   "uvOutPct": 0,
+   "localSize": [
+    24.988,
+    0.25,
+    14.988
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 86,
+   "tris": 16,
+   "mats": [
+    "M_dd"
+   ],
+   "sheets": [
+    "dd"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    19.7,
+    0.6,
+    12.355
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 87,
+   "tris": 784,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 64.4,
+   "uvOutPct": 0,
+   "localSize": [
+    1.42,
+    1.287,
+    0.495
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 88,
+   "tris": 1248,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 624,
+   "inkDupPct": 66,
+   "dupPct": 66,
+   "uvOutPct": 0,
+   "localSize": [
+    2.327,
+    1.53,
+    1.042
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 89,
+   "tris": 824,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 412,
+   "inkDupPct": 63.7,
+   "dupPct": 63.7,
+   "uvOutPct": 0,
+   "localSize": [
+    2.327,
+    1.597,
+    1.042
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 90,
+   "tris": 2,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    0.46,
+    0.34,
+    0
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 91,
+   "tris": 280,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 61,
+   "uvOutPct": 0,
+   "localSize": [
+    1.7,
+    3.496,
+    1.401
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 92,
+   "tris": 168,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 59.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.4,
+    0.56,
+    0.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 93,
+   "tris": 168,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 59.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.4,
+    0.56,
+    0.4
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 94,
+   "tris": 532,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65.6,
+   "uvOutPct": 0,
+   "localSize": [
+    0.59,
+    0.965,
+    0.614
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 95,
+   "tris": 532,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 65.6,
+   "uvOutPct": 0,
+   "localSize": [
+    0.59,
+    0.965,
+    0.614
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 96,
+   "tris": 544,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.1,
+   "uvOutPct": 0,
+   "localSize": [
+    0.832,
+    1.45,
+    0.606
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 97,
+   "tris": 280,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 61.3,
+   "uvOutPct": 0,
+   "localSize": [
+    1.8,
+    1.116,
+    0.75
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 98,
+   "tris": 2,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    1.3,
+    0.85,
+    0
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 99,
+   "tris": 92,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 55,
+   "uvOutPct": 0,
+   "localSize": [
+    1.36,
+    1.708,
+    0.649
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 100,
+   "tris": 132,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 63.8,
+   "uvOutPct": 0,
+   "localSize": [
+    0.64,
+    0.455,
+    0.455
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 101,
+   "tris": 184,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 55.4,
+   "uvOutPct": 0,
+   "localSize": [
+    0.529,
+    0.93,
+    0.513
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 102,
+   "tris": 184,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 55.4,
+   "uvOutPct": 0,
+   "localSize": [
+    0.529,
+    0.93,
+    0.513
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 103,
+   "tris": 184,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 55.4,
+   "uvOutPct": 0,
+   "localSize": [
+    0.529,
+    0.93,
+    0.513
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 104,
+   "tris": 392,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.628,
+    1.215,
+    0.653
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 105,
+   "tris": 392,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 68.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.628,
+    1.215,
+    0.653
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 106,
+   "tris": 2,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    0.4,
+    0.706,
+    0.223
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 107,
+   "tris": 156,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 71.2,
+   "uvOutPct": 0,
+   "localSize": [
+    0.46,
+    0.795,
+    0.644
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 108,
+   "tris": 424,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    1.046,
+    1.21,
+    1.3
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 109,
+   "tris": 48,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    1.8,
+    0.9,
+    0.41
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 110,
+   "tris": 224,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 75,
+   "uvOutPct": 0,
+   "localSize": [
+    0.69,
+    0.146,
+    0.69
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 111,
+   "tris": 132,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 63.8,
+   "uvOutPct": 0,
+   "localSize": [
+    0.92,
+    0.057,
+    0.431
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 112,
+   "tris": 864,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 432,
+   "inkDupPct": 75,
+   "dupPct": 75,
+   "uvOutPct": 0,
+   "localSize": [
+    1.824,
+    1.159,
+    1.814
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 113,
+   "tris": 192,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 96,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    1.448,
+    1.238,
+    0.898
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 114,
+   "tris": 96,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 48,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    2.03,
+    1.078,
+    1.18
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 115,
+   "tris": 120,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 60,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    2.058,
+    1.078,
+    0.698
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 116,
+   "tris": 304,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 152,
+   "inkDupPct": 75,
+   "dupPct": 75,
+   "uvOutPct": 0,
+   "localSize": [
+    1.606,
+    1.396,
+    0.895
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 117,
+   "tris": 72,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 36,
+   "inkDupPct": 62.5,
+   "dupPct": 62.5,
+   "uvOutPct": 0,
+   "localSize": [
+    1.198,
+    1.188,
+    1.198
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 118,
+   "tris": 848,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 424,
+   "inkDupPct": 75.8,
+   "dupPct": 75.8,
+   "uvOutPct": 0,
+   "localSize": [
+    2.851,
+    1.94,
+    2.925
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 119,
+   "tris": 160,
+   "mats": [
+    "M_dens",
+    "M_ink"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 80,
+   "inkDupPct": 66.7,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    1.838,
+    2.249,
+    0.238
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 120,
+   "tris": 128,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 75,
+   "uvOutPct": 0,
+   "localSize": [
+    0.884,
+    0.36,
+    0.814
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 121,
+   "tris": 112,
+   "mats": [
+    "M_props",
+    "M_dens"
+   ],
+   "sheets": [
+    "props",
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 69.6,
+   "uvOutPct": 0,
+   "localSize": [
+    1.1,
+    1.041,
+    0.707
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 122,
+   "tris": 152,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 75,
+   "uvOutPct": 0,
+   "localSize": [
+    1.431,
+    1.173,
+    0.799
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 123,
+   "tris": 356,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 76,
+   "uvOutPct": 0,
+   "localSize": [
+    1.78,
+    1.2,
+    0.993
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 124,
+   "tris": 48,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    1.7,
+    0.93,
+    0.5
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 125,
+   "tris": 72,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.666,
+    0.865,
+    0.7
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 126,
+   "tris": 428,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 76.5,
+   "uvOutPct": 0,
+   "localSize": [
+    1.83,
+    0.6,
+    1.389
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 127,
+   "tris": 344,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 75.9,
+   "uvOutPct": 0,
+   "localSize": [
+    2.151,
+    1.21,
+    1.2
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 128,
+   "tris": 160,
+   "mats": [
+    "M_dens"
+   ],
+   "sheets": [
+    "density"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 66.7,
+   "uvOutPct": 0,
+   "localSize": [
+    0.591,
+    1.504,
+    0.582
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 129,
+   "tris": 2,
+   "mats": [
+    "M_decals"
+   ],
+   "sheets": [
+    "decals"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 0,
+   "uvOutPct": 0,
+   "localSize": [
+    0,
+    0.22,
+    0.62
+   ],
+   "thin": true
+  },
+  {
+   "mesh": 130,
+   "tris": 1050,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 73.9,
+   "uvOutPct": 0,
+   "localSize": [
+    4.333,
+    2.13,
+    3.214
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 131,
+   "tris": 384,
+   "mats": [
+    "M_props"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 0,
+   "inkDupPct": null,
+   "dupPct": 69.1,
+   "uvOutPct": 0,
+   "localSize": [
+    3.65,
+    1,
+    1
+   ],
+   "thin": false
+  },
+  {
+   "mesh": 132,
+   "tris": 1336,
+   "mats": [
+    "M_props",
+    "M_ink"
+   ],
+   "sheets": [
+    "props"
+   ],
+   "inkTris": 668,
+   "inkDupPct": 65.5,
+   "dupPct": 65.5,
+   "uvOutPct": 0,
+   "localSize": [
+    1.238,
+    0.658,
+    1.101
+   ],
+   "thin": false
+  }
+ ]
+}
