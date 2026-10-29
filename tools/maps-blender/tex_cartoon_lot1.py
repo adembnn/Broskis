@@ -40,10 +40,9 @@ def sign_swim(n=256):
     p.rbox(14, 14, n - 14, n - 14, 28, C['cream'], ink=6); p.rbox(26, 26, n - 26, n - 26, 20, C['blue'])
     p.disc(n / 2, 82, 38, C['yellow'], ink=5)                                                             # soleil centre : se lit des deux cotes d'une couture
     for yy in (150, 204):
-        pts = [(x, yy + 12 * math.sin((x - 42) / 172 * 2 * math.pi * 1.5 + math.pi / 2)) for x in range(42, 215, 4)]
+        pts = [(x / 2, yy + 12 * math.sin((x / 2 - 42) / 172 * 2 * math.pi * 1.5 + math.pi / 2)) for x in range(84, 431)]       # un point tous les 0,5 px
         for w, col in ((30, INK), (20, C['cream'])):
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:]): p.line((x0, y0), (x1, y1), w, col)
-            for (x, y) in (pts[0], pts[-1]): p.disc(x, y, w / 2, col)
+            for (x, y) in pts: p.disc(x, y, w / 2, col)                                                                         # trace faite de disques : pas de joint entre segments
     return tint_top(p.done(), C['blue'], lite(C['blue'], 0.22), 56)
 
 def sign_star(n=256):
@@ -70,6 +69,8 @@ def dalle_sans_tache(cell):
     # pixels de bord de tache (teintes intermediaires) : proches de la base et pas de l'encre
     tache |= inner & (d(base) > 0.02) & (d(base) < 0.10)
     c[tache, :3] = base
+    import scipy.ndimage as nd
+    zone = nd.binary_dilation(tache, iterations=8) & inner; med = nd.median_filter(c[..., :3], size=(7, 7, 1)); c[zone, :3] = med[zone]     # miettes de bord de tache : mediane locale
     return c
 
 def cells():
