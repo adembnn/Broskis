@@ -1,0 +1,413 @@
+{
+ "sig": "5c7fc9e363888f82",
+ "size": 1024,
+ "cells": {
+  "pose_00": [
+   0,
+   0,
+   256,
+   246
+  ],
+  "pose_01": [
+   256,
+   0,
+   256,
+   246
+  ],
+  "pose_02": [
+   512,
+   0,
+   256,
+   246
+  ],
+  "pose_03": [
+   768,
+   0,
+   256,
+   246
+  ],
+  "pose_04": [
+   0,
+   246,
+   256,
+   246
+  ],
+  "pose_05": [
+   256,
+   246,
+   256,
+   246
+  ],
+  "pose_06": [
+   512,
+   246,
+   256,
+   246
+  ],
+  "pose_07": [
+   768,
+   246,
+   256,
+   246
+  ],
+  "pose_08": [
+   0,
+   492,
+   256,
+   246
+  ],
+  "pose_09": [
+   256,
+   492,
+   256,
+   246
+  ],
+  "pose_10": [
+   512,
+   492,
+   256,
+   246
+  ],
+  "pose_11": [
+   768,
+   492,
+   256,
+   246
+  ],
+  "pose_12": [
+   0,
+   738,
+   256,
+   246
+  ],
+  "pose_13": [
+   256,
+   738,
+   256,
+   246
+  ],
+  "pose_14": [
+   512,
+   738,
+   256,
+   246
+  ],
+  "pose_15": [
+   768,
+   738,
+   256,
+   246
+  ],
+  "fx_kraft": [
+   0,
+   984,
+   64,
+   40
+  ],
+  "fx_ink": [
+   64,
+   984,
+   64,
+   40
+  ],
+  "fx_wood": [
+   128,
+   984,
+   64,
+   40
+  ],
+  "fx_cream": [
+   192,
+   984,
+   64,
+   40
+  ]
+ },
+ "cell": [
+  256,
+  246
+ ],
+ "frame": {
+  "u0": -0.8,
+  "uw": 1.6,
+  "vh": 1.5375,
+  "k": 160.0
+ },
+ "ow": 0.022,
+ "poses": [
+  {
+   "id": 0,
+   "skin": "peach",
+   "shirt": "teal",
+   "hair": "brown",
+   "style": "short",
+   "arms": [
+    "up",
+    "up"
+   ],
+   "accessoires": [],
+   "yeux": "wide",
+   "bouche": "O",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 1,
+   "skin": "tan",
+   "shirt": "mustard",
+   "hair": "brown",
+   "style": "cap",
+   "arms": [
+    "wave",
+    "up"
+   ],
+   "accessoires": [
+    "mega"
+   ],
+   "yeux": "wide",
+   "bouche": "shout",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 2,
+   "skin": "deep",
+   "shirt": "green",
+   "hair": "dark",
+   "style": "afro",
+   "arms": [
+    "up",
+    "up"
+   ],
+   "accessoires": [
+    "pom"
+   ],
+   "yeux": "wide",
+   "bouche": "grin",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 3,
+   "skin": "pale",
+   "shirt": "cream",
+   "hair": "blond",
+   "style": "pigtails",
+   "arms": [
+    "out",
+    "up"
+   ],
+   "accessoires": [
+    "finger"
+   ],
+   "yeux": "wide",
+   "bouche": "O",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 4,
+   "skin": "brown",
+   "shirt": "navy",
+   "hair": "dark",
+   "style": "short",
+   "arms": [
+    "cross",
+    "cross"
+   ],
+   "accessoires": [],
+   "yeux": "shades",
+   "bouche": "smile",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 5,
+   "skin": "olive",
+   "shirt": "sky",
+   "hair": "chestnut",
+   "style": "beanie",
+   "arms": [
+    "hold",
+    "hold"
+   ],
+   "accessoires": [
+    "pancarte"
+   ],
+   "yeux": "wide",
+   "bouche": "grin",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 6,
+   "skin": "peach",
+   "shirt": "lime",
+   "hair": "gray",
+   "style": "short",
+   "arms": [
+    "fist",
+    "wave"
+   ],
+   "accessoires": [],
+   "yeux": "glasses",
+   "bouche": "shout",
+   "moustache": true,
+   "peinture": false
+  },
+  {
+   "id": 7,
+   "skin": "tan",
+   "shirt": "teal",
+   "hair": "brown",
+   "style": "bald",
+   "arms": [
+    "up",
+    "up"
+   ],
+   "accessoires": [],
+   "yeux": "wide",
+   "bouche": "O",
+   "moustache": true,
+   "peinture": false
+  },
+  {
+   "id": 8,
+   "skin": "deep",
+   "shirt": "mustard",
+   "hair": "dark",
+   "style": "band",
+   "arms": [
+    "up",
+    "up"
+   ],
+   "accessoires": [
+    "flag"
+   ],
+   "yeux": "wide",
+   "bouche": "grin",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 9,
+   "skin": "pale",
+   "shirt": "navy",
+   "hair": "chestnut",
+   "style": "bob",
+   "arms": [
+    "wave",
+    "wave"
+   ],
+   "accessoires": [],
+   "yeux": "wide",
+   "bouche": "O",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 10,
+   "skin": "brown",
+   "shirt": "teal",
+   "hair": "dark",
+   "style": "cap",
+   "arms": [
+    "up",
+    "wave"
+   ],
+   "accessoires": [
+    "mega"
+   ],
+   "yeux": "wide",
+   "bouche": "shout",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 11,
+   "skin": "peach",
+   "shirt": "green",
+   "hair": "blond",
+   "style": "spiky",
+   "arms": [
+    "up",
+    "fist"
+   ],
+   "accessoires": [
+    "finger"
+   ],
+   "yeux": "wide",
+   "bouche": "grin",
+   "moustache": false,
+   "peinture": true
+  },
+  {
+   "id": 12,
+   "skin": "olive",
+   "shirt": "cream",
+   "hair": "dark",
+   "style": "curly",
+   "arms": [
+    "wave",
+    "wave"
+   ],
+   "accessoires": [],
+   "yeux": "wide",
+   "bouche": "smile",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 13,
+   "skin": "tan",
+   "shirt": "sky",
+   "hair": "brown",
+   "style": "crown",
+   "arms": [
+    "wave",
+    "up"
+   ],
+   "accessoires": [
+    "flag"
+   ],
+   "yeux": "wide",
+   "bouche": "O",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 14,
+   "skin": "deep",
+   "shirt": "lime",
+   "hair": "dark",
+   "style": "bucket",
+   "arms": [
+    "wave",
+    "wave"
+   ],
+   "accessoires": [],
+   "yeux": "glasses",
+   "bouche": "grin",
+   "moustache": false,
+   "peinture": false
+  },
+  {
+   "id": 15,
+   "skin": "peach",
+   "shirt": "navy",
+   "hair": "gray",
+   "style": "bun",
+   "arms": [
+    "hold",
+    "hold"
+   ],
+   "accessoires": [
+    "pancarte"
+   ],
+   "yeux": "wide",
+   "bouche": "smile",
+   "moustache": false,
+   "peinture": false
+  }
+ ]
+}
