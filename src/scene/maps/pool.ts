@@ -3,6 +3,19 @@
 // (tools/maps-blender/pool_export.py) ; le SOL et les limites jouables sont ici, en données, pour exister dès le premier tour
 // (la physique se construit en synchrone, le .glb arrive après). Pas de vide : la limite jouable est le grillage, jamais un trou.
 import type { MapDef, SpawnSpec, StaticCollider } from './types';
+import { maps } from '../../art/tokens.js';
+
+// ---- Fond 360 (lot 4, décision d'Adem 2026-10-28) ------------------------------------------------------------------
+// Plus aucun décor lointain en objets 3D : ciel, lune, skyline, maisons, tours, collines, arbres et grande roue sont dans
+// un panorama peint sur le cylindre de ./sky.ts (3 appels de dessin). sky.ts lit `maps.<id>.panorama` dans les tokens ; ce lot
+// n'a pas le droit de toucher src/art/tokens.js, donc la ligne est posée ici, AVANT le premier loadMap (effet de bord du module).
+// À DÉPLACER telle quelle dans `maps.pool` de src/art/tokens.js à l'intégration (puis supprimer ce bloc).
+// Image PROVISOIRE (rendu Blender du décor retiré, proto/ar-fond360, `rotation` à régler) ; l'image finale, générée par Adem avec
+// ChatGPT puis passée dans tools/maps-blender/fond360_post.py (proto/ar-fond360), prend le même chemin avec ses propres réglages.
+const poolTokens = (maps as unknown as Record<string, Record<string, unknown>>).pool;
+if (poolTokens && !poolTokens.panorama) {
+  poolTokens.panorama = { image: '/assets/sky/piscine.webp', rotation: 0, intensite: 1.0, chroma: 1.0, brume: 0, repetitions: 1, horizon: 0.7576, haut: '#17317C', bas: '#525B65' };
+}
 
 // ---- Cotes (m) -------------------------------------------------------------------------------------------------
 const BEACH_X = 17.5;            // plage : x -17,5 à 17,5
@@ -74,7 +87,7 @@ export function buildPoolDef(): MapDef {
     extraColliders: colliders(),
     platforms: [],
     props: [],
-    backdrop: [],
+    backdrop: [], // fond lointain = panorama 360 (bloc ci-dessus), plus d'objets 3D
     periodicEvent: { kind: 'ring', everyTurns: 0, firstTurn: 0, leadTurns: 0, maxEvents: 0 },
   };
 }

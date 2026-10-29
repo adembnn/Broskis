@@ -67,11 +67,33 @@ def normalise_materials():
         done[m.name] = kind
     return done
 
+# Lot 4 (decision d'Adem 2026-10-28) : plus aucun decor lointain en objets 3D. Derriere la map, un panorama 360 peint (cylindre de src/scene/maps/sky.ts)
+# porte le ciel, la lune, la skyline, les maisons, les tours, les collines, les arbres, la grande roue, le chateau d'eau et les panneaux/pylones lointains.
+# Reste en 3D : bassin, margelle, plage, cloture, gradins/snack/Nigel, props jouables, panneaux proches, jouets geants, tour de 5 m, mats de projecteurs.
+FAR_PREFIXES = ('static_house_', 'static_tower', 'static_hill', 'static_tree_', 'static_ferris', 'static_pylon', 'static_billboard',
+                'static_water_tower', 'static_skyline', 'static_skydome', 'static_moon')
+FAR_KEEP = ('static_tower5m',)           # la tour de 5 m est un element de la plage (a cote du bassin), pas du decor lointain
+GROUND_RECT = (30.0, 30.0)              # sol 3D conserve pour |x| <= 30 et |y| <= 30 ; au-dela, c'est le panorama qui peint la rue
+
+def is_far(o):
+    return o.name.startswith(FAR_PREFIXES) and o.name not in FAR_KEEP
+
+def crop_ground():
+    """static_ground_outer (340 x 340 m) : on retire les faces entierement hors du carre de 60 m (le panorama peint la rue au-dela)."""
+    import bmesh
+    o = bpy.data.objects.get('static_ground_outer')
+    if not o: return 0
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    dead = [f for f in bm.faces if all(abs(v.co.x) > GROUND_RECT[0] or abs(v.co.y) > GROUND_RECT[1] for v in f.verts)]
+    bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(o.data); bm.free()
+    return len(dead)
+
 def clean_objects():
-    """Garde seulement ce qui sert au jeu : maillages visibles hors collections Fighters/Ghost. Les lumieres et camera ne sont pas exportees."""
+    """Garde seulement ce qui sert au jeu : maillages visibles hors collections Fighters/Ghost et hors decor lointain (is_far). Les lumieres et camera ne sont pas exportees."""
     keep = []
     for o in bpy.data.objects:
         if o.type != 'MESH': continue
+        if is_far(o): continue
         if o.hide_render or o.hide_viewport: continue
         if o.users_collection and o.users_collection[0].name in ('Fighters', 'Ghost'): continue
         keep.append(o)
@@ -90,6 +112,7 @@ def dump(objs):
 
 def main():
     ns = build_scene()
+    print('sol exterieur : faces retirees', crop_ground())
     objs = clean_objects()
     rows = dump(objs)
     if MODE == 'dump':
