@@ -56,3 +56,5 @@ CHECKS objets.json : 64 groupes compares, 3 difference(s) [('static_ring_posts',
 - Rendus bruts et scripts de rendu non versionnés (régénérables : `audit_gym_assets.py -- game|close`). Fichier restauré avant commit : `reports/arenes-v1/gymnase/audit-textures.txt`.
 
 Rejouer : `blender -b --factory-startup --python tools/maps-blender/gym3_checks.py -- --out=checks-lot-c --vs=checks-depart` puis `python tools/maps-blender/gym3_audit.py`.
+
+Fusion avec `origin/assets/gym-integration` (lots 0, B, E, F, I, ...) faite par merge, sans conflit : sur cette base, `gym3_checks.py -- --no-persos` donne pour les trois objets du ring `coplanaires_12mm` 0 et `coplanaires_inter` 0, triangles 6 912 + 3 936 + 4 636 = 15 484. Un recoupement apparu avec le décor (pied de potelet de `static_set_dressing` à 10 mm de la plinthe jaune, en (±2,4 ; −8,01)) a été réglé en abaissant la plinthe de 2 cm sous le sol.

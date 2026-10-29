@@ -204,7 +204,7 @@ def build_ring():
     rail_loop(A, RAIL, 0.45, rrect_profile(-0.2, 0.2, -0.12, 0.09, 0.1, 3), RING_Y, 'rubber', n=3)
     # jupe : un mur d'un seul tenant, plinthe jaune, plis de toile, banniere centree sur chaque face
     apron_wall(A, HALF, 0.3, 0.0, RING_Y - 0.1, 'navy', n=3)
-    rail_loop(A, HALF, 0.3, rrect_profile(-0.03, 0.05, 0.0, 0.11, 0.035, 1), 0.0, 'yellow', n=3)
+    rail_loop(A, HALF, 0.3, rrect_profile(-0.03, 0.05, 0.0, 0.11, 0.035, 1), -0.02, 'yellow', n=3)
     for side in range(4):
         ang = side * math.pi / 2; c, s = math.cos(ang), math.sin(ang)
         def Rr(u, v, z=0.0): return V(u * c - v * s, u * s + v * c, z)
