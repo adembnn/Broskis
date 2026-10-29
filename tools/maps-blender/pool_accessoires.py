@@ -34,35 +34,39 @@ def T():
         _T = _load_T(); _T['use_palette']('B2'); _T['_Z']['lift'] = 0.20; _T['_Z']['shade'] = np.array([0.72, 0.70, 0.84], np.float32)
     return _T
 
-COL = dict(teal='#1FB5C9', tealL='#8FE0E8', tealD='#0E7C95', cream='#F3E5BD', sand='#EDC36E', mustard='#F2B01E', yellow='#FFC93C', coral='#FF6F5B',
+COL = dict(ink='#1B1735', teal='#1FB5C9', tealL='#8FE0E8', tealD='#0E7C95', cream='#F3E5BD', sand='#EDC36E', mustard='#F2B01E', yellow='#FFC93C', coral='#FF6F5B',
            blue='#1E64D8', sky='#43B3F0', blueL='#7CC3F0', navy='#1B2A6B', green='#52B848', greenD='#3A9440', greenL='#A8D94B', wood='#D49A58', woodD='#9A6532',
            steel='#C4DEDC', white='#F2EBD2', orange='#F28A2E', grey='#B9B2A6', greyD='#6E6A66', rubber='#2E3A78', concrete='#D9C59B', concreteD='#B9A272')
 
 def hexc(h): return T()['hexc'](COL.get(h, h))
 
 def tn(col):
-    b = hexc(col); hi = np.minimum(b + (1 - b) * 0.20, 0.93); sh = b * np.array([0.72, 0.70, 0.84], np.float32); return hi, b, sh
+    b = hexc(col); hi = np.minimum(b + (1 - b) * 0.20, 0.93); sh = b * np.array([0.72, 0.70, 0.84], np.float32)
+    if float(b @ np.array([0.30, 0.59, 0.11], np.float32)) < 0.25: sh = np.minimum(b + (1 - b) * 0.30, 0.93)      # teinte tres sombre : le 2e ton est plus clair, sinon il se confond avec l'encre
+    return hi, b, sh
 
 def cov(d, w=1.0): return T()['cov'](d, w)
 
+def hard(d): return (d < 0).astype(np.float32)
+
 def base(c, col, tone='face'):
-    hi, b, sh = tn(col); h = float(c.h)
-    if tone == 'top': c.fill(hi); return
-    c.fill(b)
-    if tone == 'face':
-        c.paint(cov(c.yy - 0.20 * h), hi); c.paint(cov(0.80 * h - c.yy), sh)
-    elif tone == 'ring':                      # t = 0 equateur exterieur, .25 dessus, .5 interieur, .75 dessous
-        t = c.yy / h; c.paint(cov((np.abs(t - 0.25) - 0.12) * h), hi); c.paint(cov((np.abs(t - 0.77) - 0.19) * h), sh)
+    """Teinte de base : 2 tons (base / ombre) ou, pour les patchs d'au moins 144 px de haut, 3 tons (eclat / base / ombre), bandes a bord franc (cel shading) : chaque zone reste >= 24 px."""
+    hi, b, sh = tn(col); h = float(c.h); c.fill(b); t = c.yy / h
+    if tone == 'ring':                        # t = 0 equateur exterieur, .25 dessus, .5 interieur, .75 dessous
+        if h >= 144: c.paint(hard(t - 0.40), hi); c.paint(hard(0.65 - t), sh)
+        else: c.paint(hard(0.5 - t), sh)
+    elif tone == 'top' or h < 144: c.paint(hard(0.58 - t), sh)
+    else: c.paint(hard(t - 0.20), hi); c.paint(hard(0.80 - t), sh)
 
 def ink_shape(c, d, col, ink=5.0):
     c.paint(cov(d - ink), T()['INK']); c.paint(cov(d), hexc(col))
 
-def ink_w(c): return max(3.0, min(6.0, c.h * 0.018))
+def ink_w(c): return 4.0
 
 def p_solid(c, a, tone='face'): base(c, a, tone)
 
 def p_stripes(c, a, b, n, o='v', tone='face'):
-    base(c, a, tone); L = c.w if o in ('v', 'd') else c.h; pitch = L / n; iw = ink_w(c)
+    base(c, a, tone); L = c.w if o in ('v', 'd') else c.h; n = max(1, min(n, int(L // 80))); pitch = L / n; iw = ink_w(c)
     if o == 'd':
         ink_shape(c, np.abs(((c.xx - c.yy * 0.6) % pitch) - pitch / 2) - pitch * 0.22, b, iw); return
     for k in range(n):
@@ -70,45 +74,38 @@ def p_stripes(c, a, b, n, o='v', tone='face'):
         ink_shape(c, np.abs((c.xx if o == 'v' else c.yy) - ctr) - pitch * 0.25, b, iw)
 
 def p_dots(c, a, b, nx, ny, tone='face'):
-    base(c, a, tone); px, py = c.w / nx, c.h / ny; r = min(px, py) * 0.30; iw = ink_w(c)
+    base(c, a, tone); nx = max(1, min(nx, int(c.w // 56))); ny = max(1, min(ny, int(c.h // 56))); px, py = c.w / nx, c.h / ny; r = max(16.0, min(px, py) * 0.30); iw = ink_w(c)
     for j in range(ny):
-        for i in range(nx):
-            cx = (i + 0.5) * px + (0.5 * px * (j % 2) if nx > 1 and j % 2 else 0) - (0.25 * px if nx > 1 else 0)
-            if cx < r + iw or cx > c.w - r - iw: continue
-            ink_shape(c, np.hypot(c.xx - cx, c.yy - (j + 0.5) * py) - r, b, iw)
+        for i in range(nx): ink_shape(c, np.hypot(c.xx - (i + 0.5) * px, c.yy - (j + 0.5) * py) - r, b, iw)
 
 def p_stars(c, a, b, n, tone='face'):
-    base(c, a, tone); T_ = T(); L = max(c.w, c.h); pitch = L / n; R = min(pitch, min(c.w, c.h)) * (0.30 if tone == 'ring' else 0.38); iw = ink_w(c)
+    base(c, a, tone); T_ = T(); mn = min(c.w, c.h); L = max(c.w, c.h); n = max(1, min(n, int(L // 70))); pitch = L / n
+    R = min(max(min(pitch, mn) * (0.30 if tone == 'ring' else 0.38), 26.0), 0.46 * mn); iw = ink_w(c)
     for k in range(n):
-        cx, cy = ((k + 0.5) * pitch, c.h * (0.13 if tone == 'ring' else 0.5)) if c.w >= c.h else (c.w / 2, (k + 0.5) * pitch)
+        cx, cy = ((k + 0.5) * pitch, c.h * (0.25 if tone == 'ring' and c.h >= 144 else 0.5)) if c.w >= c.h else (c.w / 2, (k + 0.5) * pitch)
         ink_shape(c, T_['sd_star'](c, cx, cy, R, R * 0.46), b, iw)
 
 def p_wood(c, a, n, star=None, tone='face'):
-    T_ = T(); hi, b, sh = tn(a); ph = c.h / n; iw = ink_w(c) * 0.7; c.fill(b)
+    T_ = T(); hi, b, sh = tn(a); n = max(1, min(n, int(c.h // 48))); ph = c.h / n; iw = 3.5; cyc = (b, hi, b, sh); c.fill(b)
     for k in range(n):
-        y0 = k * ph; m = cov(np.abs(c.yy - (y0 + ph / 2)) - ph / 2)
-        c.paint(m * (1 - cov(c.yy - (y0 + ph * 0.28))), hi); c.paint(m * cov((y0 + ph * 0.80) - c.yy), sh)
-        c.paint(cov(np.abs(c.yy - y0) - iw / 2), T_['INK'])
+        c.paint(cov(np.abs(c.yy - (k + 0.5) * ph) - ph / 2), cyc[k % 4]); c.paint(cov(np.abs(c.yy - k * ph) - iw / 2), T_['INK'])
     c.paint(cov(np.abs(c.yy - c.h) - iw / 2), T_['INK'])
-    if star: ink_shape(c, T_['sd_star'](c, c.w / 2, c.h / 2, min(c.w, c.h) * 0.30, min(c.w, c.h) * 0.14), star, ink_w(c))
+    if star: ink_shape(c, T_['sd_star'](c, c.w / 2, c.h / 2, min(c.w, c.h) * 0.32, min(c.w, c.h) * 0.15), star, ink_w(c))
 
 def p_leaf(c, g='green', gl='greenL', fl='yellow', tone='face'):
     base(c, g, tone); iw = ink_w(c); r = c.h * 0.17; n = max(2, int(round(c.w / (r * 2.9)))); px = c.w / n
     for j, yy in enumerate((c.h * 0.32, c.h * 0.70)):
         for i in range(n):
             cx = (i + 0.5) * px + (0.5 * px * j) - (0.25 * px)
-            if cx < r + iw: cx += c.w - 2 * (r + iw) if False else 0
             ink_shape(c, np.hypot(c.xx - (cx % c.w), c.yy - yy) - r, gl, iw)
-    for (fx, fy) in ((0.17, 0.51), (0.67, 0.51)): ink_shape(c, np.hypot(c.xx - c.w * fx, c.yy - c.h * fy) - c.h * 0.045, fl, iw * 0.7)
 
 def p_frond(c, g='green', gl='greenL'):
     T_ = T(); hi, b, sh = tn(g); c.fill(hexc(gl)); iw = ink_w(c)
     c.paint(cov(c.yy - c.h / 2), b)                                  # moitie basse plus foncee
-    c.paint(cov(np.abs(c.yy - c.h / 2) - iw * 0.9), T_['INK'])       # nervure centrale
-    for k in range(5):
-        x = c.w * (0.14 + 0.16 * k)
-        for s in (-1, 1):
-            c.seg((x, c.h / 2), (x + c.w * 0.07, c.h / 2 + s * c.h * 0.36), iw * 0.8, T_['INK'])
+    c.paint(cov(np.abs(c.yy - c.h / 2) - iw * 0.8), T_['INK'])       # nervure centrale
+    for k in range(4):
+        x = c.w * (0.16 + 0.2 * k)
+        for s_ in (-1, 1): c.seg((x, c.h / 2), (x + c.w * 0.07, c.h / 2 + s_ * c.h * 0.36), iw * 0.8, T_['INK'])
 
 # ------------------------------------------------------------------ feuille (packing en etagere, cache par specification)
 class Atlas:
@@ -116,7 +113,7 @@ class Atlas:
         s.canvas = np.zeros((SH, SW, 3), np.float32); s.canvas[:] = hexc('white')
         s.shelves = []; s.cache = {}; s.planning = False; s.reqs = {}; s.plan = None; s.plan_h = 0; s.used = 0; s.layout = {}; s.img = None; s.mat = None
     def rect(s, key, W, H, painter):
-        W = max(16, int(round(W / 8.0)) * 8); H = max(16, int(round(H / 8.0)) * 8)
+        W = max(64, int(round(W / 16.0)) * 16); H = max(64, int(round(H / 16.0)) * 16)
         ck = (key, W, H)
         if s.planning:
             s.reqs[ck] = (W + 2 * GUT, H + 2 * GUT); return (0, 0, W, H)
@@ -189,7 +186,8 @@ def S(kind, *args, **kw): return (kind, args, tuple(sorted(kw.items())))
 def patch(spec, wm, hm):
     """Rectangle (x, y, w, h) de la feuille pour `spec` dessine a wm x hm metres."""
     kind, args, kw = spec; kw = dict(kw); dens = kw.pop('dens', 1); wm *= dens; hm *= dens
-    if kind == 'solid': wm = 0.1; hm = min(hm, 0.6) if kw.get('tone', 'face') == 'face' else 0.1
+    if kind == 'solid': wm = hm = 0.5
+    if kind in ('stars', 'dots'): wm = max(wm, 0.75); hm = max(hm, 0.75)
     return atlas().rect((kind,) + args + tuple('%s=%s' % kv for kv in sorted(kw.items())), wm * PXM, hm * PXM, lambda c: PAINT[kind](c, *args, **kw))
 
 # ------------------------------------------------------------------ accumulateur a UV deterministes
@@ -295,8 +293,8 @@ def _faces4(top, side, end=None):
 
 # ---------------- les 8 couverts de combat (noms, positions, masses et colliders : ceux de pool_density.layers ; on ne remplace que les formes)
 def ring_stack(level='D1'):
-    """112 : trois bouees geantes empilees (1,15 m) ; rayures jaune et creme, la bouee du milieu bleue a etoiles ENTIERES."""
-    A = AccD(); a = S('stripes', 'yellow', 'cream', 8, 'v', tone='ring'); b = S('stars', 'sky', 'cream', 6, tone='ring')
+    """112 : trois bouees geantes empilees (1,15 m) ; rayures jaune et bleu ciel, la bouee du milieu bleue a etoiles ENTIERES."""
+    A = AccD(); a = S('stripes', 'yellow', 'sky', 8, 'v', tone='ring'); b = S('stars', 'sky', 'cream', 6, tone='ring')
     for i, (dx, dy, rot) in enumerate(((0, 0, 0), (0.07, -0.05, 0.4), (-0.05, 0.06, 0.9))):
         A.torus(0.62, 0.19, (dx, dy, 0.19 + i * 0.37), b if i == 1 else a, rot=(0, 0, rot), seg=12, rseg=8)
     return A
@@ -350,7 +348,7 @@ def palm_pot():
     """118 : palmier en pot (2,3 m) : pot a rayures, tronc annele, 7 palmes a nervure et deux tons (plus de mosaique)."""
     A = AccD(); fr = S('frond')
     A.cyl(0.38, 0.3, 0.6, (0, 0, 0.3), S('stripes', 'teal', 'cream', 5, 'v'), cap=S('solid', 'woodD', tone='top'), seg=10)
-    A.tube((0, 0, 0.55), (0.06, 0.04, 1.65), 0.09, S('stripes', 'wood', 'woodD', 6, 'h'), seg=6, r2=0.07)
+    A.tube((0, 0, 0.55), (0.06, 0.04, 1.65), 0.09, S('wood', 'wood', 6), seg=6, r2=0.07)
     for k in range(7):
         a = 2 * PI * k / 7; dx, dy = math.cos(a), math.sin(a)
         A.ell((0.9, 0.2, 0.08), (0.06 + dx * 0.55, 0.04 + dy * 0.55, 1.78 - 0.02 * k), fr, rot=(0, 0, a), seg=8, rings=4, proj='top')
@@ -360,7 +358,7 @@ def palm_pot():
 def sign_board():
     """119 : panneau d'affichage libre (2,2 m) : deux poteaux, plaque bleu nuit a trois etoiles jaunes entieres, bandeaux a chevrons."""
     A = AccD()
-    for sx in (-0.72, 0.72): A.tube((sx, 0, 0), (sx, 0, 2.05), 0.05, S('stripes', 'wood', 'woodD', 10, 'h'), seg=6)
+    for sx in (-0.72, 0.72): A.tube((sx, 0, 0), (sx, 0, 2.05), 0.05, S('wood', 'wood', 10), seg=6)
     A.box((1.7, 0.1, 1.05), (0, 0, 1.55), S('solid', 'navy'), faces={'+y': S('stars', 'navy', 'yellow', 3), '-y': S('stars', 'navy', 'yellow', 3), '+z': S('solid', 'navy', tone='top')})
     for z in (2.12, 1.0): A.box((1.78, 0.14, 0.14), (0, 0, z), S('stripes', 'yellow', 'navy', 9, 'v'), faces={'+x': S('solid', 'yellow'), '-x': S('solid', 'yellow'), '+z': S('solid', 'yellow', tone='top')})
     A.box((0.5, 0.08, 0.3), (0.5, -0.07, 0.62), S('wood', 'wood', 2))
@@ -417,7 +415,7 @@ def ring_pile():
     """120 : deux bouees empilees : rayures bleu et creme / jaune et corail."""
     A = AccD()
     A.torus(0.3, 0.09, (0, 0, 0.09), S('stripes', 'sky', 'cream', 6, 'v', tone='ring'), seg=10, rseg=6)
-    A.torus(0.3, 0.09, (0.12, 0.05, 0.27), S('stripes', 'yellow', 'coral', 6, 'v', tone='ring'), rot=(0, 0, 0.5), seg=10, rseg=6)
+    A.torus(0.3, 0.09, (0.12, 0.05, 0.27), S('stripes', 'yellow', 'sky', 6, 'v', tone='ring'), rot=(0, 0, 0.5), seg=10, rseg=6)
     return A
 
 def board_rack():
@@ -474,7 +472,7 @@ def gully(loc, yaw):
     A.box((0.9, 0.72, 0.05), (0.0, 0.0, 0.025), _sl('blue'), faces={'+z': _sl('blue', 'top')})                  # chariot sous les pattes
     for sx in (-0.34, 0.34):
         for sy in (-1, 1): A.cyl(0.07, 0.07, 0.05, (sx, sy * 0.375, 0.07), _sl('navy'), cap=_sl('navy', 'top'), rot=(PI / 2, 0, 0), seg=8)
-    o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.03)
+    o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.04)
     if atlas().planning: return o
     D = pool_lib.Acc(); D.decal('gull_tag', (-0.65, 0.0, 0.9), 0.62, 0.22, (-1, 0, 0), double=False); D.build('GULLY_tag', coll='Decals', parent=o)
     return o
@@ -487,7 +485,7 @@ def mop_bucket(loc, yaw):
     A.box((0.36, 0.36, 0.04), (0, 0, 0.14), _sl('navy'), faces={'+z': _sl('navy', 'top')})
     for sx in (-1, 1):
         for sy in (-1, 1): A.cyl(0.06, 0.06, 0.04, (sx * 0.14, sy * 0.14, 0.06), _sl('navy'), cap=_sl('navy', 'top'), rot=(0, PI / 2, 0), seg=8)
-    A.tube((0.05, -0.05, 0.5), (0.5, -0.1, 1.45), 0.022, S('stripes', 'wood', 'woodD', 6, 'h'), seg=6)
+    A.tube((0.05, -0.05, 0.5), (0.5, -0.1, 1.45), 0.022, S('wood', 'wood', 6), seg=6)
     A.ell((0.1, 0.1, 0.16), (0.5, -0.1, 1.38), _sl('cream'), seg=7, rings=4)
     return A.build('mop_bucket', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=6, collider='box', bevel=0, outline=OL)
 
@@ -507,7 +505,7 @@ def pa_stack(loc, yaw):
 
 def easel_board(loc, yaw):
     """099 : chevalet de Nigel : pieds de bois, panneau a texte net a 2x la densite, DOS en planches (plus de gris-bleu vierge). Le decalque 098 disparait."""
-    A = AccD(); leg = S('stripes', 'wood', 'woodD', 8, 'h')
+    A = AccD(); leg = S('wood', 'wood', 8)
     for s in (-1, 1): A.tube((s * 0.5, 0.0, 0.0), (s * 0.3, -0.2, 1.7), 0.03, leg, seg=6)
     A.tube((0, 0.35, 0.0), (0, 0.05, 1.5), 0.03, leg, seg=6)
     A.box((1.36, 0.05, 0.9), (0, -0.25, 1.1), _sl('woodD'), faces={'-y': S('sign', dens=2), '+y': S('wood', 'wood', 4), '+z': _sl('woodD', 'top')})
@@ -518,7 +516,7 @@ def cone(name, loc):
     A = AccD()
     A.box((0.4, 0.4, 0.04), (0, 0, 0.02), _sl('navy'), faces={'+z': _sl('navy', 'top')})
     A.cyl(0.15, 0.025, 0.52, (0, 0, 0.3), S('stripes', 'orange', 'cream', 1, 'h'), cap=_sl('orange', 'top'), seg=10)
-    return A.build(name, loc=loc, yaw=_rng(0, 3), coll='Phys', kind='phys', mass=1.2, collider='cylinder', bevel=0, outline=0.02)
+    return A.build(name, loc=loc, yaw=_rng(0, 3), coll='Phys', kind='phys', mass=1.2, collider='cylinder', bevel=0, outline=0.033)
 
 def barrel(name, loc, kind='phys'):
     """094/095 : bidon de chlore : bleu a deux cerceaux creme entiers, couvercle creme, bouchon corail."""
@@ -563,7 +561,7 @@ def cable_ramp(loc, yaw):
     """111 : passe-cable : dessus jaune a chevrons entiers, rampes bleu nuit (epaisseur et contour)."""
     A = AccD(); A.box((0.9, 0.34, 0.045), (0, 0, 0.022), _sl('yellow'), faces={'+z': S('stripes', 'yellow', 'navy', 4, 'd', tone='top')})
     A.box((0.92, 0.04, 0.05), (0, -0.19, 0.025), _sl('navy'), rot=(0.35, 0, 0)); A.box((0.92, 0.04, 0.05), (0, 0.19, 0.025), _sl('navy'), rot=(-0.35, 0, 0))
-    return A.build('cable_ramp', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=3, collider='box', bevel=0, outline=0.015)
+    return A.build('cable_ramp', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=3, collider='box', bevel=0, outline=0.033)
 
 def lane_reel(loc, yaw):
     """108 : enrouleur de ligne d'eau : bobine a 10 rayures creme et corail, flasques teal, chassis bleu nuit (plus de blanc translucide)."""
@@ -579,7 +577,7 @@ def wetfloor_sign(loc, yaw):
     A = AccD(); y = _sl('yellow')
     A.box((0.46, 0.012, 0.8), (0, -0.2, 0.4), y, rot=(0.3, 0, 0)); A.box((0.46, 0.012, 0.8), (0, 0.2, 0.4), y, rot=(-0.3, 0, 0))
     A.cyl(0.015, 0.015, 0.4, (0, 0, 0.8), y, cap=y, rot=(0, PI / 2, 0), seg=6)
-    o = A.build('wetfloor_sign', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=2, collider='box', bevel=0, outline=0.02)
+    o = A.build('wetfloor_sign', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=2, collider='box', bevel=0, outline=0.033)
     if atlas().planning: return o
     D = pool_lib.Acc(); D.decal('sign_wetfloor', (0, -0.208 - 0.02, 0.42), 0.4, 0.74, (0, -0.95, 0.3), up=(0, 0.3, 0.95)); D.build('wetfloor_decal', coll='Decals', parent=o)
     return o
@@ -594,7 +592,7 @@ def bench(loc, yaw):
 def lifebuoy(name, loc, rot):
     """110 : bouee de sauvetage : 8 rayures corail et creme entieres."""
     A = AccD(); A.torus(0.27, 0.075, (0, 0, 0), S('stripes', 'coral', 'cream', 8, 'v', tone='ring'), seg=14, rseg=7)
-    return A.build(name, loc=loc, rot=rot, coll='Phys', kind='phys', mass=2, collider='cylinder', outline=0.02)
+    return A.build(name, loc=loc, rot=rot, coll='Phys', kind='phys', mass=2, collider='cylinder', outline=0.033)
 
 # ------------------------------------------------------------------ installation (une ligne dans pool.py)
 def install():

@@ -2,7 +2,7 @@
  "objects": [
   {
    "name": "break_GULLY",
-   "tris": 1288,
+   "tris": 2576,
    "mats": [
     "M_acc",
     "M_ink"
@@ -10,16 +10,18 @@
    "mass": 20.0,
    "collider": "convex",
    "min": [
-    2.75,
-    -1.61,
-    -1.2
+    2.72,
+    -1.65,
+    -1.23
    ],
    "max": [
-    7.04,
-    1.59,
-    0.93
+    7.08,
+    1.63,
+    0.97
    ],
-   "mods": [],
+   "mods": [
+    "SOLIDIFY"
+   ],
    "data": "GULLY",
    "coll": "Break"
   },
@@ -321,8 +323,7 @@
    "name": "phys_buoy_post",
    "tris": 196,
    "mats": [
-    "M_acc",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "cylinder",
@@ -344,8 +345,7 @@
    "name": "phys_cable_ramp",
    "tris": 36,
    "mats": [
-    "M_acc",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 3.0,
    "collider": "box",
@@ -477,8 +477,7 @@
    "name": "phys_cone0",
    "tris": 48,
    "mats": [
-    "M_acc",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 1.2,
    "collider": "cylinder",
@@ -500,8 +499,7 @@
    "name": "phys_cone1",
    "tris": 48,
    "mats": [
-    "M_acc",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 1.2,
    "collider": "cylinder",
@@ -1259,8 +1257,7 @@
    "name": "phys_wetfloor_sign",
    "tris": 44,
    "mats": [
-    "M_acc",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",

@@ -1,946 +1,646 @@
 {
  "size": [
   2048,
-  960
+  1024
  ],
- "used_h": 920,
+ "used_h": 1024,
  "px_per_m": 128,
  "cells": {
-  "solid/greyD/tone=none|16x16": [
-   1116,
-   900,
-   16,
-   16
-  ],
-  "solid/wood/tone=top|16x16": [
-   1404,
-   900,
-   16,
-   16
-  ],
-  "wood/wood/4|56x112": [
-   188,
-   596,
-   56,
+  "wood/wood/4|64x112": [
+   508,
+   604,
+   64,
    112
   ],
   "wood/wood/4|80x112": [
-   1916,
-   452,
+   420,
+   604,
    80,
    112
   ],
-  "solid/mustard/tone=face|16x16": [
-   1164,
-   900,
-   16,
-   16
-  ],
-  "solid/mustard/tone=top|16x16": [
-   1188,
-   900,
-   16,
-   16
-  ],
-  "solid/navy/tone=face|16x16": [
-   1212,
-   900,
-   16,
-   16
-  ],
-  "stars/navy/cream/1|48x48": [
-   1252,
-   796,
-   48,
-   48
-  ],
-  "solid/navy/tone=top|16x16": [
-   1236,
-   900,
-   16,
-   16
-  ],
-  "solid/steel/tone=face|16x16": [
-   1308,
-   900,
-   16,
-   16
-  ],
-  "solid/steel/tone=top|16x16": [
-   1332,
-   900,
-   16,
-   16
-  ],
-  "solid/navy/tone=face|16x32": [
-   716,
-   860,
-   16,
-   32
-  ],
-  "solid/steel/tone=face|16x40": [
-   1980,
-   796,
-   16,
-   40
-  ],
-  "solid/cream/tone=face|16x80": [
-   2028,
-   452,
-   16,
-   80
-  ],
-  "solid/steel/tone=face|16x80": [
-   1628,
-   596,
-   16,
-   80
-  ],
-  "solid/steel/tone=face|16x48": [
-   1620,
-   796,
-   16,
-   48
-  ],
-  "solid/steel/tone=face|16x32": [
-   764,
-   860,
-   16,
-   32
-  ],
-  "solid/navy/tone=face|16x24": [
-   1188,
-   860,
-   16,
-   24
-  ],
-  "solid/yellow/tone=face|16x72": [
-   2028,
-   596,
-   16,
-   72
-  ],
-  "solid/yellow/tone=face|16x16": [
-   1476,
-   900,
-   16,
-   16
-  ],
-  "solid/cream/tone=face|16x64": [
-   1372,
-   716,
-   16,
+  "solid/greyD/tone=none|64x64": [
+   1676,
+   884,
+   64,
    64
   ],
-  "solid/cream/tone=face|16x48": [
-   1524,
-   796,
-   16,
-   48
+  "solid/wood/tone=top|64x64": [
+   724,
+   956,
+   64,
+   64
   ],
-  "solid/cream/tone=face|16x40": [
-   1908,
-   796,
-   16,
-   40
+  "solid/mustard/tone=face|64x64": [
+   1892,
+   884,
+   64,
+   64
   ],
-  "solid/yellow/tone=face|16x80": [
-   1676,
-   596,
-   16,
-   80
+  "solid/mustard/tone=top|64x64": [
+   1964,
+   884,
+   64,
+   64
   ],
-  "solid/yellow/tone=face|16x32": [
-   788,
-   860,
-   16,
-   32
+  "solid/navy/tone=face|64x64": [
+   76,
+   956,
+   64,
+   64
   ],
-  "solid/cream/tone=face|16x32": [
-   2028,
-   796,
-   16,
-   32
+  "stars/navy/cream/1|96x96": [
+   1748,
+   604,
+   96,
+   96
   ],
-  "solid/blue/tone=face|16x16": [
-   2028,
-   860,
-   16,
-   16
+  "solid/navy/tone=top|64x64": [
+   148,
+   956,
+   64,
+   64
   ],
-  "solid/blue/tone=top|16x16": [
-   924,
-   900,
-   16,
-   16
+  "solid/steel/tone=face|64x64": [
+   436,
+   956,
+   64,
+   64
   ],
-  "stripes/orange/cream/1/h|72x72": [
-   1948,
-   596,
-   72,
-   72
+  "solid/steel/tone=top|64x64": [
+   508,
+   956,
+   64,
+   64
   ],
-  "solid/orange/tone=top|16x16": [
-   1260,
-   900,
-   16,
-   16
+  "solid/cream/tone=face|64x64": [
+   1316,
+   884,
+   64,
+   64
+  ],
+  "solid/yellow/tone=face|64x64": [
+   1012,
+   956,
+   64,
+   64
+  ],
+  "solid/blue/tone=face|64x64": [
+   740,
+   884,
+   64,
+   64
+  ],
+  "solid/blue/tone=top|64x64": [
+   812,
+   884,
+   64,
+   64
+  ],
+  "stripes/orange/cream/1/h|64x64": [
+   1372,
+   956,
+   64,
+   64
+  ],
+  "solid/orange/tone=top|64x64": [
+   292,
+   956,
+   64,
+   64
   ],
   "stripes/blue/cream/2/h|240x112": [
-   988,
+   892,
    452,
    240,
    112
   ],
-  "solid/cream/tone=top|16x16": [
-   1068,
-   900,
-   16,
-   16
+  "solid/cream/tone=top|64x64": [
+   1388,
+   884,
+   64,
+   64
   ],
-  "solid/coral/tone=top|16x16": [
-   996,
-   900,
-   16,
-   16
+  "solid/coral/tone=top|64x64": [
+   1172,
+   884,
+   64,
+   64
   ],
-  "solid/coral/tone=face|16x16": [
-   972,
-   900,
-   16,
-   16
+  "solid/coral/tone=face|64x64": [
+   1100,
+   884,
+   64,
+   64
   ],
-  "stripes/yellow/cream/1/h|184x56": [
-   4,
-   796,
-   184,
-   56
+  "stripes/yellow/cream/1/h|192x64": [
+   1164,
+   812,
+   192,
+   64
   ],
-  "solid/yellow/tone=top|16x16": [
-   1500,
-   900,
-   16,
-   16
+  "solid/yellow/tone=top|64x64": [
+   1084,
+   956,
+   64,
+   64
   ],
-  "stripes/wood/woodD/6/h|16x136": [
-   2004,
-   4,
-   16,
-   136
+  "wood/wood/6|64x128": [
+   1980,
+   268,
+   64,
+   128
   ],
-  "stripes/wood/woodD/6/h|16x16": [
-   1548,
-   900,
-   16,
-   16
+  "wood/wood/6|64x64": [
+   1804,
+   956,
+   64,
+   64
   ],
-  "solid/teal/tone=face|16x16": [
-   1356,
-   900,
-   16,
-   16
+  "solid/teal/tone=face|64x64": [
+   580,
+   956,
+   64,
+   64
   ],
-  "stripes/teal/cream/6/v/tone=top|232x96": [
-   676,
-   596,
-   232,
+  "stripes/teal/cream/6/v/tone=top|224x96": [
+   828,
+   604,
+   224,
    96
   ],
-  "solid/navy/tone=face|16x80": [
-   1556,
-   596,
-   16,
-   80
-  ],
-  "solid/coral/tone=face|16x24": [
-   1140,
-   860,
-   16,
-   24
-  ],
-  "solid/navy/tone=face|16x40": [
-   1956,
-   796,
-   16,
-   40
-  ],
-  "stripes/wood/woodD/8/h|16x16": [
-   1572,
-   900,
-   16,
-   16
-  ],
-  "stripes/wood/woodD/8/h|24x224": [
-   412,
+  "wood/wood/8|64x224": [
+   436,
    4,
-   24,
+   64,
    224
   ],
-  "stripes/wood/woodD/8/h|24x192": [
-   852,
+  "wood/wood/8|64x64": [
+   1876,
+   956,
+   64,
+   64
+  ],
+  "wood/wood/8|64x192": [
+   1292,
    4,
-   24,
+   64,
    192
   ],
-  "solid/woodD/tone=face|16x80": [
-   1652,
-   596,
-   16,
-   80
-  ],
-  "sign|352x232": [
-   52,
-   4,
-   352,
-   232
-  ],
   "wood/wood/4|176x112": [
-   4,
-   596,
+   236,
+   604,
    176,
    112
   ],
-  "solid/woodD/tone=top|16x16": [
-   1428,
-   900,
-   16,
-   16
+  "solid/woodD/tone=top|64x64": [
+   868,
+   956,
+   64,
+   64
   ],
-  "solid/coral/tone=face|16x48": [
-   1500,
+  "solid/woodD/tone=face|64x64": [
    796,
-   16,
-   48
-  ],
-  "solid/cream/tone=face|16x16": [
-   1044,
-   900,
-   16,
-   16
-  ],
-  "stripes/coral/cream/4/v|56x16": [
-   740,
-   900,
-   56,
-   16
-  ],
-  "stripes/coral/cream/4/v|64x16": [
-   524,
-   900,
+   956,
    64,
-   16
+   64
   ],
-  "stripes/coral/cream/4/v/tone=top|64x56": [
-   1916,
-   716,
-   64,
-   56
+  "sign|352x224": [
+   76,
+   4,
+   352,
+   224
   ],
   "stripes/coral/cream/4/v|64x64": [
-   1140,
-   716,
+   1228,
+   956,
    64,
    64
   ],
-  "stripes/coral/cream/4/v|16x64": [
-   1444,
-   716,
-   16,
+  "stripes/coral/cream/4/v/tone=top|64x64": [
+   1300,
+   956,
+   64,
    64
   ],
-  "solid/navy/tone=face|16x56": [
-   2012,
-   716,
-   16,
-   56
-  ],
-  "solid/navy/tone=face|16x48": [
-   1596,
-   796,
-   16,
-   48
-  ],
   "stripes/teal/cream/1/h|224x112": [
-   1236,
+   1620,
    452,
    224,
    112
   ],
-  "solid/teal/tone=top|16x16": [
-   1380,
-   900,
-   16,
-   16
-  ],
-  "solid/yellow/tone=face|16x48": [
-   1668,
-   796,
-   16,
-   48
-  ],
-  "stripes/cream/coral/10/v|240x120": [
-   740,
-   452,
-   240,
-   120
-  ],
-  "wood/wood/3|48x16": [
-   868,
-   900,
-   48,
-   16
-  ],
-  "wood/wood/3|232x16": [
-   1236,
-   860,
-   232,
-   16
-  ],
-  "wood/wood/3/tone=top|232x48": [
-   1012,
-   796,
-   232,
-   48
-  ],
-  "wood/wood/3|16x48": [
-   1692,
-   796,
-   16,
-   48
-  ],
-  "wood/wood/3|232x48": [
-   772,
-   796,
-   232,
-   48
-  ],
-  "stripes/coral/cream/8/v/tone=ring|216x64": [
-   484,
-   716,
-   216,
+  "solid/teal/tone=top|64x64": [
+   652,
+   956,
+   64,
    64
   ],
-  "stripes/yellow/navy/4/d/tone=top|112x40": [
-   1716,
-   796,
-   112,
-   40
-  ],
-  "stripes/yellow/cream/8/v/tone=ring|496x152": [
-   948,
-   276,
-   496,
-   152
-  ],
-  "stars/sky/cream/6/tone=ring|496x152": [
-   444,
-   276,
-   496,
-   152
-  ],
-  "stripes/teal/cream/3/v|104x96": [
-   1092,
-   596,
-   104,
-   96
-  ],
-  "stripes/teal/cream/5/v|168x96": [
-   916,
-   596,
-   168,
-   96
-  ],
-  "solid/cream|16x16": [
-   1020,
-   900,
-   16,
-   16
-  ],
-  "stars/cream/teal/4/tone=top|168x104": [
-   500,
-   596,
-   168,
-   104
-  ],
-  "solid/greyD|16x48": [
-   1548,
-   796,
-   16,
-   48
-  ],
-  "stripes/yellow/cream/3/v|40x48": [
-   1452,
-   796,
-   40,
-   48
-  ],
-  "solid/greyD/tone=top|16x16": [
+  "stripes/cream/coral/10/v|240x112": [
    1140,
-   900,
-   16,
-   16
-  ],
-  "dots/sky/cream/2/2|40x48": [
-   1356,
-   796,
-   40,
-   48
-  ],
-  "dots/mustard/cream/2/2|40x48": [
-   1308,
-   796,
-   40,
-   48
-  ],
-  "stars/cream/teal/1|40x48": [
-   1404,
-   796,
-   40,
-   48
-  ],
-  "stripes/teal/cream/2/v|112x32": [
-   572,
-   860,
-   112,
-   32
-  ],
-  "stripes/teal/cream/4/v|216x32": [
-   228,
-   860,
-   216,
-   32
-  ],
-  "stripes/teal/cream/3/h/tone=top|216x112": [
-   1692,
    452,
-   216,
-   112
-  ],
-  "stripes/mustard/sky/2/v|112x32": [
-   452,
-   860,
-   112,
-   32
-  ],
-  "stripes/mustard/sky/4/v|216x32": [
-   4,
-   860,
-   216,
-   32
-  ],
-  "stripes/mustard/sky/3/h/tone=top|216x112": [
-   1468,
-   452,
-   216,
-   112
-  ],
-  "solid/concrete|16x56": [
-   1988,
-   716,
-   16,
-   56
-  ],
-  "solid/concrete/tone=top|16x16": [
-   948,
-   900,
-   16,
-   16
-  ],
-  "solid/yellow|16x48": [
-   1644,
-   796,
-   16,
-   48
-  ],
-  "stripes/yellow/navy/6/d|256x48": [
-   268,
-   796,
-   256,
-   48
-  ],
-  "stripes/cream/coral/6/v|240x24": [
-   812,
-   860,
    240,
-   24
+   112
   ],
-  "solid/coral|16x24": [
-   1116,
-   860,
-   16,
-   24
+  "wood/wood/3/tone=top|224x64": [
+   932,
+   812,
+   224,
+   64
   ],
-  "solid/blue|16x24": [
-   1092,
-   860,
-   16,
-   24
+  "wood/wood/3|64x64": [
+   1732,
+   956,
+   64,
+   64
+  ],
+  "wood/wood/3|224x64": [
+   700,
+   812,
+   224,
+   64
+  ],
+  "stripes/coral/cream/8/v/tone=ring|224x64": [
+   1524,
+   724,
+   224,
+   64
+  ],
+  "stripes/yellow/navy/4/d/tone=top|112x64": [
+   444,
+   884,
+   112,
+   64
+  ],
+  "stripes/yellow/sky/8/v/tone=ring|496x160": [
+   948,
+   268,
+   496,
+   160
+  ],
+  "stars/sky/cream/6/tone=ring|496x160": [
+   444,
+   268,
+   496,
+   160
+  ],
+  "stripes/teal/cream/3/v|96x96": [
+   1852,
+   604,
+   96,
+   96
+  ],
+  "stripes/teal/cream/5/v|160x96": [
+   1060,
+   604,
+   160,
+   96
+  ],
+  "solid/cream|64x64": [
+   1244,
+   884,
+   64,
+   64
+  ],
+  "stars/cream/teal/4/tone=top|176x112": [
+   1852,
+   452,
+   176,
+   112
+  ],
+  "stripes/yellow/cream/3/v|64x64": [
+   1444,
+   956,
+   64,
+   64
+  ],
+  "solid/greyD|64x64": [
+   1532,
+   884,
+   64,
+   64
+  ],
+  "solid/greyD/tone=top|64x64": [
+   1748,
+   884,
+   64,
+   64
+  ],
+  "dots/sky/cream/2/2|96x96": [
+   1436,
+   604,
+   96,
+   96
+  ],
+  "dots/mustard/cream/2/2|96x96": [
+   1228,
+   604,
+   96,
+   96
+  ],
+  "stars/cream/teal/1|96x96": [
+   1644,
+   604,
+   96,
+   96
+  ],
+  "stripes/teal/cream/2/v|112x64": [
+   324,
+   884,
+   112,
+   64
+  ],
+  "stripes/teal/cream/4/v|224x64": [
+   4,
+   812,
+   224,
+   64
+  ],
+  "stripes/teal/cream/3/h/tone=top|224x112": [
+   4,
+   604,
+   224,
+   112
+  ],
+  "stripes/mustard/sky/2/v|112x64": [
+   1916,
+   812,
+   112,
+   64
+  ],
+  "stripes/mustard/sky/4/v|224x64": [
+   1756,
+   724,
+   224,
+   64
+  ],
+  "stripes/mustard/sky/3/h/tone=top|224x112": [
+   1388,
+   452,
+   224,
+   112
+  ],
+  "solid/concrete/tone=top|64x64": [
+   956,
+   884,
+   64,
+   64
+  ],
+  "solid/concrete|64x64": [
+   884,
+   884,
+   64,
+   64
+  ],
+  "solid/yellow|64x64": [
+   940,
+   956,
+   64,
+   64
+  ],
+  "stripes/yellow/navy/6/d|256x64": [
+   780,
+   724,
+   256,
+   64
+  ],
+  "stripes/cream/coral/6/v|240x64": [
+   1044,
+   724,
+   240,
+   64
+  ],
+  "solid/coral|64x64": [
+   1028,
+   884,
+   64,
+   64
+  ],
+  "solid/blue|64x64": [
+   668,
+   884,
+   64,
+   64
   ],
   "wood/wood/3|80x64": [
-   1052,
-   716,
+   1956,
+   604,
    80,
    64
   ],
   "wood/wood/3|176x64": [
-   708,
-   716,
+   1564,
+   812,
    176,
    64
   ],
-  "wood/wood/1|192x16": [
-   4,
-   900,
+  "wood/wood/1|96x64": [
+   564,
+   884,
+   96,
+   64
+  ],
+  "wood/wood/1|192x64": [
+   1364,
+   812,
    192,
-   16
+   64
   ],
-  "wood/wood/1|88x16": [
-   1932,
-   860,
-   88,
-   16
-  ],
-  "leaf|368x184": [
-   1476,
+  "leaf|368x192": [
+   916,
    4,
    368,
-   184
+   192
   ],
   "wood/wood/4/star=cream|144x144": [
-   1828,
-   276,
+   4,
+   452,
    144,
    144
   ],
   "stars/cream/teal/1/tone=top|144x144": [
-   1852,
-   4,
+   1828,
+   268,
    144,
    144
   ],
-  "solid/cream|16x80": [
-   2004,
-   452,
-   16,
-   80
-  ],
   "stripes/teal/cream/5/v|272x80": [
-   1204,
-   596,
+   4,
+   724,
    272,
    80
   ],
-  "stripes/wood/woodD/6/h|64x144": [
-   1980,
-   276,
+  "wood/wood/6|64x144": [
+   1948,
+   4,
    64,
    144
   ],
-  "stripes/wood/woodD/6/h|24x24": [
-   1060,
-   860,
-   24,
-   24
-  ],
-  "frond|232x48": [
-   532,
-   796,
-   232,
-   48
-  ],
-  "solid/mustard|16x40": [
-   1932,
-   796,
-   16,
-   40
-  ],
-  "stripes/wood/woodD/10/h|40x264": [
-   4,
-   4,
-   40,
-   264
-  ],
-  "stripes/wood/woodD/10/h|16x16": [
-   1524,
-   900,
-   16,
-   16
-  ],
-  "solid/navy|16x80": [
-   1532,
-   596,
-   16,
-   80
-  ],
-  "stars/navy/yellow/3|216x136": [
-   4,
-   452,
-   216,
-   136
-  ],
-  "stripes/yellow/navy/9/v|224x16": [
-   1476,
-   860,
+  "frond|224x64": [
+   1292,
+   724,
    224,
-   16
-  ],
-  "solid/yellow|16x16": [
-   1452,
-   900,
-   16,
-   16
-  ],
-  "wood/wood/2|16x40": [
-   2004,
-   796,
-   16,
-   40
-  ],
-  "wood/wood/2|64x40": [
-   1836,
-   796,
-   64,
-   40
-  ],
-  "wood/wood/2|64x16": [
-   668,
-   900,
-   64,
-   16
-  ],
-  "stripes/sky/cream/6/v/tone=ring|240x72": [
-   1700,
-   596,
-   240,
-   72
-  ],
-  "stripes/yellow/coral/6/v/tone=ring|240x72": [
-   4,
-   716,
-   240,
-   72
-  ],
-  "wood/wood/1|144x16": [
-   372,
-   900,
-   144,
-   16
-  ],
-  "wood/wood/1|64x16": [
-   596,
-   900,
-   64,
-   16
-  ],
-  "stripes/yellow/cream/3/v|24x64": [
-   1340,
-   716,
-   24,
    64
   ],
-  "solid/greyD/tone=face|16x64": [
-   1396,
-   716,
-   16,
-   64
-  ],
-  "dots/sky/cream/2/3|24x64": [
-   1244,
-   716,
-   24,
-   64
-  ],
-  "stripes/coral/cream/3/v|24x64": [
-   1308,
-   716,
-   24,
-   64
-  ],
-  "stars/cream/teal/1|24x64": [
-   1276,
-   716,
-   24,
-   64
-  ],
-  "dots/mustard/cream/2/3|24x64": [
-   1212,
-   716,
-   24,
-   64
-  ],
-  "wood/wood/3|152x64": [
-   892,
-   716,
-   152,
-   64
-  ],
-  "wood/wood/1|160x16": [
-   204,
-   900,
-   160,
-   16
-  ],
-  "leaf|368x152": [
-   1452,
-   276,
-   368,
-   152
-  ],
-  "dots/yellow/cream/6/2|432x168": [
-   4,
-   276,
-   432,
-   168
-  ],
-  "solid/yellow/tone=face|16x56": [
-   220,
-   796,
-   16,
-   56
-  ],
-  "solid/orange/tone=face|16x24": [
-   1212,
-   860,
-   16,
-   24
-  ],
-  "solid/orange/tone=face|16x80": [
-   1580,
-   596,
-   16,
-   80
-  ],
-  "wood/wood/3|56x16": [
-   804,
-   900,
-   56,
-   16
-  ],
-  "wood/wood/3|216x16": [
-   1708,
-   860,
-   216,
-   16
-  ],
-  "wood/wood/3/tone=top|216x56": [
-   1692,
-   716,
-   216,
-   56
-  ],
-  "wood/wood/3|16x56": [
-   244,
-   796,
-   16,
-   56
-  ],
-  "wood/wood/3|216x56": [
-   1468,
-   716,
-   216,
-   56
-  ],
-  "solid/teal/tone=face|16x56": [
-   196,
-   796,
-   16,
-   56
-  ],
-  "solid/teal/tone=face|16x64": [
-   1420,
-   716,
-   16,
-   64
-  ],
-  "stripes/teal/cream/6/v|240x104": [
-   252,
-   596,
-   240,
-   104
-  ],
-  "leaf/green/greenL/mustard|504x120": [
-   228,
-   452,
-   504,
-   120
-  ],
-  "solid/mustard/tone=face|16x48": [
-   1572,
-   796,
-   16,
-   48
-  ],
-  "solid/mustard/tone=face|16x80": [
-   1508,
-   596,
-   16,
-   80
-  ],
-  "solid/mustard/tone=face|16x32": [
-   692,
-   860,
-   16,
-   32
-  ],
-  "solid/cream/tone=face|16x24": [
-   1164,
-   860,
-   16,
-   24
-  ],
-  "dots/sky/cream/6/2|584x184": [
+  "solid/mustard|64x64": [
+   1820,
    884,
-   4,
-   584,
-   184
+   64,
+   64
   ],
-  "solid/sky/tone=face|16x80": [
-   1604,
-   596,
-   16,
+  "wood/wood/10|64x256": [
+   4,
+   4,
+   64,
+   256
+  ],
+  "wood/wood/10|64x64": [
+   1588,
+   956,
+   64,
+   64
+  ],
+  "solid/navy|64x64": [
+   4,
+   956,
+   64,
+   64
+  ],
+  "stars/navy/yellow/3|224x128": [
+   660,
+   452,
+   224,
+   128
+  ],
+  "stripes/yellow/navy/9/v|224x64": [
+   468,
+   812,
+   224,
+   64
+  ],
+  "wood/wood/2|64x64": [
+   1660,
+   956,
+   64,
+   64
+  ],
+  "stripes/sky/cream/6/v/tone=ring|240x80": [
+   284,
+   724,
+   240,
    80
   ],
-  "solid/sky/tone=face|16x32": [
-   740,
-   860,
-   16,
-   32
+  "stripes/yellow/sky/6/v/tone=ring|240x80": [
+   532,
+   724,
+   240,
+   80
+  ],
+  "wood/wood/1|144x64": [
+   172,
+   884,
+   144,
+   64
+  ],
+  "wood/wood/1|64x64": [
+   1516,
+   956,
+   64,
+   64
+  ],
+  "solid/greyD/tone=face|64x64": [
+   1604,
+   884,
+   64,
+   64
+  ],
+  "dots/sky/cream/2/3|96x96": [
+   1540,
+   604,
+   96,
+   96
+  ],
+  "stripes/coral/cream/3/v|64x64": [
+   1156,
+   956,
+   64,
+   64
+  ],
+  "dots/mustard/cream/2/3|96x96": [
+   1332,
+   604,
+   96,
+   96
+  ],
+  "wood/wood/3|160x64": [
+   4,
+   884,
+   160,
+   64
+  ],
+  "wood/wood/1|160x64": [
+   1748,
+   812,
+   160,
+   64
+  ],
+  "leaf|368x160": [
+   1452,
+   268,
+   368,
+   160
+  ],
+  "dots/yellow/cream/6/2|432x176": [
+   4,
+   268,
+   432,
+   176
+  ],
+  "solid/orange/tone=face|64x64": [
+   220,
+   956,
+   64,
+   64
+  ],
+  "stripes/teal/cream/6/v|240x96": [
+   580,
+   604,
+   240,
+   96
+  ],
+  "leaf/green/greenL/mustard|496x128": [
+   156,
+   452,
+   496,
+   128
+  ],
+  "dots/sky/cream/6/2|576x176": [
+   1364,
+   4,
+   576,
+   176
+  ],
+  "solid/sky/tone=face|64x64": [
+   364,
+   956,
+   64,
+   64
   ],
   "stripes/teal/cream/5/v|224x64": [
-   252,
-   716,
+   236,
+   812,
    224,
    64
   ],
-  "solid/sky/tone=face|16x16": [
-   1284,
-   900,
-   16,
-   16
+  "solid/green/tone=face|64x64": [
+   1460,
+   884,
+   64,
+   64
   ],
-  "solid/green/tone=face|16x16": [
-   1092,
-   900,
-   16,
-   16
-  ],
-  "solid/green/tone=face|16x80": [
-   1484,
-   596,
-   16,
-   80
-  ],
-  "solid/coral/tone=face|16x80": [
-   2028,
-   4,
-   16,
-   80
-  ],
-  "stripes/yellow/sky/4/v|400x200": [
-   444,
+  "stripes/yellow/sky/4/v|400x208": [
+   508,
    4,
    400,
-   200
+   208
   ]
  }
 }
