@@ -165,7 +165,7 @@ def deck_top(A):
         j = 0.09 * math.sin(i * 2.7 + 0.5)
         star.append((m[0] - dy / ln * j, m[1] + dx / ln * j))
     add(star, 'star')
-    NC = 72; ri = []; ro = []
+    NC = 56; ri = []; ro = []
     for i in range(NC):
         a = 2 * math.pi * i / NC; r0 = 5.2 + wobble(a) * 1.3
         ri.append((r0 * math.cos(a), r0 * math.sin(a))); r1 = r0 + 0.28 + 0.05 * math.sin(5 * a); ro.append((r1 * math.cos(a), r1 * math.sin(a)))
@@ -201,21 +201,16 @@ def build_ring():
     for (x, y, sz, a) in ((-3.2, -2.5, 1.9, 0.4), (3.6, 3.0, 1.7, 2.0), (1.0, -5.9, 1.6, 1.0), (-5.6, 4.4, 1.8, 3.1)):      # traces d'usure : calques a 12 mm
         A.decal('scuff_%s' % 'abcd'[int(abs(x * 3 + y)) % 4], (x, y, RING_Y), sz, sz, (0, 0, 1), up=(math.cos(a), math.sin(a), 0), off=0.012)
     # boudin de bord : un seul balayage rond, coins arrondis, par-dessus la jupe
-    rail_loop(A, RAIL, 0.45, rrect_profile(-0.2, 0.2, -0.12, 0.09, 0.1, 3), RING_Y, 'rubber', n=4)
+    rail_loop(A, RAIL, 0.45, rrect_profile(-0.2, 0.2, -0.12, 0.09, 0.1, 3), RING_Y, 'rubber', n=3)
     # jupe : un mur d'un seul tenant, plinthe jaune, plis de toile, banniere centree sur chaque face
-    apron_wall(A, HALF, 0.3, 0.0, RING_Y - 0.1, 'navy', n=4)
-    rail_loop(A, HALF, 0.3, rrect_profile(-0.03, 0.05, 0.0, 0.11, 0.035, 1), 0.0, 'yellow', n=4)
+    apron_wall(A, HALF, 0.3, 0.0, RING_Y - 0.1, 'navy', n=3)
+    rail_loop(A, HALF, 0.3, rrect_profile(-0.03, 0.05, 0.0, 0.11, 0.035, 1), 0.0, 'yellow', n=3)
     for side in range(4):
         ang = side * math.pi / 2; c, s = math.cos(ang), math.sin(ang)
         def Rr(u, v, z=0.0): return V(u * c - v * s, u * s + v * c, z)
-        for u in (-5.6, -3.0, 3.0, 5.6):                    # plis : colonnes demi-enterrees, hors de la banniere
+        for u in (-4.6, 4.6):                    # plis : colonnes demi-enterrees, hors de la banniere
             tube(A, Rr(HALF, u, 0.12), Rr(HALF, u, RING_Y - 0.12), 0.055, 'rubber', seg=8, caps=False)
         A.decal('sign_skirt', Rr(HALF, 0, 0.55), 4.2, 0.92, (c, s, 0), up=(0, 0, 1), off=0.012)
-    px, py, ang = -9.8, -8.7, 0.25                                       # une palette volee au garage voisin : 3 chevrons, 4 planches
-    for yy in (-0.4, 0.0, 0.4):
-        c_, s_ = math.cos(ang), math.sin(ang); rbox(A, (1.12, 0.1, 0.09), (px - yy * s_, py + yy * c_, 0.045), 'wood', r=0.012, seg=1, yaw=ang)
-    for xx in (-0.5, -0.17, 0.17, 0.5):
-        c_, s_ = math.cos(ang), math.sin(ang); rbox(A, (0.2, 1.0, 0.03), (px + xx * c_, py + xx * s_, 0.1), 'wood', r=0.01, seg=1, yaw=ang)
     for (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                 # marches d'acier aux quatre coins : 2 marches de 0,56 m, a cote du boudin
         yc = sy * 4.6; xa = sx * 8.65; xb = sx * 9.35
         rbox(A, (0.7, 1.4, RING_Y - 0.045), (xa, yc, (RING_Y - 0.045) / 2), 'steel', r=0.05, seg=1)
@@ -224,34 +219,28 @@ def build_ring():
         rbox(A, (0.78, 1.48, 0.09), (xb, yc, 0.56), 'rubber', r=0.03, seg=1)
         for yy in (-0.7, 0.7):
             xr = sx * 9.5
-            tube(A, (xr, yc + yy, 0.6), (xr, yc + yy, 1.25), 0.045, 'steel', seg=8)
-            tube(A, (xr, yc + yy, 1.25), (sx * 8.45, yc + yy, 1.8), 0.045, 'steel', seg=8)
+            tube(A, (xr, yc + yy, 0.6), (xr, yc + yy, 1.25), 0.045, 'steel', seg=6)
+            tube(A, (xr, yc + yy, 1.25), (sx * 8.45, yc + yy, 1.8), 0.045, 'steel', seg=6)
     ring = A.build('ring_structure', coll='Ring', kind='static', mass=0, collider='box', outline=0.035)
     finish(ring)
 
     P = new_acc()
     for (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                 # poteaux r = 0,18 (collision), coussin d'un seul volume, lampe de coin
         px, py = sx * POST, sy * POST
-        cyl(P, 0.18, 0.18, 1.45, (px, py, RING_Y + 0.775), 'steel', seg=16)
-        cyl(P, 0.40, 0.33, 0.2, (px, py, RING_Y + 0.1), 'navy', seg=16)
-        rbox(P, (2 * PAD, 2 * PAD, 1.1), (px, py, RING_Y + 0.75), 'navy', r=0.14, seg=3)
-        cyl(P, 0.26, 0.24, 0.12, (px, py, RING_Y + 1.54), 'yellow', seg=16)
-        ball(P, (px, py, RING_Y + 1.64), (0.14, 0.14, 0.09), 'glow_white', 8, 4)
+        cyl(P, 0.18, 0.18, 1.45, (px, py, RING_Y + 0.775), 'steel', seg=12)
+        cyl(P, 0.40, 0.33, 0.2, (px, py, RING_Y + 0.1), 'navy', seg=12)
+        rbox(P, (2 * PAD, 2 * PAD, 1.1), (px, py, RING_Y + 0.75), 'navy', r=0.14, seg=2)
+        cyl(P, 0.26, 0.24, 0.12, (px, py, RING_Y + 1.54), 'yellow', seg=12)
+        ball(P, (px, py, RING_Y + 1.64), (0.14, 0.14, 0.09), 'glow_white', 6, 3)
     # accessoires trapus aux coins (au-dela de 8 m du centre) : tabouret et seau du soigneur, glaciere et bouteilles
     rbox(P, (0.6, 0.6, 0.12), (6.5, 6.4, RING_Y + 0.5), 'wood', r=0.035)
     tube(P, (6.5, 6.4, RING_Y), (6.5, 6.4, RING_Y + 0.46), 0.09, 'wood', seg=8, r2=0.12)                 # tabouret : un pied central
-    cyl(P, 0.27, 0.22, 0.46, (7.05, 5.6, RING_Y + 0.23), 'yellow', seg=14)
-    ball(P, (7.05, 5.6, RING_Y + 0.5), (0.18, 0.14, 0.1), 'cream', 12, 6)
-    tw = (4.4 + POST) / (2 * POST); zr = RING_Y + ROPE_Z[1] - ROPE_SAG[1] * 4 * tw * (1 - tw)           # serviette sur la corde du milieu, a la hauteur reelle de la corde : deux pans qui pendent
-    for sd in (-1, 1): rbox(P, (0.04, 0.5, 0.4), (7.7 + sd * 0.085, 4.4, zr - 0.2), 'yellow', r=0.015, seg=1)
-    tube(P, (7.7, 4.1, zr), (7.7, 4.7, zr), 0.095, 'yellow', seg=8)
-    rbox(P, (0.95, 0.6, 0.55), (-6.2, -6.4, RING_Y + 0.28), 'navy', r=0.04); rbox(P, (0.99, 0.64, 0.1), (-6.2, -6.4, RING_Y + 0.6), 'cream', r=0.03)
-    for dx in (-0.25, 0.0, 0.25): cyl(P, 0.09, 0.09, 0.4, (-5.5 + dx * 0.4, -5.7 + dx, RING_Y + 0.2), 'cream', seg=8)
+    rbox(P, (0.95, 0.6, 0.55), (-6.2, -6.4, RING_Y + 0.28), 'navy', r=0.04, seg=1); rbox(P, (0.99, 0.64, 0.1), (-6.2, -6.4, RING_Y + 0.6), 'cream', r=0.03, seg=1)      # glaciere du soigneur
     for (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                 # ballons de fete noues au pied de la lampe : petits, serres, en grappe
         T = V(sx * POST, sy * POST, RING_Y + 1.7); o = Vector((sx, sy, 0)) / math.sqrt(2); t = Vector((-sy, sx, 0)) / math.sqrt(2)
-        for (cn, ao, at, az, rr) in (('yellow', 0.10, -0.19, 0.42, 0.16), ('green', 0.16, 0.18, 0.50, 0.15), ('cream', 0.02, 0.0, 0.64, 0.14)):
+        for (cn, ao, at, az, rr) in (('yellow', 0.08, -0.15, 0.46, 0.16), ('green', 0.14, 0.15, 0.56, 0.15)):
             c = T + o * ao + t * at + V(0, 0, az); rz = rr * 1.16
-            ball(P, c, (rr, rr, rz), cn, 16, 10, L=(-0.45, -0.4, 0.8), hi=0.72, lo=-0.12)
+            ball(P, c, (rr, rr, rz), cn, 14, 10, L=(-0.45, -0.4, 0.8), hi=0.72, lo=-0.12)
             tube(P, c - V(0, 0, rz), c - V(0, 0, rz + 0.07), 0.035, cn, seg=5, r2=0.012, caps=False)      # noeud
             kn = c - V(0, 0, rz + 0.07)
             tube(P, kn, T, 0.012, 'cream', seg=5, caps=False)
@@ -262,7 +251,7 @@ def build_ring():
     for ri, hz in enumerate(ROPE_Z):                                       # cordes : un tube de 10 pans d'un seul trait par cote, du poteau au poteau
         z = RING_Y + hz
         for (a, b) in (((-POST, POST), (POST, POST)), ((POST, POST), (POST, -POST)), ((POST, -POST), (-POST, -POST)), ((-POST, -POST), (-POST, POST))):
-            pa = V(a[0], a[1], 0); pb = V(b[0], b[1], 0); d = (pb - pa).normalized(); N = 6; L = (pb - pa).length; t0 = (PAD - 0.06) / L
+            pa = V(a[0], a[1], 0); pb = V(b[0], b[1], 0); d = (pb - pa).normalized(); N = 4; L = (pb - pa).length; t0 = (PAD - 0.06) / L
             def pt(t): return pa.lerp(pb, t) + V(0, 0, z - ROPE_SAG[ri] * 4 * t * (1 - t))
             def tang(t): return (pt(min(1, t + 0.002)) - pt(max(0, t - 0.002))).normalized()
             pts = [pt(t0 + (1 - 2 * t0) * i / N) for i in range(N + 1)]; secs = []; refs = []
@@ -273,9 +262,9 @@ def build_ring():
             for end in (0, 1):                                             # manchon dore a chaque bout, juste hors du coussin
                 t = (PAD + 0.01) / L; t = t if end == 0 else 1 - t; p = pt(t); d = tang(t)
                 a_, b_ = (p - d * 0.1, p + d * 0.1) if end == 0 else (p + d * 0.1, p - d * 0.1)      # manchon conique ferme : large cote coussin (enfonce dans le coussin), bout plat net sur la corde
-                tube(R, a_, b_, ROPE_R + 0.03, 'yellow', seg=10, r2=ROPE_R + 0.012)
+                tube(R, a_, b_, ROPE_R + 0.03, 'yellow', seg=8, r2=ROPE_R + 0.012)
             tb = t0 + (1 - 2 * t0) / N; p = pt(tb); d = tang(tb)                 # bague de toile marine sur un sommet du balayage (a 2,7 m du poteau, en moulinet) : le milieu, ou passe la camera de jeu, reste net ; cylindre ferme dont les fonds plats traversent la corde (donc soudee a elle)
-            tube(R, p - d * 0.08, p + d * 0.08, ROPE_R + 0.022, 'navy', seg=10)
+            tube(R, p - d * 0.08, p + d * 0.08, ROPE_R + 0.022, 'navy', seg=8)
     ropes = R.build('ring_ropes', coll='Ring', kind='static', mass=0, collider='elastic', outline=0.02)
     finish(ropes)
     return ring, posts, ropes
