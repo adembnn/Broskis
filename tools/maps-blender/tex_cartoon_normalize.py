@@ -167,6 +167,7 @@ def main():
     hsr = [tuple(r) for r in json.load(open(os.path.join(XDIR, 'hs.json'))).values()]
     for v in 'ABC': do_sheet(os.path.join(XDIR, 'hs%s.png' % v), hsr)
     do_sheet(os.path.join(DENS, 'density.png'), [tuple(r) for r in json.load(open(os.path.join(DENS, 'layout.json'))).values()])
+    import tex_cartoon_gouttieres as GU; GU.appliquer()       # lot 1 : gouttieres de 4 px entre cases (plus de bavure d'une case voisine)
     sky = load(os.path.join(XDIR, 'sky.png')); sk = np.asarray(Image.fromarray((sky * 255).astype(np.uint8), 'RGBA').resize((1024, 512), Image.LANCZOS), np.float32) / 255
     if AU.audit_cell(sk, 1.0)['verdict'] == 'FAIL':
         small = sky[::2, ::2]; ns = normalize(small, kmax=5, minarea=1600); big = np.repeat(np.repeat(ns, 2, axis=0), 2, axis=1); big[..., 3] = 1; save(os.path.join(XDIR, 'sky.png'), big)
