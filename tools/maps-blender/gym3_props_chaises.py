@@ -25,6 +25,12 @@ def _crease(A, verts, deg=40.0):
             f0, f1 = e.link_faces
             if f0.normal.angle(f1.normal, 0.0) >= lim: e.smooth = False
 
+def _open_box(A, size, loc, surf, drop=(-1, 1)):
+    """Boite sans ses faces horizontales du bas (-1) et/ou du haut (+1) : moins de triangles pour ce qui ne se voit pas (pied dans l'assise)."""
+    n0 = _mark(A); A.box(size, loc, surf); A.bm.normal_update()
+    fs = {f for v in _since(A, n0) for f in v.link_faces}
+    bmesh.ops.delete(A.bm, geom=[f for f in fs if (f.normal.z < -0.9 and -1 in drop) or (f.normal.z > 0.9 and 1 in drop)], context='FACES_ONLY')
+
 def _prism(A, pts, origin, U, Vv, N, t, surf):
     """Polygone convexe `pts` (u, v) extrude de `t` le long de N (U x V = N), centre sur le plan : un dessus, un dessous et des cotes plans (aucun quad gauche)."""
     O = Vector(origin); U, Vv, N = Vector(U), Vector(Vv), Vector(N)
@@ -72,18 +78,16 @@ def chair_geom(A, o=(0, 0, 0), yaw=0.0, back_lean=0.1, spec=None):
     """Chaise pliante d'ecole : cadre d'acier en tubes carres (pieds, barreaux, longerons), assise et dossier colores. Avant = +x. `spec` : un element de CHAIR_SPECS ; `back_lean` ne sert que sans spec."""
     sp = dict(CHAIR_SPECS[0], lean=back_lean) if spec is None else spec
     n0 = _mark(A); lean = sp['lean']; bh = sp['back_h']; sl, cl = math.sin(lean), math.cos(lean); wear = sp['wear']
-    # pieds : 4 pieds verticaux jusqu'a l'assise
+    # pieds : 4 pieds verticaux jusqu'a l'assise, sans face haute (dans l'assise, jamais vue). La face basse reste : sans elle la coque d'encre, ouverte, laisse voir des plaques sombres sous les pieds.
     for sy in (-1, 1):
-        for x in (LEG_XF, LEG_XR): A.box((LEG, LEG, LEG_TOP), (x, sy * LEG_Y, LEG_TOP / 2), 'steel')
+        for x in (LEG_XF, LEG_XR): _open_box(A, (LEG, LEG, LEG_TOP), (x, sy * LEG_Y, LEG_TOP / 2), 'steel', drop=(1,))
     # montants du dossier : prolongent les pieds arriere, inclines de `lean` vers l'arriere, du coeur de l'assise jusqu'a 4 cm au-dessus du dossier
     zb = SEAT_Z; top = BACK_Z0 + bh + 0.04; Lu = (top - zb) / cl
     for sy in (-1, 1):
         c = V(LEG_XR - sl * Lu / 2, sy * LEG_Y, zb + cl * Lu / 2)
         A.box((LEG, UP_W, Lu), c, 'steel', rot=(0, -lean, 0))
-    # barreaux : lateraux (z 0,18), avant (z 0,27 : sa coque ne tombe pas dans le plan du dessus des barreaux lateraux) et arriere (z 0,30), de 1,8 cm, qui s'arretent au coeur des pieds
+    # barreaux lateraux (z 0,18) de 1,8 cm, qui s'arretent au coeur des pieds ; plus de barreau avant ni arriere (budget de triangles : 48 triangles de moins par chaise)
     for sy in (-1, 1): A.box((LEG_XF - LEG_XR, TH, 0.03), ((LEG_XF + LEG_XR) / 2, sy * LEG_Y, 0.18), 'steel')
-    A.box((TH, 2 * LEG_Y, 0.03), (LEG_XF, 0, 0.27), 'steel')
-    A.box((TH, 2 * LEG_Y, 0.03), (LEG_XR, 0, 0.30), 'steel')
     # assise : boite, ou prisme au coin avant coupe (usure)
     seat = sp['seat']
     if 'seat_chip' in wear:
@@ -110,7 +114,7 @@ def chair_single(name, loc, yaw, kind='phys', mass=3.5):
 
 def chair_row(name, loc, yaw, n=4):
     """Rangee de n chaises cote a cote, liees (un seul corps) : le 'fracas' du plan. Chaque rangee tire ses n variantes (sans doublon) ; chaque chaise a un leger decalage et un leger lacet (au moins 2 degres : ses faces ne tombent jamais dans le plan de celles de la bande) ;
-    deux bandes de scotch jaune (qui remplacent le scotch d'un pied) ligaturent les pieds arriere et les pieds avant de deux chaises voisines."""
+    une bande de scotch jaune (qui remplace le scotch d'un pied) ligature les pieds arriere de deux chaises voisines."""
     A = Acc(); rng = random.Random(1000 + 37 * _index(name)); pitch = 0.56
     order = rng.sample(range(len(CHAIR_SPECS)), n); xs = []
     for i in range(n):
@@ -119,56 +123,54 @@ def chair_row(name, loc, yaw, n=4):
     for i in range(n - 1):
         yc = (i - (n - 1) / 2 + 0.5) * pitch; w = pitch - 2 * LEG_Y + LEG + 0.04; xm = (xs[i] + xs[i + 1]) / 2
         n0 = _mark(A)
-        for x in (LEG_XR, LEG_XF): A.box((LEG + 0.05, w, 0.04), (x + xm, yc, 0.38), 'yellow')
+        A.box((LEG + 0.05, w, 0.04), (LEG_XR + xm, yc, 0.38), 'yellow')                      # une seule bande par intervalle, aux pieds arriere (budget de triangles)
         _crease(A, _since(A, n0))
     return A.build(name, loc=loc, yaw=yaw, coll='Break', kind='break', mass=4.0 * n, collider='box', outline=OL, bseg=1)
 
 # ================================================================== chariot a chaises
 def chair_cart(loc, yaw):
-    """Chariot a chaises : plateau jaune sur roulettes a fourches, poignee en U, et une pile de 14 vraies chaises PLIEES (assise dessus, pieds replies dessous qui depassent a l'avant), d'assises de couleurs
+    """Chariot a chaises : plateau jaune sur 4 roues, poignee en U, et une pile de 8 vraies chaises PLIEES (assise dessus, pieds replies dessous qui depassent a l'avant), d'assises de couleurs
     differentes, empilees a la main (decalage en zigzag : leurs coques ne tombent jamais dans le meme plan). Pas de rebords : leurs faces tombaient a 10 mm de la coque des assises."""
     A = Acc(); rng = random.Random(11); n0 = _mark(A)
     A.box((1.1, 0.62, 0.05), (0, 0, 0.20), 'yellow')                                                 # plateau : 0,175 a 0,225
     for sx in (-1, 1):
-        for sy in (-1, 1):
-            A.box((0.06, 0.09, 0.085), (sx * 0.30, sy * 0.22, 0.1425), 'steel')                      # fourche : du haut de la roue (0,12) a 9 mm de la face basse du plateau (haut a 0,185)
-            A.cyl(0.06, 0.06, 0.05, (sx * 0.30, sy * 0.22, 0.06), 'rubber', rot=(PI / 2, 0, 0), seg=12)
-    # pile de 14 chaises pliees : couche k = pieds replies (2 barres de 6 x 5,25 cm, de 57 cm, qui depassent de 19 cm a l'avant) sous une assise de 2,5 cm. Les epaisseurs (barre 5,25 cm, assise 2,5 cm, recouvrement
+        for sy in (-1, 1): A.cyl(0.09, 0.09, 0.05, (sx * 0.30, sy * 0.22, 0.09), 'rubber', rot=(PI / 2, 0, 0), seg=10)      # roues de 9 cm collees sous le plateau (haut a 0,18, 5 mm dans le plateau), sans fourche
+    # pile de chaises pliees : couche k = pieds replies (2 barres de 6 x 5,25 cm, de 57 cm, qui depassent de 19 cm a l'avant) sous une assise de 2,5 cm. Les epaisseurs (barre 5,25 cm, assise 2,5 cm, recouvrement
     # de 9,5 mm, pas de 5,85 cm) sont choisies pour que les plans de coque (0,0202 m) de deux couches voisines restent a 12 mm au moins les uns des autres ; decalage en zigzag (4 cm en x, 2 cm en y) d'une couche a la suivante.
     cols = ['rubber', 'green', 'yellow', 'navy', 'rubber', 'green', 'yellow', 'rubber', 'navy', 'green', 'rubber', 'yellow', 'green', 'navy']; cx = 0.05; HB, ST, OV = 0.0525, 0.025, 0.0095
-    for k in range(14):
+    NL = 8
+    for k in range(NL):
         z0 = 0.22 + k * (HB - OV + ST - OV); jx = 0.02 if k % 2 else -0.02; jy = 0.01 if k % 2 else -0.01
         for sy in (-1, 1): A.box((0.57, LEG, HB), (cx + 0.135 + jx, sy * LEG_Y + jy, z0 + HB / 2), 'steel')
-        st = 0.04 if k == 13 else ST                                  # la derniere assise est plus epaisse : sa face haute (0,083) reste au-dessus de la coque des barres (0,0727)
+        st = 0.04 if k == NL - 1 else ST                              # la derniere assise est plus epaisse : sa face haute (0,083) reste au-dessus de la coque des barres (0,0727)
         A.box((SEAT_X, SEAT_Y, st), (cx + jx, jy, z0 + HB - OV + st / 2), cols[k])
-    # poignee en U a l'arriere : deux montants (pieds du chariot, hors du plateau), barre haute et barre basse plus larges que les montants
-    for sy in (-1, 1): A.box((0.05, 0.05, 1.20), (-0.50, sy * 0.30, 0.19 + 1.20 / 2), 'steel')
-    A.box((0.08, 0.60, 0.05), (-0.50, 0, 1.34), 'steel')
-    A.box((0.08, 0.60, 0.04), (-0.50, 0, 0.70), 'steel')
+    # poignee en U a l'arriere : deux montants (0,19 a 1,09, qui traversent le plateau) et une barre haute plus large qu'eux
+    for sy in (-1, 1): A.box((0.05, 0.05, 0.90), (-0.50, sy * 0.30, 0.19 + 0.90 / 2), 'steel')
+    A.box((0.08, 0.60, 0.05), (-0.50, 0, 1.04), 'steel')
     _crease(A, _since(A, n0))
     return A.build('chaircart', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=55, collider='box', outline=OL)
 
 # ================================================================== chariot de balles
 def ball_cart(loc, yaw):
-    """Chariot de balles : cage de tubes carres (contour fin), 9 balles de l'ecole en spheres lissees de 14 x 9 segments (comme les ballons), en pyramide 6 + 2 + 1 dont chaque balle penetre ses voisines de ~1 cm,
-    plateau sur roulettes a fourches, poignee ronde a l'arriere. Plus de bande sur la balle du haut. 9 balles et non 14 : a 14 x 9 segments avec contour, 14 balles feraient 6 300 triangles."""
+    """Chariot de balles : cage de tubes carres (contour fin), 7 balles de l'ecole en spheres lissees (pyramide 6 + 1 qui se touchent), plateau sur 4 roues, poignee ronde a l'arriere. Plus de bande sur la balle du haut.
+    Budget de triangles : une balle a 14 x 9 segments avec son contour coute 448 triangles ; seule la balle du haut (la plus regardee) les a ; les 3 du bas, rangee de devant (y > 0), sont a 10 x 6 (200 triangles) et les 3 de la rangee du fond a 8 x 5 (128)."""
     A = Acc(); n0 = _mark(A)
-    A.box((1.06, 0.66, 0.04), (0, 0, 0.25), 'steel')                                                  # plateau : 0,23 a 0,27
+    A.box((1.06, 0.66, 0.04), (0, 0, 0.16), 'steel')                                                  # plateau : 0,14 a 0,18
     for sx in (-1, 1):
         for sy in (-1, 1):
-            A.box((0.06, 0.09, 0.14), (sx * 0.36, sy * 0.24, 0.18), 'steel')                          # fourche : de 0,11 (haut de la roue) a 0,25 (au milieu du plateau)
-            A.cyl(0.07, 0.07, 0.05, (sx * 0.36, sy * 0.24, 0.07), 'rubber', rot=(PI / 2, 0, 0), seg=12)
-            A.box((0.045, 0.045, 0.83), (sx * 0.45, sy * 0.28, 0.25 + 0.83 / 2), 'steel')            # montants de la cage : 0,25 a 1,08
-    for z in (0.50, 0.78, 1.01):
+            A.cyl(0.075, 0.075, 0.05, (sx * 0.36, sy * 0.24, 0.075), 'rubber', rot=(PI / 2, 0, 0), seg=10)      # roues de 7,5 cm collees sous le plateau (haut a 0,15, 1 cm dans le plateau)
+            A.box((0.045, 0.045, 0.83), (sx * 0.45, sy * 0.28, 0.16 + 0.83 / 2), 'steel')            # montants de la cage : 0,16 a 0,99
+    for z in (0.42, 0.80):
         for sy in (-1, 1): A.box((0.90, 0.016, 0.035), (0, sy * 0.28, z), 'steel')                    # longerons des grands cotes (minces en y : 14,5 mm de retrait sur le montant)
-    for z in (0.64, 0.92):
+    for z in (0.60, 0.93):
         for sx in (-1, 1): A.box((0.016, 0.56, 0.05), (sx * 0.45, 0, z), 'steel')                      # traverses des bouts, a d'autres hauteurs que les longerons : leurs coques ne se croisent pas
-    R = 0.115; px = 0.215; zb = 0.382; yb = 0.125; dz = 0.14; dz2 = 0.19
-    balls = [(x * px, s * yb, zb) for x in (-1, 0, 1) for s in (-1, 1)] + [(-px / 2, 0, zb + dz), (px / 2, 0, zb + dz)] + [(0, 0, zb + dz + dz2)]
-    for i, p in enumerate(balls): A.sphere(R, p, 'yellow' if i == 3 else 'cream', seg=14, rings=9)
-    # poignee : deux bras ronds du montant arriere (0,9) a la barre de prise (1,22), barre qui depasse de chaque bras
-    for sy in (-1, 1): A.tube((-0.45, sy * 0.28, 0.9), (-0.81, sy * 0.28, 1.22), 0.016, 'steel', seg=10)
-    A.tube((-0.81, -0.31, 1.22), (-0.81, 0.31, 1.22), 0.016, 'steel', seg=10)
+    R = 0.115; px = 0.215; zb = 0.292; yb = 0.125; dz = 0.17
+    for x in (-1, 0, 1):
+        for s_ in (-1, 1): A.sphere(R, (x * px, s_ * yb, zb), 'yellow' if (x, s_) == (0, 1) else 'cream', seg=10 if s_ == 1 else 8, rings=6 if s_ == 1 else 5)      # rangee de devant 10 x 6, rangee du fond 8 x 5
+    A.sphere(R, (0, 0, zb + dz), 'cream', seg=14, rings=9)
+    # poignee : deux bras ronds sans chapeaux (leurs bouts sont dans le montant et dans la barre) du montant arriere (0,8) a la barre de prise (1,12), barre qui depasse de chaque bras
+    for sy in (-1, 1): A.tube((-0.45, sy * 0.28, 0.8), (-0.81, sy * 0.28, 1.12), 0.016, 'steel', seg=10, caps=False)
+    A.tube((-0.81, -0.31, 1.12), (-0.81, 0.31, 1.12), 0.016, 'steel', seg=10)
     _crease(A, _since(A, n0))
     return A.build('ballcart', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=40, collider='box', outline=FINE)
 

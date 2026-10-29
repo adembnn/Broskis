@@ -2,7 +2,7 @@
  "meta": {
   "script": "tools/maps-blender/gym3_checks.py",
   "blender": "5.0.1",
-  "secondes": 21.5,
+  "secondes": 8.6,
   "seuils": {
    "z_fighting_ecart_max_m": 0.0119,
    "z_fighting_aire_min_m2": 1e-05,
@@ -16,92 +16,87 @@
  "totaux": {
   "objets": 117,
   "groupes": 64,
-  "triangles_scene_hors_persos": 78406,
-  "coplanaires_12mm": 4460,
+  "triangles_scene_hors_persos": 73354,
+  "coplanaires_12mm": 4456,
   "paires_inter_objets": 352,
   "pieces_flottantes": 238,
   "coque_pointes": 0,
-  "coque_plis": 6400,
-  "facettes_60": 14326
+  "coque_plis": 5843,
+  "facettes_60": 14320
  },
  "comparaison_objets_json": {
   "groupes_compares": 64,
-  "differences": 12,
+  "differences": 11,
   "detail": [
    [
     "break_chairrow0",
     1064,
-    1320
+    992
    ],
    [
     "break_chairrow1",
     1064,
-    1312
+    984
    ],
    [
     "break_chairrow2",
     1064,
-    1312
+    984
    ],
    [
     "break_judges_table",
     1428,
-    1548
+    1352
    ],
    [
     "phys_ballcart",
     1864,
-    5056
+    2184
    ],
    [
     "phys_chair0",
     248,
-    288
+    224
    ],
    [
     "phys_chair1",
     248,
-    296
-   ],
-   [
-    "phys_chair2",
-    248,
-    312
+    232
    ],
    [
     "phys_chair3",
     248,
-    296
+    232
    ],
    [
     "phys_chair4",
     248,
-    320
+    256
    ],
    [
     "phys_chair5",
     248,
-    320
+    256
    ],
    [
     "phys_chaircart",
     968,
-    1576
+    960
    ]
   ]
  },
  "groupes": [
   {
    "groupe": "break_chairrow0",
-   "tris_total": 1320
+   "tris_total": 992
   },
   {
    "groupe": "break_chairrow1",
-   "tris_total": 1312
+   "tris_total": 984
   },
   {
    "groupe": "break_chairrow2",
-   "tris_total": 1312
+   "tris_total": 984
   },
   {
    "groupe": "break_crates",
@@ -113,7 +108,7 @@
   },
   {
    "groupe": "break_judges_table",
-   "tris_total": 1548
+   "tris_total": 1352
   },
   {
    "groupe": "break_merch",
@@ -157,35 +152,35 @@
   },
   {
    "groupe": "phys_ballcart",
-   "tris_total": 5056
+   "tris_total": 2184
   },
   {
    "groupe": "phys_chair0",
-   "tris_total": 288
+   "tris_total": 224
   },
   {
    "groupe": "phys_chair1",
-   "tris_total": 296
+   "tris_total": 232
   },
   {
    "groupe": "phys_chair2",
-   "tris_total": 312
+   "tris_total": 248
   },
   {
    "groupe": "phys_chair3",
-   "tris_total": 296
+   "tris_total": 232
   },
   {
    "groupe": "phys_chair4",
-   "tris_total": 320
+   "tris_total": 256
   },
   {
    "groupe": "phys_chair5",
-   "tris_total": 320
+   "tris_total": 256
   },
   {
    "groupe": "phys_chaircart",
-   "tris_total": 1576
+   "tris_total": 960
   },
   {
    "groupe": "phys_pa_nigel",
@@ -351,17 +346,17 @@
  "objets": {
   "break_chairrow0": {
    "groupe": "break_chairrow0",
-   "triangles": 1320,
-   "faces": 678,
-   "sommets": 876,
+   "triangles": 992,
+   "faces": 514,
+   "sommets": 700,
    "pieces_flottantes": 0,
-   "composantes": 54,
+   "composantes": 43,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 254,
+   "coque_plis": 190,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 438,
+   "coque_sommets": 350,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -371,17 +366,17 @@
   },
   "break_chairrow1": {
    "groupe": "break_chairrow1",
-   "triangles": 1312,
-   "faces": 668,
-   "sommets": 872,
+   "triangles": 984,
+   "faces": 504,
+   "sommets": 696,
    "pieces_flottantes": 0,
-   "composantes": 54,
+   "composantes": 43,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 256,
+   "coque_plis": 192,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 436,
+   "coque_sommets": 348,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -391,17 +386,17 @@
   },
   "break_chairrow2": {
    "groupe": "break_chairrow2",
-   "triangles": 1312,
-   "faces": 668,
-   "sommets": 872,
+   "triangles": 984,
+   "faces": 504,
+   "sommets": 696,
    "pieces_flottantes": 0,
-   "composantes": 54,
+   "composantes": 43,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 255,
+   "coque_plis": 191,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 436,
+   "coque_sommets": 348,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -563,11 +558,11 @@
   },
   "break_judges_table": {
    "groupe": "break_judges_table",
-   "triangles": 1548,
-   "faces": 742,
-   "sommets": 1000,
+   "triangles": 1352,
+   "faces": 644,
+   "sommets": 904,
    "pieces_flottantes": 3,
-   "composantes": 56,
+   "composantes": 50,
    "decalques": 0,
    "flottantes_positions_monde": [
     [
@@ -587,14 +582,14 @@
     ]
    ],
    "coque_pointes": 0,
-   "coque_plis": 269,
+   "coque_plis": 226,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 500,
+   "coque_sommets": 452,
    "coque_epaisseur_monde_m": 0.035,
-   "facettes_60": 259,
-   "coplanaires_12mm": 64,
+   "facettes_60": 253,
+   "coplanaires_12mm": 60,
    "coplanaires_inter": 9,
-   "dont_coque": 49,
+   "dont_coque": 47,
    "coplanaires_exemples": [
     {
      "ecart_mm": 5.0,
@@ -1464,17 +1459,17 @@
   },
   "phys_ballcart": {
    "groupe": "phys_ballcart",
-   "triangles": 5056,
-   "faces": 2680,
-   "sommets": 2668,
+   "triangles": 2184,
+   "faces": 1168,
+   "sommets": 1232,
    "pieces_flottantes": 0,
-   "composantes": 35,
+   "composantes": 27,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 321,
+   "coque_plis": 177,
    "coque_epaisseur_locale_m": 0.02,
-   "coque_sommets": 1334,
+   "coque_sommets": 616,
    "coque_epaisseur_monde_m": 0.0224,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1484,17 +1479,17 @@
   },
   "phys_chair0": {
    "groupe": "phys_chair0",
-   "triangles": 288,
-   "faces": 144,
-   "sommets": 192,
+   "triangles": 224,
+   "faces": 112,
+   "sommets": 160,
    "pieces_flottantes": 0,
-   "composantes": 12,
+   "composantes": 10,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 64,
+   "coque_plis": 48,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 96,
+   "coque_sommets": 80,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1504,17 +1499,17 @@
   },
   "phys_chair1": {
    "groupe": "phys_chair1",
-   "triangles": 296,
-   "faces": 154,
-   "sommets": 196,
+   "triangles": 232,
+   "faces": 122,
+   "sommets": 164,
    "pieces_flottantes": 0,
-   "composantes": 12,
+   "composantes": 10,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 63,
+   "coque_plis": 47,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 98,
+   "coque_sommets": 82,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1524,17 +1519,17 @@
   },
   "phys_chair2": {
    "groupe": "phys_chair2",
-   "triangles": 312,
-   "faces": 156,
-   "sommets": 208,
+   "triangles": 248,
+   "faces": 124,
+   "sommets": 176,
    "pieces_flottantes": 0,
-   "composantes": 13,
+   "composantes": 11,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 64,
+   "coque_plis": 48,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 104,
+   "coque_sommets": 88,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1544,17 +1539,17 @@
   },
   "phys_chair3": {
    "groupe": "phys_chair3",
-   "triangles": 296,
-   "faces": 154,
-   "sommets": 196,
+   "triangles": 232,
+   "faces": 122,
+   "sommets": 164,
    "pieces_flottantes": 0,
-   "composantes": 12,
+   "composantes": 10,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 64,
+   "coque_plis": 48,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 98,
+   "coque_sommets": 82,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1564,17 +1559,17 @@
   },
   "phys_chair4": {
    "groupe": "phys_chair4",
-   "triangles": 320,
-   "faces": 166,
-   "sommets": 212,
+   "triangles": 256,
+   "faces": 134,
+   "sommets": 180,
    "pieces_flottantes": 0,
-   "composantes": 13,
+   "composantes": 11,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 64,
+   "coque_plis": 48,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 106,
+   "coque_sommets": 90,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1584,17 +1579,17 @@
   },
   "phys_chair5": {
    "groupe": "phys_chair5",
-   "triangles": 320,
-   "faces": 166,
-   "sommets": 212,
+   "triangles": 256,
+   "faces": 134,
+   "sommets": 180,
    "pieces_flottantes": 0,
-   "composantes": 13,
+   "composantes": 11,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 63,
+   "coque_plis": 47,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 106,
+   "coque_sommets": 90,
    "coque_epaisseur_monde_m": 0.0455,
    "facettes_60": 0,
    "coplanaires_12mm": 0,
@@ -1604,17 +1599,17 @@
   },
   "phys_chaircart": {
    "groupe": "phys_chaircart",
-   "triangles": 1576,
-   "faces": 724,
-   "sommets": 1008,
+   "triangles": 960,
+   "faces": 432,
+   "sommets": 608,
    "pieces_flottantes": 0,
-   "composantes": 55,
+   "composantes": 32,
    "decalques": 0,
    "flottantes_positions_monde": [],
    "coque_pointes": 0,
-   "coque_plis": 192,
+   "coque_plis": 110,
    "coque_epaisseur_locale_m": 0.035,
-   "coque_sommets": 504,
+   "coque_sommets": 304,
    "coque_epaisseur_monde_m": 0.035,
    "facettes_60": 0,
    "coplanaires_12mm": 0,

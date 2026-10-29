@@ -1,10 +1,10 @@
 # Controles geometriques du gymnase v3 : checks-lot-g
 
-Genere par `tools/maps-blender/gym3_checks.py` (Blender 5.0.1, 21.5 s). Rejouer : `blender -b --factory-startup --python tools/maps-blender/gym3_checks.py -- --out=checks --vs=checks-depart`. Definitions et seuils : en-tete du script.
+Genere par `tools/maps-blender/gym3_checks.py` (Blender 5.0.1, 8.6 s). Rejouer : `blender -b --factory-startup --python tools/maps-blender/gym3_checks.py -- --out=checks --vs=checks-depart`. Definitions et seuils : en-tete du script.
 
-Totaux : 117 objets (dont les 4 personnages en pieces), 78406 triangles de scene hors personnages ; paires coplanaires < 12 mm : 4460 dans les objets + 352 entre objets ; pieces flottantes : 238 ; pointes de coque : 0 ; plis de coque (diagnostic) : 6400 ; facettes > 60 degres : 14326.
+Totaux : 117 objets (dont les 4 personnages en pieces), 73354 triangles de scene hors personnages ; paires coplanaires < 12 mm : 4456 dans les objets + 352 entre objets ; pieces flottantes : 238 ; pointes de coque : 0 ; plis de coque (diagnostic) : 5843 ; facettes > 60 degres : 14320.
 
-Comparaison avec `objets.json` : 64 groupes compares, 12 difference(s) de `tris_total`.
+Comparaison avec `objets.json` : 64 groupes compares, 11 difference(s) de `tris_total`.
 
 Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qui se chevauchent (z-fighting probable) ; `coplan. inter` = avec un autre objet ; `flott.` = composantes sans contact (1 mm) avec une autre ; `decal.` = plaques de decalque (non comptees comme flottantes) ; `pointes` = sommets de coque a plus de 2 x l'epaisseur de leur source (0 tant que la coque est un decalage regulier) ; `plis` = sommets de coque a moins de 0,5 x l'epaisseur de la surface ; `facettes` = aretes lissees a plus de 60 degres.
 
@@ -66,12 +66,12 @@ Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qu
 | `Rogue_LegLeft_hull` | 408 |  |  |  |  |  | 0 | 0 | 23 | 0 |
 | `Rogue_LegRight` | 408 |  |  |  |  |  | 0 | 0 | 0 | 0 |
 | `Rogue_LegRight_hull` | 408 |  |  |  |  |  | 0 | 0 | 14 | 0 |
-| `break_chairrow0` | 1320 | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 254 | 0 |
-| `break_chairrow1` | 1312 | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 256 | 0 |
-| `break_chairrow2` | 1312 | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 255 | 0 |
+| `break_chairrow0` | 992 | 0 | 0 | 0 | 0 | 43 | 0 | 0 | 190 | 0 |
+| `break_chairrow1` | 984 | 0 | 0 | 0 | 0 | 43 | 0 | 0 | 192 | 0 |
+| `break_chairrow2` | 984 | 0 | 0 | 0 | 0 | 43 | 0 | 0 | 191 | 0 |
 | `break_crates` | 1064 | 105 | 0 | 57 | 0 | 12 | 2 | 0 | 79 | 7 |
 | `break_gradins_box` | 488 | 8 | 0 | 6 | 1 | 12 | 0 | 0 | 36 | 131 |
-| `break_judges_table` | 1548 | 64 | 9 | 49 | 3 | 56 | 0 | 0 | 269 | 259 |
+| `break_judges_table` | 1352 | 60 | 9 | 47 | 3 | 50 | 0 | 0 | 226 | 253 |
 | `break_merch` | 1452 | 204 | 0 | 135 | 1 | 49 | 0 | 0 | 149 | 586 |
 | `break_nigel_booth` | 1708 | 156 | 0 | 82 | 20 | 49 | 1 | 0 | 173 | 430 |
 | `break_soda` | 1000 | 6 | 4 | 6 | 3 | 8 | 2 | 0 | 40 | 0 |
@@ -82,14 +82,14 @@ Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qu
 | `move_polisher` | 656 | 2 | 3 | 3 | 0 | 16 | 0 | 0 | 59 | 194 |
 | `move_seesaw` | 1000 | 60 | 0 | 32 | 0 | 7 | 0 | 0 | 102 | 0 |
 | `move_springboard` | 1144 | 3 | 0 | 3 | 1 | 13 | 0 | 0 | 114 | 0 |
-| `phys_ballcart` | 5056 | 0 | 0 | 0 | 0 | 35 | 0 | 0 | 321 | 0 |
-| `phys_chair0` | 288 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 64 | 0 |
-| `phys_chair1` | 296 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 63 | 0 |
-| `phys_chair2` | 312 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 64 | 0 |
-| `phys_chair3` | 296 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 64 | 0 |
-| `phys_chair4` | 320 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 64 | 0 |
-| `phys_chair5` | 320 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 63 | 0 |
-| `phys_chaircart` | 1576 | 0 | 0 | 0 | 0 | 55 | 0 | 0 | 192 | 0 |
+| `phys_ballcart` | 2184 | 0 | 0 | 0 | 0 | 27 | 0 | 0 | 177 | 0 |
+| `phys_chair0` | 224 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 48 | 0 |
+| `phys_chair1` | 232 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 47 | 0 |
+| `phys_chair2` | 248 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 48 | 0 |
+| `phys_chair3` | 232 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 48 | 0 |
+| `phys_chair4` | 256 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 48 | 0 |
+| `phys_chair5` | 256 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 47 | 0 |
+| `phys_chaircart` | 960 | 0 | 0 | 0 | 0 | 32 | 0 | 0 | 110 | 0 |
 | `phys_pa_nigel` | 728 | 20 | 2 | 11 | 0 | 13 | 0 | 0 | 9 | 232 |
 | `phys_trophy` | 600 | 2 | 9 | 6 | 0 | 8 | 0 | 0 | 46 | 140 |
 | `phys_wetfloor` | 104 | 2 | 0 | 2 | 4 | 4 | 0 | 0 | 0 | 51 |
@@ -131,7 +131,7 @@ Lecture : `coplan.` = paires de faces de meme orientation a moins de 12 mm et qu
 ## Pieces flottantes (centre de la composante, repere monde Blender x, y, z ; 12 premieres par objet)
 
 - `break_gradins_box` : 1 sur 12 composantes ; ex. [-16.81, 11.06, 1.44]
-- `break_judges_table` : 3 sur 56 composantes ; ex. [-0.35, -9.3, 0.89], [0.0, -9.02, 0.12], [0.0, -8.99, 0.58]
+- `break_judges_table` : 3 sur 50 composantes ; ex. [-0.35, -9.3, 0.89], [0.0, -9.02, 0.12], [0.0, -8.99, 0.58]
 - `break_merch` : 1 sur 49 composantes ; ex. [-14.5, -9.3, 0.8]
 - `break_nigel_booth` : 20 sur 49 composantes ; ex. [11.83, 9.56, 2.1], [12.04, 9.27, 2.0], [12.25, 8.97, 2.1], [12.41, 9.95, 2.3], [12.46, 8.68, 2.0], [12.56, 9.75, 1.7]
 - `break_soda` : 3 sur 8 composantes ; ex. [-17.21, -3.38, 0.04], [-17.16, -3.04, 0.04], [-17.12, -3.88, 0.04]
