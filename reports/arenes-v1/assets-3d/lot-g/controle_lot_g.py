@@ -1,5 +1,5 @@
 """Controle du lot G (chaises, rangees, chariots) : facettes diagonales, quads non plans, triangles, variantes de chaise. Lecture seule.
-Lancer :  blender -b --factory-startup --python controle_lot_g.py -- TAG        (variable LOTG_WT = racine du depot a controler ; defaut : le dossier du script, trois niveaux plus haut que tools/maps-blender)
+Lancer :  blender -b --factory-startup --python controle_lot_g.py -- TAG        (variable LOTG_WT = racine du depot a controler ; defaut : la racine du depot qui contient ce script, quatre dossiers plus haut)
 Definitions (sur le maillage evalue, contour d'encre cuit inclus ; `coque` = faces dont l'UV est la bande d'encre) :
   quads_non_plans     polygones de >= 4 sommets dont un sommet s'ecarte de plus de 0,1 mm du plan des trois premiers : leur triangulation fait une diagonale.
   facettes_diagonales faces PLANES de >= 4 sommets dont l'ombrage "coule" par-dessus une arete vive : pour au moins une arete a plus de 50 degres de la voisine g, une normale de coin de la face a une
@@ -8,7 +8,7 @@ Definitions (sur le maillage evalue, contour d'encre cuit inclus ; `coque` = fac
   variantes_chaises   nombre de chaises seules (phys_chair0..5) de geometrie distincte (empreinte des sommets arrondis au mm) et de couleurs distinctes.
 """
 import os, sys, json, math, hashlib
-WT = os.environ.get('LOTG_WT', r'C:\Users\Adem\Broskis-wt\gym-lot-g')
+WT = os.environ.get('LOTG_WT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
 TM = os.path.join(WT, 'tools', 'maps-blender'); sys.path.insert(0, TM)
 TAG = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'apres'
 sys.argv = [sys.argv[0], '--']
