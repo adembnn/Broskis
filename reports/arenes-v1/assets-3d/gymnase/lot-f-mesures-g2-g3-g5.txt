@@ -1,0 +1,8 @@
+# avant (jeu/, memes cameras que combat2_est, combat3_couloir ; g5_ouest hors liste)
+g2_est         sat moy 33.6 % | S>60 % 14 % | V moy 73 % | contraste heros/sol normal 5.04 protan 6.90 deutan 4.34 tritan 4.92 | detail 3.2 % | pull [177, 68, 11] sol [197, 255, 255]
+g3_couloir     sat moy 39.1 % | S>60 % 18 % | V moy 68 % | contraste heros/sol normal 5.39 protan 6.94 deutan 4.81 tritan 5.32 | detail 2.8 % | pull [179, 69, 11] sol [255, 253, 221]
+g5_ouest       sat moy 35.7 % | S>60 % 19 % | V moy 71 % | contraste heros/sol normal 2.71 protan 3.48 deutan 2.44 tritan 2.72 | detail 6.5 % | pull [198, 76, 13] sol [209, 193, 179]
+# apres (jeu/, memes cameras que combat2_est, combat3_couloir ; g5_ouest hors liste)
+g2_est         sat moy 45.6 % | S>60 % 15 % | V moy 73 % | contraste heros/sol normal 4.79 protan 6.74 deutan 4.06 tritan 4.60 | detail 3.6 % | pull [177, 68, 11] sol [165, 255, 255]
+g3_couloir     sat moy 46.1 % | S>60 % 20 % | V moy 69 % | contraste heros/sol normal 4.86 protan 6.17 deutan 4.36 tritan 4.71 | detail 2.7 % | pull [179, 69, 11] sol [255, 240, 165]
+g5_ouest       sat moy 47.0 % | S>60 % 20 % | V moy 71 % | contraste heros/sol normal 2.55 protan 3.27 deutan 2.26 tritan 2.56 | detail 6.6 % | pull [198, 76, 13] sol [198, 187, 161]

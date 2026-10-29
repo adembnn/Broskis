@@ -1,0 +1,31 @@
+CRENELAGE des bords des decalques (gym3_alias.py : DUR <= 25 %, ECART <= 0.09 px) : 29 decalques, pire ECART 0.074 px, 0 au-dessus d un seuil
+
+scuff_b          DUR   2 % (424 px) ECART 0.044 px (p90 0.097)  ok
+scuff_a          DUR   1 % (512 px) ECART 0.074 px (p90 0.458)  ok
+cut_b            DUR   1 % (708 px) ECART 0.063 px (p90 0.344)  ok
+cut_d            DUR   1 % (739 px) ECART 0.063 px (p90 0.203)  ok
+cut_f            DUR   1 % (845 px) ECART 0.064 px (p90 0.315)  ok
+cut_c            DUR   1 % (583 px) ECART 0.063 px (p90 0.162)  ok
+scuff_c          DUR   0 % (460 px) ECART 0.055 px (p90 0.135)  ok
+valance          DUR   0 % (29 px) ECART 0.063 px (p90 0.063)  ok
+sign_skirt       DUR  -           ECART 0.063 px (p90 0.063)  ok
+scoreboard       DUR   0 % (64 px) ECART 0.063 px (p90 0.063)  ok
+poster_nigel     DUR   0 % (16 px) ECART 0.063 px (p90 0.063)  ok
+board_soldout    DUR   0 % (30 px) ECART 0.063 px (p90 0.063)  ok
+soda_front       DUR   0 % (30 px) ECART 0.063 px (p90 0.063)  ok
+cut_a            DUR   0 % (718 px) ECART 0.063 px (p90 0.273)  ok
+cut_e            DUR   0 % (651 px) ECART 0.063 px (p90 0.195)  ok
+banner_champs    DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+banner_b         DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+banner_c         DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+banner_d         DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+banner_e         DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+flag_a           DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+flag_b           DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+fansign_brosky   DUR   0 % (16 px) ECART 0.063 px (p90 0.063)  ok
+soda_note        DUR   0 % (10 px) ECART 0.063 px (p90 0.063)  ok
+scuff_d          DUR   0 % (320 px) ECART 0.063 px (p90 0.085)  ok
+crate_sign       DUR   0 % (244 px) ECART 0.063 px (p90 0.063)  ok
+exit             DUR   0 % (24 px) ECART 0.063 px (p90 0.072)  ok
+tape_a           DUR   0 % (116 px) ECART 0.063 px (p90 0.719)  ok
+tape_b           DUR   0 % (116 px) ECART 0.063 px (p90 0.719)  ok
