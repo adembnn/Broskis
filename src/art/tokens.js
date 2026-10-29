@@ -149,9 +149,9 @@ const ANNEAU_NUIT_D = {
   ...ANNEAU_NUIT,
   asphalte: { ...ANNEAU_NUIT.asphalte, depart: 4, pente: 0.2 },
   projecteurs: true,   // chaque poteau porte un cone de projecteur
-  hauteurPoteau: 3.2,
-  // 6 poteaux hors des axes de caméra (caps 0, 90, 180, 270) : aucun cône derrière le héros ni au milieu de l'image
-  poteaux: [{ x: -19.6, z: -12.9 }, { x: 19.6, z: -12.9 }, { x: -19.6, z: 12.9 }, { x: 19.6, z: 12.9 }, { x: 9, z: -13.4 }, { x: -9, z: 13.4 }],
+  hauteurPoteau: 1.75,   // lampe à 2,2 m : à 25-30 m de la caméra, au-dessus de 2,5 m elle sort du cadre (simulation tools/arenes/nuit_lampes_sim.py)
+  // 14 lampadaires bas derrière la clôture, choisis par simulation pour que 4 lampes au moins soient dans le cadre aux 4 caps et aux 2 tailles d'écran
+  poteaux: [{ x: -18.3, z: -11.8 }, { x: -18.3, z: -7.8 }, { x: -18.3, z: -2.8 }, { x: -18.3, z: 1.2 }, { x: -8.3, z: 11.8 }, { x: -3.3, z: 11.8 }, { x: 1.7, z: -11.8 }, { x: 4.7, z: 11.8 }, { x: 6.7, z: -11.8 }, { x: 10.7, z: -11.8 }, { x: 11.7, z: 11.8 }, { x: 18.3, z: -2.8 }, { x: 18.3, z: 1.2 }, { x: 18.3, z: 8.2 }],
   voitures: [
     { x: -8.22, z: 22.4, cap: -90, couleur: 4 }, { x: -2.74, z: 22.4, cap: -90, couleur: 3 }, { x: 2.74, z: 22.4, cap: -90, couleur: 4, cible: [-1, 0, 9.5] }, { x: 8.22, z: 22.4, cap: -90, couleur: 3 },
     { x: -5.48, z: 30.6, cap: -90, couleur: 3 },
@@ -319,11 +319,14 @@ export const maps = {
         principale: { couleur: '#7E9CFF', intensite: 0.45, position: [-6, 16, -10], ombreRayon: 24 },
         decor: { saturation: 1.2, teinte: '#FFFFFF', vignette: 0.75 },
         projecteurs: [],
-        heros: { couleur: '#F2F6FF', intensite: 1.9, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
-        adversaire: { couleur: '#F2F6FF', intensite: 1.1, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
-        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, opacitePoteau: 0.17, demiAnglePoteau: 0.085, gainPoteau: 0.9, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        heros: { couleur: '#F2F6FF', intensite: 0.8, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#F2F6FF', intensite: 0.8, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, opacitePoteau: 0.13, demiAnglePoteau: 0.05, gainPoteau: 0.9, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
         flaques: { yMin: -0.3, portee: 20 },
         fondu: { debut: 14, fin: 36, force: 0.9 },
+        fill: { intensite: 0.22 },   // remplissage du héros seul (part de son albédo)
+        ombres: { portee: 9, partieMin: 0.3 },
+        lots: true,                // accessoires physiques regroupés par matériau (BatchedMesh)     // seuls les accessoires à moins de 9 m d'un combattant projettent une ombre
         rim: { couleur: '#EAF8FF', largeur: 1.5, intensite: 0.9 },   // largeur en pixels d'ecran
         anneau: ANNEAU_NUIT_D,
         bassin: { couleur: '#B8F2FF', gain: 0.8, sol: 1.0, props: 0.5, propsCouleur: '#FFFFFF', ombrage: 0.45, contact: 0.3 },

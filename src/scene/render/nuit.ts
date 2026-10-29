@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { maps, rendu } from '../../art/tokens.js';
 import type { Ctx, MapId } from '../../core/types';
+import { excludeFromOcclusion } from '../registry';
 import { construireDecor, lampesDecor, type DecorTok, type Lampe } from './nuitDecor';
 
 export type NuitId = 'A' | 'B' | 'C' | 'D';
@@ -35,6 +36,12 @@ interface VarNuit {
   bassin: { couleur: string; gain: number; sol: number; props?: number; propsCouleur?: string; ombrage?: number; contact?: number } | null;
   /** liseré clair sur les combattants : couleur, seuil de bord (0-1, plus petit = plus épais), intensité */
   rim?: { couleur: string; largeur: number; intensite: number } | null;
+  /** lumière de remplissage du héros seul : part de son albédo ajoutée à sa couleur (sans éclairer le bassin) */
+  fill?: { intensite: number } | null;
+  /** carte d'ombre limitée : seuls les accessoires à moins de `portee` m d'un combattant projettent une ombre */
+  ombres?: { portee: number; partieMin?: number } | null;
+  /** accessoires physiques du bassin regroupés par matériau dans des BatchedMesh (un appel de dessin par matériau au lieu d'un par maillage) */
+  lots?: boolean;
   /** flaques des phares seulement au-dessus de `yMin` (la plage, pas le fond du bassin), longueur de faisceau `portee` (m) */
   flaques?: { yMin: number; portee: number } | null;
   /** lignes du bitume qui s'effacent avec la distance à la caméra : début, fin (m), force 0-1 */
@@ -72,7 +79,8 @@ export function envNuit<T extends { brouillard: unknown; hemi: unknown; principa
 }
 
 // ---- Shader du décor -------------------------------------------------------------------------------------------------
-const N_PHARES = 12;
+const N_PHARES = 8;
+const BSN = String.fromCharCode(10);   // saut de ligne pour les chaînes de shader
 const MATS_DECOR = new Set(['M_terrain', 'M_city', 'M_props', 'M_dens', 'M_decals', 'M_dd']);
 
 interface Uniforms {
@@ -217,7 +225,7 @@ function retoucher(mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial, 
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vNuitPos;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvNuitPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_BATCHING\nvNuitPos = (modelMatrix * batchingMatrix * vec4(transformed, 1.0)).xyz;\n#else\nvNuitPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
     const defs = (terrain ? '#define NUIT_TERRAIN\n' : '') + (props ? '#define NUIT_PROPS\n' : '') + (asph ? '#define NUIT_ASPHALTE\n' : '') + (sansPhares ? '#define NUIT_SANS_PHARES\n' : '');
     sh.fragmentShader = defs + sh.fragmentShader
       .replace('#include <common>', `#include <common>\n${DECL}`)
@@ -228,23 +236,94 @@ function retoucher(mat: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial, 
   mat.needsUpdate = true;
 }
 
-// ---- Liseré clair des combattants -----------------------------------------------------------------------------------
-// MeshToonMaterial des combattants (fighter-*) : une fine bande claire au bord de la silhouette (produit scalaire normale / vue), pour les détacher du sol clair.
-// largeur : seuil de 1 - N.V (plus petit = bande plus épaisse) ; intensité et couleur : tokens.
-function liserer(mat: THREE.MeshToonMaterial, u: Uniforms): void {
-  if (mat.userData.nuitRim) return;
-  mat.userData.nuitRim = true;
-  const avant = mat.onBeforeCompile;
-  mat.onBeforeCompile = (sh, r) => {
-    avant.call(mat, sh, r);
-    sh.uniforms.uNuitRimCol = u.uNuitRimCol; sh.uniforms.uNuitRimI = u.uNuitRimI; sh.uniforms.uNuitRimW = u.uNuitRimW;
+// ---- Combattants : liseré clair en pixels + lumière de remplissage du héros --------------------------------------------
+// Les combattants (fighter-*) ont un MeshStandardMaterial patché par scene/fighters/loader.ts. On chaîne un second patch :
+//  - liseré : fine bande claire au bord de la silhouette, largeur en pixels d'écran (N.V tombe à 0 au bord, fwidth le convertit en pixels) ;
+//  - remplissage (héros seulement) : ajoute `fill` x albédo à la couleur sortante (le sweat reste rouge, les cheveux ne tournent pas au noir) ; aucune lumière dynamique, le bassin n'est pas touché.
+function adapter(mat: THREE.Material, hero: boolean, u: Uniforms, fill: number): void {
+  const m = mat as THREE.MeshStandardMaterial;
+  if (!(m.isMeshStandardMaterial || (m as unknown as THREE.MeshToonMaterial).isMeshToonMaterial)) return;
+  const fillU = m.userData.nuitFill as THREE.IUniform | undefined;
+  if (fillU) { fillU.value = hero ? fill : 0; return; }
+  const uf: THREE.IUniform = { value: hero ? fill : 0 };
+  m.userData.nuitFill = uf;
+  const avant = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => {
+    avant.call(m, sh, r);
+    sh.uniforms.uNuitRimCol = u.uNuitRimCol; sh.uniforms.uNuitRimI = u.uNuitRimI; sh.uniforms.uNuitRimW = u.uNuitRimW; sh.uniforms.uNuitFill = uf;
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uNuitRimCol; uniform float uNuitRimI; uniform float uNuitRimW;')
-      .replace('#include <opaque_fragment>', 'float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);\nfloat rbord = nv / max(fwidth(nv), 1e-4);   // distance au bord de la silhouette, en pixels d\'écran (N.V tombe à 0 sur le bord)\noutgoingLight += uNuitRimCol * uNuitRimI * (1.0 - smoothstep(uNuitRimW, uNuitRimW + 1.0, rbord)) * step(0.0001, nv);\n#include <opaque_fragment>');
+      .replace('#include <common>', '#include <common>' + BSN + 'uniform vec3 uNuitRimCol; uniform float uNuitRimI; uniform float uNuitRimW; uniform float uNuitFill;')
+      .replace('#include <opaque_fragment>', 'float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);' + BSN + 'float rbord = nv / max(fwidth(nv), 1e-4);' + BSN + 'outgoingLight += diffuseColor.rgb * uNuitFill;' + BSN + 'outgoingLight += uNuitRimCol * uNuitRimI * (1.0 - smoothstep(uNuitRimW, uNuitRimW + 1.0, rbord)) * step(0.0001, nv);' + BSN + '#include <opaque_fragment>');
   };
-  const cle = mat.customProgramCacheKey?.bind(mat);
-  mat.customProgramCacheKey = () => (cle ? cle() : '') + 'nuit-rim';
-  mat.needsUpdate = true;
+  m.customProgramCacheKey = () => 'nuit-combattant';
+  m.needsUpdate = true;
+}
+
+// ---- Accessoires physiques : un BatchedMesh par matériau -------------------------------------------------------------------
+// Chaque accessoire du .glb (piece-*) est un groupe de maillages qui bougent avec leur corps physique. Au lieu d'un appel de dessin par maillage, on les regroupe par matériau
+// dans un BatchedMesh dont les matrices suivent chaque image les matrices monde des maillages d'origine ; les originaux sortent du rendu (couche 5) mais restent dans la scène :
+// la physique, l'animation et la visibilité (`visible`) continuent de s'y appliquer. Les ombres passent par les BatchedMesh.
+interface Lot { bm: THREE.BatchedMesh; paires: { id: number; mesh: THREE.Mesh; holder: THREE.Object3D }[] }
+function construireLots(scene: THREE.Scene): Lot[] {
+  const holders: THREE.Object3D[] = [];
+  scene.traverse((o) => { if (o.name.startsWith('piece-') && o.parent && !o.userData.nuitLot) holders.push(o); });
+  // matériaux d'origine (ceux du décor fusionné) : l'occlusion de la caméra remplace temporairement le matériau d'un accessoire par un clone translucide, qu'il ne faut pas figer dans le lot
+  const originaux = new Map<string, THREE.Material>();
+  scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.name.startsWith('pool-') && !Array.isArray(m.material)) originaux.set((m.material as THREE.Material).name, m.material as THREE.Material); });
+  const parMat = new Map<THREE.Material, { mesh: THREE.Mesh; holder: THREE.Object3D }[]>();
+  for (const h of holders) {
+    h.userData.nuitLot = true; h.updateWorldMatrix(true, true);
+    h.traverse((c) => {
+      const m = c as THREE.Mesh;
+      if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || Array.isArray(m.material) || m.userData.isOutline) return;
+      const orig = originaux.get((m.material as THREE.Material).name);
+      if (!orig) return;   // matériau sans équivalent dans le décor fusionné : l'accessoire garde son maillage
+      m.userData.nuitLotOK = true;
+      const a = parMat.get(orig) ?? []; a.push({ mesh: m, holder: h }); parMat.set(orig, a);
+    });
+  }
+  const lots: Lot[] = [];
+  for (const [mat, liste] of parMat) {
+    let nv = 0, ni = 0; const geos: THREE.BufferGeometry[] = [];
+    for (const { mesh, holder } of liste) {
+      const g = mesh.geometry.clone();
+      for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k);
+      if (!g.getAttribute('uv')) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count * 2), 2));
+      if (!g.getAttribute('normal')) g.computeVertexNormals();
+      if (!g.index) { const n = g.getAttribute('position').count; const idx = new Uint32Array(n); for (let k = 0; k < n; k++) idx[k] = k; g.setIndex(new THREE.BufferAttribute(idx, 1)); }
+      holder.updateWorldMatrix(true, true);
+      nv += g.getAttribute('position').count; ni += g.index!.count; geos.push(g);
+    }
+    const bm = new THREE.BatchedMesh(liste.length, nv, ni, mat);
+    bm.frustumCulled = false; bm.perObjectFrustumCulled = true; bm.sortObjects = false; bm.raycast = () => {};
+    const lit = (mat as THREE.Material).name !== 'M_ink' && (mat as THREE.Material).name !== 'M_glow' && !(mat as THREE.Material).name.startsWith('M_ink');
+    bm.castShadow = lit; bm.receiveShadow = lit; bm.name = `nuit-lot-${(mat as THREE.Material).name}`;
+    const paires: Lot['paires'] = [];
+    liste.forEach(({ mesh, holder }, k) => {
+      const gid = bm.addGeometry(geos[k]); const id = bm.addInstance(gid);
+      paires.push({ id, mesh, holder });
+      mesh.layers.set(5);
+    });
+    scene.add(bm); excludeFromOcclusion(bm);
+    lots.push({ bm, paires });
+  }
+  return lots;
+}
+function majLots(lots: Lot[]): void {
+  const v = new THREE.Matrix4();
+  const vus = new Set<THREE.Object3D>();
+  for (const l of lots) {
+    for (const p of l.paires) {
+      if (!vus.has(p.holder)) { p.holder.updateWorldMatrix(true, true); vus.add(p.holder); }
+      let visible = true; for (let o: THREE.Object3D | null = p.mesh; o; o = o.parent) if (!o.visible) { visible = false; break; }
+      l.bm.setVisibleAt(p.id, visible);
+      if (visible) l.bm.setMatrixAt(p.id, v.copy(p.mesh.matrixWorld));
+    }
+  }
+}
+function libererLots(lots: Lot[], scene: THREE.Scene): void {
+  for (const l of lots) { scene.remove(l.bm); l.bm.dispose(); for (const p of l.paires) p.mesh.layers.set(0); }
+  lots.length = 0;
 }
 
 // ---- Rig -------------------------------------------------------------------------------------------------------------
@@ -309,10 +388,12 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     const ph = v.phares;
     let liste: PhareTok[] = ph.liste ?? [];
     let lampList: Lampe[] = [];
+    let poteaux: { pos: V3; cible: V3 }[] = [];
     if (v.anneau && ph.depuisVoitures) {
       const L = lampesDecor(v.anneau);
-      liste = L.phares.map((p) => ({ pos: p.pos, cible: p.cible, pole: p.pole, demiAngle: p.pole ? (ph.demiAnglePoteau ?? 0.16) : (ph.demiAngle ?? 0.065), gain: p.pole ? (ph.gainPoteau ?? 1) : 1 }));
+      liste = L.phares.map((p) => ({ pos: p.pos, cible: p.cible, demiAngle: ph.demiAngle ?? 0.065 }));
       lampList = L.lampes;
+      poteaux = L.poteaux;
     } else {
       for (const p of liste) {
         const o = new THREE.Vector3(...p.pos), d = new THREE.Vector3(...p.cible).sub(o).normalize();
@@ -325,55 +406,61 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     u.uNuitPhareN.value = n;
     u.uNuitDoux.value = ph.doux ?? 0;
     if (v.flaques) { u.uNuitPhareYMin.value = v.flaques.yMin; u.uNuitPhareTMax.value = v.flaques.portee; }
-    const cones: THREE.BufferGeometry[] = [], conesPot: THREE.BufferGeometry[] = [];
+    // Faisceaux : UN seul maillage (cônes des voitures + faisceaux fins des poteaux + flaques posées sur la plage), additif, deux faces, bord net.
+    // Attribut aP = (opacité, début du fondu, fin du fondu en m) : le cône s'efface près de la caméra (sinon un cône tout proche remplit l'écran).
+    const geos: THREE.BufferGeometry[] = [];
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), unit = new THREE.Vector3(1, 1, 1);
-    for (let i = 0; i < n; i++) {
-      const p = liste[i];
-      const o = new THREE.Vector3(...p.pos), d = new THREE.Vector3(...p.cible).sub(o).normalize();
-      u.uNuitPhareA.value[i].set(o.x, o.y, o.z, Math.tan(p.demiAngle));
-      u.uNuitPhareB.value[i].set(d.x, d.y, d.z, p.gain ?? 1);
-      const dist = new THREE.Vector3(...p.cible).distanceTo(o);
-      const L = p.pole ? dist * 1.55 : Math.min(dist * 1.3, v.flaques ? v.flaques.portee : 1e9);   // projecteur de poteau : le cône dépasse la plage et passe au-dessus du bassin
-      const g = new THREE.ConeGeometry(L * Math.tan(p.demiAngle), L, 20, 1, true);
-      g.translate(0, -L / 2, 0);                                        // pointe à l'origine, base vers -Y
-      const pos = g.getAttribute('position'), col = new Float32Array(pos.count * 3);
-      for (let k = 0; k < pos.count; k++) { const t = Math.min(1, -pos.getY(k) / L); const c = 1.0 - 0.9 * t; col[k * 3] = c; col[k * 3 + 1] = c; col[k * 3 + 2] = c; }
-      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const nettoyer = (g: THREE.BufferGeometry, op: number, f0: number, f1: number, fond?: (k: number) => number): THREE.BufferGeometry => {
+      const pos = g.getAttribute('position'); const col = new Float32Array(pos.count * 3), ap = new Float32Array(pos.count * 3);
+      for (let k = 0; k < pos.count; k++) { const c = fond ? fond(k) : 1; col[k * 3] = c; col[k * 3 + 1] = c; col[k * 3 + 2] = c; ap[k * 3] = op; ap[k * 3 + 1] = f0; ap[k * 3 + 2] = f1; }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aP', new THREE.BufferAttribute(ap, 3));
+      g.deleteAttribute('uv'); g.deleteAttribute('normal');
+      return g;
+    };
+    const cone = (o: THREE.Vector3, cible: THREE.Vector3, ang: number, long: number, op: number, f0: number, f1: number): THREE.BufferGeometry => {
+      const d = cible.clone().sub(o).normalize();
+      const g = new THREE.ConeGeometry(long * Math.tan(ang), long, 20, 1, true);
+      g.translate(0, -long / 2, 0);                                        // pointe à l'origine, base vers -Y
+      nettoyer(g, op, f0, f1, (k) => { const t = Math.min(1, -g.getAttribute('position').getY(k) / long); return 1.0 - 0.9 * t; });
       q.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d);
       g.applyMatrix4(m4.compose(o, q, unit));
-      g.deleteAttribute('uv');
-      (p.pole ? conesPot : cones).push(g);
+      return g;
+    };
+    for (let i = 0; i < n; i++) {
+      const p = liste[i];
+      const o = new THREE.Vector3(...p.pos), c = new THREE.Vector3(...p.cible), d = c.clone().sub(o).normalize();
+      u.uNuitPhareA.value[i].set(o.x, o.y, o.z, Math.tan(p.demiAngle));
+      u.uNuitPhareB.value[i].set(d.x, d.y, d.z, p.gain ?? 1);
+      const dist = o.distanceTo(c);
+      geos.push(cone(o, c, p.demiAngle, Math.min(dist * 1.3, v.flaques ? v.flaques.portee : 1e9), ph.opacite, 12, 30));
     }
-    const lampes = new THREE.InstancedMesh(new THREE.CircleGeometry(0.3, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(ph.lampes ?? '#000000').multiplyScalar(2.2), side: THREE.DoubleSide, fog: false }), Math.max(1, lampList.length));
-    lampes.frustumCulled = false;
-    const lampesPot = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.0, 0.62), new THREE.MeshBasicMaterial({ color: new THREE.Color(ph.lampes ?? '#FFFFFF').multiplyScalar(2.6), side: THREE.DoubleSide, fog: false }), Math.max(1, lampList.length));
-    lampesPot.frustumCulled = false; lampesPot.raycast = () => {};
-    let nPot = 0;
-    lampList.forEach((l, i) => {
-      if (l.pole) { const qp = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...l.dir).normalize()); lampesPot.setMatrixAt(nPot++, m4.compose(new THREE.Vector3(...l.pos), qp, unit)); lampes.setMatrixAt(i, m4.compose(new THREE.Vector3(0, -50, 0), qp, unit)); return; }   // lampe de poteau : panneau lumineux visible, pas un disque
-
+    const opP = ph.opacitePoteau ?? 0;
+    if (opP > 0) for (const pt of poteaux) {
+      const o = new THREE.Vector3(...pt.pos), c = new THREE.Vector3(...pt.cible), dist = o.distanceTo(c), ang = ph.demiAnglePoteau ?? 0.05;
+      geos.push(cone(o, c, ang, dist * 1.25, opP, 2, 6));
+      const r = Math.max(0.45, dist * ang * 1.1);                           // flaque chaude à bord net là où le faisceau touche la plage
+      const disque = new THREE.CircleGeometry(r, 18); disque.rotateX(-Math.PI / 2); disque.translate(c.x, 0.05, c.z);
+      geos.push(nettoyer(disque, opP * 1.6, 2, 6));
+    }
+    const lampes = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(ph.lampes ?? '#FFFFFF').multiplyScalar(2.5), side: THREE.DoubleSide, fog: false }), Math.max(1, lampList.length));
+    lampes.frustumCulled = false; lampes.raycast = () => {};
+    const sc = new THREE.Vector3();
+    lampList.forEach((l, i) => {   // phares de voiture : petits rectangles ; lampes de poteau : panneau lumineux plus large
       const qd = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...l.dir).normalize());
-      lampes.setMatrixAt(i, m4.compose(new THREE.Vector3(...l.pos), qd, unit));
+      lampes.setMatrixAt(i, m4.compose(new THREE.Vector3(...l.pos), qd, l.pole ? sc.set(0.95, 0.55, 1) : sc.set(0.55, 0.34, 1)));
     });
-    lampes.count = lampList.length; lampesPot.count = nPot; lampesPot.visible = !!ph.lampes;
-    // Faisceau : additif, deux faces (bord net), dégradé le long du cône (attribut color.r), effacé près de la caméra (sinon un cône tout proche remplit l'écran)
-    const faisceau = (geos: THREE.BufferGeometry[], op: number, fondu: [number, number]): THREE.Mesh | null => {
-      if (!geos.length) return null;
-      const m = new THREE.Mesh(mergeGeometries(geos, false)!, new THREE.ShaderMaterial({
-        uniforms: { uCol: { value: new THREE.Color(ph.couleur) }, uOp: { value: op }, uFondu: { value: new THREE.Vector2(...fondu) } },
-        vertexShader: 'attribute vec3 color; varying float vT; varying float vD; void main(){ vT = color.r; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = length(mv.xyz); gl_Position = projectionMatrix * mv; }',
-        fragmentShader: 'uniform vec3 uCol; uniform float uOp; uniform vec2 uFondu; varying float vT; varying float vD; void main(){ float a = uOp * vT * smoothstep(uFondu.x, uFondu.y, vD); if (a < 0.0015) discard; gl_FragColor = vec4(uCol * a, 1.0); }',
+    lampes.count = lampList.length; lampes.visible = !!ph.lampes;
+    if (geos.length) {
+      const faisceaux = new THREE.Mesh(mergeGeometries(geos, false)!, new THREE.ShaderMaterial({
+        uniforms: { uCol: { value: new THREE.Color(ph.couleur) } },
+        vertexShader: 'attribute vec3 color; attribute vec3 aP; varying float vT; varying float vD; varying vec3 vP; void main(){ vT = color.r; vP = aP; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = length(mv.xyz); gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform vec3 uCol; varying float vT; varying float vD; varying vec3 vP; void main(){ float a = vP.x * vT * smoothstep(vP.y, vP.z, vD); if (a < 0.0015) discard; gl_FragColor = vec4(uCol * a, 1.0); }',
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
       }));
-      m.frustumCulled = false; m.renderOrder = 5; m.raycast = () => {};
-      return m;
-    };
-    const fv = faisceau(cones, ph.opacite, [12, 30]); if (fv) fv.visible = ph.opacite > 0;
-    const fp = faisceau(conesPot, ph.opacitePoteau ?? ph.opacite, [5, 12]); if (fp) fp.visible = (ph.opacitePoteau ?? ph.opacite) > 0;
-    lampes.raycast = () => {};
-    lampes.visible = !!ph.lampes;
-    for (const m of [fv, fp]) if (m) rig.add(m);
-    rig.add(lampes, lampesPot);
+      faisceaux.frustumCulled = false; faisceaux.renderOrder = 5; faisceaux.raycast = () => {};
+      rig.add(faisceaux);
+    }
+    rig.add(lampes);
     flick = { i: Math.min(n - 1, ph.calage) };
   }
 
@@ -391,7 +478,35 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     });
   }
 
+  /** Carte d'ombre : combattants et décor fusionné gardent leur ombre ; un accessoire physique ne projette la sienne que s'il est à moins de `portee` m d'un combattant. */
+  function limiterOmbres(portee: number | null, partieMin = 0): void {
+    const cs: THREE.Vector3[] = [];
+    scene.traverse((o) => { if (o.name.startsWith('fighter-') && !o.name.includes('/') && o.parent === scene) cs.push(o.getWorldPosition(new THREE.Vector3())); });
+    const w = new THREE.Vector3();
+    scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || m.userData.isOutline) return;
+      if (m.userData.nuitCast0 === undefined) m.userData.nuitCast0 = m.castShadow;
+      if (!m.userData.nuitCast0) return;
+      let p: THREE.Object3D | null = o;
+      while (p && !p.name.startsWith('piece-') && !p.name.startsWith('fighter-')) p = p.parent;
+      if (p && p.name.startsWith('fighter-')) {   // combattant : les petites parties (mains, pointes de cheveux, bouts d'accessoire) ne projettent pas d'ombre, le corps et la tête oui
+        if (portee === null) { m.castShadow = true; return; }
+        if (m.geometry.boundingSphere === null) m.geometry.computeBoundingSphere();
+        m.getWorldScale(w);
+        m.castShadow = m.geometry.boundingSphere!.radius * Math.max(w.x, w.y, w.z) >= partieMin;
+        return;
+      }
+      if (!p) return;
+      if (portee === null) { m.castShadow = true; return; }
+      p.getWorldPosition(w);
+      m.castShadow = cs.some((c) => Math.hypot(c.x - w.x, c.z - w.z) <= portee);
+    });
+  }
+
   let actif = false;
+  const lots: Lot[] = [];
+  let lotsEssais = 0;
   return {
     appliquer(mapId) {
       actif = mapId === 'pool';
@@ -403,7 +518,9 @@ export function installerNuit(ctx: Ctx): NuitHandles {
       scene.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight && l.castShadow) { const t = actif ? Math.round(rendu.ombres.taille / 2) : rendu.ombres.taille; if (l.shadow.mapSize.x !== t) { l.shadow.mapSize.set(t, t); l.shadow.map?.dispose(); l.shadow.map = null; } } });
       // la lumière « pratique » de la map (intensité 0 ici) alourdirait le shader pour rien : cachée la nuit
       scene.traverse((o) => { if ((o as THREE.PointLight).isPointLight && o.parent === scene) o.visible = !actif; });
+      libererLots(lots, scene); lotsEssais = 0;
       pieces.length = 0; u.uNuitContactN.value = 0;
+      if (!actif) limiterOmbres(null);
       if (actif) retoucherDecor();
     },
     maj(temps) {
@@ -414,7 +531,16 @@ export function installerNuit(ctx: Ctx): NuitHandles {
         pieces.forEach((pc, i) => u.uNuitContact.value[i].set(pc.h.position.x, pc.h.position.z, pc.r, 0));
         u.uNuitContactN.value = pieces.length;
       }
-      if (v.rim && (++compteur % 20 === 1)) scene.traverse((o) => { if (!o.name.startsWith('fighter-')) return; o.traverse((c) => { const m = (c as THREE.Mesh).material as THREE.Material | undefined; if (m && (m as THREE.MeshToonMaterial).isMeshToonMaterial) liserer(m as THREE.MeshToonMaterial, u); }); });
+      if ((v.rim || v.fill) && (++compteur % 20 === 1)) scene.traverse((o) => {   // combattants : liseré et remplissage du héros (le joueur 0)
+        if (!o.name.startsWith('fighter-') || o.name.includes('/') || o.parent !== scene) return;
+        const hero = o.name.endsWith('-p0');
+        o.traverse((c) => { const mm = c as THREE.Mesh; if (!mm.isMesh || mm.userData.isOutline) return; const mt = mm.material as THREE.Material | THREE.Material[]; if (Array.isArray(mt)) return; adapter(mt, hero, u, v.fill?.intensite ?? 0); });
+      });
+      if (v.ombres && trame % 10 === 2) limiterOmbres(v.ombres.portee, v.ombres.partieMin ?? 0);
+      if (v.lots) {
+        if (lots.length === 0 && lotsEssais < 40 && trame % 15 === 3 && window.__mapInfo?.()?.loaded) { lotsEssais++; const l = construireLots(scene); lots.push(...l); (window as unknown as { __nuitLots?: number }).__nuitLots = l.length; }
+        else if (lots.length) majLots(lots);
+      }
       if (retouches < MATS_DECOR.size) retoucherDecor();
       const h = ctx.state.players[0]?.pos;
       if (spotHeros && h && v.heros) {

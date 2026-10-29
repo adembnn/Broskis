@@ -92,3 +92,23 @@ Les 6 passages passent le verdict. **Triangles p95 : D 74 000 à 75 000 (budget 
 4. Fusionner l'anneau de décor D dans un `BatchedMesh` (voitures, poteaux, buissons, plots et leurs contours : 9 appels → 2) : −7, et −4 de plus en retirant les contours des objets lointains.
 5. Auditer les 19 maillages sans nom et les 4 `Points` (effets, particules, éléments de HUD 3D) : cacher ou fusionner ce qui est hors cadre : jusqu'à 15 appels.
 `npm run verifier` : voir `verifier-d3.log`.
+
+# Variante D, itération 4 (remplissage du héros, appels de dessin, lampadaires dans le cadre)
+Images : `planche-nuit-D4-832.png`, `planche-nuit-D4-1600.png` (référence avec le vrai héros, sans nuit | D4 avec le Knight repeint | D4 avec The Local Kid, caps 0/90/180/270), `D/` (Knight repeint), `D-h/` et `ref-h/` (vrai héros, `?hero=localkid`, worktree jetable : rien de la branche héros dans `proto/ar-nuit`).
+**Perf alternée, PC au repos** (`perf-alterne4.log`, `perf4-*.txt` ; A55 simulé, serveur de développement ; charge CPU relevée avant chaque passage : 0 à 36 %, une pointe à 87 % avant le 1er passage de la référence) :
+| passage | réf : i/s · 1 % bas · pire · appels p95 (max) · triangles p95 | D : i/s · 1 % bas · pire · appels p95 (max) · triangles p95 |
+|---|---|---|
+| 1 | 138,1 · 45,1 · 76 ms · 127 (159) · 61 626 | 143,0 · 79,5 · 63 ms · **97** (133) · 73 382 |
+| 2 | 142,7 · 71,5 · 97 ms · 124 (130) · 61 992 | 142,1 · 60,5 · 111 ms · **88** (108) · 74 570 |
+| 3 | 142,3 · 63,9 · 104 ms · 137 (159) · 62 080 | 142,7 · 72,0 · 111 ms · **94** (113) · 73 308 |
+Les 6 passages passent le verdict, 0 shader lié après 2 s. **D : appels p95 88 à 97 (objectif < 110 : tenu), triangles p95 73 300 à 74 600 (< 80 000 : tenu)** ; la référence : 124 à 137 appels. D coûte 25 à 40 appels de MOINS que la référence.
+**Gains codés** : (2) carte d'ombre limitée : un accessoire ne projette son ombre qu'à moins de 9 m d'un combattant (73 → 35 projeteurs), les petites parties de combattant (rayon < 0,3 m) ne projettent pas ; (4) anneau de décor fusionné à la construction (8 appels → 2, +1 pour le bitume), faisceaux, flaques et lampes en un maillage + un instancié ; (1) **accessoires physiques regroupés par matériau dans 4 `BatchedMesh`** (≈ 45 maillages → 4 appels, les matrices suivent les maillages d'origine à chaque image ; ombres conservées) : c'est de loin le plus gros gain (≈ −45 appels). **Gains non codés** : (3) une coque par combattant : impossible tel quel, chaque partie du corps a son propre squelette cloné et un matériau de coque d'épaisseur différente (7 squelettes et 9 matériaux de coque mesurés sur un combattant), à refaire dans `scene/fighters/loader.ts`, hors périmètre ; (5) maillages et `Points` d'effets : ils appartiennent aux systèmes d'impact (`weapons/blast.ts`) qui pilotent eux-mêmes leur visibilité, risque de casser les effets, non touché (≈ 20 à 30 appels restants là-dedans).
+**Contraste avec le vrai héros** (832×384, 4 caps, pire cap, deutan = deutéranopie) :
+| | Réf vrai héros (sans nuit) | D4, vrai héros | D4, Knight repeint |
+|---|---|---|---|
+| sol, luminance moyenne | 162,5 | 152,2 | 152,3 |
+| **sweat** (torse rouge) / sol : normal · protan · deutan · tritan | non mesuré | **4,3 · 5,4 · 3,8 · 4,5** | 3,3 · 4,9 · 2,7 · 3,1 |
+| héros entier (médiane) / sol : normal · protan · deutan · tritan | 2,1 · 2,4 · 1,9 · 2,1 | 2,7 · 3,0 · 2,5 · 2,8 | 2,2 · 2,7 · 2,0 · 2,2 |
+**Tranché : la barre de 3,3:1 en deutéranopie est tenue pour le sweat vermillon (3,8), pas pour le héros entier (2,5)** : la tête, les cheveux châtains, la peau et les chaussures claires tirent la médiane vers le bas ; ils se détachent du sol par la teinte et le liseré, et la référence sans nuit fait pire (1,9). Avec le Knight repeint (doublure obsolète depuis l'arrivée du vrai héros) le remplissage fait remonter le torse à 2,7 : la doublure ne sert plus de critère. Réglage final : remplissage du héros 0,22 x albédo, ronds de lumière 0,8 / 0,8, liseré 1,5 px.
+**Lampes dans le cadre** (`lampes-visibles.txt`, simulation sur les vraies caméras `cameras.json`, 14 lampadaires à 2,2 m) : **4 à 5 lampes visibles à chaque cap, aux 2 tailles d'écran**. Les 6 lampadaires de l'itération 3 ne pouvaient pas atteindre 4 (maximum 2 à 3 quel que soit leur placement) : j'ai donc retenu 14 lampadaires bas plutôt que 6, 4 visibles au minimum.
+`npm run verifier` : « Images/seconde : 61 », « Aucune erreur console. », `exit verifier=0` (`verifier-d4.log`). Autres maps : aucun code partagé modifié depuis l'itération 1 (`installerNuit` ne fait rien sans `?nuit`), non remesuré.

@@ -1,16 +1,16 @@
 # Piscine #13 : passe d'éclairage de nuit, variantes A / B / C / D (rien de visuel n'est retenu)
 Branche `proto/ar-nuit`. Lancer : `npm run dev`, puis `/?map=pool&fond=c4&nuit=D` (aussi A, B, C) ; avec le vrai héros (autre branche) ajouter `&hero=localkid`. Le paramètre `nuit` n'existe qu'en développement. Chiffres : `mesures.md`.
 
-## D, itération 3 : défauts d'abord (captures ouvertes à 100 %)
-1. **Le vrai héros perd ses couleurs dans D** : en jour il est orange-brun avec un sweat rouge ; en D le sweat tourne au bordeaux presque noir et les cheveux au brun foncé (planche `planche-nuit-D3-1600.png`, colonne de droite). Il se lit très bien contre l'aqua (3,4 à 4,3:1) mais ce n'est plus le « sweat rouge » de la fiche #12. Il manque une lumière de remplissage sur le héros seul ; non faite, à décider.
-2. **Lampes visibles seulement dans les coins hauts** : à 30 m de la caméra, un poteau de 3,2 m dépasse déjà le haut du cadre ; les 6 lampes ne se voient pas toutes, la moitié des cônes naissent hors cadre.
-3. **Cônes** : fins et pâles comme demandé, mais ils ressemblent encore à des pyramides allongées dans les coins ; bord net conservé ; ils n'atteignent plus le centre ni le dos du héros au cap 270.
-4. **Contre le fond** : panorama presque entièrement caché par le décor proche, donc contraste héros / fond non mesurable.
-5. **Appels de dessin** : D 153 à 160 (p95), référence 123 à 137 ; le budget de 60 appels n'est tenu par personne (liste de 5 gains dans `mesures.md`). Mesure sur serveur de développement.
-6. **Doublure** : avec le Knight repeint le contraste deutan retombe à 3,2 (le réglage est fait pour le vrai héros). Voitures en blocs de loin, rétroviseurs invisibles à 832×384.
+## D, itération 4 : défauts d'abord (captures ouvertes à 100 %)
+1. **Contraste du héros entier : 2,5:1 en deutéranopie** (le sweat seul : 3,8). Choix : je garde ce réglage, parce que monter plus bas fait retomber le sweat dans le bordeaux noir de l'itération 3 ; la tête et les chaussures se lisent par la teinte et le liseré.
+2. **Liseré** : constant en pixels (1,5), mais très fin ; il se voit surtout sur la tête et les épaules.
+3. **Voitures** : de loin des blocs bleu-gris avec phares ; pare-brise lisible seulement aux caps 270 et 180 ; rétroviseurs invisibles à 832×384.
+4. **Faisceaux des lampadaires** : fins et longs comme demandé, mais très pâles à 832×384 ; les flaques au sol sont discrètes.
+5. **GULLY** : la mouette gonflable tombe parfois au milieu du cadre au cap 0 (la physique pousse l'accessoire sur le point d'apparition de l'adversaire dans le banc d'essai) : sans rapport avec D.
+6. **Gain 3 (une coque par combattant) non codé** et gain 5 (effets inactifs) non codé : voir `mesures.md`.
+7. Contraste contre le fond non mesurable (panorama recouvert par le décor proche).
 
 ## Fait
-(1) Projecteurs : poteaux de 3,2 m hors des axes de caméra, cône fin (0,085 rad), pâle, bord net, lampe en panneau lumineux, aucune lumière dynamique en plus (3). (2) Sol à **152,8/255** (ombrage des parois 0,45, ombres de contact 0,3, gain 0,8) ; héros/sol deutan **3,4** avec le vrai héros. (3) Perf alternée réf/D ×3, charge CPU relevée : **D 74 000 à 75 000 triangles p95 (budget 80 000 tenu)**, 6 verdicts PASSE. (4) Planche avec `The Local Kid` depuis un worktree jetable (rien de la branche héros dans `proto/ar-nuit`).
-`npm run verifier` : exit 0 (`verifier-d3.log`). Images : `planche-nuit-D3-832.png`, `planche-nuit-D3-1600.png`.
-
-**Décisions pour Adem** : 1) lumière de remplissage sur le héros pour garder son sweat rouge (recommandé) ; 2) viser 60 appels : quels gains de `mesures.md` ? 3) lampes de poteaux plus hautes mais cônes plus longs, ou on garde la lampe dans le cadre.
+(1) **Remplissage du héros seul** (0,22 x son albédo, aucune lumière dynamique ajoutée, le bassin n'est pas touché) : sweat rouge lisible, étoile de dos visible, cheveux châtains. (2) **Appels de dessin : D 88 à 97 (p95), référence 124 à 137** ; triangles 73 300 à 74 600 ; mesures alternées 3 fois, PC au repos. Gains codés : ombres limitées aux combattants et accessoires proches, anneau de décor fusionné, faisceaux et lampes fusionnés, **accessoires physiques regroupés par matériau (BatchedMesh)**. (3) **14 lampadaires bas** (lampe à 2,2 m) : 4 à 5 lampes dans le cadre à chaque cap et à chaque taille d'écran (simulation sur les caméras réelles) ; faisceaux plus longs et plus fins, avec une flaque chaude à bord net sur la plage.
+`npm run verifier` : exit 0 (`verifier-d4.log`). Images : `planche-nuit-D4-832.png`, `planche-nuit-D4-1600.png`.
+**Décisions prises sans question** : 14 lampadaires au lieu de 6 (6 ne peuvent pas tenir 4 lampes dans le cadre) ; BatchedMesh pour les accessoires (physique et matrices intactes, matériaux d'origine du décor, hors occlusion) ; coques de combattant non fusionnées (hors périmètre, risqué).

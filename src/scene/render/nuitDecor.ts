@@ -3,6 +3,7 @@
 // Textures : public/assets/arenas/nuit/asphalte.png et kit.png (script tools/maps-blender/pool_nuit_tex.py, auditées par tex_cartoon_audit.py).
 // Rien de visuel n'est retenu. Les phares des voitures sont les sources des cônes de lumière (nuit.ts) ; ici : les maillages et la liste des lampes.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { computeOutlineNormals } from './toon';
 
 export type V3 = [number, number, number];
@@ -170,8 +171,8 @@ export function lampesVoiture(v: VoitureTok, echelle: number, sol: (x: number, z
 }
 
 /** Lampes allumées et origines des cônes, calculées sans toucher aux textures (les cônes de nuit.ts n'attendent pas le chargement). */
-export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3; cible: V3; pole?: boolean }[] } {
-  const lampes: Lampe[] = [], phares: { pos: V3; cible: V3; pole?: boolean }[] = [];
+export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3; cible: V3 }[]; poteaux: { pos: V3; cible: V3 }[] } {
+  const lampes: Lampe[] = [], phares: { pos: V3; cible: V3 }[] = [], poteaux: { pos: V3; cible: V3 }[] = [];
   for (const v of tok.voitures) {
     const l = lampesVoiture(v, tok.echelle, (x, z) => hauteurSol(tok, x, z));
     lampes.push({ pos: l.gauche, dir: l.dir }, { pos: l.droite, dir: l.dir });
@@ -181,21 +182,9 @@ export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3
     const d = new THREE.Vector3(-p.x, 0, -p.z).normalize();
     const pos: V3 = [p.x + d.x * 0.4, hauteurSol(tok, p.x, p.z) + (tok.hauteurPoteau ?? 6) + 0.45, p.z + d.z * 0.4];
     lampes.push({ pos, dir: [d.x, 0, d.z], pole: true });
-    if (tok.projecteurs) phares.push({ pos, cible: [p.x * 0.8, 0, p.z * 0.8], pole: true });   // le cône du poteau retombe sur la plage et la margelle
+    if (tok.projecteurs) poteaux.push({ pos, cible: [p.x * 0.82, 0, p.z * 0.72] });   // le faisceau du poteau retombe sur la plage et la margelle
   }
-  return { lampes, phares };
-}
-
-function patcherInstances(mat: THREE.Material, corps: boolean): void {
-  const base = mat.onBeforeCompile;
-  mat.onBeforeCompile = (sh, r) => {
-    base?.call(mat, sh, r);
-    if (corps) {
-      sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute vec2 aCase; attribute float aCorps;')
-        .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\nvMapUv += aCase * aCorps;\n#endif');
-    }
-  };
+  return { lampes, phares, poteaux };
 }
 
 export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLambertMaterial, sansPhares?: boolean) => void): Promise<DecorNuit> {
@@ -237,7 +226,7 @@ export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLa
 
   // ---- kit : une matière lit, une matière d'encre, 4 géométries instanciées + leurs coques de contour
   const matKit = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: texKit, emissiveMap: texKit, emissive: new THREE.Color(0.18, 0.18, 0.18) });   // un peu d'émissif : les voitures restent lisibles dans la nuit (lampadaires lointains)
-  matKit.name = 'M_nuit_kit'; patcherInstances(matKit, true); retoucher(matKit);
+  matKit.name = 'M_nuit_kit'; retoucher(matKit);
   const matEncre = new THREE.MeshBasicMaterial({ color: '#201A2E', side: THREE.BackSide, fog: true });
   const e = tok.contour;
   matEncre.onBeforeCompile = (sh) => {
@@ -247,27 +236,31 @@ export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLa
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pv = new THREE.Vector3(), sv = new THREE.Vector3(), yAxis = new THREE.Vector3(0, 1, 0);
   const qp = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1);
-  const instances = (nom: string, geo: THREE.BufferGeometry, liste: { x: number; z: number; yaw: number; s: number; cas?: number; pente?: boolean }[]): void => {
-    if (!liste.length) return;
-    computeOutlineNormals(geo);
-    const cases = new Float32Array(liste.length * 2);
-    const im = new THREE.InstancedMesh(geo, matKit, liste.length);
-    liste.forEach((it, i) => {
-      q.setFromAxisAngle(yAxis, it.yaw); if (it.pente && A.pente > 0 && distanceCloture(A, it.x, it.z) > A.depart) q.multiply(qp.setFromAxisAngle(zAxis, -Math.atan(A.pente))); pv.set(it.x, hy(it.x, it.z), it.z); sv.setScalar(it.s); im.setMatrixAt(i, m4.compose(pv, q, sv));
-      const [u0, v0] = caseUV(it.cas ?? 0); cases[i * 2] = u0; cases[i * 2 + 1] = v0;
+  // Tout l'anneau est FUSIONNÉ à la construction (le décor ne bouge pas) : chaque instance est posée dans le monde, sa couleur de caisse cuite dans les UV, puis un seul maillage
+  // clair et un seul maillage de contour d'encre pour les voitures, poteaux, buissons et plots (au lieu de 8 appels d'instances).
+  const baked: THREE.BufferGeometry[] = [];
+  const instances = (geo: THREE.BufferGeometry, liste: { x: number; z: number; yaw: number; s: number; cas?: number; pente?: boolean }[]): void => {
+    liste.forEach((it) => {
+      q.setFromAxisAngle(yAxis, it.yaw); if (it.pente && A.pente > 0 && distanceCloture(A, it.x, it.z) > A.depart) q.multiply(qp.setFromAxisAngle(zAxis, -Math.atan(A.pente))); pv.set(it.x, hy(it.x, it.z), it.z); sv.setScalar(it.s);
+      const g = geo.clone(); const [u0, v0] = caseUV(it.cas ?? 0);
+      const uv = g.getAttribute('uv'), co = g.getAttribute('aCorps');
+      for (let k = 0; k < uv.count; k++) if (co.getX(k) > 0.5) uv.setXY(k, uv.getX(k) + u0, uv.getY(k) + v0);
+      g.deleteAttribute('aCorps');
+      g.applyMatrix4(m4.compose(pv, q, sv));
+      baked.push(g);
     });
-    geo.setAttribute('aCase', new THREE.InstancedBufferAttribute(cases, 2));
-    im.name = nom; im.frustumCulled = false; im.castShadow = false; im.receiveShadow = false; im.raycast = () => {};
-    const coque = new THREE.InstancedMesh(geo, matEncre, liste.length); coque.instanceMatrix = im.instanceMatrix; coque.count = liste.length;
-    coque.name = nom + '-contour'; coque.frustumCulled = false; coque.raycast = () => {};
-    group.add(im, coque); appels += 2; triangles += (geo.getAttribute('position').count / 3) * liste.length * 2;
   };
 
   const ech = tok.echelle;
-  instances('nuit-voitures', voiture(), tok.voitures.map((v) => ({ x: v.x, z: v.z, yaw: -(v.cap * Math.PI) / 180, s: ech, cas: v.couleur, pente: true })));
-  instances('nuit-poteaux', poteau(tok.hauteurPoteau ?? 6), tok.poteaux.map((p) => ({ x: p.x, z: p.z, yaw: -Math.atan2(-p.z, -p.x), s: 1 })));
-  instances('nuit-buissons', buisson(), tok.buissons.map((b, i) => ({ x: b.x, z: b.z, yaw: i * 1.3, s: b.r, cas: 0 })));
-  instances('nuit-plots', plot(), tok.plots.map((p) => ({ x: p.x, z: p.z, yaw: 0, s: 1 })));
+  instances(voiture(), tok.voitures.map((v) => ({ x: v.x, z: v.z, yaw: -(v.cap * Math.PI) / 180, s: ech, cas: v.couleur, pente: true })));
+  instances(poteau(tok.hauteurPoteau ?? 6), tok.poteaux.map((p) => ({ x: p.x, z: p.z, yaw: -Math.atan2(-p.z, -p.x), s: 1 })));
+  instances(buisson(), tok.buissons.map((b, i) => ({ x: b.x, z: b.z, yaw: i * 1.3, s: b.r, cas: 0 })));
+  instances(plot(), tok.plots.map((p) => ({ x: p.x, z: p.z, yaw: 0, s: 1 })));
+  const fusion = mergeGeometries(baked, false)!;
+  computeOutlineNormals(fusion);
+  const lit = new THREE.Mesh(fusion, matKit); lit.name = 'nuit-kit'; lit.frustumCulled = false; lit.castShadow = false; lit.receiveShadow = false; lit.raycast = () => {};
+  const encre = new THREE.Mesh(fusion, matEncre); encre.name = 'nuit-kit-contour'; encre.frustumCulled = false; encre.raycast = () => {};
+  group.add(lit, encre); appels += 2; triangles += (fusion.getAttribute('position').count / 3) * 2;
 
   const { lampes, phares } = lampesDecor(tok);
   // chevauchements de voitures : distance entre centres < 1,05 x largeur (boîtes orientées simplifiées par des cercles de rayon 1,1 x échelle sur la largeur, 2,25 x échelle sur la longueur)

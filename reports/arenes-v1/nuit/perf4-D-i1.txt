@@ -1,0 +1,16 @@
+Ce PC n'est pas plus rapide que le téléphone de référence (score 98.816 vs cible 103.6) : aucun frein CPU appliqué, résultat pessimiste pour des téléphones plus puissants.
+
+┌─────────────────────────┬──────────────┬──────────────┬────────┐
+│ i/s moyen               │ 143          │ >= 30        │ OK     │
+│ i/s 1 % bas             │ 79.5         │ >= 20        │ OK     │
+│ pire image              │ 62.5 ms      │ <= 250 ms    │ OK     │
+│ taches > 50 ms          │ 0            │ <= 5         │ OK     │
+│ 1er combat              │ 7591 ms      │ <= 8000 ms   │ OK     │
+│ appels dessin p95       │ 97           │ <= 300       │ OK     │
+│ triangles p95           │ 73382        │ <= 450000    │ OK     │
+│ pixels p95              │ 0.32 Mpx     │ <= 7.58 Mpx  │ OK     │
+│ shaders liés après 2 s  │ 0            │ = 0          │ OK     │
+│ erreurs console         │ 0            │ = 0          │ OK     │
+└─────────────────────────┴──────────────┴──────────────┴────────┘
+GPU : buffer 832x384 (ratio 1), textures 44, géométries 124, max : 133 appels / 75512 tris / 0.32 Mpx
+VERDICT : PASSE

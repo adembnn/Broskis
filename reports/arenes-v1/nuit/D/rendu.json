@@ -8,13 +8,13 @@
     ],
     "exposition": 1,
     "info": {
-      "frame": 22776,
+      "frame": 24328,
       "calls": 1,
       "triangles": 1,
       "points": 0,
       "lines": 0
     },
-    "programmes": 110,
+    "programmes": 133,
     "panorama": {
       "triangles": 192,
       "positionY": 21.600087100883485
@@ -29,13 +29,13 @@
     ],
     "exposition": 1,
     "info": {
-      "frame": 12312,
+      "frame": 15528,
       "calls": 1,
       "triangles": 1,
       "points": 0,
       "lines": 0
     },
-    "programmes": 106,
+    "programmes": 121,
     "panorama": {
       "triangles": 192,
       "positionY": 21.600087100883485
