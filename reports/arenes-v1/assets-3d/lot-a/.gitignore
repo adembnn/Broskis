@@ -1,0 +1,7 @@
+# rendus bruts PNG regenerables (gym3_persos_rendu.py, audit_gym_assets.py) ; seuls preuves/, planche-AVANT-APRES.png et les JPEG de combat sont versionnes
+essai/
+avant/rendus/
+apres/rendus/
+apres/mesures/*.png
+avant/*.png
+apres/*.png

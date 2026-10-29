@@ -1,49 +1,43 @@
-"""Vrais personnages du jeu (KayKit, CC0) pour les rendus des arenes : decodes (meshopt) puis figes dans une pose, teintes en couleur unie,
-armes retirees, contour d'encre. Meme code que la piscine (pool.py), range ici pour etre partage sans toucher pool.py.
+"""Vrais personnages du jeu (KayKit, CC0) pour les rendus des arenes : decodes (meshopt) puis figes dans une pose, palette en aplats, armes retirees, contour d'encre propre.
+Lot A du chantier « assets 3D du gymnase » : le contour est calcule par champ de distance (gym3_hull.py), les maillages sont soudes et lisses (gym3_persos_forme.py), les couleurs et tailles viennent
+des profils (gym3_persos_profils.py : option B pour les bots, vermillon pour le heros). Meme code que la piscine (pool.py), range ici pour etre partage sans toucher pool.py.
+Appel inchange : character(name, tint, height, action, frame) -> racine (un Empty) a placer avec place_char. Pour un bot, la teinte et la hauteur passees par l'appelant sont REMPLACEES par
+celles du profil (options B de la planche de bots) ; pour tout autre modele (le heros), `tint` est la couleur du tissu et `height` la taille.
+Un modele de heros hors du depot (The Local Kid, branche hero/local-kid) se charge en posant GYM_CHAR_DIR=<dossier contenant <name>.glb>.
 """
 import bpy, bmesh, math, os, sys, json
 from mathutils import Vector, Matrix
 from pool_lib import *
 from gym3_hull import weld_hull
+import gym3_persos_forme as F
+import gym3_persos_profils as P
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------ personnages du jeu (KayKit, CC0) : decodes puis poses
 CHAR_DIR = os.path.join(os.environ.get('TEMP', '/tmp'), 'pool_chars')
-KEEP = ('Body', 'Arm', 'Leg', 'Head', 'Cape')
+HULL_TRIS = (('body', 1500), ('torso', 1500), ('hoodie', 900), ('localkid_head', 800), ('head', 900), ('skull', 800), ('limbs', 700), ('mask', 400), ('cape', 250), ('shield', 330), ('leg', 250))    # triangles de coque par piece (budget du personnage : < 8 000 coques comprises ; Body = torse + bras fusionnes)
+
+
+def _source_glb(name):
+    dirs = [os.environ.get('GYM_CHAR_DIR'), os.path.join(REPO, 'public', 'assets', 'characters')]
+    for d in dirs:
+        if d and os.path.exists(os.path.join(d, name + '.glb')): return os.path.join(d, name + '.glb')
+    raise FileNotFoundError(name + '.glb')
+
+
 def decoded(name):
     import subprocess
+    src = _source_glb(name)
     os.makedirs(CHAR_DIR, exist_ok=True); dst = os.path.join(CHAR_DIR, name + '.glb')
-    if not os.path.exists(dst):
-        subprocess.run(['node', os.path.join(HERE, 'pool_decode_glb.mjs'), os.path.join(REPO, 'public', 'assets', 'characters', name + '.glb'), dst], check=True)
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        subprocess.run(['node', os.path.join(HERE, 'pool_decode_glb.mjs'), src, dst], check=True)
     return dst
 
-def tinted_char_mat(objs, tint):
-    """Materiau image : la palette KayKit passee en niveaux de gris puis multipliee par la teinte (le heros reste rouge, les bots jaunes) ; la tete garde l'image d'origine."""
-    import numpy as np
-    src = None
-    for o in objs:
-        if o.type == 'MESH' and 'Head' in o.name and o.data.materials and o.data.materials[0] and o.data.materials[0].node_tree:
-            for n in o.data.materials[0].node_tree.nodes:
-                if n.type == 'TEX_IMAGE' and n.image: src = n.image
-    key = 'char_' + tint.lstrip('#') + '_' + (src.name if src else 'x')
-    if key in MATS: return MATS[key]
-    w, h = src.size; px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
-    lum = px[..., 0] * 0.2126 + px[..., 1] * 0.7152 + px[..., 2] * 0.0722
-    tc = np.array([int(tint.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
-    q = np.where(lum < 0.30, 0.8, np.where(lum < 0.62, 1.02, 1.28))                  # 3 tons nets (ombre, base, eclat), couleur proche de la teinte demandee
-    out = np.clip(q[..., None] * tc[None, None, :], 0, 1)
-    img = bpy.data.images.new(key, w, h, alpha=True); img.colorspace_settings.name = 'sRGB'
-    arr = np.dstack([out, np.ones((h, w))]).astype(np.float32); img.pixels.foreach_set(arr.ravel()); img.pack()
-    m = bpy.data.materials.new('M_' + key); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-    o_ = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); tx = nt.nodes.new('ShaderNodeTexImage')
-    tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.85
-    for n_ in ('Specular IOR Level', 'Specular'):
-        if n_ in bs.inputs: bs.inputs[n_].default_value = 0.0
-    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
 
 def character(name, tint, height, action='idle', frame=0):
-    """Importe le personnage, ne garde que le corps (sans armes ni boucliers), le fige dans la pose, le teinte en couleur unie
-    (la tete garde sa texture : visage) et le met a la taille voulue. Retourne la racine (un Empty) a placer."""
+    """Importe le personnage, ne garde que le corps (sans armes), le fige dans la pose, soude et lisse ses maillages, peint sa palette en aplats (profil du type),
+    le met a la taille voulue et lui pose un contour d'encre d'epaisseur constante en metres. Retourne la racine (un Empty) a placer."""
+    spec = P.profile(name, tint, height); height = spec['h']
     before = set(bpy.data.objects.keys()); acts0 = set(bpy.data.actions.keys())
     bpy.ops.import_scene.gltf(filepath=decoded(name))
     new = [bpy.data.objects[k] for k in bpy.data.objects.keys() if k not in before]
@@ -56,32 +50,53 @@ def character(name, tint, height, action='idle', frame=0):
     bpy.context.scene.frame_set(int(act.frame_range[0] + frame)); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     root = bpy.data.objects.new('char_' + name, None); collection('Fighters').objects.link(root)
-    mat = tinted_char_mat(new, tint); ink = ink_mat(); parts = []
+    src_img = P.source_image(new); ink = ink_mat(); parts = []
+    native = not P.is_kaykit(src_img)          # atlas hors KayKit (The Local Kid) : materiaux et normales d'origine gardes
+    mats = {} if native else {m: P.palette_material(src_img, spec, m, MATS) for m in ('body', 'head')}
+    sh = next((o for o in new if o.type == 'MESH' and P.wants_shield(o, spec)), None)
+    if sh is not None and not native: mats['shield'] = P.palette_material(src_img, spec, 'shield', MATS, face=P.face_cell(sh.data))
     for o in new:
         if o.type != 'MESH': continue
-        if not any(k in o.name for k in KEEP) or 'Helmet' in o.name or 'Hat' in o.name:
+        shield = P.wants_shield(o, spec)
+        if not (P.is_body_part(o) or shield):
             bpy.data.objects.remove(o, do_unlink=True); continue
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
-        me.transform(o.matrix_world)
+        hand = o.matrix_world.translation.copy(); me.transform(o.matrix_world)
         o.modifiers.clear(); o.parent = None; o.data = me; o.matrix_world = Matrix.Identity(4); o.vertex_groups.clear()
-        if 'Head' not in o.name: me.materials.clear(); me.materials.append(mat)
+        if not native: F.clean_part(me)
+        if 'Cape' in o.name: F.hem_cape(me)
+        if shield: F.aim_shield(me, hand, (0, -1, 0))         # bouclier leve face a l'adversaire (le modele regarde vers -y), pivot = la main
+        if shield: F.add_shield_rim(me)
+        if not native: me.materials.clear(); me.materials.append(mats['shield'] if shield else mats['head'] if any(k in o.name for k in ('Head', 'Skull', 'Jaw', 'Eyes')) else mats['body'])
+        if shield: me.materials.append(solid_mat('shield_rim', spec['shield'], 0.8))      # liseré clair du bouclier (indice 1)
         for c in list(o.users_collection): c.objects.unlink(o)
-        collection('Fighters').objects.link(o); parts.append(o)
+        collection('Fighters').objects.link(o); parts.append((o, shield))
     bpy.data.objects.remove(rig, do_unlink=True)
     lo, hi = 1e9, -1e9
-    for o in parts:
+    for o, sh in parts:
+        if sh: continue
         for v in o.data.vertices: lo = min(lo, v.co.z); hi = max(hi, v.co.z)
-    k = height / max(hi - lo, 1e-3)
-    hulls = []
-    for o in parts:
+    k = height / max(hi - lo, 1e-3); wx = spec['wx']
+    t_local = max(P.INK_M / (k * (1 + wx) / 2), 0.042)          # contour de meme epaisseur en metres pour tous les personnages (largeur de la racine comprise) ; plancher local 0,042 (le Heavy, grand et large, en tombe sinon plus bas : contour trop mince et sous le seuil de gym3_checks)
+    for o, sh in parts:
         o.parent = root; o.location.z -= lo
-        hulls.append(weld_hull(o, 0.06, ink, o.name + '_hull'))      # coque soudee par position : plus de pointes aux coutures
-    root.scale = (k, k, k); root.rotation_mode = 'XYZ'
+    # torse et bras ne font plus qu'un maillage (meme materiau) : une seule coque, donc pas de fentes noires entre manche et torse (vues de profil), et gym3_checks compare la coque a toute sa source
+    trunk = [o for o, sh in parts if any(k in o.name for k in ('Body', 'Torso')) and not sh]; arms = [o for o, sh in parts if 'Arm' in o.name and not sh]
+    if trunk and arms:
+        bm = bmesh.new(); bm.from_mesh(trunk[0].data)
+        for o in arms: bm.from_mesh(o.data)
+        bm.to_mesh(trunk[0].data); bm.free(); trunk[0].data.update()
+        for o in arms: bpy.data.objects.remove(o, do_unlink=True)
+        parts = [(o, sh) for o, sh in parts if o not in arms]
+    vox = min(0.012, t_local / 4)
+    for o, sh in parts:
+        tris = next((t for key, t in HULL_TRIS if key in o.name.lower()), 250)
+        weld_hull(o, t_local, ink, o.name + '_hull', tris=tris, voxel=vox, floor_z=(None if sh else lo))
+    root.scale = (k * wx, k, k); root.rotation_mode = 'XYZ'
     return root
 
 FACING = math.pi / 2     # le modele regarde vers -y de Blender : +90 degres le met face a +x
 
-def place_char(root, P, face):
-    root.location = G(*P); d = Vector((face[0] - P[0], -(face[1] - P[2]), 0))
+def place_char(root, P_, face):
+    root.location = G(*P_); d = Vector((face[0] - P_[0], -(face[1] - P_[2]), 0))
     root.rotation_euler = (0, 0, math.atan2(d.y, d.x) + FACING)
-
