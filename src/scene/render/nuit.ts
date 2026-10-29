@@ -32,7 +32,7 @@ interface VarNuit {
   adversaire?: (Omit<SpotTok, 'pos' | 'cible'> & { hauteur: number }) | null;
   phares: { couleur: string; gain: number; opacite: number; doux?: number; demiAngle?: number; opacitePoteau?: number; demiAnglePoteau?: number; gainPoteau?: number; depuisVoitures?: boolean; lampes: string | null; liste?: PhareTok[]; calage: number } | null;
   anneau?: DecorTok | null;
-  bassin: { couleur: string; gain: number; sol: number; props?: number; propsCouleur?: string; ombrage?: number } | null;
+  bassin: { couleur: string; gain: number; sol: number; props?: number; propsCouleur?: string; ombrage?: number; contact?: number } | null;
   /** liseré clair sur les combattants : couleur, seuil de bord (0-1, plus petit = plus épais), intensité */
   rim?: { couleur: string; largeur: number; intensite: number } | null;
   /** flaques des phares seulement au-dessus de `yMin` (la plage, pas le fond du bassin), longueur de faisceau `portee` (m) */
@@ -103,6 +103,7 @@ function creerUniformes(): Uniforms {
     uNuitBassinSol: { value: 0 },
     uNuitBassinProps: { value: 0 },
     uNuitBassinAO: { value: 0 },
+    uNuitContactK: { value: 0.5 },
     uNuitPropsCol: { value: new THREE.Color('#FFFFFF') },
     uNuitContact: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },   // x, z, rayon des pieds d'accessoires
     uNuitContactN: { value: 0 },
@@ -113,7 +114,7 @@ const DECL = /* glsl */ `
 uniform vec3 uNuitBitume; uniform vec3 uNuitJoint; uniform float uNuitJointForce;
 uniform float uNuitGrillGris; uniform float uNuitGrillGain;
 uniform float uNuitDoux; uniform float uNuitPhareYMin; uniform float uNuitPhareTMax; uniform vec3 uNuitAsphMoy; uniform vec3 uNuitAsphFade; uniform vec3 uNuitPhareCol; uniform vec4 uNuitPhareA[${N_PHARES}]; uniform vec4 uNuitPhareB[${N_PHARES}]; uniform int uNuitPhareN;
-uniform vec3 uNuitBassinCol; uniform float uNuitBassinGain; uniform float uNuitBassinSol; uniform float uNuitBassinProps; uniform float uNuitBassinAO; uniform vec3 uNuitPropsCol; uniform vec4 uNuitContact[12]; uniform int uNuitContactN;
+uniform vec3 uNuitBassinCol; uniform float uNuitBassinGain; uniform float uNuitBassinSol; uniform float uNuitBassinProps; uniform float uNuitBassinAO; uniform float uNuitContactK; uniform vec3 uNuitPropsCol; uniform vec4 uNuitContact[12]; uniform int uNuitContactN;
 varying vec3 vNuitPos;
 `;
 
@@ -191,7 +192,7 @@ const EMISSIVE_FRAG = /* glsl */ `
     float prof = smoothstep(-1.5, -0.2, vNuitPos.y);
     // ombrage doux : le fond s'assombrit près des parois, et sous chaque accessoire (ombre de contact)
     float om = 1.0;
-    for (int i = 0; i < 12; i++) { if (i >= uNuitContactN) break; vec4 c = uNuitContact[i]; om *= 1.0 - 0.5 * (1.0 - smoothstep(c.z * 0.55, c.z * 1.45, length(vNuitPos.xz - c.xy))); }
+    for (int i = 0; i < 12; i++) { if (i >= uNuitContactN) break; vec4 c = uNuitContact[i]; om *= 1.0 - uNuitContactK * (1.0 - smoothstep(c.z * 0.55, c.z * 1.45, length(vNuitPos.xz - c.xy))); }
     float mur = min(12.5 - abs(vNuitPos.x), 7.5 - abs(vNuitPos.z));
     float ao = mix(1.0, mix(0.76, 1.0, smoothstep(0.0, 3.2, mur)), uNuitBassinAO);
     totalEmissiveRadiance += diffuseColor.rgb * uNuitBassinCol * uNuitBassinGain * dans * (paroi * (0.5 + 0.5 * prof) + (1.0 - paroi) * uNuitBassinSol * om * ao);
@@ -272,6 +273,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     u.uNuitBassinSol.value = v.bassin.sol;
     u.uNuitBassinProps.value = v.bassin.props ?? 0;
     u.uNuitBassinAO.value = v.bassin.ombrage ?? 0;
+    u.uNuitContactK.value = v.bassin.contact ?? 0.5;
     (u.uNuitPropsCol.value as THREE.Color).set(v.bassin.propsCouleur ?? '#FFFFFF');
   }
 
@@ -344,11 +346,16 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     }
     const lampes = new THREE.InstancedMesh(new THREE.CircleGeometry(0.3, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(ph.lampes ?? '#000000').multiplyScalar(2.2), side: THREE.DoubleSide, fog: false }), Math.max(1, lampList.length));
     lampes.frustumCulled = false;
+    const lampesPot = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.0, 0.62), new THREE.MeshBasicMaterial({ color: new THREE.Color(ph.lampes ?? '#FFFFFF').multiplyScalar(2.6), side: THREE.DoubleSide, fog: false }), Math.max(1, lampList.length));
+    lampesPot.frustumCulled = false; lampesPot.raycast = () => {};
+    let nPot = 0;
     lampList.forEach((l, i) => {
+      if (l.pole) { const qp = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...l.dir).normalize()); lampesPot.setMatrixAt(nPot++, m4.compose(new THREE.Vector3(...l.pos), qp, unit)); lampes.setMatrixAt(i, m4.compose(new THREE.Vector3(0, -50, 0), qp, unit)); return; }   // lampe de poteau : panneau lumineux visible, pas un disque
+
       const qd = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...l.dir).normalize());
       lampes.setMatrixAt(i, m4.compose(new THREE.Vector3(...l.pos), qd, unit));
     });
-    lampes.count = lampList.length;
+    lampes.count = lampList.length; lampesPot.count = nPot; lampesPot.visible = !!ph.lampes;
     // Faisceau : additif, deux faces (bord net), dégradé le long du cône (attribut color.r), effacé près de la caméra (sinon un cône tout proche remplit l'écran)
     const faisceau = (geos: THREE.BufferGeometry[], op: number, fondu: [number, number]): THREE.Mesh | null => {
       if (!geos.length) return null;
@@ -366,7 +373,7 @@ export function installerNuit(ctx: Ctx): NuitHandles {
     lampes.raycast = () => {};
     lampes.visible = !!ph.lampes;
     for (const m of [fv, fp]) if (m) rig.add(m);
-    rig.add(lampes);
+    rig.add(lampes, lampesPot);
     flick = { i: Math.min(n - 1, ph.calage) };
   }
 

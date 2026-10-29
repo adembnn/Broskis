@@ -18,8 +18,10 @@ export interface DecorTok {
   contour: number;                               // épaisseur du contour d'encre (m)
   /** vrai : chaque poteau porte aussi un cône de projecteur */
   projecteurs?: boolean;
+  /** hauteur des poteaux (m), 6 par défaut ; plus bas, la lampe entre dans le cadre de la caméra */
+  hauteurPoteau?: number;
 }
-export interface Lampe { pos: V3; dir: V3 }
+export interface Lampe { pos: V3; dir: V3; pole?: boolean }
 
 /** Distance au rectangle de la clôture (norme du max, comme l'anneau de bitume). */
 export const distanceCloture = (a: DecorTok['asphalte'], x: number, z: number): number => Math.max(Math.abs(x) - a.interieur[0], Math.abs(z) - a.interieur[1], 0);
@@ -120,8 +122,8 @@ function voiture(): THREE.BufferGeometry {
 }
 
 /** Poteau de projecteur : fût à 6 pans (6 m) et tête en boîte tournée vers +x. */
-function poteau(): THREE.BufferGeometry {
-  const f = new Facettes(); const N = 6, r = 0.14, h = 6;
+function poteau(h = 6): THREE.BufferGeometry {
+  const f = new Facettes(); const N = 6, r = 0.14;
   for (let i = 0; i < N; i++) {
     const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
     f.quad([r * Math.cos(a0), 0, r * Math.sin(a0)], [r * Math.cos(a1), 0, r * Math.sin(a1)], [r * Math.cos(a1), h, r * Math.sin(a1)], [r * Math.cos(a0), h, r * Math.sin(a0)], CASE_METAL, 0);
@@ -177,9 +179,9 @@ export function lampesDecor(tok: DecorTok): { lampes: Lampe[]; phares: { pos: V3
   }
   for (const p of tok.poteaux) {
     const d = new THREE.Vector3(-p.x, 0, -p.z).normalize();
-    const pos: V3 = [p.x + d.x * 0.4, hauteurSol(tok, p.x, p.z) + 6.45, p.z + d.z * 0.4];
-    lampes.push({ pos, dir: [d.x, 0, d.z] });
-    if (tok.projecteurs) phares.push({ pos, cible: [p.x * 0.62, 0, p.z * 0.62], pole: true });   // le cône du poteau retombe sur la plage et la margelle
+    const pos: V3 = [p.x + d.x * 0.4, hauteurSol(tok, p.x, p.z) + (tok.hauteurPoteau ?? 6) + 0.45, p.z + d.z * 0.4];
+    lampes.push({ pos, dir: [d.x, 0, d.z], pole: true });
+    if (tok.projecteurs) phares.push({ pos, cible: [p.x * 0.8, 0, p.z * 0.8], pole: true });   // le cône du poteau retombe sur la plage et la margelle
   }
   return { lampes, phares };
 }
@@ -263,7 +265,7 @@ export async function construireDecor(tok: DecorTok, retoucher: (m: THREE.MeshLa
 
   const ech = tok.echelle;
   instances('nuit-voitures', voiture(), tok.voitures.map((v) => ({ x: v.x, z: v.z, yaw: -(v.cap * Math.PI) / 180, s: ech, cas: v.couleur, pente: true })));
-  instances('nuit-poteaux', poteau(), tok.poteaux.map((p) => ({ x: p.x, z: p.z, yaw: -Math.atan2(-p.z, -p.x), s: 1 })));
+  instances('nuit-poteaux', poteau(tok.hauteurPoteau ?? 6), tok.poteaux.map((p) => ({ x: p.x, z: p.z, yaw: -Math.atan2(-p.z, -p.x), s: 1 })));
   instances('nuit-buissons', buisson(), tok.buissons.map((b, i) => ({ x: b.x, z: b.z, yaw: i * 1.3, s: b.r, cas: 0 })));
   instances('nuit-plots', plot(), tok.plots.map((p) => ({ x: p.x, z: p.z, yaw: 0, s: 1 })));
 

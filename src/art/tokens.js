@@ -149,6 +149,9 @@ const ANNEAU_NUIT_D = {
   ...ANNEAU_NUIT,
   asphalte: { ...ANNEAU_NUIT.asphalte, depart: 4, pente: 0.2 },
   projecteurs: true,   // chaque poteau porte un cone de projecteur
+  hauteurPoteau: 3.2,
+  // 6 poteaux hors des axes de caméra (caps 0, 90, 180, 270) : aucun cône derrière le héros ni au milieu de l'image
+  poteaux: [{ x: -19.6, z: -12.9 }, { x: 19.6, z: -12.9 }, { x: -19.6, z: 12.9 }, { x: 19.6, z: 12.9 }, { x: 9, z: -13.4 }, { x: -9, z: 13.4 }],
   voitures: [
     { x: -8.22, z: 22.4, cap: -90, couleur: 4 }, { x: -2.74, z: 22.4, cap: -90, couleur: 3 }, { x: 2.74, z: 22.4, cap: -90, couleur: 4, cible: [-1, 0, 9.5] }, { x: 8.22, z: 22.4, cap: -90, couleur: 3 },
     { x: -5.48, z: 30.6, cap: -90, couleur: 3 },
@@ -316,14 +319,14 @@ export const maps = {
         principale: { couleur: '#7E9CFF', intensite: 0.45, position: [-6, 16, -10], ombreRayon: 24 },
         decor: { saturation: 1.2, teinte: '#FFFFFF', vignette: 0.75 },
         projecteurs: [],
-        heros: { couleur: '#F2F6FF', intensite: 1.9, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
-        adversaire: { couleur: '#F2F6FF', intensite: 1.1, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
-        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, opacitePoteau: 0.13, demiAnglePoteau: 0.15, gainPoteau: 0.9, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        heros: { couleur: '#F2F6FF', intensite: 1.3, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#F2F6FF', intensite: 0.9, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, opacitePoteau: 0.17, demiAnglePoteau: 0.085, gainPoteau: 0.9, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
         flaques: { yMin: -0.3, portee: 20 },
         fondu: { debut: 14, fin: 36, force: 0.9 },
         rim: { couleur: '#EAF8FF', largeur: 1.5, intensite: 0.9 },   // largeur en pixels d'ecran
         anneau: ANNEAU_NUIT_D,
-        bassin: { couleur: '#B8F2FF', gain: 0.75, sol: 1.0, props: 0.5, propsCouleur: '#FFFFFF', ombrage: 1 },
+        bassin: { couleur: '#B8F2FF', gain: 0.8, sol: 1.0, props: 0.5, propsCouleur: '#FFFFFF', ombrage: 0.45, contact: 0.3 },
         sol: { bitume: '#1B2342', joints: '#74CCDF', jointsForce: 1.0, grillageGris: 0.45, grillageGain: 0.8 },
       },
     },
