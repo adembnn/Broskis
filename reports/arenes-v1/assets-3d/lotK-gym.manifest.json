@@ -1,0 +1,1398 @@
+{
+ "objects": [
+  {
+   "name": "break_chairrow0",
+   "parent": null,
+   "tris": 1064,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 16.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    10.89,
+    -0.03,
+    -3.16
+   ],
+   "max": [
+    11.58,
+    1.17,
+    -0.43
+   ]
+  },
+  {
+   "name": "break_chairrow1",
+   "parent": null,
+   "tris": 1064,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 16.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    11.99,
+    -0.03,
+    -3.16
+   ],
+   "max": [
+    12.68,
+    1.17,
+    -0.43
+   ]
+  },
+  {
+   "name": "break_chairrow2",
+   "parent": null,
+   "tris": 1064,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 16.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -11.78,
+    -0.03,
+    1.23
+   ],
+   "max": [
+    -11.09,
+    1.17,
+    3.96
+   ]
+  },
+  {
+   "name": "break_crates",
+   "parent": null,
+   "tris": 804,
+   "mats": [
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 60.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    13.44,
+    -0.05,
+    9.71
+   ],
+   "max": [
+    15.29,
+    1.01,
+    11.56
+   ]
+  },
+  {
+   "name": "break_gradins_box",
+   "parent": null,
+   "tris": 604,
+   "mats": [
+    "M_props",
+    "M_decals",
+    "M_glow"
+   ],
+   "mass": 30.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -17.79,
+    -0.03,
+    -11.48
+   ],
+   "max": [
+    -16.73,
+    2.2,
+    -10.73
+   ]
+  },
+  {
+   "name": "break_judges_table",
+   "parent": null,
+   "tris": 1548,
+   "mats": [
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 90.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -1.57,
+    -0.06,
+    8.76
+   ],
+   "max": [
+    1.57,
+    1.13,
+    10.76
+   ]
+  },
+  {
+   "name": "break_merch",
+   "parent": null,
+   "tris": 952,
+   "mats": [
+    "M_props",
+    "M_terrain",
+    "M_decals"
+   ],
+   "mass": 70.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -15.02,
+    -0.06,
+    8.73
+   ],
+   "max": [
+    -14.14,
+    1.83,
+    10.87
+   ]
+  },
+  {
+   "name": "break_nigel_booth",
+   "parent": null,
+   "tris": 2020,
+   "mats": [
+    "M_props",
+    "M_decals",
+    "M_glow"
+   ],
+   "mass": 120.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    11.54,
+    -0.04,
+    -10.23
+   ],
+   "max": [
+    13.66,
+    2.4,
+    -7.77
+   ]
+  },
+  {
+   "name": "break_soda",
+   "parent": null,
+   "tris": 404,
+   "mats": [
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 130.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -18.43,
+    -0.03,
+    3.04
+   ],
+   "max": [
+    -17.12,
+    2.13,
+    4.16
+   ]
+  },
+  {
+   "name": "gradins_box_halo",
+   "parent": "break_gradins_box",
+   "tris": 8,
+   "mats": [
+    "M_decals"
+   ],
+   "mass": null,
+   "collider": null,
+   "friction": null,
+   "min": [
+    -17.2,
+    1.9,
+    -11.2
+   ],
+   "max": [
+    -16.8,
+    2.3,
+    -10.8
+   ]
+  },
+  {
+   "name": "move_bleachers",
+   "parent": null,
+   "tris": 2208,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -16.09,
+    -0.02,
+    -15.2
+   ],
+   "max": [
+    16.09,
+    3.26,
+    -10.5
+   ]
+  },
+  {
+   "name": "move_hoop_E",
+   "parent": null,
+   "tris": 664,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 180.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    15.56,
+    5.79,
+    -0.94
+   ],
+   "max": [
+    17.55,
+    8.16,
+    0.94
+   ]
+  },
+  {
+   "name": "move_hoop_W",
+   "parent": null,
+   "tris": 664,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 180.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -17.55,
+    5.79,
+    -0.94
+   ],
+   "max": [
+    -15.56,
+    8.16,
+    0.94
+   ]
+  },
+  {
+   "name": "move_ladder_gary",
+   "parent": null,
+   "tris": 800,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 9.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -17.72,
+    -0.04,
+    -2.99
+   ],
+   "max": [
+    -16.27,
+    2.44,
+    -1.81
+   ]
+  },
+  {
+   "name": "move_polisher",
+   "parent": null,
+   "tris": 656,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 45.0,
+   "collider": "cylinder",
+   "friction": null,
+   "min": [
+    -16.63,
+    -0.05,
+    -6.04
+   ],
+   "max": [
+    -14.33,
+    1.38,
+    -3.75
+   ]
+  },
+  {
+   "name": "move_seesaw",
+   "parent": null,
+   "tris": 1000,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 35.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -15.36,
+    -0.04,
+    0.97
+   ],
+   "max": [
+    -12.64,
+    0.58,
+    1.43
+   ]
+  },
+  {
+   "name": "move_springboard",
+   "parent": null,
+   "tris": 1144,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 60.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    12.62,
+    -0.03,
+    3.27
+   ],
+   "max": [
+    14.63,
+    0.63,
+    4.33
+   ]
+  },
+  {
+   "name": "phys_ballcart",
+   "parent": null,
+   "tris": 1568,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 40.0,
+   "collider": "box",
+   "friction": 0.12,
+   "min": [
+    11.62,
+    -0.02,
+    7.97
+   ],
+   "max": [
+    13.53,
+    1.51,
+    9.38
+   ]
+  },
+  {
+   "name": "phys_chair0",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -10.35,
+    -0.03,
+    -7.21
+   ],
+   "max": [
+    -9.51,
+    1.17,
+    -6.41
+   ]
+  },
+  {
+   "name": "phys_chair1",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    9.85,
+    -0.03,
+    -6.46
+   ],
+   "max": [
+    10.62,
+    1.17,
+    -5.74
+   ]
+  },
+  {
+   "name": "phys_chair2",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -10.95,
+    -0.03,
+    6.56
+   ],
+   "max": [
+    -10.26,
+    1.17,
+    7.31
+   ]
+  },
+  {
+   "name": "phys_chair3",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    9.97,
+    -0.03,
+    5.73
+   ],
+   "max": [
+    10.81,
+    1.17,
+    6.61
+   ]
+  },
+  {
+   "name": "phys_chair4",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    3.17,
+    -0.03,
+    -9.87
+   ],
+   "max": [
+    4.09,
+    1.17,
+    -8.96
+   ]
+  },
+  {
+   "name": "phys_chair5",
+   "parent": null,
+   "tris": 248,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 3.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -4.77,
+    -0.03,
+    11.54
+   ],
+   "max": [
+    -4.05,
+    1.17,
+    12.32
+   ]
+  },
+  {
+   "name": "phys_chaircart",
+   "parent": null,
+   "tris": 968,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 55.0,
+   "collider": "box",
+   "friction": 0.12,
+   "min": [
+    -13.5,
+    -0.03,
+    -7.97
+   ],
+   "max": [
+    -12.14,
+    1.6,
+    -6.82
+   ]
+  },
+  {
+   "name": "phys_pa_nigel",
+   "parent": null,
+   "tris": 816,
+   "mats": [
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 26.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -8.97,
+    1.18,
+    13.65
+   ],
+   "max": [
+    -7.42,
+    2.8,
+    14.51
+   ]
+  },
+  {
+   "name": "phys_trophy",
+   "parent": null,
+   "tris": 960,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 1.2,
+   "collider": "cylinder",
+   "friction": null,
+   "min": [
+    0.31,
+    0.76,
+    8.92
+   ],
+   "max": [
+    1.49,
+    1.88,
+    9.78
+   ]
+  },
+  {
+   "name": "phys_wetfloor",
+   "parent": null,
+   "tris": 120,
+   "mats": [
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 1.5,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -12.9,
+    -0.02,
+    6.21
+   ],
+   "max": [
+    -12.1,
+    0.9,
+    6.99
+   ]
+  },
+  {
+   "name": "static_ceiling",
+   "parent": null,
+   "tris": 168,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -18.8,
+    8.78,
+    -16.0
+   ],
+   "max": [
+    18.8,
+    9.16,
+    16.0
+   ]
+  },
+  {
+   "name": "static_fans_cardboard",
+   "parent": "move_bleachers",
+   "tris": 8570,
+   "mats": [
+    "M_fans",
+    "M_decals"
+   ],
+   "mass": null,
+   "collider": null,
+   "friction": null,
+   "min": [
+    -13.5,
+    0.9,
+    -14.99
+   ],
+   "max": [
+    13.99,
+    4.22,
+    -11.09
+   ]
+  },
+  {
+   "name": "static_floor_decals",
+   "parent": null,
+   "tris": 246,
+   "mats": [
+    "M_terrain",
+    "M_decals"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -17.16,
+    0.01,
+    -10.55
+   ],
+   "max": [
+    18.0,
+    1.22,
+    14.3
+   ]
+  },
+  {
+   "name": "static_nigel",
+   "parent": null,
+   "tris": 896,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    12.97,
+    -0.02,
+    -10.18
+   ],
+   "max": [
+    14.15,
+    2.0,
+    -9.35
+   ]
+  },
+  {
+   "name": "static_ring_posts",
+   "parent": null,
+   "tris": 8224,
+   "mats": [
+    "M_props",
+    "M_glow"
+   ],
+   "mass": 0.0,
+   "collider": "cylinder",
+   "friction": null,
+   "min": [
+    -8.37,
+    1.11,
+    -8.33
+   ],
+   "max": [
+    8.37,
+    4.07,
+    8.33
+   ]
+  },
+  {
+   "name": "static_ring_rig",
+   "parent": null,
+   "tris": 3656,
+   "mats": [
+    "M_props",
+    "M_glow"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -9.93,
+    4.95,
+    -9.92
+   ],
+   "max": [
+    9.93,
+    9.14,
+    9.92
+   ]
+  },
+  {
+   "name": "static_ring_ropes",
+   "parent": null,
+   "tris": 2112,
+   "mats": [
+    "M_props"
+   ],
+   "mass": 0.0,
+   "collider": "elastic",
+   "friction": null,
+   "min": [
+    -7.81,
+    1.38,
+    -7.82
+   ],
+   "max": [
+    7.81,
+    2.37,
+    7.8
+   ]
+  },
+  {
+   "name": "static_ring_structure",
+   "parent": null,
+   "tris": 5248,
+   "mats": [
+    "M_terrain",
+    "M_props",
+    "M_decals"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -10.27,
+    -0.03,
+    -8.31
+   ],
+   "max": [
+    9.5,
+    1.88,
+    8.31
+   ]
+  },
+  {
+   "name": "static_roof",
+   "parent": null,
+   "tris": 3928,
+   "mats": [
+    "M_props",
+    "M_glow"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -18.52,
+    6.05,
+    -15.72
+   ],
+   "max": [
+    18.52,
+    9.14,
+    15.71
+   ]
+  },
+  {
+   "name": "static_set_dressing",
+   "parent": null,
+   "tris": 9760,
+   "mats": [
+    "M_props",
+    "M_decals",
+    "M_glow"
+   ],
+   "mass": 0.0,
+   "collider": "none",
+   "friction": null,
+   "min": [
+    -18.77,
+    -0.06,
+    -15.97
+   ],
+   "max": [
+    18.77,
+    8.92,
+    15.93
+   ]
+  },
+  {
+   "name": "static_stage",
+   "parent": null,
+   "tris": 3464,
+   "mats": [
+    "M_props",
+    "M_glow",
+    "M_decals",
+    "M_terrain"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -11.22,
+    -0.03,
+    12.92
+   ],
+   "max": [
+    11.22,
+    6.63,
+    15.99
+   ]
+  },
+  {
+   "name": "static_stage_fans",
+   "parent": null,
+   "tris": 1472,
+   "mats": [
+    "M_fans"
+   ],
+   "mass": null,
+   "collider": null,
+   "friction": null,
+   "min": [
+    -7.22,
+    1.2,
+    13.93
+   ],
+   "max": [
+    8.07,
+    3.02,
+    14.2
+   ]
+  },
+  {
+   "name": "static_terrain",
+   "parent": null,
+   "tris": 1480,
+   "mats": [
+    "M_terrain"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -18.8,
+    0.0,
+    -16.0
+   ],
+   "max": [
+    18.8,
+    0.0,
+    16.0
+   ]
+  },
+  {
+   "name": "static_wall_dressing",
+   "parent": null,
+   "tris": 6720,
+   "mats": [
+    "M_props",
+    "M_terrain",
+    "M_decals"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -18.99,
+    -0.01,
+    -16.19
+   ],
+   "max": [
+    18.99,
+    9.0,
+    16.19
+   ]
+  },
+  {
+   "name": "static_wallpanel_E0",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    18.77,
+    0.0,
+    -16.0
+   ],
+   "max": [
+    19.25,
+    9.0,
+    -9.6
+   ]
+  },
+  {
+   "name": "static_wallpanel_E1",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    18.77,
+    0.0,
+    -9.6
+   ],
+   "max": [
+    19.25,
+    9.0,
+    -3.2
+   ]
+  },
+  {
+   "name": "static_wallpanel_E2",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    18.77,
+    0.0,
+    -3.2
+   ],
+   "max": [
+    19.25,
+    9.0,
+    3.2
+   ]
+  },
+  {
+   "name": "static_wallpanel_E3",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    18.77,
+    0.0,
+    3.2
+   ],
+   "max": [
+    19.25,
+    9.0,
+    9.6
+   ]
+  },
+  {
+   "name": "static_wallpanel_E4",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    18.77,
+    0.0,
+    9.6
+   ],
+   "max": [
+    19.25,
+    9.0,
+    16.0
+   ]
+  },
+  {
+   "name": "static_wallpanel_N0",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -18.8,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    -12.53,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_N1",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -12.53,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    -6.27,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_N2",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -6.27,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    -0.0,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_N3",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    0.0,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    6.27,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_N4",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    6.27,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    12.53,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_N5",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    12.53,
+    0.0,
+    -16.45
+   ],
+   "max": [
+    18.8,
+    9.0,
+    -15.97
+   ]
+  },
+  {
+   "name": "static_wallpanel_S0",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -18.8,
+    0.0,
+    15.97
+   ],
+   "max": [
+    -12.53,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_S1",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -12.53,
+    0.0,
+    15.97
+   ],
+   "max": [
+    -6.27,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_S2",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -6.27,
+    0.0,
+    15.97
+   ],
+   "max": [
+    -0.0,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_S3",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    0.0,
+    0.0,
+    15.97
+   ],
+   "max": [
+    6.27,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_S4",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    6.27,
+    0.0,
+    15.97
+   ],
+   "max": [
+    12.53,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_S5",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    12.53,
+    0.0,
+    15.97
+   ],
+   "max": [
+    18.8,
+    9.0,
+    16.45
+   ]
+  },
+  {
+   "name": "static_wallpanel_W0",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -19.25,
+    0.0,
+    -16.0
+   ],
+   "max": [
+    -18.77,
+    9.0,
+    -9.6
+   ]
+  },
+  {
+   "name": "static_wallpanel_W1",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -19.25,
+    0.0,
+    -9.6
+   ],
+   "max": [
+    -18.77,
+    9.0,
+    -3.2
+   ]
+  },
+  {
+   "name": "static_wallpanel_W2",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -19.25,
+    0.0,
+    -3.2
+   ],
+   "max": [
+    -18.77,
+    9.0,
+    3.2
+   ]
+  },
+  {
+   "name": "static_wallpanel_W3",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -19.25,
+    0.0,
+    3.2
+   ],
+   "max": [
+    -18.77,
+    9.0,
+    9.6
+   ]
+  },
+  {
+   "name": "static_wallpanel_W4",
+   "parent": null,
+   "tris": 122,
+   "mats": [
+    "M_props",
+    "M_murs"
+   ],
+   "mass": 0.0,
+   "collider": "box",
+   "friction": null,
+   "min": [
+    -19.25,
+    0.0,
+    9.6
+   ],
+   "max": [
+    -18.77,
+    9.0,
+    16.0
+   ]
+  }
+ ],
+ "orphans_removed": 1412,
+ "glow_norm": 4.0,
+ "colliders": 31
+}

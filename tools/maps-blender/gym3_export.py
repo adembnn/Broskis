@@ -1,0 +1,252 @@
+"""Gymnase v3 (#13, lot K) : export REJOUABLE vers le moteur. Sans interface : reconstruit la scene par gym3.py (build_scene, sans le decoupage d'alpha de Blender),
+la prepare pour le glTF et ecrit public/assets/arenas/gym.glb (textures WebP embarquees) + src/scene/maps/gymColliders.ts (collisions statiques, lues par la MapDef).
+Quand un lot (C, F, G, I...) change la scene ou les textures, relancer ce script suffit :
+  blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- export [--tex]     ecrit le glb, gymColliders.ts et le manifeste
+  blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- dump               liste les objets (nom, triangles, materiaux, extras) sans ecrire
+  --tex : rejoue d'abord gym3_tex.py (feuilles terrain / props / decals + layout.json) ; sinon les PNG deja versionnes dans gym3-tex/ servent tels quels.
+Ce que fait la preparation :
+  - lumieres, camera et mannequins ne sortent pas ; hierarchie et noms static_ / phys_ / break_ / move_ gardes, extras mass / collider / friction ecrits ;
+  - tous les emissifs (lentilles, neons, halos, fenetres) passent dans UN materiau `M_glow` : l'intensite est cuite dans COLOR_0 (couleur x force / GLOW_NORM), le moteur applique GLOW_NORM ;
+  - M_props : faces arriere eliminees (la coque d'encre cuite dans le maillage ne se voit que par son envers, comme dans les rendus Blender) ;
+  - un seul materiau par primitive : les fentes de materiau dupliquees sont fusionnees ; sommets orphelins supprimes ;
+  - les gradins (`move_bleachers`) sont fixes (collider `none` : le moteur les traite en decor) ; leurs collisions en marches sont dans gymColliders.ts.
+Controle : les cotes codees dans gymColliders.ts (sol, ring, scene, gradins) sont comparees aux boites des objets de la scene ; un ecart de plus de 5 cm arrete l'export (code 2).
+Repere : jeu (x est, y haut, z SUD) ; Blender = (x, -z, y) ; l'exporteur glTF (y haut) redonne le repere du jeu.
+"""
+import os, sys, json, math
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+MODE = next((a for a in argv if a in ('export', 'dump')), 'dump')
+OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'gym.glb')
+OUT_TS = os.path.join(REPO, 'src', 'scene', 'maps', 'gymColliders.ts')
+OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'assets-3d', 'lotK-gym.manifest.json')
+GLOW_NORM = 4.0           # le moteur multiplie le COLOR_0 du materiau M_glow par cette valeur (extras `gain` du materiau)
+TOL = 0.05                # ecart toleré entre les cotes de gymColliders.ts et la scene (m)
+
+os.environ['GYM_NOCLIP'] = '1'                      # l'alpha-clip de Blender (noeud Math) n'existe pas en glTF : le moteur decoupe a 0,5 (alphaTest)
+sys.argv = [sys.argv[0], '--', '1', '--fast']
+if '--tex' in argv:
+    import gym3_tex
+    gym3_tex.main()
+import bpy, bmesh
+from mathutils import Vector
+import gym3_common as C
+import gym3
+gym3.build_scene()
+
+HX, HZ, HH, RING_Y, STAGE_Y = C.HX, C.HZ, C.HH, C.RING_Y, C.STAGE_Y
+
+
+def game(v):                                       # point Blender -> jeu
+    return (v.x, v.z, -v.y)
+
+
+def bbox_game(o):
+    pts = [game(o.matrix_world @ Vector(c)) for c in o.bound_box]
+    return tuple(min(p[i] for p in pts) for i in range(3)), tuple(max(p[i] for p in pts) for i in range(3))
+
+
+def clean():
+    """Ne garde que les maillages : les lumieres de gym3 et la camera n'ont pas de sens pour le moteur."""
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH': bpy.data.objects.remove(o, do_unlink=True)
+
+
+def strip_orphans():
+    n = 0
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        dead = [v for v in bm.verts if not v.link_faces]
+        if dead:
+            bmesh.ops.delete(bm, geom=dead, context='VERTS'); n += len(dead); bm.to_mesh(o.data); o.data.update()
+        bm.free()
+    return n
+
+
+def glow_of(m):
+    """(couleur lineaire, force) d'un materiau emissif sans image, sinon None."""
+    if m is None or not m.use_nodes: return None
+    em = next((n for n in m.node_tree.nodes if n.type == 'EMISSION'), None)
+    if em is None or any(n.type == 'TEX_IMAGE' for n in m.node_tree.nodes): return None
+    return tuple(em.inputs['Color'].default_value), float(em.inputs['Strength'].default_value)
+
+
+def make_glow_material():
+    m = bpy.data.materials.new('M_glow'); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); ca = nt.nodes.new('ShaderNodeVertexColor')
+    ca.layer_name = 'COLOR_0'
+    nt.links.new(ca.outputs['Color'], bs.inputs['Base Color'])
+    bs.inputs['Roughness'].default_value = 1.0
+    nt.links.new(bs.outputs[0], out.inputs[0])
+    m['gain'] = GLOW_NORM
+    m.use_backface_culling = False
+    return m
+
+
+def prepare_materials():
+    """Emissifs -> M_glow + COLOR_0 ; M_props sans faces arriere ; une seule fente par materiau."""
+    glow = make_glow_material()
+    stat = {'glow_polys': 0}
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        me = o.data
+        old = list(me.materials)
+        if not old: continue
+        gl = [glow_of(m) for m in old]
+        new_names, new_mats, remap = [], [], []
+        for i, m in enumerate(old):
+            key = 'M_glow' if gl[i] else (m.name if m else '')
+            if key not in new_names:
+                new_names.append(key); new_mats.append(glow if gl[i] else m)
+            remap.append(new_names.index(key))
+        attr = None
+        if any(gl):
+            attr = me.color_attributes.new('COLOR_0', 'FLOAT_COLOR', 'CORNER')
+            for li in range(len(me.loops)): attr.data[li].color = (1.0, 1.0, 1.0, 1.0)
+        new_idx = []
+        for p in me.polygons:
+            g = gl[min(p.material_index, len(old) - 1)]
+            if g and attr is not None:
+                col, st = g; k = min(1.0, st / GLOW_NORM)
+                for li in p.loop_indices: attr.data[li].color = (col[0] * k, col[1] * k, col[2] * k, 1.0)
+                stat['glow_polys'] += 1
+            new_idx.append(remap[min(p.material_index, len(old) - 1)])
+        me.materials.clear()                       # vider remet les indices a 0 : on les ecrit apres
+        for m in new_mats: me.materials.append(m)
+        for p, k in zip(me.polygons, new_idx): p.material_index = k
+    for m in bpy.data.materials:
+        if m.name == 'M_props': m.use_backface_culling = True
+    for m in list(bpy.data.materials):
+        if m.users == 0: bpy.data.materials.remove(m)
+    return stat
+
+
+def tag_extras():
+    for o in bpy.data.objects:
+        if o.name.endswith('cart'): o['friction'] = 0.12          # chariots a roulettes : glissent (le moteur combine au minimum)
+        if o.name == 'move_bleachers': o['collider'] = 'none'; o['mass'] = 0.0   # fixes : leurs marches sont des collisions statiques
+    for m in bpy.data.materials:
+        if m.name == 'M_props': m['alphaClip'] = 0.5
+
+
+def rows():
+    dg = bpy.context.evaluated_depsgraph_get(); out = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); t = sum(len(p.vertices) - 2 for p in me.polygons); ev.to_mesh_clear()
+        lo, hi = bbox_game(o)
+        out.append(dict(name=o.name, parent=o.parent.name if o.parent else None, tris=t, mats=[m.name if m else '' for m in o.data.materials],
+                        mass=o.get('mass'), collider=o.get('collider'), friction=o.get('friction'), min=[round(x, 2) for x in lo], max=[round(x, 2) for x in hi]))
+    return sorted(out, key=lambda r: r['name'])
+
+
+# ------------------------------------------------------------------ collisions statiques (cotes du plan R-I, comparees a la scene)
+def box(id_, x0, x1, z0, z1, top, bottom):
+    return dict(id=id_, pos=[round((x0 + x1) / 2, 3), round((top + bottom) / 2, 3), round((z0 + z1) / 2, 3)],
+                collider=dict(type='box', hx=round((x1 - x0) / 2, 3), hy=round((top - bottom) / 2, 3), hz=round((z1 - z0) / 2, 3)))
+
+
+def cyl(id_, x, z, r, y0, y1):
+    return dict(id=id_, pos=[round(x, 3), round((y0 + y1) / 2, 3), round(z, 3)], collider=dict(type='cylinder', radius=r, halfHeight=round((y1 - y0) / 2, 3)))
+
+
+def static_colliders():
+    out = []
+    W = 0.6                                                    # epaisseur des murs invisibles (m), vers l'exterieur
+    out.append(box('sol', -HX - W, HX + W, -HZ - W, HZ + W, 0.0, -0.5))
+    out += [box('mur-nord', -HX - W, HX + W, -HZ - W, -HZ, 14.0, -0.5), box('mur-sud', -HX - W, HX + W, HZ, HZ + W, 14.0, -0.5),
+            box('mur-ouest', -HX - W, -HX, -HZ - W, HZ + W, 14.0, -0.5), box('mur-est', HX, HX + W, -HZ - W, HZ + W, 14.0, -0.5)]
+    out.append(box('plafond', -HX - W, HX + W, -HZ - W, HZ + W, HH + 1.0, HH - 0.25))
+    out.append(box('ring', -8, 8, -8, 8, RING_Y, 0.0))        # tablier 16 x 16 m, plein jusqu'au sol (jupe)
+    for sx in (-1, 1):                                          # marches d'acier aux quatre coins : palier a hauteur du tablier, puis une marche de 0,56 m
+        for sy in (-1, 1):
+            zc = sy * 6.2
+            xa = sorted((sx * 8.0, sx * 8.7)); xb = sorted((sx * 8.7, sx * 9.4))
+            out.append(box(f'ring-palier-{sx}{sy}', xa[0], xa[1], zc - 0.7, zc + 0.7, RING_Y, 0.0))
+            out.append(box(f'ring-marche-{sx}{sy}', xb[0], xb[1], zc - 0.7, zc + 0.7, 0.56, 0.0))
+            out.append(cyl(f'poteau-{sx}{sy}', sx * 7.7, sy * 7.7, 0.2, RING_Y, RING_Y + 1.7))
+    out.append(box('scene', -10.0, 10.0, 13.0, 15.9, STAGE_Y, 0.0))
+    for sx in (-1, 1):                                          # escalier de la scene : 3 marches (0,4 / 0,8 / 1,2 m)
+        for (a, b, top) in ((10.8, 11.2, 0.4), (10.4, 10.8, 0.8), (10.0, 10.4, STAGE_Y)):
+            xs = sorted((sx * a, sx * b)); out.append(box(f'scene-marche-{sx}-{top}', xs[0], xs[1], 13.0, 15.2, top, 0.0))
+    for i in range(5):                                          # gradins : 5 rangs de 0,9 m de profondeur, 0,45 m de haut chacun
+        zf = -10.6 - 0.9 * i; out.append(box(f'gradin-{i}', -16.0, 16.0, zf - 0.9, zf, 0.45 * (i + 1), 0.0))
+    return out
+
+
+def check_against_scene(colliders):
+    """Compare les cotes en dur a la scene ; renvoie la liste des ecarts."""
+    bad = []
+    by = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}
+    def expect(label, got, want):
+        if abs(got - want) > TOL: bad.append(f'{label} : scene {got:.3f} / cote {want:.3f}')
+    lo, hi = bbox_game(by['static_terrain']); expect('terrain x min', lo[0], -HX); expect('terrain x max', hi[0], HX); expect('terrain z min', lo[2], -HZ); expect('terrain z max', hi[2], HZ); expect('terrain dessus', hi[1], 0.0)
+    def around(label, got, want, slack=1.2):      # le maillage peut depasser la cote (rails, palettes, marches), jamais rester en deca
+        if got < want - TOL or got > want + slack: bad.append(f'{label} : scene {got:.3f} / cote {want:.3f} (marge {slack} m)')
+    lo, hi = bbox_game(by['static_ring_structure'])
+    around('ring x max', hi[0], 9.4); around('ring x min', -lo[0], 9.4); around('ring z max', hi[2], 8.0); around('ring z min', -lo[2], 8.0)
+    lo, hi = bbox_game(by['static_stage']); around('scene z min', lo[2], 13.0 - 0.08, 0.05)
+    around('scene x max', hi[0], 11.2, 0.1); around('scene x min', -lo[0], 11.2, 0.1)
+    lo, hi = bbox_game(by['move_bleachers']); around('gradins x max', hi[0], 16.0, 0.2); around('gradins x min', -lo[0], 16.0, 0.2); around('gradins z arriere', -lo[2], 15.1, 0.3)
+    return bad
+
+
+def write_ts(colliders):
+    def num(v): return ('%.3f' % v).rstrip('0').rstrip('.') if isinstance(v, float) else str(v)
+    lines = ["// GENERE par tools/maps-blender/gym3_export.py : ne pas editer a la main (relancer l'export).",
+             "// Collisions statiques du gymnase de Millbrook (cotes du plan R-I, verifiees contre la scene Blender a chaque export). Repere du jeu, y = 0 sur le parquet.",
+             "import type { StaticCollider } from './types';", '',
+             f"export const GYM_HALF_X = {num(HX)};", f"export const GYM_HALF_Z = {num(HZ)};", f"export const GYM_CEILING_Y = {num(HH)};",
+             f"export const GYM_RING_Y = {num(RING_Y)};", f"export const GYM_STAGE_Y = {num(STAGE_Y)};", '',
+             'export const GYM_COLLIDERS: StaticCollider[] = [']
+    for c in colliders:
+        k = c['collider']; spec = ', '.join(f'{a}: {num(b)}' for a, b in k.items() if a != 'type')
+        lines.append(f"  {{ id: '{c['id']}', pos: [{', '.join(num(v) for v in c['pos'])}], collider: {{ type: '{k['type']}', {spec} }} }},")
+    lines.append('];')
+    os.makedirs(os.path.dirname(OUT_TS), exist_ok=True)
+    open(OUT_TS, 'w', encoding='utf8', newline='\n').write('\n'.join(lines) + '\n')
+
+
+def main():
+    clean()
+    orphans = strip_orphans()
+    st = prepare_materials()
+    tag_extras()
+    data = rows()
+    total = sum(r['tris'] for r in data)
+    if MODE == 'dump':
+        for r in data:
+            print('%-30s %6d tri  mass=%s coll=%s fr=%s  min=%s max=%s  mats=%s parent=%s' % (r['name'], r['tris'], r['mass'], r['collider'], r['friction'], r['min'], r['max'], ','.join(r['mats']), r['parent']))
+        print('TOTAL objets', len(data), 'triangles', total, 'sommets orphelins supprimes', orphans, 'polygones emissifs', st['glow_polys'])
+        return
+    cols = static_colliders()
+    bad = check_against_scene(cols)
+    if bad:
+        print('ECART cotes / scene :'); [print('  -', b) for b in bad]
+        sys.exit(2)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in bpy.data.objects:
+        if o.type == 'MESH': o.select_set(True)
+    os.makedirs(os.path.dirname(OUT_GLB), exist_ok=True)
+    kw = dict(filepath=OUT_GLB, export_format='GLB', use_selection=True, export_apply=True, export_extras=True, export_yup=True,
+              export_image_format='WEBP', export_texcoords=True, export_normals=True, export_materials='EXPORT', export_cameras=False, export_lights=False,
+              export_animations=False, export_skins=False, export_morph=False, export_vertex_color='MATERIAL', export_texture_dir='')
+    while True:
+        try: bpy.ops.export_scene.gltf(**kw); break
+        except TypeError as e:
+            bad_kw = str(e).split('"')[1] if '"' in str(e) else None
+            print('parametre inconnu', e, '->', bad_kw)
+            if bad_kw in kw: kw.pop(bad_kw)
+            else: raise
+    write_ts(cols)
+    os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
+    json.dump(dict(objects=data, orphans_removed=orphans, glow_norm=GLOW_NORM, colliders=len(cols)), open(OUT_MANIFEST, 'w'), indent=1)
+    print('EXPORT OK', OUT_GLB, os.path.getsize(OUT_GLB), 'octets;', len(data), 'objets;', total, 'triangles; collisions statiques', len(cols))
+
+
+main()
