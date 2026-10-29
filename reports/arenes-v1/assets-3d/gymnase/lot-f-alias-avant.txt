@@ -1,0 +1,32 @@
+CRENELAGE des bords des decalques (gym3_alias.py : DUR <= 25 %, ECART <= 0.09 px) : 30 decalques, pire ECART 0.125 px, 29 au-dessus d un seuil
+
+scuff_c          DUR  87 % (684 px) ECART 0.080 px (p90 0.256)  ECHEC
+crate_sign       DUR  81 % (72 px) ECART 0.063 px (p90 0.063)  ECHEC
+scuff_b          DUR  81 % (488 px) ECART 0.083 px (p90 0.211)  ECHEC
+tape_a           DUR  79 % (48 px) ECART 0.063 px (p90 0.703)  ECHEC
+tape_b           DUR  79 % (48 px) ECART 0.063 px (p90 0.703)  ECHEC
+scuff_a          DUR  79 % (590 px) ECART 0.125 px (p90 0.611)  ECHEC
+cut_c            DUR  78 % (852 px) ECART 0.096 px (p90 0.257)  ECHEC
+scuff_d          DUR  77 % (168 px) ECART 0.063 px (p90 0.189)  ECHEC
+cut_b            DUR  76 % (985 px) ECART 0.093 px (p90 0.345)  ECHEC
+cut_e            DUR  76 % (947 px) ECART 0.114 px (p90 0.296)  ECHEC
+valance          DUR  75 % (32 px) ECART 0.063 px (p90 0.063)  ECHEC
+poster_nigel     DUR  75 % (32 px) ECART 0.063 px (p90 0.063)  ECHEC
+scoreboard       DUR  75 % (84 px) ECART 0.063 px (p90 0.063)  ECHEC
+board_soldout    DUR  75 % (56 px) ECART 0.063 px (p90 0.063)  ECHEC
+soda_front       DUR  75 % (56 px) ECART 0.063 px (p90 0.063)  ECHEC
+fansign_brosky   DUR  75 % (32 px) ECART 0.063 px (p90 0.063)  ECHEC
+cut_d            DUR  75 % (999 px) ECART 0.106 px (p90 0.302)  ECHEC
+cut_f            DUR  74 % (1231 px) ECART 0.118 px (p90 0.344)  ECHEC
+cut_a            DUR  74 % (1037 px) ECART 0.121 px (p90 0.332)  ECHEC
+muskrat          DUR  70 % (44 px) ECART 0.063 px (p90 0.063)  ECHEC
+exit             DUR  70 % (44 px) ECART 0.063 px (p90 0.091)  ECHEC
+banner_champs    DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+banner_b         DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+banner_c         DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+banner_d         DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+banner_e         DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+flag_a           DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+flag_b           DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+soda_note        DUR  50 % (20 px) ECART 0.063 px (p90 0.063)  ECHEC
+sign_skirt       DUR  -           ECART 0.063 px (p90 0.063)  ok
