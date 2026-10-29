@@ -58,6 +58,12 @@ export interface VinylMeshEntry { mesh: THREE.Mesh; shells: VinylShells }
  */
 function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
   const team = teamColor(player);
+  // Lueur d'équipe (émissif) : 0,15 pour tous ; un modèle peut la couper en portant `teamGlow` dans les extras de son noeud `Rig`
+  // (The Local Kid : sa couleur est son identité, la lueur rouge ferait virer sa peau, ses jeans et son papier).
+  const rigGlow = root.getObjectByName('Rig')?.userData.teamGlow;
+  const teamGlow = typeof rigGlow === 'number' ? rigGlow : 0.15;
+  const rigInk = root.getObjectByName('Rig')?.userData.inkScale;
+  const inkScale = typeof rigInk === 'number' && rigInk > 0 ? rigInk : 1; // épaisseur du contour d'encre, 1 pour tous sauf The Local Kid
   const entries: VinylMeshEntry[] = [];
   // On liste d'abord : addVinylShells ajoute des coques enfants que traverse() visiterait (et contourerait) à l'infini.
   const meshes: THREE.Mesh[] = [];
@@ -83,8 +89,9 @@ function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
     
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTeamColor = { value: new THREE.Color(team) };
+      shader.uniforms.uTeamGlow = { value: teamGlow }; // uniforme (pas une constante) : le programme compilé reste partagé par tous les combattants
       
-      shader.fragmentShader = `uniform vec3 uTeamColor;\n` + shader.fragmentShader;
+      shader.fragmentShader = `uniform vec3 uTeamColor;\nuniform float uTeamGlow;\n` + shader.fragmentShader;
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
@@ -94,7 +101,7 @@ function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
          float rimLight = smoothstep(0.6, 1.0, 1.0 - dotNV);
          
          // Émissif discret de l'équipe + rim light
-         totalEmissiveRadiance += uTeamColor * 0.15;
+         totalEmissiveRadiance += uTeamColor * uTeamGlow;
          totalEmissiveRadiance += vec3(1.0) * rimLight * 0.4;
         `
       );
@@ -102,7 +109,7 @@ function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
     mesh.material = mat;
     mesh.castShadow = true;
     mesh.receiveShadow = false;
-    entries.push({ mesh, shells: addVinylShells(mesh) });
+    entries.push({ mesh, shells: addVinylShells(mesh, inkScale) });
   }
   return entries;
 }
