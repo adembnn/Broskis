@@ -415,7 +415,7 @@ def ring_pile():
     """120 : deux bouees empilees : rayures bleu et creme / jaune et corail."""
     A = AccD()
     A.torus(0.3, 0.09, (0, 0, 0.09), S('stripes', 'sky', 'cream', 6, 'v', tone='ring'), seg=10, rseg=6)
-    A.torus(0.3, 0.09, (0.12, 0.05, 0.27), S('stripes', 'yellow', 'sky', 6, 'v', tone='ring'), rot=(0, 0, 0.5), seg=10, rseg=6)
+    A.torus(0.3, 0.09, (0.12, 0.05, 0.25), S('stripes', 'yellow', 'sky', 6, 'v', tone='ring'), rot=(0, 0, 0.5), seg=10, rseg=6)
     return A
 
 def board_rack():
@@ -432,7 +432,7 @@ def board_rack():
 def bench2():
     """124 : banc (1,7 m) : planches de bois entieres, pieds teal."""
     A = AccD(); w = S('wood', 'wood', 3)
-    A.box((1.7, 0.45, 0.07), (0, 0, 0.45), w, faces={'+z': S('wood', 'wood', 3, tone='top')}); A.box((1.7, 0.07, 0.42), (0, 0.2, 0.72), w)
+    A.box((1.7, 0.45, 0.07), (0, 0, 0.45), w, faces={'+z': S('wood', 'wood', 3, tone='top')}); A.box((1.7, 0.07, 0.42), (0, 0.2, 0.69), w)
     for sx in (-0.75, 0.75): A.box((0.08, 0.5, 0.45), (sx, 0, 0.225), _sl('teal'))
     return A
 
@@ -492,15 +492,15 @@ def mop_bucket(loc, yaw):
 def pa_stack(loc, yaw):
     """087 : sono bricolee de Nigel : deux caissons de bois scotches (bande moutarde), hauts-parleurs a etoile, lecteur de cassettes."""
     A = AccD(); nv = _sl('navy')
-    for sx in (-0.4, 0.4):
+    for sx in (-0.3, 0.3):
         A.box((0.6, 0.45, 0.9), (sx, 0, 0.45), S('wood', 'wood', 4), faces={'+z': _sl('wood', 'top')})
         A.box((0.62, 0.47, 0.06), (sx, 0, 0.45), _sl('mustard'), faces={'+z': _sl('mustard', 'top')})
         A.cyl(0.19, 0.19, 0.06, (sx, -0.23, 0.68), nv, cap=S('stars', 'navy', 'cream', 1), rot=(PI / 2, 0, 0), seg=12)
         A.cyl(0.07, 0.07, 0.06, (sx, -0.23, 0.22), nv, cap=_sl('navy', 'top'), rot=(PI / 2, 0, 0), seg=8)
-    A.cyl(0.16, 0.16, 0.12, (0.4, -0.05, 1.0), _sl('steel'), cap=_sl('steel', 'top'), rot=(PI / 2, 0, 0), seg=10)
-    A.box((0.5, 0.2, 0.28), (-0.4, 0, 1.04), nv, faces={'+z': _sl('navy', 'top')})
-    for dx in (-0.1, 0.1): A.cyl(0.08, 0.08, 0.04, (-0.4 + dx, -0.11, 1.04), _sl('steel'), cap=_sl('steel', 'top'), rot=(PI / 2, 0, 0), seg=8)
-    A.tube((-0.4, 0, 1.18), (-0.15, 0.1, 1.28), 0.012, _sl('steel'), seg=4)
+    A.cyl(0.16, 0.16, 0.12, (0.3, -0.05, 1.0), _sl('steel'), cap=_sl('steel', 'top'), rot=(PI / 2, 0, 0), seg=10)
+    A.box((0.5, 0.2, 0.28), (-0.3, 0, 1.04), nv, faces={'+z': _sl('navy', 'top')})
+    for dx in (-0.1, 0.1): A.cyl(0.08, 0.08, 0.04, (-0.3 + dx, -0.11, 1.04), _sl('steel'), cap=_sl('steel', 'top'), rot=(PI / 2, 0, 0), seg=8)
+    A.tube((-0.3, 0, 1.17), (-0.05, 0.1, 1.28), 0.012, _sl('steel'), seg=4)
     return A.build('pa_nigel', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=22, collider='box', bevel=0, outline=OL)
 
 def easel_board(loc, yaw):
@@ -508,6 +508,8 @@ def easel_board(loc, yaw):
     A = AccD(); leg = S('wood', 'wood', 8)
     for s in (-1, 1): A.tube((s * 0.5, 0.0, 0.0), (s * 0.3, -0.2, 1.7), 0.03, leg, seg=6)
     A.tube((0, 0.35, 0.0), (0, 0.05, 1.5), 0.03, leg, seg=6)
+    A.box((0.7, 0.34, 0.05), (0, -0.08, 1.56), S('wood', 'wood', 1), faces={'+z': S('wood', 'wood', 1, tone='top')})                          # charniere du haut : relie le pied arriere aux deux avant
+    A.box((1.2, 0.24, 0.04), (0, -0.16, 0.68), S('wood', 'wood', 1), faces={'+z': S('wood', 'wood', 1, tone='top')})                       # tablette : relie le panneau aux pieds
     A.box((1.36, 0.05, 0.9), (0, -0.25, 1.1), _sl('woodD'), faces={'-y': S('sign', dens=2), '+y': S('wood', 'wood', 4), '+z': _sl('woodD', 'top')})
     return A.build('easel', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=8, collider='box', bevel=0, outline=OL)
 
@@ -575,8 +577,8 @@ def lane_reel(loc, yaw):
 def wetfloor_sign(loc, yaw):
     """106/107 : panneau sol mouille jaune a contour (decalque conserve)."""
     A = AccD(); y = _sl('yellow')
-    A.box((0.46, 0.012, 0.8), (0, -0.2, 0.4), y, rot=(0.3, 0, 0)); A.box((0.46, 0.012, 0.8), (0, 0.2, 0.4), y, rot=(-0.3, 0, 0))
-    A.cyl(0.015, 0.015, 0.4, (0, 0, 0.8), y, cap=y, rot=(0, PI / 2, 0), seg=6)
+    A.box((0.46, 0.012, 0.8), (0, -0.2, 0.4), y, rot=(-0.3, 0, 0)); A.box((0.46, 0.012, 0.8), (0, 0.2, 0.4), y, rot=(0.3, 0, 0))
+    A.box((0.46, 0.2, 0.03), (0, 0, 0.78), y)                                              # charniere : les deux panneaux forment un A
     o = A.build('wetfloor_sign', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=2, collider='box', bevel=0, outline=0.033)
     if atlas().planning: return o
     D = pool_lib.Acc(); D.decal('sign_wetfloor', (0, -0.208 - 0.02, 0.42), 0.4, 0.74, (0, -0.95, 0.3), up=(0, 0.3, 0.95)); D.build('wetfloor_decal', coll='Decals', parent=o)
@@ -585,7 +587,7 @@ def wetfloor_sign(loc, yaw):
 def bench(loc, yaw):
     """109 : banc : planches entieres, pieds bleu nuit."""
     A = AccD(); w = S('wood', 'wood', 3)
-    A.box((1.8, 0.4, 0.06), (0, 0, 0.45), w, faces={'+z': S('wood', 'wood', 3, tone='top')}); A.box((1.8, 0.06, 0.4), (0, 0.18, 0.7), w)
+    A.box((1.8, 0.4, 0.06), (0, 0, 0.45), w, faces={'+z': S('wood', 'wood', 3, tone='top')}); A.box((1.8, 0.06, 0.4), (0, 0.18, 0.67), w)
     for sx in (-1, 1): A.box((0.06, 0.4, 0.45), (sx * 0.8, 0, 0.225), _sl('navy'))
     return A.build('bench', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=25, collider='box', bevel=0, outline=OL)
 
