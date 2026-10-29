@@ -23,6 +23,9 @@ export const RTVIEW = {
   lissageY: 0.2,          // s : la hauteur suit plus mollement (sauts lisibles)
   sol: { cameraMin: -5, viseeMin: -9, cameraMax: 30 }, // m : ne plonge pas au fond du vide
   collision: { marge: 0.4, distanceMin: 2.2, rentre: 0.08, ressort: 0.35 }, // m, m, s, s
+  // Salle fermée (MapDef.cameraBounds, bounds.ts) : par mètre de recul retiré par la paroi, la caméra monte de `leve` m
+  // (au plus `leveMax`) pour garder son joueur et l'adversaire dans le cadre.
+  bornes: { leve: 0.7, leveMax: 3.5 },
   cibleHauteur: 1.2,      // m : hauteur du torse visé par l'occlusion
   raycastHz: 15,          // occlusion + collision : rayons 15 fois par seconde, pas à chaque image
   // rayonMin/Max (m) : taille des objets testés (boîtes) ; ni cailloux, ni sol/coque/ciel ; liste relue toutes les 2 s

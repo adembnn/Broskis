@@ -20,11 +20,13 @@ import { buildCuisineDef } from './cuisine';
 import { buildGalionDef } from './galion';
 import { buildGymDef } from './gym';
 import { buildUndergroundDef } from './underground';
+import { loadGlbArena } from './glbArena';
+import { buildPoolDef } from './pool';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
 import { instantiate } from './loader';
 import { flatMat, hazardMaterial, hazardRect, worldStripeUVs, type Grade } from './materials';
-import { archipelTokens, cuisineTokens, galionTokens, gymTokens, undergroundTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
+import { archipelTokens, cuisineTokens, galionTokens, gymTokens, poolTokens, undergroundTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
 import { applySurface } from './surfaces';
 import type {
   BackdropSpec, ColliderSpec, GroundPiece, MapDef, OneWaySpec, PropBuild, PropKind, PropSpec, VisualPart,
@@ -120,6 +122,8 @@ interface LoadedMap {
   bridge: { body: RAPIER.RigidBody; root: THREE.Group; lamp: THREE.Object3D; state: 'idle' | 'warn' | 'extend' | 'hold' | 'retract'; t0: number } | null;
   /** Socles qui rétrécissent quand un anneau tombe (archipel). */
   shrinkers: { obj: THREE.Object3D; spec: NonNullable<GroundPiece['shrinkWithRing']> }[];
+  /** Arène .glb : comptes du chargement (décor fusionné, accessoires physiques). */
+  glbStats?: { statics: number; merged: number; pieces: number; decorPieces: number };
 }
 
 let current: LoadedMap | null = null;
@@ -130,6 +134,7 @@ function tokensFor(mapId: MapId) {
   if (mapId === 'cuisine') return cuisineTokens();
   if (mapId === 'gym') return gymTokens();
   if (mapId === 'underground') return undergroundTokens();
+  if (mapId === 'pool') return poolTokens();
   return archipelTokens();
 }
 
@@ -138,6 +143,7 @@ function pickBuilder(mapId: MapId): () => MapDef {
   if (mapId === 'cuisine') return buildCuisineDef;
   if (mapId === 'gym') return buildGymDef;
   if (mapId === 'underground') return buildUndergroundDef;
+  if (mapId === 'pool') return buildPoolDef;
   return buildArchipelDef;
 }
 
@@ -551,6 +557,13 @@ function colliderDesc(R: typeof RAPIER, spec: ColliderSpec, scale: number): RAPI
     if (off) d.setTranslation(off[0] * scale, off[1] * scale, off[2] * scale);
     return d;
   }
+  if (spec.type === 'hull') {
+    const pts = new Float32Array(spec.points.length * 3);
+    spec.points.forEach((p, i) => { pts[i * 3] = p[0] * scale; pts[i * 3 + 1] = p[1] * scale; pts[i * 3 + 2] = p[2] * scale; });
+    const d = R.ColliderDesc.convexHull(pts) ?? R.ColliderDesc.cuboid(1, 0.1, 1);
+    if (off) d.setTranslation(off[0] * scale, off[1] * scale, off[2] * scale);
+    return d;
+  }
   const desc = spec.type === 'box'
     ? R.ColliderDesc.cuboid(spec.hx * scale, spec.hy * scale, spec.hz * scale)
     : R.ColliderDesc.cylinder(spec.halfHeight * scale, spec.radius * scale);
@@ -736,6 +749,7 @@ async function buildPlatformVisuals(map: LoadedMap) {
 
 async function buildPropVisuals(map: LoadedMap) {
   for (const prop of map.props.values()) {
+    if (prop.spec.id.startsWith('pool:')) continue; // accessoires du .glb : leur visuel vient déjà du fichier
     const obj = await buildVisual(prop.spec.build, map, {}, true);
     if (prop.spec.lieOnSide) obj.rotation.z = Math.PI / 2;
     if (prop.spec.scale) obj.scale.setScalar(prop.spec.scale);
@@ -780,7 +794,29 @@ async function buildBackdrop(map: LoadedMap, spec: BackdropSpec) {
   }
 }
 
+/** Arène décrite par un .glb (piscine) : décor fusionné + accessoires physiques, branchés sur le mécanisme des accessoires (tir/coup → réveil). */
+async function buildGlbArenaVisuals(ctx: Ctx, map: LoadedMap) {
+  const spec = map.def.glbArena;
+  if (!spec) return;
+  const res = await loadGlbArena(ctx, spec, map.group, () => current === map);
+  for (const pc of res.pieces) {
+    const propSpec: PropSpec = {
+      id: pc.id, kind: 'knockable', pos: pc.pos, build: { kind: 'procedural', shape: 'giantFallback' },
+      collider: { type: 'box', hx: pc.size / 2, hy: pc.size / 2, hz: pc.size / 2 },
+      triggerRadius: Math.max(0.9, pc.size * 0.55), impulse: pc.kind === 'break' ? 3.2 : pc.mass > 30 ? 2.4 : 3.6,
+    };
+    map.props.set(pc.id, {
+      id: pc.id, spec: propSpec, kind: 'knockable', holder: pc.holder, body: pc.body, colliderHandle: pc.collider.handle,
+      worldPos: new THREE.Vector3(pc.pos[0], pc.pos[1], pc.pos[2]), dead: false, cooldownUntil: 0, launchIdx: 0,
+    });
+    map.triggerByCollider.set(pc.collider.handle, pc.id);
+    map.groundColliders.add(pc.collider.handle);
+  }
+  map.glbStats = res.stats;
+}
+
 async function buildVisuals(ctx: Ctx, map: LoadedMap) {
+  await buildGlbArenaVisuals(ctx, map);
   await buildTileVisuals(map);
   await buildGroundVisuals(map);
   await buildPlatformVisuals(map);
@@ -1343,6 +1379,7 @@ function unloadMap(ctx: Ctx) {
   world.forEachCollider((c) => { if (current!.groundColliders.has(c.handle)) { const b = c.parent(); if (b) bodies.add(b); } });
   if (current.deckBody) bodies.add(current.deckBody);
   for (const b of bodies) world.removeRigidBody(b);
+  if (current.def.glbArena) current.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose?.(); });
   ctx.three.scene.remove(current.group);
   current = null;
 }
@@ -1576,6 +1613,16 @@ export async function install(ctx: Ctx): Promise<void> {
   window.__gymWarn = () => { if (ctxRef && current) handleWarn(ctxRef, current, 'bridge'); };
   window.__gymGo = () => { if (ctxRef && current) handleEvent(ctxRef, current, 'bridge'); };
   window.__mapFx = (e: PlayerEffect) => effect(e); // tests : poussée / chute scriptées
+  // tests : réveille un accessoire du décor (comme un coup) et lui donne une vitesse (m/s)
+  window.__mapKick = (id, vx, vy, vz) => {
+    const p = current?.props.get(id);
+    if (!p || !ctxRef || !current) return false;
+    triggerProp(ctxRef, current, p);
+    p.body.setLinvel({ x: vx, y: vy, z: vz }, true);
+    return true;
+  };
+  window.__mapProps = () => (current ? [...current.props.values()].map((p) => { const t = p.body.translation(); return { id: p.id, x: +t.x.toFixed(3), y: +t.y.toFixed(3), z: +t.z.toFixed(3), dyn: p.body.isDynamic() }; }) : []);
+  window.__mapInfo = () => (current ? { id: current.def.id, loaded: current.def.glbArena ? !!current.glbStats : true, glb: current.glbStats ?? null, props: current.props.size } : null);
 }
 
-declare global { interface Window { __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }
+declare global { interface Window { __mapKick?: (id: string, vx: number, vy: number, vz: number) => boolean; __mapProps?: () => { id: string; x: number; y: number; z: number; dyn: boolean }[]; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null; __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }

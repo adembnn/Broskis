@@ -8,3 +8,8 @@ export const ARENES: readonly { id: MapId; name: string; blurb: string }[] = [
   { id: 'gym', name: 'Millbrook High — Wrestling Night', blurb: 'An official school show staged by Nigel’s crew. Fight across the gym floor and ring.' },
   { id: 'underground', name: 'Basement Fight Room', blurb: 'A cramped, improvised after-hours venue. No ring; the whole floor is in play.' },
 ];
+
+/** Chapitre 2 (fiche #13) : hors du sélecteur ci-dessus tant que le parcours des chapitres n'existe pas ; se lance par `?map=pool` ou `startMatch({ map: 'pool' })`. */
+export const ARENE_PISCINE: { id: MapId; name: string; blurb: string } = {
+  id: 'pool', name: 'The Drained Pool', blurb: 'Closed for the season. Rented to Nigel on Tuesdays. Shallow end, deep end, no water.',
+};

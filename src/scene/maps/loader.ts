@@ -12,7 +12,7 @@ function loader(): GLTFLoader {
 }
 
 const cache = new Map<string, Promise<GLTF>>();
-function loadGltf(url: string): Promise<GLTF> {
+export function loadGltf(url: string): Promise<GLTF> {
   let p = cache.get(url);
   if (!p) { p = loader().loadAsync(url); cache.set(url, p); }
   return p;
