@@ -749,7 +749,7 @@ async function buildPlatformVisuals(map: LoadedMap) {
 
 async function buildPropVisuals(map: LoadedMap) {
   for (const prop of map.props.values()) {
-    if (prop.spec.id.startsWith('pool:')) continue; // accessoires du .glb : leur visuel vient déjà du fichier
+    if (map.def.glbArena) continue; // arène .glb : le visuel des accessoires vient déjà du fichier
     const obj = await buildVisual(prop.spec.build, map, {}, true);
     if (prop.spec.lieOnSide) obj.rotation.z = Math.PI / 2;
     if (prop.spec.scale) obj.scale.setScalar(prop.spec.scale);
