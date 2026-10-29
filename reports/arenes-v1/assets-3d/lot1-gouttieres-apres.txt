@@ -8,12 +8,12 @@ terrain   512,256  gouttiere min  5 px (haut  5 bas  5 gauche  5 droite  5)  eca
 terrain   768,256  gouttiere min  4 px (haut  5 bas  4 gauche  5 droite  4)  ecart avec la case voisine 0.369
 terrain     0,512  gouttiere min  4 px (haut  5 bas  4 gauche  5 droite  4)  ecart avec la case voisine 0.468
 terrain   256,512  gouttiere min  4 px (haut  5 bas  4 gauche  5 droite  4)  ecart avec la case voisine 0.356
-terrain   512,512  gouttiere min  5 px (haut  5 bas  5 gauche  5 droite  5)  ecart avec la case voisine 0.278
+terrain   512,512  gouttiere min  5 px (haut  5 bas  5 gauche  5 droite  5)  ecart avec la case voisine 0.279
 terrain   768,512  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.284
 terrain     0,768  gouttiere min  5 px (haut 33 bas 33 gauche  5 droite 33)  ecart avec la case voisine 0.209
-terrain   256,768  gouttiere min  5 px (haut 33 bas 33 gauche  5 droite 33)  ecart avec la case voisine 0.270
-terrain   512,768  gouttiere min 28 px (haut 33 bas 33 gauche 28 droite 33)  ecart avec la case voisine 0.287
-terrain   768,768  gouttiere min 10 px (haut 10 bas 11 gauche 24 droite 33)  ecart avec la case voisine 0.277
+terrain   256,768  gouttiere min  5 px (haut 33 bas 33 gauche  5 droite 33)  ecart avec la case voisine 0.277
+terrain   512,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.369
+terrain   768,768  gouttiere min 10 px (haut 10 bas 11 gauche 24 droite 33)  ecart avec la case voisine 0.387
 props       0,0    gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.350
 props     256,0    gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.239
 props     512,0    gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.258
@@ -57,14 +57,14 @@ density   512,0    gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  eca
 density   768,0    gouttiere min  5 px (haut  5 bas  5 gauche  5 droite  5)  ecart avec la case voisine 0.330
 density     0,256  gouttiere min  6 px (haut  8 bas  6 gauche 33 droite 15)  ecart avec la case voisine 0.344
 density   256,256  gouttiere min 28 px (haut 33 bas 33 gauche 33 droite 28)  ecart avec la case voisine 0.310
-density   512,256  gouttiere min 15 px (haut 21 bas 15 gauche 24 droite 25)  ecart avec la case voisine 0.354
-density   768,256  gouttiere min  8 px (haut 21 bas 15 gauche  8 droite 25)  ecart avec la case voisine 0.297
-density     0,512  gouttiere min  8 px (haut 22 bas 11 gauche  8 droite 14)  ecart avec la case voisine 0.226
-density   256,512  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.289
-density   512,512  gouttiere min 15 px (haut 26 bas 33 gauche 22 droite 15)  ecart avec la case voisine 0.358
-density   768,512  gouttiere min 14 px (haut 14 bas 14 gauche 14 droite 14)  ecart avec la case voisine 0.425
-density     0,768  gouttiere min 14 px (haut 14 bas 14 gauche 14 droite 14)  ecart avec la case voisine 0.422
-density   256,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.374
-density   512,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.239
-density   768,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.436
-RESUME : 69 cases ; gouttiere min 4 px, mediane 10 px, cases sous 4 px : 0 ; ecart moyen de bord avec la voisine 0.325
+density   512,256  gouttiere min 15 px (haut 21 bas 15 gauche 24 droite 25)  ecart avec la case voisine 0.367
+density   768,256  gouttiere min  8 px (haut 21 bas 15 gauche  8 droite 25)  ecart avec la case voisine 0.402
+density     0,512  gouttiere min  8 px (haut 22 bas 11 gauche  8 droite 14)  ecart avec la case voisine 0.283
+density   256,512  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.306
+density   512,512  gouttiere min 10 px (haut 31 bas 10 gauche 21 droite 21)  ecart avec la case voisine 0.280
+density   768,512  gouttiere min  8 px (haut  8 bas  8 gauche  8 droite  8)  ecart avec la case voisine 0.333
+density     0,768  gouttiere min  8 px (haut  8 bas  8 gauche  8 droite  8)  ecart avec la case voisine 0.320
+density   256,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.250
+density   512,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.197
+density   768,768  gouttiere min 33 px (haut 33 bas 33 gauche 33 droite 33)  ecart avec la case voisine 0.294
+RESUME : 69 cases ; gouttiere min 4 px, mediane 8 px, cases sous 4 px : 0 ; ecart moyen de bord avec la voisine 0.322
