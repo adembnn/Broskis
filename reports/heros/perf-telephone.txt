@@ -1,0 +1,4 @@
+knight run 1 (palier impose bas) : i/s moyen 143.1 i/s 1 % bas 82.2 pire image 69 ms appels dessin p95 94 triangles p95 37950 shaders liés après 2 s 0 = 0 VERDICT : PASSE 
+localkid run 1 (palier impose bas) : i/s moyen 143.3 i/s 1 % bas 89.2 pire image 55.5 ms appels dessin p95 84 triangles p95 31396 shaders liés après 2 s 0 = 0 VERDICT : PASSE 
+knight run 2 (palier impose bas) : i/s moyen 105.7 i/s 1 % bas 16.7 ÉCHEC pire image 423.4 ms ÉCHEC appels dessin p95 91 triangles p95 33050 shaders liés après 2 s 0 = 0 VERDICT : ÉCHEC (2 critères) 
+localkid run 2 (palier impose bas) : i/s moyen 143 i/s 1 % bas 79.2 pire image 69.5 ms appels dessin p95 86 triangles p95 35640 shaders liés après 2 s 0 = 0 VERDICT : PASSE 

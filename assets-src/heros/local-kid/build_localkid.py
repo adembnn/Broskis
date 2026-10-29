@@ -53,7 +53,7 @@ def head_parts():
         L.ellipsoid(p.bm, (sx * 0.535, 0.0, 1.75), (0.085, 0.10, 0.125), segs=8, rings=5)
         L.finish_closed(p.bm); parts.append(p)
     p = L.Part('nose', 'head', 'skin', rigid='head')
-    L.ellipsoid(p.bm, (0, -0.505, 1.69), (0.08, 0.07, 0.07), segs=8, rings=5)
+    L.ellipsoid(p.bm, (0, -0.495, 1.69), (0.07, 0.055, 0.06), segs=8, rings=5)
     L.finish_closed(p.bm); parts.append(p)
     # cheveux : calotte dont le bord suit EXACTEMENT la ligne de naissance (grille en azimut / elevation, pas de marches),
     # un peu plus grande que le crane
@@ -239,7 +239,7 @@ def hoodie_parts():
     # poche kangourou
     p = L.Part('pocket', 'hoodie', 'hoodie')
     p.wfn = L.torso_weights
-    L.ellipsoid(p.bm, (0, -0.352, 0.585), (0.31, 0.085, 0.14), segs=12, rings=6, n=2.6)
+    L.ellipsoid(p.bm, (0, -0.347, 0.585), (0.30, 0.072, 0.13), segs=14, rings=6, n=2.0)
     L.finish_closed(p.bm); parts.append(p)
     # capuche retombee dans le dos (soufflet), doublure visible par le haut
     p = L.Part('hood', 'hoodie', 'hoodie', rigid='chest')
@@ -303,13 +303,13 @@ def limb_parts():
         # gant sans doigts : poing, pouce, bouts de doigts nus
         hb = 'hand.l' if sx > 0 else 'hand.r'
         p = L.Part('glove', 'limbs', 'glove', rigid=hb)
-        L.ellipsoid(p.bm, (sx * 0.935, 0.0, 1.107), (0.115, 0.125, 0.120), segs=10, rings=6)
-        L.finish_closed(p.bm); parts.append(p)
+        L.ellipsoid(p.bm, (sx * 0.955, 0.0, 1.107), (0.135, 0.125, 0.120), segs=10, rings=6)
+        L.finish_closed(p.bm)
+        # gant sans doigts : le bout du poing (cote opposé au poignet) montre la peau, la jonction est une frontiere nette de ton
+        p.rule_ramp(lambda f, sx=sx: sx * f.normal.x > 0.50, 'skin', 1.0)
+        parts.append(p)
         p = L.Part('thumb', 'limbs', 'glove', rigid=hb)
         L.ellipsoid(p.bm, (sx * 0.93, -0.125, 1.125), (0.060, 0.075, 0.060), segs=6, rings=4)
-        L.finish_closed(p.bm); parts.append(p)
-        p = L.Part('fingers', 'limbs', 'skin', rigid=hb)
-        L.ellipsoid(p.bm, (sx * 1.035, -0.005, 1.107), (0.070, 0.105, 0.105), segs=8, rings=5)
         L.finish_closed(p.bm); parts.append(p)
     return parts
 

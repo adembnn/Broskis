@@ -27,10 +27,12 @@ def measure(entry):
     b = entry['box']; sx = im.shape[1] / b['w']; sy = im.shape[0] / b['h']
     x0, x1, y0, y1 = int(b['x0'] * sx), int(b['x1'] * sx), int(b['y0'] * sy), int(b['y1'] * sy)
     x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, im.shape[1]), min(y1, im.shape[0])
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return None
     hero = im[y0:y1, x0:x1].reshape(-1, 3)
     hsv = np.array([colorsys.rgb_to_hsv(*p) for p in hero])
     sel = (hsv[:, 0] * 360 < 38) | (hsv[:, 0] * 360 > 350)
-    sel &= (hsv[:, 1] > 0.55) & (hsv[:, 2] > 0.35)
+    sel &= (hsv[:, 1] > 0.55) & (hsv[:, 2] > 0.35) & (hero[:, 0] < 0.78)      # R < 200/255 : exclut la carte orange de l'arme tenue
     if sel.sum() < 30:
         return None
     hood = np.median(hero[sel], axis=0)
@@ -52,7 +54,7 @@ if __name__ == '__main__':
     for e in data:
         r = measure(e)
         if r is None:
-            out.append(f"{e['file']}: pas assez de pixels de sweat dans la boite"); continue
+            out.append(f"{e['file'].split('/')[-1]}: heros masque par le decor ou hors cadre (aucune mesure)"); continue
         c = r['contrast']
         out.append(f"{r['file'].split('/')[-1]}  sweat {r['hood']}  sol {r['floor']}  heros {r['hero_px'][0]}x{r['hero_px'][1]} px  contraste normal {c['normal']:.2f}:1 | protan {c['protan']:.2f}:1 | deutan {c['deutan']:.2f}:1 | tritan {c['tritan']:.2f}:1")
     txt = '\n'.join(out)

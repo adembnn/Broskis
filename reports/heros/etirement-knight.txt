@@ -1,0 +1,56 @@
+os : 41 (Knight : 41) ; manquants parmi 14 indispensables : aucun
+clips du glb : block, cast, castLong, cheer, death, dodge, hit, hitB, idle, jump, raise, run, throw
+Knight_ArmLeft: 486 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+Knight_ArmRight: 486 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+Knight_Body: 1141 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+Knight_Head: 727 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+Knight_LegLeft: 438 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+Knight_LegRight: 438 sommets, sans poids 0, plus de 4 influences 0, somme des poids min 1.000 max 1.000
+triangles : 4148
+
+ETIREMENT (longueur posee / longueur au repos des aretes ; 9 images par clip ; alerte au-dessus de 1,6 ou sous 0,5)
+clip                            max    min    p99  arete la plus etiree (piece, image, position au repos)
+Death_B                        2.81   0.05   2.16  ('Knight_LegLeft', 31, (0.17, -0.16, 0.19)) <== ALERTE
+Running_Strafe_Left            2.25   0.09   1.84  ('Knight_LegRight', 0, (-0.17, -0.15, 0.18)) <== ALERTE
+death                          2.24   0.09   1.82  ('Knight_ArmRight', 14, (-0.77, 0.09, 1.02)) <== ALERTE
+Running_Strafe_Right           2.24   0.09   1.83  ('Knight_LegLeft', 9, (0.17, -0.16, 0.19)) <== ALERTE
+cheer                          2.16   0.10   1.76  ('Knight_ArmRight', 30, (-0.77, 0.09, 1.02)) <== ALERTE
+Cheering                       2.16   0.10   1.76  ('Knight_ArmRight', 30, (-0.77, 0.09, 1.02)) <== ALERTE
+Melee_2H_Attack_Chop           2.13   0.10   1.65  ('Knight_ArmLeft', 14, (0.77, 0.09, 1.19)) <== ALERTE
+run                            2.10   0.11   1.77  ('Knight_LegRight', 0, (-0.17, -0.15, 0.18)) <== ALERTE
+throw                          2.10   0.10   1.80  ('Knight_ArmRight', 20, (-0.8, -0.08, 1.02)) <== ALERTE
+dodge                          2.10   0.10   1.71  ('Knight_LegLeft', 9, (0.17, -0.16, 0.19)) <== ALERTE
+Throw                          2.09   0.10   1.78  ('Knight_ArmRight', 20, (-0.77, 0.09, 1.02)) <== ALERTE
+Jump_Land                      2.08   0.10   1.51  ('Knight_ArmLeft', 4, (0.8, -0.08, 1.18)) <== ALERTE
+jump                           2.05   0.10   1.52  ('Knight_ArmLeft', 17, (0.8, -0.08, 1.18)) <== ALERTE
+raise                          2.02   0.10   1.70  ('Knight_ArmLeft', 12, (0.8, -0.08, 1.18)) <== ALERTE
+Ranged_Magic_Raise             2.02   0.10   1.70  ('Knight_ArmLeft', 12, (0.8, -0.08, 1.18)) <== ALERTE
+Spawn_Air                      2.00   0.00   1.64  ('Knight_ArmLeft', 19, (0.77, 0.09, 1.19)) <== ALERTE
+Use_Item                       1.98   0.10   1.50  ('Knight_ArmRight', 24, (-0.77, 0.09, 1.19)) <== ALERTE
+Jump_Idle                      1.98   0.10   1.63  ('Knight_LegLeft', 12, (0.17, -0.16, 0.19)) <== ALERTE
+hitB                           1.95   0.10   1.60  ('Knight_ArmLeft', 7, (0.8, -0.09, 1.15)) <== ALERTE
+Hit_B                          1.95   0.10   1.60  ('Knight_ArmLeft', 7, (0.8, -0.09, 1.15)) <== ALERTE
+Melee_2H_Idle                  1.94   0.10   1.68  ('Knight_ArmLeft', 12, (0.77, 0.09, 1.19)) <== ALERTE
+Jump_Start                     1.93   0.10   1.46  ('Knight_ArmLeft', 7, (0.8, -0.08, 1.18)) <== ALERTE
+Running_A                      1.93   0.10   1.48  ('Knight_ArmRight', 9, (-0.77, 0.09, 1.19)) <== ALERTE
+Melee_Block_Attack             1.91   0.10   1.57  ('Knight_ArmLeft', 19, (0.46, 0.1, 1.1)) <== ALERTE
+Ranged_Bow_Aiming_Idle         1.90   0.15   1.30  ('Knight_ArmRight', 0, (-0.46, 0.1, 1.1)) <== ALERTE
+cast                           1.90   0.10   1.48  ('Knight_ArmRight', 13, (-0.77, -0.09, 1.19)) <== ALERTE
+Holding_C                      1.89   0.12   1.51  ('Knight_ArmLeft', 12, (0.46, 0.1, 1.1)) <== ALERTE
+castLong                       1.89   0.10   1.56  ('Knight_ArmRight', 45, (-0.46, 0.1, 1.1)) <== ALERTE
+block                          1.89   0.10   1.58  ('Knight_ArmLeft', 6, (0.46, 0.1, 1.1)) <== ALERTE
+Melee_Block                    1.89   0.10   1.58  ('Knight_ArmLeft', 6, (0.46, 0.1, 1.1)) <== ALERTE
+Interact                       1.88   0.10   1.52  ('Knight_ArmRight', 15, (-0.77, 0.09, 1.19)) <== ALERTE
+Ranged_1H_Shoot                1.87   0.10   1.54  ('Knight_ArmRight', 12, (-0.77, 0.09, 1.02)) <== ALERTE
+Melee_Blocking                 1.87   0.12   1.57  ('Knight_ArmLeft', 12, (0.46, 0.1, 1.1)) <== ALERTE
+Dodge_Forward                  1.85   0.10   1.44  ('Knight_ArmLeft', 9, (0.77, 0.09, 1.19)) <== ALERTE
+Melee_Block_Hit                1.85   0.10   1.57  ('Knight_ArmLeft', 0, (0.46, 0.1, 1.1)) <== ALERTE
+Holding_B                      1.85   0.10   1.37  ('Knight_ArmRight', 12, (-0.46, 0.1, 1.1)) <== ALERTE
+Ranged_1H_Aiming               1.82   0.10   1.56  ('Knight_ArmRight', 6, (-0.46, 0.1, 1.1)) <== ALERTE
+Walking_Backwards              1.80   0.10   1.47  ('Knight_ArmRight', 22, (-0.46, 0.1, 1.1)) <== ALERTE
+hit                            1.78   0.10   1.40  ('Knight_ArmRight', 8, (-0.77, -0.09, 1.19)) <== ALERTE
+Hit_A                          1.78   0.10   1.40  ('Knight_ArmRight', 8, (-0.77, -0.09, 1.19)) <== ALERTE
+idle                           1.76   0.10   1.41  ('Knight_ArmRight', 9, (-0.77, -0.09, 1.19)) <== ALERTE
+Holding_A                      1.51   0.49   1.34  ('Knight_ArmLeft', 12, (0.77, 0.11, 1.06)) <== ALERTE
+
+42 clips testes ; alertes : 42

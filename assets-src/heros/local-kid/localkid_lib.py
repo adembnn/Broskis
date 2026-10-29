@@ -30,6 +30,7 @@ def load_rig():
     """Scene vide + armature Rig_Medium du Knight + ses 13 clips. Renvoie (armature, mesh de reference des poids).
     Le mesh de reference est le corps du Knight (sans armes, bouclier, casque, cape) : il sert uniquement au transfert de poids."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = 30          # cadence des clips KayKit : durees identiques au Knight (a 24 i/s les clips tombaient sur des images fractionnaires)
     bpy.ops.import_scene.gltf(filepath=decompress('knight'))
     arm = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE')
     arm.name = 'Rig'
@@ -140,7 +141,7 @@ class Atlas:
 
 ATL = Atlas()
 LIGHT = Vector((0.0, -0.25, 1.0)).normalized()     # lumiere peinte : du dessus (invariante par rotation du perso autour de la verticale)
-T_S, T_L = -0.35, 0.95                              # intervalle des tons ; frontieres a 25 % et 75 % : t = -0,03 et 0,61
+T_S, T_L = -0.60, 0.95                              # intervalle des tons ; frontieres a 25 % et 75 % : t = -0,21 et 0,56 (une normale horizontale reste franchement en ton de base)
 
 
 def tone_k(t):
@@ -360,7 +361,7 @@ def make_material(png_path):
     bs.inputs['Roughness'].default_value = 0.85
     for nm in ('Specular IOR Level', 'Specular'):
         if nm in bs.inputs:
-            bs.inputs[nm].default_value = 0.0
+            bs.inputs[nm].default_value = 0.5
     nt.links.new(tx.outputs['Color'], bs.inputs['Base Color'])
     nt.links.new(bs.outputs['BSDF'], out.inputs['Surface'])
     return m

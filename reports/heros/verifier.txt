@@ -1,0 +1,48 @@
+
+> voodoo-hack@0.0.0 verifier
+> npm run harnais && npm run build && node tools/capture.mjs
+
+
+> voodoo-hack@0.0.0 harnais
+> node tools/harnais/sync-agents.mjs --check && node tools/harnais/test-garde-fou.mjs
+
+8 agent(s) synchronisés, rien à changer.
+OK Bash, push forcé (sortie 2, attendu 2)
+OK exec, push forcé (sortie 2, attendu 2)
+OK exec, Get-Content .env (sortie 2, attendu 2)
+OK exec, npm run build (sortie 0, attendu 0)
+OK read, .env absolu Windows (sortie 2, attendu 2)
+OK Read, .env.local unix (sortie 2, attendu 2)
+OK read, .env.example (sortie 0, attendu 0)
+OK grep, path .env (sortie 2, attendu 2)
+OK read, src/main.ts (sortie 0, attendu 0)
+OK notebook_read, vide (sortie 0, attendu 0)
+Tous les cas passent.
+
+> voodoo-hack@0.0.0 build
+> tsc && vite build
+
+[36mvite v8.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 182 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.21 kB │ gzip:     0.62 kB
+dist/assets/atelier.worker-gk2Vh6O3.js    148.48 kB
+dist/assets/index-PARnujQ_.css              0.47 kB │ gzip:     0.31 kB
+dist/assets/index-C4r-_kFJ.js             439.69 kB │ gzip:   153.17 kB
+dist/assets/three-CXmPxe55.js             731.80 kB │ gzip:   186.98 kB
+dist/assets/rapier-BR_-CEU_.js          4,332.81 kB │ gzip: 1,669.30 kB
+
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/scene/sticker/index.ts is dynamically imported by src/scene/maps/engine.ts but also statically imported by src/scene/weapons/flight.ts, src/scene/weapons/index.ts, src/scene/weapons/visual.ts, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/core/haptics.ts is dynamically imported by src/main.ts but also statically imported by src/ui/touch/index.ts, dynamic import will not move module into another chunk.
+[39m
+[32m✓ built in 1.01s[39m
+Serveur absent : lancement de Vite…
+Captures : captures/01-arrivee.png, captures/02-apres-interaction.png, captures/03-final.png
+Images/seconde : 62 (navigateur automatique : peut être plus bas que le vrai navigateur)
+gameState exposé : oui
+Aucune erreur console.
+Détail : captures/rapport.json — regarde les images avec Read.
+code de sortie : 0

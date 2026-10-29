@@ -1,0 +1,42 @@
+[source] 1024x1024 : 13 PASS / 0 FAIL / 0 VIDE sur 13 cases
+    face             PASS couleurs 4 grain 0.0 motif 38 encre 9.08%/13.6px tons 3  
+    mask             PASS couleurs 5 grain 0.3 motif 44 encre 27.82%/17.2px tons 2  
+    star             PASS couleurs 3 grain 1.7 motif 142 encre 8.59%/8.7px tons 2  
+    ramp_hoodie      PASS couleurs 2 grain 1.6 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_lining      PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_skin        PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_hair        PASS couleurs 2 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_denim       PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_sneaker     PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_sole        PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 1  
+    ramp_glove       PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+    ramp_paper       PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 1  
+    ramp_band        PASS couleurs 3 grain 0.0 motif 256 encre 0.0%/0.0px tons 3  
+[livree dans local-kid.glb] 512x512 : 13 PASS / 0 FAIL / 0 VIDE sur 13 cases
+    face             PASS couleurs 4 grain 0.1 motif 76 encre 8.86%/15.4px tons 3  
+    mask             PASS couleurs 5 grain 0.8 motif 48 encre 27.56%/19.4px tons 2  
+    star             PASS couleurs 3 grain 0.5 motif 261 encre 8.65%/11.0px tons 2  
+    ramp_hoodie      PASS couleurs 2 grain 3.4 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_lining      PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_skin        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_hair        PASS couleurs 2 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_denim       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sneaker     PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sole        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_glove       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_paper       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_band        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+[livree dans local-kid-up.glb] 512x512 : 13 PASS / 0 FAIL / 0 VIDE sur 13 cases
+    face             PASS couleurs 4 grain 0.1 motif 76 encre 8.86%/15.4px tons 3  
+    mask             PASS couleurs 5 grain 0.8 motif 48 encre 27.56%/19.4px tons 2  
+    star             PASS couleurs 3 grain 0.5 motif 261 encre 8.65%/11.0px tons 2  
+    ramp_hoodie      PASS couleurs 2 grain 3.4 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_lining      PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_skin        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_hair        PASS couleurs 2 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_denim       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sneaker     PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_sole        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_glove       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  
+    ramp_paper       PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 1  
+    ramp_band        PASS couleurs 3 grain 0.0 motif 512 encre 0.0%/0.0px tons 3  

@@ -1,0 +1,32 @@
+== archipel 832x384 (vrai moteur, camera du jeu, HUD et arme tenue masques, heros au spawn, 7 poses)
+measure-localkid-archipel-832x384-pose-idle.png  sweat #9E3C22  sol #C5C273  heros 62x112 px  contraste normal 3.63:1 | protan 4.39:1 | deutan 3.26:1 | tritan 3.61:1
+measure-localkid-archipel-832x384-pose-run.png  sweat #9D3B26  sol #C5C273  heros 65x115 px  contraste normal 3.67:1 | protan 4.44:1 | deutan 3.30:1 | tritan 3.65:1
+measure-localkid-archipel-832x384-pose-runB.png  sweat #9F3C26  sol #C5C273  heros 64x116 px  contraste normal 3.60:1 | protan 4.36:1 | deutan 3.24:1 | tritan 3.58:1
+measure-localkid-archipel-832x384-pose-jumpAir.png  sweat #A23E23  sol #C5C174  heros 85x109 px  contraste normal 3.46:1 | protan 4.20:1 | deutan 3.11:1 | tritan 3.45:1
+measure-localkid-archipel-832x384-pose-shoot1h.png  sweat #9F3C23  sol #C5C273  heros 67x115 px  contraste normal 3.61:1 | protan 4.37:1 | deutan 3.24:1 | tritan 3.59:1
+measure-localkid-archipel-832x384-pose-guardHold.png  sweat #A23A23  sol #C5C173  heros 59x113 px  contraste normal 3.55:1 | protan 4.35:1 | deutan 3.18:1 | tritan 3.53:1
+measure-localkid-archipel-832x384-pose-hit.png  sweat #983921  sol #C5C273  heros 69x110 px  contraste normal 3.85:1 | protan 4.64:1 | deutan 3.47:1 | tritan 3.83:1
+== archipel 1600x900 (vrai moteur, camera du jeu, HUD et arme tenue masques, heros au spawn, 7 poses)
+measure-localkid-archipel-1600x900-pose-idle.png  sweat #A03F23  sol #C5C274  heros 148x264 px  contraste normal 3.51:1 | protan 4.24:1 | deutan 3.16:1 | tritan 3.49:1
+measure-localkid-archipel-1600x900-pose-run.png  sweat #9E3C28  sol #C5C274  heros 153x274 px  contraste normal 3.62:1 | protan 4.38:1 | deutan 3.26:1 | tritan 3.60:1
+measure-localkid-archipel-1600x900-pose-runB.png  sweat #A23D28  sol #C5C274  heros 153x277 px  contraste normal 3.51:1 | protan 4.26:1 | deutan 3.15:1 | tritan 3.49:1
+measure-localkid-archipel-1600x900-pose-jumpAir.png  sweat #A34124  sol #C5C174  heros 199x259 px  contraste normal 3.37:1 | protan 4.07:1 | deutan 3.04:1 | tritan 3.35:1
+measure-localkid-archipel-1600x900-pose-shoot1h.png  sweat #A03D23  sol #C5C274  heros 157x271 px  contraste normal 3.56:1 | protan 4.32:1 | deutan 3.20:1 | tritan 3.54:1
+measure-localkid-archipel-1600x900-pose-guardHold.png  sweat #A33C24  sol #C5C274  heros 139x268 px  contraste normal 3.51:1 | protan 4.30:1 | deutan 3.14:1 | tritan 3.49:1
+measure-localkid-archipel-1600x900-pose-hit.png  sweat #9C3B22  sol #C5C274  heros 163x260 px  contraste normal 3.70:1 | protan 4.48:1 | deutan 3.33:1 | tritan 3.68:1
+== pool 832x384 (vrai moteur, camera du jeu, HUD et arme tenue masques, heros au spawn, 7 poses)
+measure-localkid-pool-832x384-pose-idle.png  sweat #934125  sol #A4D1D6  heros 62x111 px  contraste normal 4.19:1 | protan 5.22:1 | deutan 3.68:1 | tritan 4.22:1
+measure-localkid-pool-832x384-pose-run.png  sweat #903623  sol #A3D2D6  heros 64x115 px  contraste normal 4.66:1 | protan 5.92:1 | deutan 4.05:1 | tritan 4.69:1
+measure-localkid-pool-832x384-pose-runB.png  sweat #943823  sol #A3D2D6  heros 65x116 px  contraste normal 4.47:1 | protan 5.72:1 | deutan 3.88:1 | tritan 4.50:1
+measure-localkid-pool-832x384-pose-jumpAir.png  sweat #933F22  sol #A4D1D6  heros 85x108 px  contraste normal 4.26:1 | protan 5.34:1 | deutan 3.73:1 | tritan 4.29:1
+measure-localkid-pool-832x384-pose-shoot1h.png  sweat #8F3E25  sol #A3D1D5  heros 66x114 px  contraste normal 4.38:1 | protan 5.45:1 | deutan 3.85:1 | tritan 4.41:1
+measure-localkid-pool-832x384-pose-guardHold.png  sweat #933C23  sol #A4D2D6  heros 59x112 px  contraste normal 4.39:1 | protan 5.54:1 | deutan 3.83:1 | tritan 4.42:1
+measure-localkid-pool-832x384-pose-hit.png  sweat #944126  sol #A3D1D6  heros 69x109 px  contraste normal 4.16:1 | protan 5.19:1 | deutan 3.64:1 | tritan 4.19:1
+== pool 1600x900 (vrai moteur, camera du jeu, HUD et arme tenue masques, heros au spawn, 7 poses)
+measure-localkid-pool-1600x900-pose-idle.png  sweat #944227  sol #A3D1D6  heros 147x263 px  contraste normal 4.12:1 | protan 5.14:1 | deutan 3.62:1 | tritan 4.15:1
+measure-localkid-pool-1600x900-pose-run.png  sweat #923824  sol #A3D1D6  heros 152x270 px  contraste normal 4.50:1 | protan 5.71:1 | deutan 3.91:1 | tritan 4.53:1
+measure-localkid-pool-1600x900-pose-runB.png  sweat #953B26  sol #A3D1D6  heros 152x273 px  contraste normal 4.31:1 | protan 5.48:1 | deutan 3.75:1 | tritan 4.34:1
+measure-localkid-pool-1600x900-pose-jumpAir.png  sweat #934024  sol #A3D1D4  heros 198x256 px  contraste normal 4.21:1 | protan 5.26:1 | deutan 3.69:1 | tritan 4.24:1
+measure-localkid-pool-1600x900-pose-shoot1h.png  sweat #904026  sol #A3D1D5  heros 156x268 px  contraste normal 4.29:1 | protan 5.32:1 | deutan 3.77:1 | tritan 4.32:1
+measure-localkid-pool-1600x900-pose-guardHold.png  sweat #943E25  sol #A3D1D6  heros 138x264 px  contraste normal 4.25:1 | protan 5.35:1 | deutan 3.71:1 | tritan 4.28:1
+measure-localkid-pool-1600x900-pose-hit.png  sweat #954128  sol #A3D1D6  heros 162x258 px  contraste normal 4.13:1 | protan 5.17:1 | deutan 3.62:1 | tritan 4.16:1

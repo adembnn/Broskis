@@ -12,7 +12,7 @@ ATLAS = 1024
 # L'albedo n'est PAS la couleur a l'ecran : le moteur (ACES, exposition, lumiere de bord) la modifie. Le reglage
 # du sweat se fait sur la mesure a l'ecran (voir RAPPORT-localkid.md), pas sur la valeur ici.
 HOODIE_REF = '#AF430B'           # couleur de reference du heros dans toutes les mesures de contraste (vue a l'ecran, pas albedo)
-HOODIE_BASE = os.environ.get('LK_HOODIE', '#962F06')   # albedo stocke ; LK_HOODIE : essais de calibrage seulement
+HOODIE_BASE = os.environ.get('LK_HOODIE', '#862A05')   # albedo stocke ; LK_HOODIE : essais de calibrage seulement
 
 
 def ramp3(base, dh=6.0, dv_dark=0.74, dv_light=1.20, ds=0.04):

@@ -43,31 +43,46 @@ await page.evaluate(async ({ map }) => {
 }, { map: MAP });
 await page.waitForFunction(() => window.gameState?.phase === 'fight', null, { timeout: 90000 });
 await page.waitForFunction(() => window.__fighters?.rigs?.[0]?.animator, null, { timeout: 60000 });
-const shot = async (name) => { const f = `${OUT}/${MODE}-${HERO}${TAG ? '-' + TAG : ''}-${name}.png`; await page.screenshot({ path: f }); return f; };
+const shot = async (name) => { const f = `${OUT}/${MODE}-${HERO}-${MAP}${TAG ? '-' + TAG : ''}-${name}.png`; await page.screenshot({ path: f }); return f; };
 const frames = (n = 3) => page.evaluate((n) => new Promise((r) => { let i = 0; const f = () => (++i >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
 
 if (MODE === 'measure') {
   // mesure du contraste : le héros immobile en terrain dégagé, caméra du jeu inchangée, HUD masqué ; boîte écran du héros dans mesures-*.json
-  await page.evaluate(() => { window.__fast = 1; });
-  await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 30000 });
-  await page.waitForTimeout(3600);
+  // on attend du TEMPS DE JEU (pas du temps réel : en 1600x900 le rendu logiciel est lent) : l'effet blanc d'apparition du héros doit être fini
+  const t0 = await page.evaluate(() => { window.__fast = 4; return window.ctx.loop.time; });
+  await page.waitForFunction((t0) => window.ctx.loop.time - t0 > 3.6, t0, { timeout: 120000 });
   await page.addStyleTag({ content: '#app *{visibility:hidden !important} #app canvas{visibility:visible !important}' });
+  // l'objet tenu (carte orange du jeu) est masqué pour la mesure : seule la couleur du sweat compte
+  await page.evaluate(() => { const T = window.ctx.three, rig = window.__fighters.rigs[0];
+    window.ctx.loop.addSystem('mesureSansArme', () => { for (const s of [rig.handSlotR, rig.handSlotL]) s?.children.forEach((c) => { c.visible = false; }); for (const o of T.scene.children) if (o.name.startsWith('latk-')) o.visible = false; }, 900); });
+  // temps gelé, héros au point d'apparition, caméra du jeu : on balaie 6 poses (la lumière tombe autrement sur le sweat à chaque pose)
+  await page.evaluate(() => {
+    window.__fast = 1e-6;
+    const a = window.__fighters.rigs[0].animator;
+    if (!a.__orig) { a.__orig = { play: a.play.bind(a), playUpper: a.playUpper.bind(a), update: a.update.bind(a) }; a.play = () => {}; a.playUpper = () => {}; a.update = () => {}; }
+  });
   const results = [];
-  for (let k = 0; k < 3; k++) {
-    await page.evaluate(() => { window.__fast = 1e-6; });
+  const poses = [['idle', 0.35], ['run', 0.12], ['run', 0.5], ['jumpAir', 0.2], ['shoot1h', 0.18], ['guardHold', 0.3], ['hit', 0.2]];
+  for (let k = 0; k < poses.length; k++) {
+    const [name, t] = poses[k];
+    await page.evaluate(({ name, t }) => {
+      const a = window.__fighters.rigs[0].animator;
+      if (!a.has(name)) return;
+      a.__orig.play(name, { loop: true, restart: true, fade: 0 });
+      for (const [n, ac] of a.actions) { if (n === name) { ac.enabled = true; ac.stopFading(); ac.setEffectiveWeight(1); ac.play(); ac.paused = false; ac.time = t; ac.timeScale = 1e-9; } else { ac.stopFading(); ac.stop(); } }
+      a.mixer.update(0);
+    }, { name, t });
     await frames(6);
     const box = await page.evaluate(() => {
       const rig = window.__fighters.rigs[0], T = window.ctx.three, cam = T.cameras[0];
       rig.container.updateMatrixWorld(true);
       const B = rig.container.position.constructor;
-      const V = new B(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       rig.root.traverse((o) => { if (o.isSkinnedMesh && !o.userData.isOutline) { o.skeleton.update(); const pos = o.geometry.attributes.position; const t = new B(); for (let i = 0; i < pos.count; i += 3) { o.getVertexPosition(i, t); t.applyMatrix4(o.matrixWorld).project(cam); const px = (t.x * 0.5 + 0.5) * innerWidth, py = (-t.y * 0.5 + 0.5) * innerHeight; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); } } });
       return { x0, y0, x1, y1, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, hero: rig.container.position.toArray(), cam: cam.position.toArray() };
     });
-    const f = await shot(`mesure${k}`);
-    results.push({ file: f, box });
-    await page.evaluate((k) => { window.__fast = 1; const h = window.gameHooks; for (const a of ['left', 'right', 'up', 'down']) h.input(0, a, false); h.input(0, ['up', 'left', 'down'][k], true); }, k);
-    await page.waitForTimeout(700);
+    const f = await shot(`pose-${name}${t > 0.4 ? 'B' : ''}`);
+    results.push({ file: f, box, pose: name });
   }
   writeFileSync(`${OUT}/mesures-${HERO}-${MAP}${TAG ? '-' + TAG : ''}.json`, JSON.stringify(results, null, 1));
 } else if (MODE === 'game') {
@@ -86,7 +101,7 @@ if (MODE === 'measure') {
     mes.push(f);
   }
   await page.evaluate(() => { for (const a of ['left', 'right', 'up', 'down']) window.gameHooks.input(0, a, false); });
-  writeFileSync(`${OUT}/erreurs-${HERO}${TAG ? '-' + TAG : ''}.json`, JSON.stringify(errs, null, 1));
+  writeFileSync(`${OUT}/erreurs-${HERO}-${MAP}${TAG ? "-" + TAG : ""}.json`, JSON.stringify(errs, null, 1));
 } else {
   // hors jeu : temps gelé, caméra pilotée
   await page.addStyleTag({ content: '#app *{visibility:hidden !important} #app canvas{visibility:visible !important}' });
