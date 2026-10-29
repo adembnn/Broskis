@@ -68,3 +68,27 @@ Images : `planche-nuit-D2-832.png` et `planche-nuit-D2-1600.png` (référence | 
 Le sol perd 7 points de luminance moyenne à cause de l'ombrage doux des parois et des ombres de contact voulus (demande c) : le seuil de 150 est manqué ; il se rattrape en montant `bassin.gain` (0,75) de quelques points, au prix d'un fond de bassin plus plat, à décider.
 Coût (A55 simulé, serveur de développement, **PC chargé par d'autres sessions pendant cette série**) : trois passages alternés réf / D : réf 116,6 · 85,2 · 92,1 i/s (appels p95 203 · 143 · 202, triangles p95 107 000 · 63 000 · 107 000), D 88,3 · 128,2 · 86,7 i/s (appels p95 210 · 147 · 212, triangles p95 118 600 · 74 700 · 118 500). **La référence échoue elle aussi** (1 % bas 13 à 17 i/s) : les chiffres de cette série sont du bruit de machine (les triangles doublent quand le gouverneur de qualité du jeu change de palier), aucun verdict D contre réf n'en sort. Passages calmes de D : 145 appels / 73 900 triangles (`perf-D-r2.txt`, PASSE) ; en page (`nuit-fps.mjs`) : D 47 ms par image contre 52 ms pour la référence au même moment. Budget 80 000 triangles tenu aux passages calmes (74 700).
 `npm run verifier` : « Images/seconde : 59 », « Aucune erreur console. », `exit verifier=0` (`verifier-d.log`).
+
+# Variante D, itération 3 (projecteurs fins sur poteaux bas, sol à 152, perf alternée, vrai héros)
+Images : `planche-nuit-D3-832.png`, `planche-nuit-D3-1600.png` (réf avec le vrai héros | D avec le Knight repeint | D avec The Local Kid), `D/` (Knight repeint), `D-h/` et `ref-h/` (The Local Kid, `?hero=localkid`). Le héros vient d'un worktree jetable (branche `hero/local-kid` fusionnée sans commit dans une copie de `proto/ar-nuit`) : aucun fichier du héros n'est dans cette branche.
+| 832×384, 4 caps | Réf (vrai héros) | D, Knight repeint | **D, vrai héros** |
+|---|---|---|---|
+| luminance moyenne du sol | 162,5 | 152,2 | **152,8** (demande 150 : tenu) |
+| héros / sol, médiane, pire cap : normal · protan · deutan · tritan | 2,1 · 2,4 · 1,9 · 2,1 | torse seul 3,8 · 5,1 · 3,2 · 3,9 | **3,8 · 4,3 · 3,4 · 3,8** |
+| pixels écrasés (moy.) | 8,4 % | 3,2 % | non repris |
+Deutéranopie : 3,4:1 avec le vrai héros (demande 3,3 : tenu) ; avec le Knight repeint 3,2 (le réglage final des ronds de lumière est fait pour le vrai héros). Contre le fond : non mesurable (panorama recouvert par le décor proche).
+Réglages D : poteaux de 3,2 m placés hors des axes de caméra (±19,6 / ±12,9 et ±9 / ∓13,4), cônes demi-angle 0,085 rad, opacité 0,17, lampe en panneau lumineux ; ombrage des parois 0,45 (avant 1) et ombres de contact 0,3 (avant 0,5), `bassin.gain` 0,8 ; ronds de lumière 1,9 et 1,1 ; sol d'hémisphère `#3A4A8C`.
+**Perf alternée** (`nuit-fin-d4.sh`, `perf-alterne.log`, A55 simulé, serveur de développement, charge CPU du PC relevée avant chaque passage : 1 à 31 %, une pointe de 31 % avant chaque passage de la référence, sinon 1 à 15 %) :
+| passage | réf i/s · 1 % bas · pire · appels p95 · triangles p95 | D i/s · 1 % bas · pire · appels p95 · triangles p95 |
+|---|---|---|
+| 1 | 142,1 · 59,3 · 104 ms · 137 · 62 698 | 141,2 · 48,9 · 97 ms · 153 · 74 018 |
+| 2 | 140,5 · 44,7 · 97 ms · 208 · 106 691 | 133,8 · 25,2 · 132 ms · 160 · 75 044 |
+| 3 | 142,8 · 74,2 · 90 ms · 123 · 60 950 | 141,3 · 49,1 · 111 ms · 157 · 74 412 |
+Les 6 passages passent le verdict. **Triangles p95 : D 74 000 à 75 000 (budget 80 000 : tenu) contre 61 000 pour la référence ; la référence monte à 106 700 au passage 2 (le jeu change de palier de qualité, cause non isolée)**. **Appels de dessin p95 : D 153 à 160, référence 123 à 137 (208 au passage 2) : le budget de 60 appels n'est tenu ni par D ni par la référence.** D coûte +16 à +25 appels (9 de l'anneau, 8 de lampes et faisceaux). Mesure réalisée sur le serveur de développement : appels et triangles du build de production ne sont pas mesurés ici.
+**Où iraient les appels (131 objets visibles dans la référence, 73 projettent une ombre, donc ≈ 200 dessins quand l'ombre est active ; `nuit-appels.mjs`) et les 5 plus gros gains, non codés** :
+1. Fusionner ou instancier les ≈ 42 objets des accessoires physiques (`phys_*` et leurs sous-objets : chariots, cônes, bouées, bancs) : environ 30 à 40 appels, au prix de la physique par pièce (un seul maillage par famille).
+2. Limiter la carte d'ombre aux combattants et aux accessoires proches (73 projeteurs → une vingtaine) : environ 50 appels dans la passe d'ombre.
+3. Un seul maillage par combattant pour les 3 coques de contour (ou un contour en post-traitement) : 6 à 12 appels en bande de 3 bots.
+4. Fusionner l'anneau de décor D dans un `BatchedMesh` (voitures, poteaux, buissons, plots et leurs contours : 9 appels → 2) : −7, et −4 de plus en retirant les contours des objets lointains.
+5. Auditer les 19 maillages sans nom et les 4 `Points` (effets, particules, éléments de HUD 3D) : cacher ou fusionner ce qui est hors cadre : jusqu'à 15 appels.
+`npm run verifier` : voir `verifier-d3.log`.
