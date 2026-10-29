@@ -1,0 +1,407 @@
+{
+ "avant": {
+  "tag": "avant",
+  "resume": {
+   "objets": 11,
+   "chaises_seules_distinctes": 1,
+   "rangees_distinctes": 1,
+   "couleurs_assise_distinctes_chaises_seules": 1,
+   "quads_non_plans_chaises": 0,
+   "facettes_diagonales_chaises": 2642,
+   "facettes_diagonales_ballcart": 718
+  },
+  "objets": {
+   "break_chairrow0": {
+    "triangles": 1064,
+    "quads": 500,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 500,
+    "dont_coque": 250,
+    "empreinte": "6cc94ddf",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "break_chairrow1": {
+    "triangles": 1064,
+    "quads": 500,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 500,
+    "dont_coque": 250,
+    "empreinte": "6cc94ddf",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "break_chairrow2": {
+    "triangles": 1064,
+    "quads": 500,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 500,
+    "dont_coque": 250,
+    "empreinte": "6cc94ddf",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_ballcart": {
+    "triangles": 1864,
+    "quads": 718,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 718,
+    "dont_coque": 359,
+    "empreinte": "3f1560fe",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "cream",
+     "ink",
+     "navy",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair0": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair1": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair2": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair3": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair4": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair5": {
+    "triangles": 248,
+    "quads": 116,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 116,
+    "dont_coque": 58,
+    "empreinte": "2fdcfe93",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chaircart": {
+    "triangles": 968,
+    "quads": 446,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 446,
+    "dont_coque": 223,
+    "empreinte": "d10b327b",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   }
+  }
+ },
+ "apres": {
+  "tag": "apres",
+  "resume": {
+   "objets": 11,
+   "chaises_seules_distinctes": 6,
+   "rangees_distinctes": 3,
+   "couleurs_assise_distinctes_chaises_seules": 5,
+   "quads_non_plans_chaises": 0,
+   "facettes_diagonales_chaises": 0,
+   "facettes_diagonales_ballcart": 0
+  },
+  "objets": {
+   "break_chairrow0": {
+    "triangles": 1320,
+    "quads": 642,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "26e6c1a2",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "green",
+     "ink",
+     "navy",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "break_chairrow1": {
+    "triangles": 1312,
+    "quads": 644,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "4b44d73b",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "navy",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "break_chairrow2": {
+    "triangles": 1312,
+    "quads": 644,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "ab046c9e",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "green",
+     "ink",
+     "navy",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_ballcart": {
+    "triangles": 5056,
+    "quads": 2176,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "f59cfb5c",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "cream",
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_chair0": {
+    "triangles": 288,
+    "quads": 144,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "c95fd172",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair1": {
+    "triangles": 296,
+    "quads": 142,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "0b2430aa",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "green",
+     "ink",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair2": {
+    "triangles": 312,
+    "quads": 156,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "9bdb81f2",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_chair3": {
+    "triangles": 296,
+    "quads": 142,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "6f1e436c",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "navy",
+     "rubber",
+     "steel"
+    ]
+   },
+   "phys_chair4": {
+    "triangles": 320,
+    "quads": 154,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "fd1ec67b",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_chair5": {
+    "triangles": 320,
+    "quads": 154,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "6d7e7480",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "green",
+     "ink",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   },
+   "phys_chaircart": {
+    "triangles": 1576,
+    "quads": 724,
+    "quads_non_plans": 0,
+    "facettes_diagonales": 0,
+    "dont_coque": 0,
+    "empreinte": "fe9bd1b0",
+    "materiaux": [
+     "M_props"
+    ],
+    "cases_props": [
+     "green",
+     "ink",
+     "navy",
+     "rubber",
+     "steel",
+     "yellow"
+    ]
+   }
+  }
+ }
+}
