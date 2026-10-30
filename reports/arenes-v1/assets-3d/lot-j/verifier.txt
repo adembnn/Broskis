@@ -1,0 +1,166 @@
+PASS break_chairrow0 : 4 morceaux (>= 3)
+PASS break_chairrow0 : noms _p1.._p4
+PASS break_chairrow0 : mass et collider sur la racine et sur chaque morceau (masse totale 16 kg, somme 16.0)
+PASS break_chairrow0_p1 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow0_p2 : coque d'encre soudee a son morceau (70 faces de coque pour 70 faces source)
+PASS break_chairrow0_p3 : coque d'encre soudee a son morceau (64 faces de coque pour 64 faces source)
+PASS break_chairrow0_p4 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow0_p1 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 377 mm
+PASS break_chairrow0_p2 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 174 mm
+PASS break_chairrow0_p3 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 265 mm
+PASS break_chairrow0_p4 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 412 mm
+PASS break_chairrow0_p1 / break_chairrow0_p2 : jeu 18.4 mm (>= 12 mm)
+PASS break_chairrow0_p1 / break_chairrow0_p3 : jeu 601.6 mm (>= 12 mm)
+PASS break_chairrow0_p1 / break_chairrow0_p4 : jeu 1380.0 mm (>= 12 mm)
+PASS break_chairrow0_p2 / break_chairrow0_p3 : jeu 30.7 mm (>= 12 mm)
+PASS break_chairrow0_p2 / break_chairrow0_p4 : jeu 512.9 mm (>= 12 mm)
+PASS break_chairrow0_p3 / break_chairrow0_p4 : jeu 31.5 mm (>= 12 mm)
+PASS break_chairrow1 : 4 morceaux (>= 3)
+PASS break_chairrow1 : noms _p1.._p4
+PASS break_chairrow1 : mass et collider sur la racine et sur chaque morceau (masse totale 16 kg, somme 16.0)
+PASS break_chairrow1_p1 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow1_p2 : coque d'encre soudee a son morceau (70 faces de coque pour 70 faces source)
+PASS break_chairrow1_p3 : coque d'encre soudee a son morceau (64 faces de coque pour 64 faces source)
+PASS break_chairrow1_p4 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow1_p1 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 174 mm
+PASS break_chairrow1_p2 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 100 mm
+PASS break_chairrow1_p3 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 171 mm
+PASS break_chairrow1_p4 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 400 mm
+PASS break_chairrow1_p1 / break_chairrow1_p2 : jeu 46.6 mm (>= 12 mm)
+PASS break_chairrow1_p1 / break_chairrow1_p3 : jeu 437.8 mm (>= 12 mm)
+PASS break_chairrow1_p1 / break_chairrow1_p4 : jeu 1074.9 mm (>= 12 mm)
+PASS break_chairrow1_p2 / break_chairrow1_p3 : jeu 29.8 mm (>= 12 mm)
+PASS break_chairrow1_p2 / break_chairrow1_p4 : jeu 738.6 mm (>= 12 mm)
+PASS break_chairrow1_p3 / break_chairrow1_p4 : jeu 33.4 mm (>= 12 mm)
+PASS break_chairrow2 : 4 morceaux (>= 3)
+PASS break_chairrow2 : noms _p1.._p4
+PASS break_chairrow2 : mass et collider sur la racine et sur chaque morceau (masse totale 16 kg, somme 16.0)
+PASS break_chairrow2_p1 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow2_p2 : coque d'encre soudee a son morceau (70 faces de coque pour 70 faces source)
+PASS break_chairrow2_p3 : coque d'encre soudee a son morceau (64 faces de coque pour 64 faces source)
+PASS break_chairrow2_p4 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_chairrow2_p1 casse : z mini +0.00 mm (au repos sur le sol, jamais flottant) ; deplacement 256 mm
+PASS break_chairrow2_p2 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 174 mm
+PASS break_chairrow2_p3 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 318 mm
+PASS break_chairrow2_p4 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 483 mm
+PASS break_chairrow2_p1 / break_chairrow2_p2 : jeu 17.1 mm (>= 12 mm)
+PASS break_chairrow2_p1 / break_chairrow2_p3 : jeu 549.3 mm (>= 12 mm)
+PASS break_chairrow2_p1 / break_chairrow2_p4 : jeu 1493.4 mm (>= 12 mm)
+PASS break_chairrow2_p2 / break_chairrow2_p3 : jeu 27.6 mm (>= 12 mm)
+PASS break_chairrow2_p2 / break_chairrow2_p4 : jeu 891.9 mm (>= 12 mm)
+PASS break_chairrow2_p3 / break_chairrow2_p4 : jeu 26.8 mm (>= 12 mm)
+PASS break_crates : 3 morceaux (>= 3)
+PASS break_crates : noms _p1.._p3
+PASS break_crates : mass et collider sur la racine et sur chaque morceau (masse totale 60 kg, somme 60.0)
+PASS break_crates_p1 : coque d'encre soudee a son morceau (79 faces de coque pour 79 faces source)
+PASS break_crates_p2 : coque d'encre soudee a son morceau (79 faces de coque pour 79 faces source)
+PASS break_crates_p3 : coque d'encre soudee a son morceau (79 faces de coque pour 79 faces source)
+PASS break_crates_p1 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 50 mm
+PASS break_crates_p2 casse : z mini -0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 150 mm
+PASS break_crates_p3 casse : z mini +0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 844 mm
+PASS break_crates_p1 / break_crates_p2 : jeu 62.9 mm (>= 12 mm)
+PASS break_crates_p1 / break_crates_p3 : jeu 21.6 mm (>= 12 mm)
+PASS break_crates_p2 / break_crates_p3 : jeu 681.4 mm (>= 12 mm)
+PASS break_gradins_box : 4 morceaux (>= 3)
+PASS break_gradins_box : noms _p1.._p4
+PASS break_gradins_box : mass et collider sur la racine et sur chaque morceau (masse totale 30 kg, somme 30.0)
+PASS break_gradins_box_p1 : coque d'encre soudee a son morceau (10 faces de coque pour 10 faces source)
+PASS break_gradins_box_p2 : coque d'encre soudee a son morceau (23 faces de coque pour 23 faces source)
+PASS break_gradins_box_p3 : coque d'encre soudee a son morceau (54 faces de coque pour 54 faces source)
+PASS break_gradins_box_p4 : coque d'encre soudee a son morceau (54 faces de coque pour 54 faces source)
+PASS break_gradins_box_p1 casse : z mini +0.02 mm (au repos sur le sol, jamais flottant) ; deplacement 771 mm
+PASS break_gradins_box_p2 casse : z mini -0.00 mm (au repos sur le sol, jamais flottant) ; deplacement 1357 mm
+PASS break_gradins_box_p3 casse : z mini +0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 1817 mm
+PASS break_gradins_box_p4 casse : z mini +0.00 mm (au repos sur le sol, jamais flottant) ; deplacement 267 mm
+PASS break_gradins_box_p1 / break_gradins_box_p2 : jeu 262.0 mm (>= 12 mm)
+PASS break_gradins_box_p1 / break_gradins_box_p3 : jeu 17.8 mm (>= 12 mm)
+PASS break_gradins_box_p1 / break_gradins_box_p4 : jeu 39.7 mm (>= 12 mm)
+PASS break_gradins_box_p2 / break_gradins_box_p3 : jeu 75.0 mm (>= 12 mm)
+PASS break_gradins_box_p2 / break_gradins_box_p4 : jeu 78.9 mm (>= 12 mm)
+PASS break_gradins_box_p3 / break_gradins_box_p4 : jeu 31.6 mm (>= 12 mm)
+PASS break_judges_table : 6 morceaux (>= 3)
+PASS break_judges_table : noms _p1.._p6
+PASS break_judges_table : mass et collider sur la racine et sur chaque morceau (masse totale 90 kg, somme 90.0)
+PASS break_judges_table_p1 : coque d'encre soudee a son morceau (12 faces de coque pour 12 faces source)
+PASS break_judges_table_p2 : coque d'encre soudee a son morceau (177 faces de coque pour 177 faces source)
+PASS break_judges_table_p3 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_judges_table_p4 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_judges_table_p5 : coque d'encre soudee a son morceau (58 faces de coque pour 58 faces source)
+PASS break_judges_table_p6 : coque d'encre soudee a son morceau (6 faces de coque pour 6 faces source)
+PASS break_judges_table_p1 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 1843 mm
+PASS break_judges_table_p2 casse : z mini +0.03 mm (au repos sur le sol, jamais flottant) ; deplacement 705 mm
+PASS break_judges_table_p3 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 412 mm
+PASS break_judges_table_p4 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 595 mm
+PASS break_judges_table_p5 casse : z mini +0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 520 mm
+PASS break_judges_table_p6 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 60 mm
+PASS break_judges_table_p1 / break_judges_table_p2 : jeu 39.5 mm (>= 12 mm)
+PASS break_judges_table_p1 / break_judges_table_p3 : jeu 792.4 mm (>= 12 mm)
+PASS break_judges_table_p1 / break_judges_table_p4 : jeu 1301.2 mm (>= 12 mm)
+PASS break_judges_table_p1 / break_judges_table_p5 : jeu 1056.0 mm (>= 12 mm)
+PASS break_judges_table_p2 / break_judges_table_p3 : jeu 20.1 mm (>= 12 mm)
+PASS break_judges_table_p2 / break_judges_table_p4 : jeu 49.7 mm (>= 12 mm)
+PASS break_judges_table_p2 / break_judges_table_p5 : jeu 58.5 mm (>= 12 mm)
+PASS break_judges_table_p3 / break_judges_table_p4 : jeu 1015.7 mm (>= 12 mm)
+PASS break_judges_table_p3 / break_judges_table_p5 : jeu 1229.4 mm (>= 12 mm)
+PASS break_judges_table_p4 / break_judges_table_p5 : jeu 35.4 mm (>= 12 mm)
+PASS break_merch : 4 morceaux (>= 3)
+PASS break_merch : noms _p1.._p4
+PASS break_merch : mass et collider sur la racine et sur chaque morceau (masse totale 70 kg, somme 70.0)
+PASS break_merch_p1 : coque d'encre soudee a son morceau (104 faces de coque pour 104 faces source)
+PASS break_merch_p2 : coque d'encre soudee a son morceau (72 faces de coque pour 72 faces source)
+PASS break_merch_p3 : coque d'encre soudee a son morceau (8 faces de coque pour 8 faces source)
+PASS break_merch_p4 : coque d'encre soudee a son morceau (8 faces de coque pour 8 faces source)
+PASS break_merch_p1 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 322 mm
+PASS break_merch_p2 casse : z mini -0.05 mm (au repos sur le sol, jamais flottant) ; deplacement 1542 mm
+PASS break_merch_p3 casse : z mini -0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 967 mm
+PASS break_merch_p4 casse : z mini -0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 989 mm
+PASS break_merch_p1 / break_merch_p2 : jeu 16.1 mm (>= 12 mm)
+PASS break_merch_p1 / break_merch_p3 : jeu 525.7 mm (>= 12 mm)
+PASS break_merch_p1 / break_merch_p4 : jeu 395.0 mm (>= 12 mm)
+PASS break_merch_p2 / break_merch_p3 : jeu 28.2 mm (>= 12 mm)
+PASS break_merch_p2 / break_merch_p4 : jeu 22.4 mm (>= 12 mm)
+PASS break_merch_p3 / break_merch_p4 : jeu 557.1 mm (>= 12 mm)
+PASS break_nigel_booth : 5 morceaux (>= 3)
+PASS break_nigel_booth : noms _p1.._p5
+PASS break_nigel_booth : mass et collider sur la racine et sur chaque morceau (masse totale 120 kg, somme 120.0)
+PASS break_nigel_booth_p1 : coque d'encre soudee a son morceau (161 faces de coque pour 161 faces source)
+PASS break_nigel_booth_p2 : coque d'encre soudee a son morceau (94 faces de coque pour 94 faces source)
+PASS break_nigel_booth_p3 : coque d'encre soudee a son morceau (24 faces de coque pour 24 faces source)
+PASS break_nigel_booth_p4 : coque d'encre soudee a son morceau (200 faces de coque pour 200 faces source)
+PASS break_nigel_booth_p5 : coque d'encre soudee a son morceau (18 faces de coque pour 18 faces source)
+PASS break_nigel_booth_p1 casse : z mini -0.02 mm (au repos sur le sol, jamais flottant) ; deplacement 314 mm
+PASS break_nigel_booth_p2 casse : z mini -0.02 mm (au repos sur le sol, jamais flottant) ; deplacement 1969 mm
+PASS break_nigel_booth_p3 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 2940 mm
+PASS break_nigel_booth_p4 casse : z mini -0.00 mm (au repos sur le sol, jamais flottant) ; deplacement 2124 mm
+PASS break_nigel_booth_p5 casse : z mini -0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 886 mm
+PASS break_nigel_booth_p1 / break_nigel_booth_p2 : jeu 45.7 mm (>= 12 mm)
+PASS break_nigel_booth_p1 / break_nigel_booth_p3 : jeu 508.1 mm (>= 12 mm)
+PASS break_nigel_booth_p1 / break_nigel_booth_p4 : jeu 36.5 mm (>= 12 mm)
+PASS break_nigel_booth_p1 / break_nigel_booth_p5 : jeu 19.1 mm (>= 12 mm)
+PASS break_nigel_booth_p2 / break_nigel_booth_p3 : jeu 1327.5 mm (>= 12 mm)
+PASS break_nigel_booth_p2 / break_nigel_booth_p4 : jeu 737.6 mm (>= 12 mm)
+PASS break_nigel_booth_p2 / break_nigel_booth_p5 : jeu 1082.7 mm (>= 12 mm)
+PASS break_nigel_booth_p3 / break_nigel_booth_p4 : jeu 19.0 mm (>= 12 mm)
+PASS break_nigel_booth_p3 / break_nigel_booth_p5 : jeu 1913.3 mm (>= 12 mm)
+PASS break_nigel_booth_p4 / break_nigel_booth_p5 : jeu 1593.8 mm (>= 12 mm)
+PASS break_soda : 4 morceaux (>= 3)
+PASS break_soda : noms _p1.._p4
+PASS break_soda : mass et collider sur la racine et sur chaque morceau (masse totale 130 kg, somme 130.0)
+PASS break_soda_p1 : coque d'encre soudee a son morceau (15 faces de coque pour 15 faces source)
+PASS break_soda_p2 : coque d'encre soudee a son morceau (8 faces de coque pour 8 faces source)
+PASS break_soda_p3 : coque d'encre soudee a son morceau (6 faces de coque pour 6 faces source)
+PASS break_soda_p4 : coque d'encre soudee a son morceau (54 faces de coque pour 54 faces source)
+PASS break_soda_p1 casse : z mini -0.00 mm (au repos sur le sol, jamais flottant) ; deplacement 403 mm
+PASS break_soda_p2 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 1342 mm
+PASS break_soda_p3 casse : z mini -0.01 mm (au repos sur le sol, jamais flottant) ; deplacement 2124 mm
+PASS break_soda_p4 casse : z mini -0.04 mm (au repos sur le sol, jamais flottant) ; deplacement 28 mm
+PASS break_soda_p1 / break_soda_p2 : jeu 163.0 mm (>= 12 mm)
+PASS break_soda_p1 / break_soda_p3 : jeu 33.4 mm (>= 12 mm)
+PASS break_soda_p1 / break_soda_p4 : jeu 33.0 mm (>= 12 mm)
+PASS break_soda_p2 / break_soda_p3 : jeu 1235.4 mm (>= 12 mm)
+PASS break_soda_p2 / break_soda_p4 : jeu 39.1 mm (>= 12 mm)
+PASS break_soda_p3 / break_soda_p4 : jeu 968.4 mm (>= 12 mm)
+PASS break_gradins_box cache gradins_box_halo (cache_si_casse + visible_si_casse = 0, enfant de la racine)
+PASS move_bleachers : collider multi-boites (5 boites, 5 empties colbox_*), masse 9000.0
+PASS static_stage : collider multi-boites (7 boites, 7 empties colbox_*), masse 0.0
+VERIF OK
