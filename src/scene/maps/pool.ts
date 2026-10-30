@@ -67,6 +67,11 @@ function colliders(): StaticCollider[] {
 
 const sp = (x: number, y: number, z: number, yawDeg: number): SpawnSpec => ({ pos: [x, y, z], yawDeg });
 
+/** Développement : `?decor=3d` charge l'ancienne piscine AVEC son décor lointain en 3D (pool-decor3d.glb), pour comparer aux fonds 360. Sans effet en production. */
+function decor3d(): boolean {
+  return import.meta.env.DEV && new URLSearchParams(location.search).get('decor') === '3d';
+}
+
 export function buildPoolDef(): MapDef {
   return {
     id: 'pool',
@@ -80,7 +85,7 @@ export function buildPoolDef(): MapDef {
     spawns: [sp(-9, SMALL_Y, 0, 90), sp(9, DEEP_Y, 0, -90)],
     // Bande (R-H) : Charger (9; -1,2; -5), Heavy (11; -1,2; 3), Shooter (15; 0; 5) sur la plage est. Aucun tir avant 2,5 s.
     bandSpawns: [sp(9, DEEP_Y, -5, -90), sp(11, DEEP_Y, 3, -90), sp(15, 0, 5, -90)],
-    glbArena: { url: '/assets/arenas/pool.glb', playBounds: { minX: -BEACH_X, maxX: BEACH_X, minZ: -BEACH_Z, maxZ: BEACH_Z }, shadowRadius: 24 },
+    glbArena: { url: decor3d() ? '/assets/arenas/pool-decor3d.glb' : '/assets/arenas/pool.glb', playBounds: { minX: -BEACH_X, maxX: BEACH_X, minZ: -BEACH_Z, maxZ: BEACH_Z }, shadowRadius: 24 },
     crateSpots: [[-3, -0.9, 3], [3, DEEP_Y, -4], [0, -0.9, -2]],
     tiles: [],
     ground: [],

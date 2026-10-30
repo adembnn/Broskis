@@ -1,0 +1,375 @@
+{
+  "label": "fond-sans-fond",
+  "map": "pool",
+  "url": "http://localhost:5196/?map=pool",
+  "cpu": 1,
+  "calibration": {
+    "rate": 1.9,
+    "scoreUnthrottled": 98.816,
+    "scoreThrottled": 57.623,
+    "dureeMinUnthrottled": 3.6,
+    "dureeMinThrottled": 5.4,
+    "cible": 53,
+    "date": "2026-10-25T20:41:59.886Z",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13650HX"
+  },
+  "secs": 40,
+  "phaseFin": "fight",
+  "images": 5704,
+  "fpsMoyen": 142.6,
+  "fps1pctBas": 70.2,
+  "pireImageMs": 97.2,
+  "tachesSup50ms": 2,
+  "premierCombatMs": 5640,
+  "gpu": {
+    "mesure": true,
+    "imagesComptees": 2864,
+    "appelsP95": 133,
+    "appelsMax": 152,
+    "trianglesP95": 63352,
+    "trianglesMax": 65434,
+    "pixelsP95": 319488,
+    "pixelsMax": 319488,
+    "liensApres2s": 0,
+    "liensT": [],
+    "progNouveaux": [],
+    "evts": [
+      [
+        0.9,
+        "weapon:pick",
+        ""
+      ],
+      [
+        1.6,
+        "fire",
+        ""
+      ],
+      [
+        1.6,
+        "projectile:spawn",
+        "proj-1"
+      ],
+      [
+        1.6,
+        "prop:triggered",
+        "knockable"
+      ],
+      [
+        1.6,
+        "weapon:pick",
+        ""
+      ],
+      [
+        1.6,
+        "projectile:incoming",
+        "proj-1"
+      ],
+      [
+        1.8,
+        "projectile:spawn",
+        "proj-2"
+      ],
+      [
+        1.8,
+        "projectile:end",
+        "proj-1"
+      ],
+      [
+        1.8,
+        "projectile:incoming",
+        "proj-2"
+      ],
+      [
+        1.8,
+        "projectile:end",
+        "proj-2"
+      ],
+      [
+        1.9,
+        "projectile:spawn",
+        "proj-3"
+      ],
+      [
+        1.9,
+        "projectile:incoming",
+        "proj-3"
+      ],
+      [
+        2,
+        "projectile:end",
+        "proj-3"
+      ],
+      [
+        2,
+        "fire",
+        ""
+      ],
+      [
+        2,
+        "projectile:spawn",
+        "proj-4"
+      ],
+      [
+        2,
+        "prop:triggered",
+        "knockable"
+      ],
+      [
+        2.1,
+        "weapon:pick",
+        ""
+      ],
+      [
+        2.6,
+        "projectile:incoming",
+        "proj-4"
+      ],
+      [
+        2.6,
+        "fire",
+        ""
+      ],
+      [
+        2.7,
+        "projectile:spawn",
+        "proj-5"
+      ],
+      [
+        2.7,
+        "projectile:incoming",
+        "proj-5"
+      ],
+      [
+        2.7,
+        "projectile:spawn",
+        "proj-6"
+      ],
+      [
+        2.8,
+        "projectile:incoming",
+        "proj-6"
+      ],
+      [
+        2.8,
+        "projectile:spawn",
+        "proj-7"
+      ],
+      [
+        2.9,
+        "projectile:incoming",
+        "proj-7"
+      ],
+      [
+        2.9,
+        "weapon:ready",
+        ""
+      ],
+      [
+        3,
+        "projectile:bounce",
+        "proj-4"
+      ],
+      [
+        3,
+        "slowmo",
+        ""
+      ],
+      [
+        3,
+        "hit",
+        ""
+      ],
+      [
+        3,
+        "projectile:end",
+        "proj-5"
+      ],
+      [
+        3.2,
+        "projectile:bounce",
+        "proj-4"
+      ],
+      [
+        3.3,
+        "slowmo",
+        ""
+      ],
+      [
+        3.3,
+        "hit",
+        ""
+      ],
+      [
+        3.3,
+        "projectile:end",
+        "proj-6"
+      ],
+      [
+        3.5,
+        "slowmo",
+        ""
+      ],
+      [
+        3.5,
+        "hit",
+        ""
+      ],
+      [
+        3.5,
+        "projectile:end",
+        "proj-7"
+      ],
+      [
+        3.7,
+        "hit",
+        ""
+      ],
+      [
+        3.7,
+        "projectile:end",
+        "proj-4"
+      ],
+      [
+        3.7,
+        "weapon:impact",
+        ""
+      ],
+      [
+        4.3,
+        "weapon:ready",
+        ""
+      ],
+      [
+        4.5,
+        "weapon:pick",
+        ""
+      ],
+      [
+        4.6,
+        "fire",
+        ""
+      ],
+      [
+        4.6,
+        "projectile:spawn",
+        "proj-8"
+      ],
+      [
+        4.6,
+        "weapon:pick",
+        ""
+      ],
+      [
+        4.8,
+        "projectile:bounce",
+        "proj-8"
+      ],
+      [
+        5.2,
+        "projectile:incoming",
+        "proj-8"
+      ],
+      [
+        5.5,
+        "projectile:bounce",
+        "proj-8"
+      ],
+      [
+        5.5,
+        "weapon:ready",
+        ""
+      ],
+      [
+        5.9,
+        "projectile:end",
+        "proj-8"
+      ],
+      [
+        5.9,
+        "weapon:impact",
+        ""
+      ],
+      [
+        6.3,
+        "fire",
+        ""
+      ],
+      [
+        6.3,
+        "projectile:spawn",
+        "proj-9"
+      ],
+      [
+        6.3,
+        "prop:triggered",
+        "knockable"
+      ],
+      [
+        6.3,
+        "weapon:pick",
+        ""
+      ],
+      [
+        6.5,
+        "projectile:bounce",
+        "proj-9"
+      ],
+      [
+        6.8,
+        "projectile:incoming",
+        "proj-9"
+      ],
+      [
+        7,
+        "projectile:bounce",
+        "proj-9"
+      ],
+      [
+        7.3,
+        "fire",
+        ""
+      ],
+      [
+        7.3,
+        "projectile:spawn",
+        "proj-10"
+      ]
+    ],
+    "pics150ms": [],
+    "c2d": [
+      [
+        3.7,
+        "strokeText",
+        3.1
+      ],
+      [
+        14,
+        "strokeText",
+        3
+      ]
+    ],
+    "rendersLents": [
+      [
+        1.6,
+        84
+      ],
+      [
+        1.7,
+        72
+      ]
+    ],
+    "textures": 34,
+    "geometries": 122,
+    "pixelRatio": 1,
+    "buffer": {
+      "w": 832,
+      "h": 384
+    }
+  },
+  "console": {
+    "erreurs": 0,
+    "avertissements": 0,
+    "exceptionsPage": 0,
+    "exemples": []
+  }
+}

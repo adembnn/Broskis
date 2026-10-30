@@ -10,4 +10,9 @@ python -W ignore tex_cartoon_normalize.py 2>&1 | grep -E "^normalise"
 python -W ignore piscine_gris.py
 python -W ignore tex_cartoon_audit.py tout > /dev/null
 python -W ignore pool_density_mesures.py D3_B1 D3 > /dev/null
+# controle des ARTEFACTS (placement des UV, coques d'encre, decalques, sauts de motif) : echoue le script si un seuil est depasse (voir artefacts_controle.py)
+"$B" -b --factory-startup --python artefacts_controle.py -- ctl D3 pal=B2 sortie=../../reports/arenes-v1/artefacts/controle-artefacts.json > controle-artefacts.log 2>&1
+grep -E "CONTROLE|sauts|frolements|torn|spill|zfight" controle-artefacts.log
+grep -q "PASSE" controle-artefacts.log || { echo "ECHEC : controle des artefacts (artefacts_controle.py)"; exit 1; }
+rm -f controle-artefacts.log
 echo FINI

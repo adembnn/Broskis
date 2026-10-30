@@ -1,0 +1,6 @@
+{
+  "url": "http://localhost:5192/?map=pool&demo=1&q=high&decor=3d",
+  "console": [
+    "832: warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
+  ]
+}

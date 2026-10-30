@@ -1,0 +1,27 @@
+AUDIT cartoon des textures de la passe de nuit (tools/maps-blender/tex_cartoon_audit.py, seuils inchangés), cases de 256 px
+asphalte : 16 PASS / 0 FAIL sur 16 cases
+  asphalte case 0,0: PASS couleurs 3 grain 0.0 motif 26 encre 4.32%/7.1px tons 2 
+  asphalte case 1,0: PASS couleurs 3 grain 0.02 motif 26 encre 3.11%/6.6px tons 2 
+  asphalte case 2,0: PASS couleurs 2 grain 0.0 motif 85 encre 0.0%/0.0px tons 2 
+  asphalte case 3,0: PASS couleurs 3 grain 0.01 motif 26 encre 4.51%/6.7px tons 2 
+  asphalte case 0,1: PASS couleurs 3 grain 0.0 motif 26 encre 4.69%/6.6px tons 2 
+  asphalte case 1,1: PASS couleurs 3 grain 0.0 motif 26 encre 2.34%/6.7px tons 2 
+  asphalte case 2,1: PASS couleurs 2 grain 0.01 motif 85 encre 2.31%/7.1px tons 2 
+  asphalte case 3,1: PASS couleurs 3 grain 0.0 motif 26 encre 3.91%/7.2px tons 2 
+  asphalte case 0,2: PASS couleurs 3 grain 0.01 motif 65 encre 4.98%/7.2px tons 2 
+  asphalte case 1,2: PASS couleurs 4 grain 0.01 motif 73 encre 5.77%/6.6px tons 2 
+  asphalte case 2,2: PASS couleurs 4 grain 0.01 motif 26 encre 5.26%/7.9px tons 2 
+  asphalte case 3,2: PASS couleurs 4 grain 0.04 motif 26 encre 5.14%/6.6px tons 2 
+  asphalte case 0,3: PASS couleurs 3 grain 0.01 motif 26 encre 3.52%/6.7px tons 2 
+  asphalte case 1,3: PASS couleurs 3 grain 0.01 motif 26 encre 3.0%/6.7px tons 2 
+  asphalte case 2,3: PASS couleurs 2 grain 0.01 motif 71 encre 2.39%/7.3px tons 2 
+  asphalte case 3,3: PASS couleurs 3 grain 0.01 motif 26 encre 3.91%/7.2px tons 2 
+kit : 8 PASS / 0 FAIL sur 8 cases
+  kit case 0,0: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 2 
+  kit case 1,0: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 3 
+  kit case 2,0: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 2 
+  kit case 3,0: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 3 
+  kit case 0,1: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 2 
+  kit case 1,1: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 3 
+  kit case 2,1: PASS couleurs 1 grain 3.12 motif 256 encre 0.0%/0.0px tons 3 
+  kit case 3,1: PASS couleurs 3 grain 0.0 motif 64 encre 0.0%/0.0px tons 3 

@@ -120,6 +120,52 @@ export const ui = {
   },
 };
 
+// Décor proche de la piscine de nuit (passe d'éclairage, fiche #13 ; src/scene/render/nuitDecor.ts) : bitume derrière la clôture (grillage à |x| 17,5 et |z| 11), voitures à 9 m (1re rangée)
+// et 17,2 m (2e) derrière elle, nez vers le bassin. cap = direction du nez dans le plan (x, z), en degrés ; couleur = case de kit.png (0 menthe, 1 moutarde, 2 crème, 3 brique, 4 gris-bleu) ;
+// cible = point du bassin visé par les phares. Hors maps.pool.nuit : ne sert qu'à lui.
+const ANNEAU_NUIT = {
+  asphalte: { tuile: 8.19, interieur: [18.2, 11.7], depart: 5, pente: 0.16, portee: 45, y: 0.012 },
+  echelle: 1.15, contour: 0.045,
+  voitures: [
+    { x: -8.22, z: 22.4, cap: -90, couleur: 0, cible: [2, -1, -3] }, { x: -2.74, z: 22.4, cap: -90, couleur: 2 }, { x: 2.74, z: 22.4, cap: -90, couleur: 3, cible: [-6, -1, -1] }, { x: 8.22, z: 22.4, cap: -90, couleur: 1 },
+    { x: -5.48, z: 30.6, cap: -90, couleur: 4 }, { x: 5.48, z: 30.6, cap: -90, couleur: 0 },
+    { x: -5.48, z: -22.4, cap: 90, couleur: 1 }, { x: 0, z: -22.4, cap: 90, couleur: 4, cible: [5, -1, 2] }, { x: 5.48, z: -22.4, cap: 90, couleur: 2 }, { x: 10.96, z: -22.4, cap: 90, couleur: 3, cible: [-4, -1, 3] },
+    { x: -8.22, z: -30.6, cap: 90, couleur: 3 }, { x: 2.74, z: -30.6, cap: 90, couleur: 0 },
+    { x: 28.9, z: -5.48, cap: 180, couleur: 3, cible: [-2, -1, -2] }, { x: 28.9, z: 0, cap: 180, couleur: 1 }, { x: 28.9, z: 5.48, cap: 180, couleur: 4, cible: [3, -1, 4] },
+    { x: -28.9, z: -5.48, cap: 0, couleur: 2 }, { x: -28.9, z: 0, cap: 0, couleur: 0, cible: [4, -1, 0] }, { x: -28.9, z: 5.48, cap: 0, couleur: 3, cible: [6, -1, -3] },
+    { x: 37.1, z: 2.74, cap: 180, couleur: 2 }, { x: -37.1, z: -2.74, cap: 0, couleur: 4 },
+  ],
+  poteaux: [{ x: -22, z: -14 }, { x: 22, z: -14 }, { x: -22, z: 14 }, { x: 22, z: 14 }, { x: 0, z: -15 }, { x: 0, z: 15 }],
+  buissons: [
+    { x: -19, z: -16, r: 1.0 }, { x: 19, z: -16, r: 1.2 }, { x: -19, z: 16, r: 1.1 }, { x: 19, z: 16, r: 0.9 }, { x: -14, z: -24, r: 1.2 },
+    { x: 14, z: -24, r: 1.0 }, { x: -14, z: 24, r: 1.1 }, { x: 14, z: 24, r: 1.3 }, { x: 24, z: -12, r: 1.0 }, { x: -24, z: 12, r: 1.1 },
+  ],
+  plots: [
+    { x: -12, z: 13.2 }, { x: -6, z: 13.2 }, { x: 0, z: 13.2 }, { x: 6, z: 13.2 }, { x: 12, z: 13.2 },
+    { x: -12, z: -13.2 }, { x: -6, z: -13.2 }, { x: 0, z: -13.2 }, { x: 6, z: -13.2 }, { x: 12, z: -13.2 },
+    { x: 19.8, z: -6 }, { x: 19.8, z: 0 }, { x: 19.8, z: 6 }, { x: -19.8, z: -6 }, { x: -19.8, z: 0 }, { x: -19.8, z: 6 },
+  ],
+};
+const ANNEAU_NUIT_ETEINT = { ...ANNEAU_NUIT, voitures: ANNEAU_NUIT.voitures.map(({ cible, ...v }) => v) }; // mêmes voitures, phares éteints (variantes A et C)
+
+// Variante D : 16 voitures en deux teintes sourdes (gris-bleu 4, brique 3), cinq phares courts qui visent la plage (y = 0), pas le fond du bassin.
+const ANNEAU_NUIT_D = {
+  ...ANNEAU_NUIT,
+  asphalte: { ...ANNEAU_NUIT.asphalte, depart: 4, pente: 0.2 },
+  projecteurs: true,   // chaque poteau porte un cone de projecteur
+  hauteurPoteau: 1.75,   // lampe à 2,2 m : à 25-30 m de la caméra, au-dessus de 2,5 m elle sort du cadre (simulation tools/arenes/nuit_lampes_sim.py)
+  // 14 lampadaires bas derrière la clôture, choisis par simulation pour que 4 lampes au moins soient dans le cadre aux 4 caps et aux 2 tailles d'écran
+  poteaux: [{ x: -18.3, z: -11.8 }, { x: -18.3, z: -7.8 }, { x: -18.3, z: -2.8 }, { x: -18.3, z: 1.2 }, { x: -8.3, z: 11.8 }, { x: -3.3, z: 11.8 }, { x: 1.7, z: -11.8 }, { x: 4.7, z: 11.8 }, { x: 6.7, z: -11.8 }, { x: 10.7, z: -11.8 }, { x: 11.7, z: 11.8 }, { x: 18.3, z: -2.8 }, { x: 18.3, z: 1.2 }, { x: 18.3, z: 8.2 }],
+  voitures: [
+    { x: -8.22, z: 22.4, cap: -90, couleur: 4 }, { x: -2.74, z: 22.4, cap: -90, couleur: 3 }, { x: 2.74, z: 22.4, cap: -90, couleur: 4, cible: [-1, 0, 9.5] }, { x: 8.22, z: 22.4, cap: -90, couleur: 3 },
+    { x: -5.48, z: 30.6, cap: -90, couleur: 3 },
+    { x: -5.48, z: -22.4, cap: 90, couleur: 3, cible: [-7, 0, -9.5] }, { x: 0, z: -22.4, cap: 90, couleur: 4 }, { x: 5.48, z: -22.4, cap: 90, couleur: 3 }, { x: 10.96, z: -22.4, cap: 90, couleur: 4, cible: [8, 0, -9.5] },
+    { x: 2.74, z: -30.6, cap: 90, couleur: 3 },
+    { x: 28.9, z: -5.48, cap: 180, couleur: 4, cible: [14, 0, -3] }, { x: 28.9, z: 0, cap: 180, couleur: 3 }, { x: 28.9, z: 5.48, cap: 180, couleur: 4 },
+    { x: -28.9, z: -5.48, cap: 0, couleur: 3 }, { x: -28.9, z: 0, cap: 0, couleur: 4 }, { x: -28.9, z: 5.48, cap: 0, couleur: 3, cible: [-14, 0, 3] },
+  ],
+};
+
 // Joueurs face à face sur l'axe Z, lumière principale de côté (X) : les deux vues épaule se valent.
 // Distances en m (arène ≈ 24 m). palette = 5 rôles du décor ; joueurs, alerte, encre, vinyle sont communs.
 export const maps = {
@@ -190,7 +236,17 @@ export const maps = {
       accent: '#FFC93C',  // jaune de chantier : étoiles, grillage, projecteurs
       lumiere: '#FFC46B', // ampoules et projecteurs : sources chaudes, a droit au bloom
     },
-    brouillard: { couleur: '#2C4686', debut: 90, fin: 330 }, // seulement le décor lointain (maisons, tours), pas la plage
+    // Fond 360 (fiche #13) : plus de décor lointain 3D (pool.glb sans maisons ni dôme), le fond est une bande peinte sur un cylindre ouvert (sky.ts, mode `pied`).
+    // Brouillard 30-120 m (R-M) : le sol 3D s'arrête à 30 m, la brume ne touche que ses bords. couleur = bas sombre de la bande.
+    brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+    // intensite 0,5 et chroma 0,45 : le fond reste plus sombre et moins saturé que le sol aqua (mesuré sur captures, reports/arenes-v1/fond360/jeu/). `?fond=c1..c8` (développement seulement : sky.ts ignore le paramètre en production). commun : rayon 250 m, pied -6° par défaut, réglé par candidat (le haut de la clôture est vu à ≈ -4°, le sol 3D finit à -6,8° : la ligne des pieds passe derrière l'un ou l'autre),
+    // oeil 3,6 m, vignette de postfx (decor.vignette) compensée dans le fond. Par candidat : image, repetitions (copies sur un tour), horizon (ligne des pieds, fraction de la hauteur de l'image).
+    fond: {
+      commun: { rotation: 0, intensite: 0.5, chroma: 0.45, brume: 0, haut: '#0B1536', bas: '#0B1536', rayon: 250, pied: -6, hauteurOeil: 3.6, jupe: 120, vignette: 0.7 },
+      candidats: {
+        c4: { image: '/assets/sky/piscine/fond-c4.webp', repetitions: 4, horizon: 0.9649, pied: -7 }, // 3072 px = l'image + son reflet (raccord) : 4 copies sur un tour = 45° par image d'origine
+      },
+    },
     hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.5 },
     // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
     principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },
@@ -198,5 +254,90 @@ export const maps = {
     // saturation = etalonnage lineaire (avant ACES), saturationSortie = etalonnage final en sRGB (postfx.ts) : ACES delave l'aqua
     // (carrelage mesure S 0,49 contre 0,99 dans Blender) et le lineaire seul pousse les jaunes et les rouges hors gamut.
     decor: { saturation: 1.45, saturationSortie: 1.6, teinte: '#FFFFFF', vignette: 0.7 },
+    // Passe d'éclairage de NUIT (fiche #13), `?nuit=A|B|C` en développement (src/scene/render/nuit.ts). Rien de visuel n'est retenu.
+    // exposition = renderer.toneMappingExposure ; environnement = scene.environmentIntensity (l'image d'éclairage RoomEnvironment, blanche : à baisser la nuit) ; fond = intensité et chroma du panorama (+ bouchons) ; heros = rond de lumière sous le héros (spot qui le suit) ;
+    // projecteurs = vrais spots (avec la clé et le rond du héros : 4 lumières dynamiques au plus) ; phares = cônes émissifs + flaques calculées dans le shader (pas de lumière en plus) ;
+    // bassin = parois lumineuses ; sol = gazon -> bitume, joints blancs -> teinte du carrelage un ton plus foncé, grillage tempéré (aucune texture refaite).
+    nuit: {
+      A: { // « nuit douce » : bleu nuit, lune froide, trois projecteurs de chantier chauds (flaques douces, pas de lumière dynamique)
+        nom: 'A · nuit douce',
+        exposition: 1.0, environnement: 0.06,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.6, chroma: 0.55, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#5C78C8', sol: '#2E3558', intensite: 0.5 },
+        principale: { couleur: '#9FB8FF', intensite: 1.0, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.35, teinte: '#E8EEFF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE3B0', intensite: 1.6, angle: 0.36, penombre: 0.12, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFD9A0', intensite: 1.1, angle: 0.34, penombre: 0.15, decroissance: 0, hauteur: 6.5 },
+        anneau: ANNEAU_NUIT_ETEINT,
+        phares: {
+          couleur: '#FF9A48', gain: 0.2, opacite: 0, doux: 0.3, lampes: null, calage: 0,
+          liste: [
+            { pos: [-16, 9, -10], cible: [-3, -1, 1], demiAngle: 0.3 },
+            { pos: [16, 9, 10], cible: [3, -1, -1], demiAngle: 0.3 },
+            { pos: [0, 9, -13], cible: [2, -1, 3], demiAngle: 0.26 },
+          ],
+        },
+        bassin: null,
+        sol: { bitume: '#26304F', joints: '#4FA9C4', jointsForce: 0.85, grillageGris: 0.55, grillageGain: 0.75 },
+      },
+      B: { // « les phares » : nuit sombre, un anneau de voitures dont les phares portent dix faisceaux jaunes à bord net
+        nom: 'B · les phares',
+        exposition: 1.0, environnement: 0.05,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.5, chroma: 0.45, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#2C4590', sol: '#1E2448', intensite: 0.3 },
+        principale: { couleur: '#7E9CFF', intensite: 0.4, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.35, teinte: '#EEF2FF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE9A8', intensite: 3.0, angle: 0.3, penombre: 0.22, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFE9A8', intensite: 2.4, angle: 0.28, penombre: 0.22, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.55, opacite: 0.03, demiAngle: 0.035, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        // anneau de décor (nuitDecor.ts) : bitume derrière la clôture (grillage à |x| 17,5 et |z| 11) ; voitures à 9 m (1re rangée) et 17,2 m (2e) derrière elle, nez vers le bassin.
+        // cap = direction du nez dans le plan (x, z) en degrés ; couleur = case de kit.png (0 menthe, 1 moutarde, 2 crème, 3 brique, 4 gris-bleu) ; cible = point du bassin visé par les phares.
+        anneau: ANNEAU_NUIT,
+        bassin: null,
+        sol: { bitume: '#1B2342', joints: '#3F94B0', jointsForce: 0.85, grillageGris: 0.55, grillageGain: 0.7 },
+      },
+      C: { // « heure bleue » : crépuscule, ciel plus clair au bord, clé chaude et rasante, lampes du bassin allumées
+        nom: 'C · heure bleue',
+        exposition: 1.0, environnement: 0.06,
+        brouillard: { couleur: '#3E5C9C', debut: 30, fin: 120 },
+        fond: { intensite: 2.2, chroma: 1.0, haut: '#2A4A8C', bas: '#1B2F66' },
+        hemi: { ciel: '#7A98E8', sol: '#3E4A78', intensite: 0.65 },
+        principale: { couleur: '#FFB07A', intensite: 2.0, position: [-28, 12, 6], ombreRayon: 26 },
+        decor: { saturation: 1.35, teinte: '#F2F4FF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#FFE3B0', intensite: 1.2, angle: 0.36, penombre: 0.12, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#FFE3B0', intensite: 0.9, angle: 0.34, penombre: 0.15, decroissance: 0, hauteur: 6.5 },
+        anneau: ANNEAU_NUIT_ETEINT,
+        phares: null,
+        bassin: { couleur: '#3FE0E8', gain: 0.5, sol: 0.12 },
+        sol: { bitume: '#2D3A62', joints: '#4FA9C4', jointsForce: 0.85, grillageGris: 0.5, grillageGain: 0.85 },
+      },
+      D: { // « phares et bassin éclairé » (à partir de B) : bassin aqua lumineux comme par des lampes immergées, alentours sombres, 5 phares courts sur la plage, liseré clair sur les combattants
+        nom: 'D · phares et bassin éclairé',
+        exposition: 1.0, environnement: 0.05,
+        brouillard: { couleur: '#0B1536', debut: 30, fin: 120 },
+        fond: { intensite: 0.5, chroma: 0.45, haut: '#0B1536', bas: '#0B1536' },
+        hemi: { ciel: '#2C4590', sol: '#3A4A8C', intensite: 0.3 },
+        principale: { couleur: '#7E9CFF', intensite: 0.45, position: [-6, 16, -10], ombreRayon: 24 },
+        decor: { saturation: 1.2, teinte: '#FFFFFF', vignette: 0.75 },
+        projecteurs: [],
+        heros: { couleur: '#F2F6FF', intensite: 0.8, angle: 0.17, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        adversaire: { couleur: '#F2F6FF', intensite: 0.8, angle: 0.16, penombre: 0.6, decroissance: 0, hauteur: 6.5 },
+        phares: { couleur: '#FFD23F', gain: 0.9, opacite: 0.09, demiAngle: 0.09, opacitePoteau: 0.13, demiAnglePoteau: 0.05, gainPoteau: 0.9, depuisVoitures: true, lampes: '#FFE98A', calage: 2 },
+        flaques: { yMin: -0.3, portee: 20 },
+        fondu: { debut: 14, fin: 36, force: 0.9 },
+        fill: { intensite: 0.22 },   // remplissage du héros seul (part de son albédo)
+        ombres: { portee: 9, partieMin: 0.3 },
+        lots: true,                // accessoires physiques regroupés par matériau (BatchedMesh)     // seuls les accessoires à moins de 9 m d'un combattant projettent une ombre
+        rim: { couleur: '#EAF8FF', largeur: 1.5, intensite: 0.9 },   // largeur en pixels d'ecran
+        anneau: ANNEAU_NUIT_D,
+        bassin: { couleur: '#B8F2FF', gain: 0.8, sol: 1.0, props: 0.5, propsCouleur: '#FFFFFF', ombrage: 0.45, contact: 0.3 },
+        sol: { bitume: '#1B2342', joints: '#74CCDF', jointsForce: 1.0, grillageGris: 0.45, grillageGain: 0.8 },
+      },
+    },
   },
 };

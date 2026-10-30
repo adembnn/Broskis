@@ -2,7 +2,10 @@
 (un Principled par materiau, culling des faces arriere pour l'encre) et exporte public/assets/arenas/pool.glb.
 Lancer depuis ce dossier (apres `tex pal=B2` et tex_cartoon_normalize.py) :
   blender -b --factory-startup --python pool_export.py -- dump          # liste les objets (nom, type, triangles, boite) sans exporter
-  blender -b --factory-startup --python pool_export.py -- export        # ecrit pool.glb + pool.manifest.json
+  blender -b --factory-startup --python pool_export.py -- export        # ecrit pool.glb + pool.manifest.json (decor lointain 3D INCLUS : ancienne version)
+  blender -b --factory-startup --python pool_export.py -- export sans-decor   # ecrit pool.glb SANS decor lointain 3D (le fond est alors un panorama : fiche #13, fond360)
+  blender -b --factory-startup --python pool_export.py -- export decor3d      # ecrit pool-decor3d.glb : meme scene AVEC decor lointain 3D, pour comparer (`?decor=3d`)
+  (`dump sans-decor` liste la scene sans decor lointain.)
 Repere : le jeu est y haut (x est, z sud) ; Blender (x, -z, y) ; l'exporteur glTF (y haut) redonne le repere du jeu.
 Ne touche pas aux scripts de la piscine : pool_density.py est lu et execute en memoire (comme pool_density.py le fait pour pool.py).
 """
@@ -13,6 +16,13 @@ OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'pool.glb')
 OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'integration', 'pool.manifest.json')
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 MODE = argv[0] if argv else 'dump'
+SANS_DECOR = 'sans-decor' in argv           # retire maisons, tours, collines, skyline, grande roue, chateau d'eau, panneaux lointains, dome de ciel, lune, arbres, jouets geants
+DECOR3D = 'decor3d' in argv                 # ecrit pool-decor3d.glb (la scene complete) a cote de pool.glb
+if DECOR3D:
+    OUT_GLB = os.path.join(os.path.dirname(OUT_GLB), 'pool-decor3d.glb')
+    OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'fond360', 'jeu', 'pool-decor3d.manifest.json')
+elif SANS_DECOR:
+    OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'fond360', 'jeu', 'pool.manifest.json')
 
 # On rejoue exactement la commande `pool_density.py -- stats D3 pal=B2` (eco=1 : economies de triangles et d'appels de dessin).
 sys.argv = [sys.argv[0], '--', 'stats', 'D3', 'pal=B2']
@@ -110,9 +120,16 @@ def dump(objs):
                          min=[round(x, 2) for x in mn], max=[round(x, 2) for x in mx], mods=[m.type for m in o.modifiers], data=o.data.name, coll=o.users_collection[0].name if o.users_collection else ''))
     return rows
 
+def retirer_decor_lointain():
+    """Meme classement et meme recadrage du sol que fond360_sans_decor.py (fond360.py : cls, remove, crop_ground) : le sol 3D s'arrete a 30 m, au-dela c'est le panorama."""
+    import fond360 as F
+    n = F.remove(['far', 'giant', 'tree']); F.crop_ground(F.GROUND_RECT)
+    print('DECOR LOINTAIN RETIRE :', n, 'objets')
+
 def main():
     ns = build_scene()
     print('sol exterieur : faces retirees', crop_ground())
+    if SANS_DECOR: retirer_decor_lointain()
     objs = clean_objects()
     rows = dump(objs)
     if MODE == 'dump':

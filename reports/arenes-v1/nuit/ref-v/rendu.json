@@ -1,0 +1,22 @@
+{
+  "1600x900": {
+    "lumieres": [
+      "HemisphereLight",
+      "DirectionalLight+ombre",
+      "PointLight"
+    ],
+    "exposition": 1.1,
+    "info": {
+      "frame": 19336,
+      "calls": 1,
+      "triangles": 1,
+      "points": 0,
+      "lines": 0
+    },
+    "programmes": 86,
+    "panorama": {
+      "triangles": 192,
+      "positionY": 21.600087100883485
+    }
+  }
+}

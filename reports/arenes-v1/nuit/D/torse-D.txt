@@ -1,0 +1,1 @@
+nuitD {"normal": {"sol_min": 3.33, "sol_moy": 3.52, "fond_min": null, "torse_L": 0.089}, "protan": {"sol_min": 4.88, "sol_moy": 5.14, "fond_min": null, "torse_L": 0.053}, "deutan": {"sol_min": 2.68, "sol_moy": 2.83, "fond_min": null, "torse_L": 0.112}, "tritan": {"sol_min": 3.13, "sol_moy": 3.32, "fond_min": null, "torse_L": 0.101}}

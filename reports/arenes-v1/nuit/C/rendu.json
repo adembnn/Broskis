@@ -1,0 +1,44 @@
+{
+  "832x384": {
+    "lumieres": [
+      "HemisphereLight",
+      "DirectionalLight+ombre",
+      "SpotLight",
+      "SpotLight"
+    ],
+    "exposition": 1,
+    "info": {
+      "frame": 24744,
+      "calls": 1,
+      "triangles": 1,
+      "points": 0,
+      "lines": 0
+    },
+    "programmes": 104,
+    "panorama": {
+      "triangles": 192,
+      "positionY": 21.600087100883485
+    }
+  },
+  "1600x900": {
+    "lumieres": [
+      "HemisphereLight",
+      "DirectionalLight+ombre",
+      "SpotLight",
+      "SpotLight"
+    ],
+    "exposition": 1,
+    "info": {
+      "frame": 10552,
+      "calls": 1,
+      "triangles": 1,
+      "points": 0,
+      "lines": 0
+    },
+    "programmes": 102,
+    "panorama": {
+      "triangles": 192,
+      "positionY": 21.600087100883485
+    }
+  }
+}
