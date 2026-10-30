@@ -13,7 +13,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 2, b: 2, c: 6 },
     trait: 'bouncy',
     palette: ['#FFCC00', '#FF6600'],
-    stickerUrl: '/assets/armes/rubber-duck.jpg',
+    stickerUrl: '/assets/armes/rubber-duck.png',
+    model3d: '/assets/armes3d/duck-anim-512.glb',
     physics: { massKg: 0.05, sizeM: [0.08, 0.07, 0.09], material: 'rubber', shape: 'irregular', bounciness: 0.5, fragile: false, liquid: false },
     lines: {
       intro: 'In this corner the yellow fowl of doom forged to negotiate with deep sea monsters!',
@@ -33,7 +34,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 4, b: 3, c: 3 },
     trait: 'loud',
     palette: ['#0B0C10', '#1F2833'],
-    stickerUrl: '/assets/armes/frying-pan.jpg',
+    stickerUrl: '/assets/armes/frying-pan.png',
+    model3d: '/assets/armes3d/frying-pan-v2-512.glb',
     physics: { massKg: 1.1, sizeM: [0.06, 0.28, 0.46], material: 'metal', shape: 'flat', bounciness: 0.05, fragile: false, liquid: true },
     lines: {
       intro: 'Weighing in at five pounds, the undisputed champion of ping pong paddles has arrived!',
@@ -53,7 +55,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 2, b: 4, c: 4 },
     trait: 'split',
     palette: ['#C48A45', '#F5E5C0'],
-    stickerUrl: '/assets/armes/baguette.jpg',
+    stickerUrl: '/assets/armes/baguette.png',
+    model3d: '/assets/armes3d/baguette-512.glb',
     physics: { massKg: 0.25, sizeM: [0.06, 0.07, 0.65], material: 'food', shape: 'long', bounciness: 0.05, fragile: false, liquid: false },
     lines: {
       intro: 'In this corner holding what appears to be a carb-loaded shotgun from a Parisian bakery!',
@@ -73,7 +76,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 5, b: 4, c: 1 },
     trait: 'explosive',
     palette: ['#000000', '#100000'],
-    stickerUrl: '/assets/armes/smartphone.jpg',
+    stickerUrl: '/assets/armes/smartphone.png',
+    model3d: '/assets/armes3d/smartphone-512.glb',
     physics: { massKg: 0.2, sizeM: [0.15, 0.075, 0.03], material: 'glass', shape: 'flat', bounciness: 0.1, fragile: true, liquid: false },
     lines: {
       intro: 'In this corner, a tiny glowing rectangle people stare at instead of fighting!',
@@ -93,7 +97,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 2, b: 6, c: 2 },
     trait: 'slippery',
     palette: ['#FFE135', '#4B2E0B'],
-    stickerUrl: '/assets/armes/banana.jpg',
+    stickerUrl: '/assets/armes/banana.png',
+    model3d: '/assets/armes3d/banana-512.glb',
     physics: { massKg: 0.15, sizeM: [0.04, 0.04, 0.2], material: 'food', shape: 'long', bounciness: 0.1, fragile: false, liquid: false },
     lines: {
       intro: 'He is throwing his yellow telephone! Who is he trying to call, the ambulance?',
@@ -113,7 +118,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 3, b: 5, c: 2 },
     trait: 'slippery',
     palette: ['#111111', '#D3D3D3'],
-    stickerUrl: '/assets/armes/office-chair.jpg',
+    stickerUrl: '/assets/armes/office-chair.png',
+    model3d: '/assets/armes3d/office-chair-512.glb',
     physics: { massKg: 13, sizeM: [1.1, 0.65, 0.65], material: 'plastic', shape: 'irregular', bounciness: 0.05, fragile: false, liquid: false },
     lines: {
       intro: 'Weighing in at thirty pounds, it is the undisputed champion of indoor racing chariots!',
@@ -133,7 +139,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 2, b: 4, c: 4 },
     trait: 'sticky',
     palette: ['#CC0000', '#111111'],
-    stickerUrl: '/assets/armes/stapler.jpg',
+    stickerUrl: '/assets/armes/stapler.png',
+    model3d: '/assets/armes3d/stapler-anim-512.glb',
     physics: { massKg: 0.35, sizeM: [0.06, 0.04, 0.16], material: 'metal', shape: 'box', bounciness: 0.1, fragile: false, liquid: false },
     lines: {
       intro: 'Behold the metal mouth designed to stitch your torn wrestling trunks right on the stage!',
@@ -153,7 +160,8 @@ export const ARMES: readonly Weapon[] = [
     stats: { a: 4, b: 3, c: 3 },
     trait: 'heavy',
     palette: ['#FF0000', '#0000FF'],
-    stickerUrl: '/assets/armes/garden-gnome.jpg',
+    stickerUrl: '/assets/armes/garden-gnome.png',
+    model3d: '/assets/armes3d/gnome-512.glb',
     physics: { massKg: 1.5, sizeM: [0.3, 0.14, 0.12], material: 'ceramic', shape: 'irregular', bounciness: 0, fragile: true, liquid: false },
     lines: {
       intro: 'In the red corner, a tiny bearded Santa who forgot his reindeer and chose violence!',

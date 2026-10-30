@@ -78,12 +78,12 @@ def depth_cell(txt):
         for ch, w in digs:
             if ch == '.':
                 put_box(c, a, x + 2, 150, x + 18, 166, 3, ink, 5); x += 28; continue
-            for b in digit_boxes(ch, x, 40, w, 126, 22): put_box(c, a, *b, 3, ink, 6)
+            for b in digit_boxes(ch, x, 40, w, 126, 26): put_box(c, a, *b, 3, ink, 6)
             x += w + 20
         x = 22
         for ch, w in digs:
             if ch == '.': put_box(c, a, x + 2, 150, x + 18, 166, 3, white); x += 28; continue
-            for b in digit_boxes(ch, x, 40, w, 126, 22): put_box(c, a, *b, 3, white)
+            for b in digit_boxes(ch, x, 40, w, 126, 26): put_box(c, a, *b, 3, white)
             x += w + 20
         for (x0, y0, x1, y1) in ((60, 196, 78, 236), (96, 196, 114, 236), (132, 196, 150, 236)): put_box(c, a, x0, y0, x1, y1, 2, ink, 5)
         for (x0, y0, x1, y1) in ((60, 196, 78, 236), (96, 196, 114, 236), (132, 196, 150, 236)): put_box(c, a, x0, y0, x1, y1, 2, white)
@@ -112,7 +112,7 @@ def crack_cell(seed):
 
 def wline_cell():
     def draw(c, a):
-        blue = hexc('#1E5FD6'); put_box(c, a, -6, 40, CELL + 6, 216, 0, dark(blue, 0.45)); put_box(c, a, -6, 54, CELL + 6, 202, 0, blue)
+        blue = hexc('#1E5FD6'); put_box(c, a, -6, 28, CELL + 6, 228, 0, dark(blue, 0.45)); put_box(c, a, -6, 54, CELL + 6, 202, 0, blue)
         put_box(c, a, -6, 54, CELL + 6, 100, 0, lite(blue, 0.2))
         for k in range(4): put_box(c, a, 18 + 64 * k, 112, 50 + 64 * k, 144, 6, hexc('#FFFFFF'))
     return decal_cell(draw)
@@ -149,8 +149,14 @@ def concrete_cell(base, joint, kind):
     c = Cv(CELL); c.fill(hexc(joint)); b = hexc(base); c.rbox(7, 7, 249, 249, 20, b); c.rbox(7, 7, 249, 52, 20, lite(base, 0.2)); c.rbox(7, 205, 249, 249, 20, dark(base, 0.12))
     cx, cy = {'a': (92, 118), 'b': (160, 100), 'c': (110, 150)}[kind]
     for (dx, dy, rr) in ((0, 0, 44), (34, 14, 28), (-24, 26, 24)): c.paint(cov(np.hypot(c.xx - cx - dx, c.yy - cy - dy) - rr), dark(base, 0.22))
-    c.paint(cov(np.hypot(c.xx - cx, c.yy - cy) - 22), dark(base, 0.36))
     if kind != 'b': c.seg((190, 60), (214, 100), 5, INK); c.seg((214, 100), (200, 140), 5, INK)
+    return c.img
+
+def coping_cell(kind):
+    """Margelle B2 : 4 bandes de 64 px (moutarde, orange, moutarde, orange ; ou moutarde, creme, orange, creme), liseres d'encre de 5 px, eclat en haut et ombre en bas."""
+    c = Cv(CELL); cols = ('#F2B01E', '#E2561E', '#F2B01E', '#E2561E') if kind == 'a' else ('#F2B01E', '#FBF1D0', '#E2561E', '#FBF1D0')
+    for k, col in enumerate(cols): c.rbox(k * 64, -4, k * 64 + 64, CELL + 4, 0, hexc(col)); c.rbox(k * 64, -4, k * 64 + 64, 52, 0, lite(col, 0.30)); c.rbox(k * 64, 200, k * 64 + 64, CELL + 4, 0, dark(col, 0.28))
+    for k in range(4): c.rbox(k * 64 - 2, -4, k * 64 + 3, CELL + 4, 0, INK)
     return c.img
 
 def cobble_cell(n=CELL):
@@ -191,37 +197,30 @@ def nd_erode(a, it):
     return out
 
 # ================================================================== (3) arbres : cellules de feuillage a 3 tons (u = tour du feuillage, v = hauteur)
-def wave_edge(c, y_c, amp, per, col, ink_w=4.0, lower=True):
-    """Bande de couleur sous (ou sur) une frontiere ondulee, bord d'encre."""
-    yy = y_c + amp * np.sin(c.xx / CELL * 2 * PI * per); d = (yy - c.yy) if lower else (c.yy - yy)
-    c.paint(cov(-d - ink_w), INK, 0.9); c.paint(cov(-d), col)
-
 def leaf_cell(base, per=3, extra=None):
-    """Feuillage : ton moyen, eclat vert clair en haut (frontiere ondulee), ombre sombre en bas, 3 gros paquets (arcs d'encre), quelques taches."""
-    c = Cv(CELL); b = hexc(base); hi = lite(b, 0.34); sh = dark(b, 0.34); c.fill(b)
-    yy1 = 92 + 16 * np.sin(c.xx / CELL * 2 * PI * per + 0.6); c.paint(cov(c.yy - yy1 + 4.0), INK, 0.85); c.paint(cov(c.yy - yy1), hi)
-    yy2 = 170 + 14 * np.sin(c.xx / CELL * 2 * PI * per + 2.4); c.paint(cov(yy2 - c.yy + 4.0), INK, 0.85); c.paint(cov(yy2 - c.yy), sh)
-    for k in range(per):
-        x = (k + 0.5) / per * CELL; d = np.hypot(c.xx - x, (c.yy - 134) * 1.1) - 38; c.paint(cov(np.abs(d) - 2.4), INK, 0.55)
+    """Feuillage (B2) : 3 tons nets (eclat, base, ombre) separes par deux frontieres ondulees a encre pleine de 5 px, 3 gros paquets (arcs d'encre pleins), au plus 6 couleurs."""
+    c = Cv(CELL); b = hexc(base); hi = lite(b, 0.40); sh = dark(b, 0.40); c.fill(b)
+    yy1 = 92 + 16 * np.sin(c.xx / CELL * 2 * PI * per + 0.6); c.paint(cov(c.yy - yy1 + 3.0), INK); c.paint(cov(c.yy - yy1), hi)
+    yy2 = 170 + 14 * np.sin(c.xx / CELL * 2 * PI * per + 2.4); c.paint(cov(yy2 - c.yy + 3.0), INK); c.paint(cov(yy2 - c.yy), sh)
     if extra == 'flowers':
         r = random.Random(3)
-        for k in range(14): disc(c, 'B', r.uniform(20, 236), r.uniform(30, 226), r.uniform(7, 11), '#FFFFFF' if k % 3 else '#FFD24A', ink_w=2.5)
-    if extra == 'zig':
-        for k in range(5): c.seg((0, 30 + 48 * k), (CELL, 30 + 48 * k), 3, lite(b, 0.5), 0.8)
+        for k in range(10): disc(c, 'B', r.uniform(24, 232), r.uniform(30, 226), r.uniform(10, 13), '#FFFFFF' if k % 3 else '#FFD24A', ink_w=3.0)
     return c.img
 
 def bark_cell(base='#9A6532'):
+    """Ecorce : 4 grandes bandes verticales (ton clair a droite de chaque trait d'encre de 6 px, ton moyen a gauche), noeuds ronds."""
     c = Cv(CELL); b = hexc(base); c.fill(b)
-    for k in range(6):
-        x = (k + 0.5) * CELL / 6; c.rbox(x - 3, -4, x + 3, CELL + 4, 0, INK, 0.8); c.rbox(x + 5, -4, x + 22, CELL + 4, 0, lite(b, 0.2), 0.7); c.rbox(x - 20, -4, x - 6, CELL + 4, 0, dark(b, 0.22), 0.7)
+    for k in range(4):
+        x = k * 64 + 3; c.rbox(x - 3, -4, x + 3, CELL + 4, 0, INK); c.rbox(x + 3, -4, x + 35, CELL + 4, 0, lite(b, 0.32))
     r = random.Random(8)
-    for k in range(4): disc(c, 'B', r.uniform(20, 236), r.uniform(20, 236), 9, dark(b, 0.3), ink_w=2.5)
+    for k in range(3): disc(c, 'B', r.uniform(40, 220), r.uniform(30, 226), 11, dark(b, 0.4), ink_w=3.0)
     return c.img
 
 def palm_cell(base='#B7824A'):
-    c = Cv(CELL); b = hexc(base); c.fill(b); n = 6
-    for k in range(n):
-        y = k * CELL / n; c.rbox(-4, y - 4, CELL + 4, y + 4, 0, INK); c.rbox(-4, y + 6, CELL + 4, y + 26, 0, lite(b, 0.22), 0.8); c.rbox(-4, y + CELL / n - 22, CELL + 4, y + CELL / n - 6, 0, dark(b, 0.22), 0.8)
+    """Palmier : 4 anneaux (trait d'encre de 8 px, bande claire de 28 px, bande de base de 28 px)."""
+    c = Cv(CELL); b = hexc(base); c.fill(b)
+    for k in range(4):
+        y = k * 64; c.rbox(-4, y - 4, CELL + 4, y + 4, 0, INK); c.rbox(-4, y + 4, CELL + 4, y + 34, 0, lite(b, 0.32))
     return c.img
 
 def paint_trees_sheet():
@@ -230,7 +229,7 @@ def paint_trees_sheet():
     cells = [('dd_depth_12', depth_cell('1.2')), ('dd_depth_06', depth_cell('0.6')), ('dd_arrow', arrow_cell()), ('dd_crack_a', crack_cell(1)), ('dd_crack_b', crack_cell(2)),
              ('dd_wline', wline_cell()), ('dd_shadow', shadow_cell()), ('dd_leaf_g', None), ('dd_leaf_l', None), ('dd_leaf_d', None), ('dd_leaf_f', None), ('dd_bark', None), ('dd_palm', None)]
     cells[7] = ('dd_leaf_g', leaf_cell('#4DAE4F', 3)); cells[8] = ('dd_leaf_l', leaf_cell('#96C93D', 4)); cells[9] = ('dd_leaf_d', leaf_cell('#2D8A5B', 4, 'zig'))
-    cells[10] = ('dd_leaf_f', leaf_cell('#59B454', 3, 'flowers')); cells[11] = ('dd_bark', bark_cell()); cells[12] = ('dd_palm', palm_cell())
+    cells[10] = ('dd_leaf_f', leaf_cell('#6CC25A', 3)); cells[11] = ('dd_bark', bark_cell()); cells[12] = ('dd_palm', palm_cell())
     for i, (nm, im) in enumerate(cells):
         x, y = (i % 4) * CELL, (i // 4) * CELL
         if im.shape[2] == 3: im = np.dstack([im, np.ones((CELL, CELL), np.float32)])
@@ -238,56 +237,56 @@ def paint_trees_sheet():
     T['save_png'](os.path.join(XDIR, 'dd.png'), sheet); json.dump(DD, open(os.path.join(XDIR, 'dd.json'), 'w'), indent=1)
 
 # ================================================================== (2) facades a grosses briques, trois couleurs ; maisons
-HOUSE_PAL = {'A': dict(wall='#C06A4B', wall2='#AB5A3F', shut='#2FB5B0', roof='#2FA3B8', roof2='#238CA0', awn='#FFC93C', trim='#FBF1D0', cur='#FFD25E'),
-             'B': dict(wall='#E8B64A', wall2='#D6A23A', shut='#2A5DB8', roof='#C65D3E', roof2='#AE4C30', awn='#2A8FD6', trim='#FFF6DC', cur='#FFFFFF'),
-             'C': dict(wall='#6FB59B', wall2='#5EA187', shut='#FFC93C', roof='#2E4A9E', roof2='#243C84', awn='#FFC93C', trim='#F4F0D2', cur='#FFD25E')}
+HOUSE_PAL = {'A': dict(wall='#C06A4B', wall2='#AB5A3F', shut='#2FB5B0', roof='#2FA3B8', roof2='#238CA0', awn='#FFC93C', trim='#FBF1D0', cur='#FFD25E', glass='#25409A'),
+             'B': dict(wall='#E8B64A', wall2='#D6A23A', shut='#2A5DB8', roof='#C65D3E', roof2='#AE4C30', awn='#2A8FD6', trim='#FFF6DC', cur='#FFFFFF', glass='#25409A'),
+             'C': dict(wall='#6FB59B', wall2='#5EA187', shut='#FFC93C', roof='#2E4A9E', roof2='#243C84', awn='#FFC93C', trim='#F4F0D2', cur='#FFD25E', glass='#25409A')}
 
-def bricks(c, P, nc=2, nr=5, ink_w=5):
-    """Grosses briques a 2 tons, joints d'encre epais : 2 par 5 sur un module de 4 m (briques de 2 m x 0,8 m)."""
+def bricks(c, P, nc=2, nr=4, ink_w=6):
+    """Grosses briques a 2 tons, joints d'encre de 6 px : 2 par 4 sur un module de 4 m (briques de 2 m x 1 m). Aucun lisere : chaque zone est grande (audit C3)."""
     bw, bh = CELL / nc, CELL / nr; row = np.floor(c.yy / bh); X = c.xx + (row % 2) * (bw / 2); ci = np.floor(X / bw); u = X - ci * bw; v = c.yy - row * bh
-    c.fill(INK); face = cov(sd_rbox(u, v, ink_w, ink_w * 0.8, bw - ink_w, bh - ink_w * 0.8, 6)); col = np.where(((row + ci) % 2 == 0)[..., None], hexc(P['wall'])[None, None, :], hexc(P['wall2'])[None, None, :])
-    c.img = c.img * (1 - face[..., None]) + col * face[..., None]; hi = lite(P['wall'], 0.3); c.paint(face * cov(v - 11), hi, 0.55)
+    c.fill(INK); face = cov(sd_rbox(u, v, ink_w / 2, ink_w / 2, bw - ink_w / 2, bh - ink_w / 2, 8)); col = np.where(((row + ci) % 2 == 0)[..., None], hexc(P['wall'])[None, None, :], hexc(P['wall2'])[None, None, :])
+    c.img = c.img * (1 - face[..., None]) + col * face[..., None]
 
-def window(c, P, cx=128, top=44, w=96, h=118, shutters=True, flowers=False, rail=False):
+def window(c, P, cx=128, top=44, w=84, h=112, shutters=True, flowers=False, rail=False):
+    """Fenetre : volets de 28 px (encre + couleur), cadre creme, vitre bleue a croisillon d'encre, deux rideaux creme en triangle, appui creme de 14 px."""
     x0, x1 = cx - w // 2, cx + w // 2
     if shutters:
-        for sx in (x0 - 38, x1 + 8):
-            c.rbox(sx - 4, top - 4, sx + 34, top + h + 4, 5, INK); c.rbox(sx, top, sx + 30, top + h, 3, hexc(P['shut']))
-            for yy in range(top + 14, top + h - 6, 20): c.rbox(sx + 4, yy, sx + 26, yy + 5, 0, dark(P['shut'], 0.4))
-    c.rbox(x0 - 10, top - 10, x1 + 10, top + h + 10, 10, INK); c.rbox(x0 - 5, top - 5, x1 + 5, top + h + 5, 7, hexc(P['trim']))
-    c.rbox(x0 + 3, top + 3, x1 - 3, top + h - 3, 4, INK); c.rbox(x0 + 8, top + 8, x1 - 8, top + h - 8, 2, hexc('#16206A'))
-    c.rbox(x0 + 8, top + 8, x1 - 8, top + h * 0.45, 2, hexc('#1F338F'))
-    for sx, sgn in ((x0 + 8, 1), (x1 - 8, -1)):           # rideaux : deux pans clairs qui se rejoignent a mi-hauteur
-        c.poly([(sx, top + 8), (sx + sgn * 26, top + 8), (sx + sgn * 14, top + h * 0.62), (sx, top + h * 0.62)], hexc(P['cur']), 0.95)
+        for sx in (x0 - 38, x1 + 10): c.rbox(sx - 4, top - 4, sx + 32, top + h + 4, 6, INK); c.rbox(sx, top, sx + 28, top + h, 4, hexc(P['shut']))
+    c.rbox(x0 - 11, top - 11, x1 + 11, top + h + 11, 10, INK); c.rbox(x0 - 6, top - 6, x1 + 6, top + h + 6, 7, hexc(P['trim']))
+    c.rbox(x0 + 4, top + 4, x1 - 4, top + h - 4, 4, INK); c.rbox(x0 + 8, top + 8, x1 - 8, top + h - 8, 2, hexc(P['glass']))
+    for sx, sgn in ((x0 + 8, 1), (x1 - 8, -1)): c.poly([(sx, top + 8), (sx + sgn * 28, top + 8), (sx, top + 52)], hexc(P['trim']))
     c.rbox(cx - 3, top + 8, cx + 3, top + h - 8, 0, INK); c.rbox(x0 + 8, top + h * 0.5 - 3, x1 - 8, top + h * 0.5 + 3, 0, INK)
-    c.rbox(x0 - 16, top + h + 8, x1 + 16, top + h + 20, 4, INK); c.rbox(x0 - 12, top + h + 10, x1 + 12, top + h + 17, 2, hexc(P['trim']))
+    c.rbox(x0 - 12, top + h + 8, x1 + 12, top + h + 28, 6, INK); c.rbox(x0 - 8, top + h + 11, x1 + 8, top + h + 24, 3, hexc(P['trim']))
     if flowers:
-        c.rbox(x0 - 12, top + h + 16, x1 + 12, top + h + 40, 4, INK); c.rbox(x0 - 8, top + h + 19, x1 + 8, top + h + 36, 2, hexc('#8A5A2E'))
-        for k in range(5): disc(c, 'B', x0 + 6 + k * (w - 8) / 4, top + h + 14, 9, '#FFD24A' if k % 2 else '#FFFFFF', ink_w=2.5)
+        c.rbox(x0 - 14, top + h + 24, x1 + 14, top + h + 58, 5, INK); c.rbox(x0 - 10, top + h + 27, x1 + 10, top + h + 54, 3, hexc(P['shut']))
+        for k in range(4): disc(c, 'B', x0 + 8 + k * (w - 16) / 3, top + h + 22, 11, '#FFFFFF', ink_w=3.0)
 
 def cell_up(P, variant):
     c = Cv(CELL); bricks(c, P)
-    if variant == 0: window(c, P, top=48, flowers=False)
-    else: window(c, P, top=40, flowers=True)
-    c.rbox(-4, 238, CELL + 4, CELL + 6, 0, INK); c.rbox(-4, 226, CELL + 4, 232, 0, dark(P['wall'], 0.3), 0.7)
+    if variant == 0: window(c, P, top=44, flowers=False)
+    else: window(c, P, top=36, flowers=True)
+    c.rbox(-4, 238, CELL + 4, CELL + 6, 0, INK)
     return c.img
 
+def cell_win(P):
+    """Fenetre seule (tourelles, lucarnes) : toute la case, sans volets, UV pleines."""
+    c = Cv(CELL); c.fill(hexc(P['wall'])); window(c, P, cx=128, top=40, w=100, h=130, shutters=False); c.rbox(-4, 232, CELL + 4, CELL + 6, 0, INK); return c.img
+
 def cell_ground(P, variant):
-    c = Cv(CELL); bricks(c, P)
-    if variant == 0:   # boutique : vitrine, porte, store raye, enseigne
-        c.rbox(14, 96, 150, 238, 6, INK); c.rbox(20, 102, 144, 232, 3, hexc(P['trim'])); c.rbox(28, 110, 136, 224, 2, hexc('#16206A')); c.rbox(28, 110, 136, 150, 2, hexc('#1F338F'))
-        c.rbox(66, 108, 72, 226, 0, INK)
-        for k in range(4): disc(c, 'B', 52 + k * 20, 206, 8, ['#FFD24A', '#FFFFFF', '#2FB5B0', '#FFD24A'][k], ink_w=2.0)
-        c.rbox(158, 90, 242, 256, 6, INK); c.rbox(164, 96, 236, 256, 4, hexc(P['shut'])); c.rbox(176, 110, 224, 160, 3, INK); c.rbox(180, 114, 220, 156, 2, hexc('#16206A')); disc(c, 'B', 176, 190, 7, '#FFD24A', ink_w=2)
-        for k in range(8):
-            x0 = 6 + k * 30; col = hexc(P['awn']) if k % 2 == 0 else hexc('#FFFFFF')
-            c.rbox(x0 - 2, 56, x0 + 32, 92, 0, INK); c.rbox(x0, 58, x0 + 30, 88, 0, col); disc(c, 'B', x0 + 15, 90, 15, '#FFFFFF' if k % 2 else P['awn'], ink_w=3.0)
-        c.rbox(-4, 52, CELL + 4, 60, 0, INK)
-        c.rbox(36, 8, 220, 46, 8, INK); c.rbox(41, 13, 215, 41, 5, hexc('#FFC93C')); disc(c, 'B', 128, 27, 10, P['shut'], ink_w=2.5); star(c, 'B', 76, 27, 11, '#16206A', ink_w=2.0); star(c, 'B', 180, 27, 11, '#16206A', ink_w=2.0)
+    c = Cv(CELL)
+    if variant == 0:   # boutique : store raye jaune et creme, grande vitrine, porte, enseigne
+        c.fill(hexc(P['wall']))
+        c.rbox(26, 100, 140, 238, 8, INK); c.rbox(32, 106, 134, 232, 5, hexc(P['trim'])); c.rbox(40, 114, 126, 224, 3, hexc(P['glass'])); c.rbox(80, 114, 86, 224, 0, INK)
+        c.rbox(152, 96, 230, 258, 8, INK); c.rbox(158, 102, 224, 258, 5, hexc(P['shut'])); c.rbox(168, 116, 214, 164, 4, INK); c.rbox(172, 120, 210, 160, 2, hexc(P['glass']))
+        for k in range(4):
+            x0 = 8 + k * 60; c.rbox(x0 - 3, 54, x0 + 63, 94, 0, INK); c.rbox(x0, 56, x0 + 60, 90, 0, hexc(P['awn']) if k % 2 == 0 else hexc(P['trim']))
+        c.rbox(-4, 50, CELL + 4, 58, 0, INK)
+        c.rbox(32, 6, 224, 44, 10, INK); c.rbox(38, 12, 218, 38, 6, hexc(P['awn'])); star(c, 'B', 128, 25, 14, P['shut'], ink_w=3.0)
     else:              # maison : porte centrale, deux fenetres, marches
-        window(c, P, cx=58, top=70, w=70, h=96, shutters=False); window(c, P, cx=198, top=70, w=70, h=96, shutters=False)
-        c.rbox(92, 80, 164, 256, 6, INK); c.rbox(98, 86, 158, 256, 4, hexc(P['shut'])); c.rbox(110, 100, 146, 140, 3, INK); c.rbox(113, 103, 143, 137, 2, hexc('#16206A')); disc(c, 'B', 148, 190, 6, '#FFD24A', ink_w=2)
-        c.rbox(80, 232, 176, 256, 0, INK); c.rbox(84, 236, 172, 256, 0, lite(P['wall2'], 0.35))
+        bricks(c, P)
+        window(c, P, cx=64, top=70, w=60, h=92, shutters=False); window(c, P, cx=192, top=70, w=60, h=92, shutters=False)
+        c.rbox(92, 80, 164, 258, 8, INK); c.rbox(98, 86, 158, 258, 5, hexc(P['shut'])); c.rbox(110, 100, 146, 140, 4, INK); c.rbox(114, 104, 142, 136, 2, hexc(P['glass']))
+        c.rbox(78, 230, 178, 258, 0, INK); c.rbox(84, 236, 172, 258, 0, hexc(P['trim']))
     c.rbox(-4, 238, CELL + 4, CELL + 6, 0, INK)
     return c.img
 
@@ -295,16 +294,17 @@ def cell_roof(P):
     """Toit : 4 rangs de gros demi-cercles (tuiles) a 2 tons avec encre."""
     c = Cv(CELL); rows = 4; bh = CELL / rows; row = np.floor(c.yy / bh); v = c.yy - row * bh; X = c.xx + (row % 2) * 32; u = X % 64
     c.fill(hexc(P['roof2'])); d = np.hypot(u - 32, v - bh * 0.1) - 36; face = cov(d)
-    col = np.where(((row + np.floor(X / 64)) % 2 == 0)[..., None], hexc(P['roof'])[None, None, :], lite(P['roof'], 0.14)[None, None, :])
-    c.paint(cov(d - 4.5), INK); c.img = c.img * (1 - face[..., None]) + col * face[..., None]; c.paint(face * cov(v - bh * 0.35 + 10) * 0, hexc('#FFFFFF'), 0)
+    col = np.where(((row + np.floor(X / 64)) % 2 == 0)[..., None], hexc(P['roof'])[None, None, :], lite(P['roof'], 0.22)[None, None, :])
+    c.paint(cov(d - 4.5), INK); c.img = c.img * (1 - face[..., None]) + col * face[..., None]
     return c.img
 
 def cell_blank(P):
     c = Cv(CELL); bricks(c, P); return c.img
 
 def cell_rail(P):
-    c = Cv(CELL); c.fill(hexc(P['trim'])); c.rbox(-4, 8, CELL + 4, 40, 0, INK); c.rbox(-4, 14, CELL + 4, 34, 0, hexc(P['shut']))
-    for k in range(8): c.rbox(12 + k * 32, 36, 24 + k * 32, 252, 0, INK); c.rbox(15 + k * 32, 36, 21 + k * 32, 252, 0, hexc(P['shut']))
+    """Balcon : fond creme, lisse haute de 28 px, 4 gros barreaux de 28 px (encre + couleur)."""
+    c = Cv(CELL); c.fill(hexc(P['trim'])); c.rbox(-4, -4, CELL + 4, 44, 0, INK); c.rbox(-4, 4, CELL + 4, 38, 0, hexc(P['shut']))
+    for k in range(3): x = 28 + k * 82; c.rbox(x, 40, x + 36, 260, 0, INK); c.rbox(x + 5, 44, x + 31, 260, 0, hexc(P['shut']))
     return c.img
 
 def cell_awning(P):
@@ -314,22 +314,22 @@ def cell_awning(P):
     return c.img
 
 def cell_sign(P):
-    c = Cv(CELL); c.fill(INK); c.rbox(10, 40, 246, 216, 18, INK); c.rbox(16, 46, 240, 210, 14, hexc('#FFC93C')); c.paint(cov(c.yy - 80) * cov(sd_rbox(c.xx, c.yy, 16, 46, 240, 210, 14)), lite('#FFC93C', 0.3))
-    disc(c, 'B', 128, 128, 44, P['shut'], ink_w=4.0); star(c, 'B', 128, 128, 26, '#FFFFFF', ink_w=2.5); return c.img
+    c = Cv(CELL); c.fill(INK); c.rbox(10, 40, 246, 216, 18, INK); c.rbox(16, 46, 240, 210, 14, hexc('#FFC93C')); c.paint(cov(c.yy - 80) * cov(sd_rbox(c.xx, c.yy, 16, 46, 240, 210, 14)), lite('#FFC93C', 0.4))
+    disc(c, 'B', 128, 128, 44, P['roof'], ink_w=4.0); star(c, 'B', 128, 128, 26, '#FFFFFF', ink_w=3.0); return c.img
 
 def cell_clock(P):
-    c = Cv(CELL); bricks(c, P); disc(c, 'B', 128, 128, 94, P['trim'], ink_w=7.0); disc(c, 'B', 128, 128, 74, '#FFFFFF', ink_w=3.0)
-    c.seg((128, 128), (128, 70), 9, INK); c.seg((128, 128), (170, 150), 9, INK); disc(c, 'B', 128, 128, 9, '#FFC93C', ink_w=2.5)
-    for k in range(12):
-        a = k * PI / 6; c.seg((128 + 62 * math.sin(a), 128 - 62 * math.cos(a)), (128 + 70 * math.sin(a), 128 - 70 * math.cos(a)), 4, INK)
+    c = Cv(CELL); c.fill(hexc(P['wall'])); c.rbox(-4, 238, CELL + 4, CELL + 6, 0, INK); disc(c, 'B', 128, 124, 100, P['trim'], ink_w=7.0); disc(c, 'B', 128, 124, 76, '#FFFFFF', ink_w=4.0)
+    c.seg((128, 124), (128, 66), 12, INK); c.seg((128, 124), (170, 148), 12, INK); disc(c, 'B', 128, 124, 11, '#FFC93C', ink_w=3.0)
+    for k in range(4):
+        a = k * PI / 2; c.seg((128 + 58 * math.sin(a), 124 - 58 * math.cos(a)), (128 + 68 * math.sin(a), 124 - 68 * math.cos(a)), 7, INK)
     return c.img
 
 def paint_houses_sheets():
     """Trois feuilles de meme mise en page (hsA, hsB, hsC) : seules les couleurs changent."""
-    names = ['h_up', 'h_up2', 'h_ground', 'h_ground2', 'h_roof', 'h_blank', 'h_rail', 'h_awning', 'h_sign', 'h_clock']
+    names = ['h_up', 'h_up2', 'h_ground', 'h_ground2', 'h_roof', 'h_blank', 'h_rail', 'h_awning', 'h_sign', 'h_clock', 'h_win']
     for v, P in HOUSE_PAL.items():
         sheet = np.zeros((1024, 1024, 4), np.float32); sheet[..., 3] = 1; sheet[..., :3] = 0.5
-        cells = [cell_up(P, 0), cell_up(P, 1), cell_ground(P, 0), cell_ground(P, 1), cell_roof(P), cell_blank(P), cell_rail(P), cell_awning(P), cell_sign(P), cell_clock(P)]
+        cells = [cell_up(P, 0), cell_up(P, 1), cell_ground(P, 0), cell_ground(P, 1), cell_roof(P), cell_blank(P), cell_rail(P), cell_awning(P), cell_sign(P), cell_clock(P), cell_win(P)]
         for i, im in enumerate(cells):
             x, y = (i % 4) * CELL, (i // 4) * CELL; sheet[y:y + CELL, x:x + CELL, :3] = im; HS[names[i]] = [x, y, CELL, CELL]
         T['save_png'](os.path.join(XDIR, 'hs%s.png' % v), sheet)
@@ -352,8 +352,9 @@ def paint_pool_terrain(src_dir):
         x, y, w, h = lay['terrain'][key]; ter[y:y + h, x:x + w, :3] = im[..., :3]; ter[y:y + h, x:x + w, 3] = 1
     for k in ('a', 'b', 'c', 'd'): put('tile_' + k, tile_cell(k, FLOOR_A, FLOOR_B, rng))
     put('gravel', tile_cell('a', WALL_A, WALL_B, rng)); put('navy', lane_strip(FLOOR_A))
+    put('coping_a', coping_cell('a')); put('coping_b', coping_cell('b'))
     H = T['H']; put('asphalt', asphalt_cell()); put('grass', grass_cell(H.get('green', '#52B848'), '#7ACB5A', H.get('greenD', '#2C8C3E'), 4))
-    for k in ('a', 'b', 'c'): put('concrete_' + k, concrete_cell(H.get('conc', '#DCC58E') if k != 'b' else H.get('conc2', '#D2BA82'), H.get('concD', '#8E857A'), k))
+    for k in ('a', 'b', 'c'): put('concrete_' + k, concrete_cell({'a': H.get('conc', '#DCC58E'), 'b': '#E48556', 'c': '#E6925F'}[k], H.get('concD', '#8E857A'), k))
     x, y, w, h = lay['terrain']['navy_t']; ter[y:y + h, x:x + w, :3] = lane_strip(FLOOR_A).transpose(1, 0, 2)[..., :3]
     return ter
 
@@ -568,10 +569,20 @@ def water_tank(A, x, y, z):
 
 def m1_pignon():
     A = Acc(); w, d, nz = 8.0, 9.0, 2; h = box_body(A, w, d, nz, 'h_ground2'); gable_roof(A, w, d, h, 2.8, axis='x'); chimney(A, 2.2, 1.0, h + 2.4, hgt=1.6); antenna(A, -2.0, 0.5, h + 2.3); return A
+def tower_cyl(A, cx, cy, r, ztop, cell, seg=8):
+    """Tour ronde : une quad par pan et par etage de 4 m, UV = un module de brique (plus de texture etiree sur 12 m, cause des taches sombres)."""
+    nz = int(math.ceil(ztop / 4.0 - 1e-6))
+    for i in range(seg):
+        a0 = 2 * PI * (i + 0.5) / seg; a1 = 2 * PI * (i + 1.5) / seg; p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0)); p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1))
+        wl = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); uf = min(1.0, wl / 4.0)
+        for fl in range(nz):
+            z0 = fl * 4.0; z1 = min(ztop, z0 + 4.0); vf = (z1 - z0) / 4.0
+            A.quad_uv([V(p0[0], p0[1], z0), V(p1[0], p1[1], z0), V(p1[0], p1[1], z1), V(p0[0], p0[1], z1)], cell, [(0, 1), (uf, 1), (uf, 1 - vf), (0, 1 - vf)])
+
 def m2_tourelle():
     A = Acc(); w, d, nz = 8.0, 8.0, 3; h = box_body(A, w, d, nz, 'h_ground2'); flat_roof(A, w, d, h)
-    A.cyl(1.9, 1.9, h + 3.6, (-w / 2 - 0.3, -d / 2 - 0.3, (h + 3.6) / 2), 'h_blank', seg=8); A.cone(2.3, 3.0, (-w / 2 - 0.3, -d / 2 - 0.3, h + 3.6 + 1.5), 'h_roof', seg=8, r2=0.1); A.sphere(0.25, V(-w / 2 - 0.3, -d / 2 - 0.3, h + 5.3), 'd_yellow_stripe', seg=5, rings=3)
-    for k in range(3): quad(A, (V(-w / 2 - 0.3 - 0.6, -d / 2 - 2.2, 2 + k * 4.0), V(-w / 2 - 0.3 + 0.6, -d / 2 - 2.2, 2 + k * 4.0), V(-w / 2 - 0.3 + 0.6, -d / 2 - 2.2, 3.6 + k * 4.0), V(-w / 2 - 0.3 - 0.6, -d / 2 - 2.2, 3.6 + k * 4.0)), 'h_up', ((0.4, 0.8), (0.6, 0.8), (0.6, 0.3), (0.4, 0.3)))
+    tower_cyl(A, -w / 2 - 0.3, -d / 2 - 0.3, 1.9, h + 3.6, 'h_blank', seg=8); A.cone(2.3, 3.0, (-w / 2 - 0.3, -d / 2 - 0.3, h + 3.6 + 1.5), 'h_roof', seg=8, r2=0.1); A.sphere(0.25, V(-w / 2 - 0.3, -d / 2 - 0.3, h + 5.3), 'd_yellow_stripe', seg=5, rings=3)
+    for k in range(3): quad(A, (V(-w / 2 - 0.3 - 0.9, -d / 2 - 2.06, 1.6 + k * 4.0), V(-w / 2 - 0.3 + 0.9, -d / 2 - 2.06, 1.6 + k * 4.0), V(-w / 2 - 0.3 + 0.9, -d / 2 - 2.06, 3.9 + k * 4.0), V(-w / 2 - 0.3 - 0.9, -d / 2 - 2.06, 3.9 + k * 4.0)), 'h_win', ((0, 1), (1, 1), (1, 0), (0, 0)))
     antenna(A, 2.0, 0.0, h + 0.6); return A
 def m3_mansarde():
     A = Acc(); w, d, nz = 8.0, 8.0, 3; h = box_body(A, w, d, nz, 'h_ground'); hip_roof(A, w, d, h, 1.8, inset=0.78, o=0.3); hip_roof(A, w * 0.62, d * 0.62, h + 1.8, 1.6, inset=0.45, o=0.0)

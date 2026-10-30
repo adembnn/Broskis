@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import { juice } from '../../art/tokens.js';
 import type { Ctx, PlayerId, Vec3 } from '../../core/types';
 import { angleDelta, expFollow } from '../mathUtils';
+import { currentMapDef } from '../maps/engine';
+import { fitInBounds } from './bounds';
 import { cameraInsideDecor } from './occlusion';
 import { createCameraShake, type CameraShake } from './shake';
 import { RTVIEW } from './tokens';
@@ -15,6 +17,7 @@ const _want = new THREE.Vector3();
 const _chest = new THREE.Vector3();
 const _look = new THREE.Vector3();
 const _opp = new THREE.Vector3();
+const _bchest = new THREE.Vector3();
 
 export class CameraRig {
   readonly player: PlayerId;
@@ -95,6 +98,9 @@ export class CameraRig {
     const back = RTVIEW.distance + RTVIEW.ejection.recul * this.launchW;
     out.set(this.anchor.x - fx * back - fz * RTVIEW.lateral, 0, this.anchor.z - fz * back + fx * RTVIEW.lateral);
     out.y = THREE.MathUtils.clamp(this.anchor.y + RTVIEW.hauteur + RTVIEW.ejection.hauteur * this.launchW, RTVIEW.sol.cameraMin, RTVIEW.sol.cameraMax);
+    // Salle fermée : la caméra ne sort jamais de la boîte déclarée par la map (se rapproche, puis se lève).
+    const bounds = currentMapDef()?.cameraBounds;
+    if (bounds) fitInBounds(_bchest.set(this.anchor.x, this.anchor.y + RTVIEW.cibleHauteur, this.anchor.z), out, bounds);
     return out;
   }
 

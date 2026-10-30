@@ -70,6 +70,10 @@ const MAP_PATHS: Record<MapId, string> = {
   underground:
     '<path d="M4 20V7h16v13M2.5 20h19M8 7V4h8v3M12 4V2m-2 0h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<path d="M7 13h3v4H7zm7-1h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  // bassin vu de dessus : 5 lignes de nage
+  pool:
+    '<rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<path d="M3 9.5h18M3 14.5h18" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>',
 };
 
 export function mapIconSvg(id: MapId): string {

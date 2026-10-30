@@ -4,7 +4,7 @@ import { ARMES, VOIX_PRESENTATION } from './armes';
 
 export { ARMES } from './armes';
 export { PERSOS, PERSO_BAR_MAX } from './persos';
-export { ARENES } from './arenes';
+export { ARENES, ARENE_PISCINE } from './arenes';
 
 /** Copie neuve d'une arme du catalogue (stats copiées, recharge à 0) : on ne modifie jamais le catalogue. */
 export function copieArme(w: Weapon, id = w.id): Weapon {

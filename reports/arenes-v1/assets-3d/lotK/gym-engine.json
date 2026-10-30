@@ -1,0 +1,31 @@
+{
+  "res": {
+    "proof": {
+      "phase": "fight",
+      "mapId": "gym",
+      "mapInfo": {
+        "id": "gym",
+        "loaded": true,
+        "glb": {
+          "statics": 73,
+          "merged": 10,
+          "pieces": 26,
+          "decorPieces": 1
+        },
+        "props": 26
+      },
+      "url": "?map=gym&demo=1&q=high",
+      "calls": 1,
+      "triangles": 1,
+      "programs": 80,
+      "apres": {
+        "phase": "fight",
+        "calls": 1,
+        "triangles": 1
+      }
+    }
+  },
+  "console": [
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
+  ]
+}

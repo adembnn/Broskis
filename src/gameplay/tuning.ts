@@ -2,6 +2,7 @@
 // Aucune valeur VISUELLE ici (couleurs, durées d'effet écran) : ça va dans src/art/tokens.js.
 // Palettes d'armes ci-dessous = données d'arme (comme le catalogue), pas de la direction artistique.
 import type { Category, FighterDef, Trait, Weapon } from '../core/types';
+import { ARMES } from './catalogue/armes';
 
 // ---------- Temps réel (plan/PIVOT-TEMPS-REEL.md, lot RTCORE) : ces valeurs priment sur celles « Tour » ----------
 export const RT = {
@@ -344,7 +345,12 @@ function presetArsenal(): Weapon[] {
 }
 /** Copie profonde à chaque appel : les deux joueurs ne doivent jamais partager le même objet Weapon. */
 export function defaultArsenal(): Weapon[] {
-  return presetArsenal().map((w) => ({
+  // `?weapons=id1,id2,id3` (mesures, ex. tools/perf/telephone.mjs --weapons) : arsenal du catalogue au lieu des
+  // armes de repli. Paramètre de test seulement : l'UI passe toujours `opts.weapons` à startMatch.
+  const param = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('weapons') : null;
+  const pick = param?.split(',').map((id) => ARMES.find((w) => w.id === id.trim())).filter((w): w is Weapon => !!w) ?? [];
+  const source = pick.length ? pick : presetArsenal();
+  return source.map((w) => ({
     ...w,
     stats: { ...w.stats },
     lines: { ...w.lines },

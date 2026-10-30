@@ -40,6 +40,11 @@ const PORT = 4182;
 const URL = opt('url', `http://localhost:${PORT}/`);
 const SECS = +opt('secs', '60');
 const LABEL = opt('label', 'mesure');
+// Arène mesurée : --map archipel|galion|cuisine|pool (défaut archipel, comme avant).
+const MAP = opt('map', 'archipel');
+// Arsenal du match mesuré : --weapons id1,id2,id3 ajoute `?weapons=...` à l'URL testée (lu par defaultArsenal
+// dans tuning.ts). Défaut : arsenal par défaut inchangé.
+const WEAPONS = opt('weapons', '').split(',').map((s) => s.trim()).filter(Boolean);
 const DIR = join(ROOT, 'reports', 'perf', 'telephone');
 const CALIBRE = join(ROOT, 'tools', 'perf', 'telephone.calibration.json');
 mkdirSync(DIR, { recursive: true });
@@ -234,17 +239,18 @@ if (CPU > 1) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 }
 const tGoto = Date.now();
-await page.goto(URL, { waitUntil: 'load', timeout: 180000 });
+await page.goto(WEAPONS.length ? `${URL}?weapons=${WEAPONS.join(',')}` : URL, { waitUntil: 'load', timeout: 180000 });
 await page.waitForFunction(() => window.gameHooks && window.ctx && window.ctx.state, null, { timeout: 180000 });
 await page.evaluate(INSTRUMENT);
 const gpuOK = await page.evaluate(() => window.__mes.gpuOK);
 if (!gpuOK) console.error('ATTENTION : window.ctx.three.renderer introuvable, compteurs GPU désactivés.');
-await page.evaluate((map) => {
+await page.evaluate((m) => {
   window.__bot?.simHuman?.(true, 7);
   window.gameHooks.setSeed(7);
-  window.gameHooks.startMatch({ vsAI: true, difficulty: 'medium', map });
-}, opt('map', 'archipel'));
+  window.gameHooks.startMatch({ vsAI: true, difficulty: 'medium', map: m });
+}, MAP);
 await page.waitForFunction(() => window.ctx.state.phase === 'fight', null, { timeout: 120000 });
+await page.waitForFunction(() => window.__mapInfo?.()?.loaded !== false, null, { timeout: 120000 }); // arène .glb : décor et accessoires arrivés
 const premierCombatMs = Date.now() - tGoto;
 // Attendre la fin des compiles de fond du match (2 passes max) : elles portent les mêmes programmes que le rideau
 // de chargement compile dans le vrai parcours UI ; les mesurer serait compter du travail de chargement dans le combat.
@@ -282,7 +288,7 @@ const gpuF = mes.gpu.filter((g) => g.calls > 0 || g.tris > 0 || g.px > 0);
 const liensApres2s = mes.liensT.filter((t) => t > 2).length;
 
 const r = {
-  label: LABEL, url: URL, cpu: CPU, calibration: cal, secs: SECS, phaseFin: mes.phase, images: tri.length,
+  label: LABEL, map: MAP, url: URL, cpu: CPU, calibration: cal, secs: SECS, phaseFin: mes.phase, images: tri.length,
   fpsMoyen: +(1000 / moy(tri)).toFixed(1),
   fps1pctBas: +(1000 / moy(tri.slice(-n1))).toFixed(1),
   pireImageMs: +tri[tri.length - 1].toFixed(1),

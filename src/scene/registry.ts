@@ -15,6 +15,8 @@ interface Registry {
   three: Three | null;
   fighterRoots: [THREE.Object3D | null, THREE.Object3D | null];
   handSlots: [THREE.Object3D | null, THREE.Object3D | null];
+  /** Main gauche (fiche #31 : les catégories « tenues » type bouclier s'y attachent). */
+  handSlotsL: [THREE.Object3D | null, THREE.Object3D | null];
   /** Secousse des 2 vues à la fois (compatibilité). */
   shake: ShakeHandle | null;
   /** Secousse de la vue de P1, de P2 (lot RTVIEW : un effet ne secoue que la vue concernée). */
@@ -29,6 +31,7 @@ export const registry: Registry = {
   three: null,
   fighterRoots: [null, null],
   handSlots: [null, null],
+  handSlotsL: [null, null],
   shake: null,
   shakes: [null, null],
   occlusionExcluded: new Set(),
@@ -40,6 +43,10 @@ export function setFighterObject(player: PlayerId, obj: THREE.Object3D | null): 
 
 export function setHandSlot(player: PlayerId, obj: THREE.Object3D | null): void {
   registry.handSlots[player] = obj;
+}
+
+export function setHandSlotL(player: PlayerId, obj: THREE.Object3D | null): void {
+  registry.handSlotsL[player] = obj;
 }
 
 export function excludeFromOcclusion(obj: THREE.Object3D): void {

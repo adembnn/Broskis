@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { juice } from '../../art/tokens.js';
 import type { Ctx, Phase, PlayerId, Vec3 } from '../../core/types';
 import { registry } from '../registry';
+import { setCutawayView } from './cutaway';
 import { applyOcclusion, clearOcclusion, raycastOcclusion, refreshOccluders, resetOcclusion, setOcclusionWarmer, stepOcclusion } from './occlusion';
 import { CameraRig } from './rig';
 import { RTVIEW } from './tokens';
@@ -86,6 +87,8 @@ export function installCamera(ctx: Ctx): [CameraRig, CameraRig] {
   ctx.hooks.animCamera = (player, shot) => { three.setViewMode('solo', player); rigs[player].force(shot); };
 
   const chests = [new THREE.Vector3(), new THREE.Vector3()];
+  const _cutA = new THREE.Vector3();
+  const _cutB = new THREE.Vector3();
   let rayAcc = 1;
   ctx.loop.addSystem('la-camera', (_dt, real) => {
     const fov = three.viewMode === 'split' ? RTVIEW.fovScinde : RTVIEW.fovSolo;
@@ -110,7 +113,12 @@ export function installCamera(ctx: Ctx): [CameraRig, CameraRig] {
   }, 300);
 
   // Juste avant chaque vue : ses opacités d'occlusion.
-  three.onBeforeView((v) => applyOcclusion(v.player));
+  three.onBeforeView((v) => {
+    applyOcclusion(v.player);
+    // Découpe de vue du décor fusionné (gymnase, cutaway.ts) : les deux torses, chaque image.
+    const [pa, pb] = ctx.state.players;
+    setCutawayView(v.camera.position, _cutA.set(pa.pos[0], pa.pos[1] + RTVIEW.cibleHauteur, pa.pos[2]), _cutB.set(pb.pos[0], pb.pos[1] + RTVIEW.cibleHauteur, pb.pos[2]));
+  });
   // Shaders des fondus compilés en tâche de fond (même méthode que core/shaders.ts, lot LPERF) : une cible
   // linéaire factice donne les shaders de la cible du post-traitement ; en qualité basse, ceux du canvas.
   const lineaire = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });

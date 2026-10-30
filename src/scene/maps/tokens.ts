@@ -15,7 +15,7 @@ export const rendu = artTokens.rendu as {
 export interface MapPalette { fond: string; sol: string; matiere: string; accent: string; lumiere: string }
 export interface MapLightDirectional { type: 'directionnelle'; couleur: string; intensite: number; position: [number, number, number] }
 export interface MapLightSpot { type: 'spot'; couleur: string; intensite: number; position: [number, number, number]; angle: number; penombre: number; decroissance: number }
-export interface MapDecorGrade { saturation: number; teinte: string }
+export interface MapDecorGrade { saturation: number; teinte: string; vignette?: number }
 
 export interface ArchipelTokens {
   palette: MapPalette;
@@ -64,13 +64,24 @@ export interface GymTokens {
   decor: MapDecorGrade;
 }
 
-const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; gym: GymTokens; underground: GymTokens };
+/** Piscine vidée (chapitre 2) : plein air, nuit, projecteurs de chantier ; le ciel est le dôme peint du .glb (pas de panorama LSKY). */
+export interface PoolTokens {
+  palette: MapPalette;
+  brouillard: { couleur: string; debut: number; fin: number };
+  hemi: { ciel: string; sol: string; intensite: number };
+  principale: MapLightDirectional & { ombreRayon?: number };
+  pratique: { couleur: string; intensite: number; portee: number; decroissance: number; vacillement: number };
+  decor: MapDecorGrade;
+}
+
+const mapsToken = artTokens.maps as { archipel: ArchipelTokens; galion: GalionTokens; cuisine: CuisineTokens; gym: GymTokens; underground: GymTokens; pool: PoolTokens };
 
 export function archipelTokens(): ArchipelTokens { return mapsToken.archipel; }
 export function galionTokens(): GalionTokens { return mapsToken.galion; }
 export function cuisineTokens(): CuisineTokens { return mapsToken.cuisine; }
 export function gymTokens(): GymTokens { return mapsToken.gym; }
 export function undergroundTokens(): GymTokens { return mapsToken.underground; }
+export function poolTokens(): PoolTokens { return mapsToken.pool; }
 
 // ---------------------------------------------------------------------------
 // Lot LMAP3 : revêtements et variations (valeurs VISUELLES du plateau, propres à ce lot ; le ciel, le

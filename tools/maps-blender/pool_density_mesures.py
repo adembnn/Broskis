@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 import tex_cartoon_mesures as M
 REND = os.path.join(REPO, 'reports', 'arenes-v1', 'style', 'rendus-densite'); STYLE = os.path.join(REPO, 'reports', 'arenes-v1', 'style')
 TAGS = ('AVANT', 'D1', 'D2', 'D3')
-NAMES = {'AVANT': 'AVANT (rendu actuel, style B)', 'D1': 'D1 respire', 'D2': 'D2 fourni', 'D3': 'D3 plein de vie', 'D3_avant': 'D3 AVANT la passe (ancien D3)', 'D3': 'D3 APRES la passe (sol uni, arbres, maisons, tout cartoon)'}
+NAMES = {'AVANT': 'AVANT (rendu actuel, style B)', 'D1': 'D1 respire', 'D2': 'D2 fourni', 'D3': 'D3 plein de vie', 'D3_avant': 'D3 AVANT la passe (ancien D3)', 'D3_B1': 'D3 AVANT la passe B2 (palette B1, commit ca19910)', 'D3': 'D3 APRES la passe B2 (margelle moutarde/orange, textures lisses, signes nets, persos lisibles, appels de dessin reduits)'}
 
 def luma(img): return img[..., 0] * 0.2126 + img[..., 1] * 0.7152 + img[..., 2] * 0.0722
 

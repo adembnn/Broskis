@@ -141,7 +141,11 @@ def install_dens():
     for k, v in (('glow_sun', ('#FFE066', 7.0)), ('glow_teal', ('#5FF0E0', 5.0))): pool_lib.GLOWS[k] = v
     if not hasattr(pool_lib, '_orig_resolve'):
         pool_lib._orig_resolve = pool_lib.resolve; pool_lib._orig_get_mat = pool_lib.get_mat
+    pool_lib.IN_TQ = False
     def my_resolve(surf):
+        if NEW and surf == 'puddle': return 'city', pool_lib.LAY['city']['puddle']          # flaque : materiau de la feuille city (un materiau brillant de moins)
+        if NEW and surf == 'moon_glow': return 'decals', pool_lib.LAY['decals']['moon']      # lune : disque jaune de la feuille decals (plus d'emissif a part)
+        if surf == 'navy' and not pool_lib.IN_TQ and NEW: surf = 'blue'              # peinture bleue des props (la case 'navy' du terrain est la bande de ligne de nage : 2e materiau pour rien)
         if surf in DENS: return 'dens', DENS[surf]
         return pool_lib._orig_resolve(surf)
     def my_get_mat(key):
@@ -154,7 +158,26 @@ def install_dens():
                 if n in bs.inputs: bs.inputs[n].default_value = 0.18
             nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], out.inputs[0]); pool_lib.MATS['dens'] = m; return m
         return pool_lib._orig_get_mat(key)
-    pool_lib.resolve = my_resolve; pool_lib.get_mat = my_get_mat
+    pool_lib.IMGSIZE['glowatlas'] = 256
+    def my_resolve2(surf):
+        sf = pool_lib.ALIAS.get(surf, surf)
+        if sf in pool_lib.GLOWS: i = sorted(pool_lib.GLOWS).index(sf); return 'glowatlas', [(i % 4) * 64, (i // 4) * 64, 64, 64]
+        return my_resolve(surf)
+    def my_get_mat2(key):
+        if key == 'glowatlas':
+            if key in pool_lib.MATS: return pool_lib.MATS[key]
+            names = sorted(pool_lib.GLOWS); a = np.zeros((256, 256, 4), np.float32); a[..., 3] = 1; smax = 8.0
+            def enc(x): x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - 0.055)
+            for i, nm in enumerate(names):
+                col, st = pool_lib.GLOWS[nm]; c = hexc(col); lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) * min(1.0, st / smax)
+                a[(i // 4) * 64:(i // 4) * 64 + 64, (i % 4) * 64:(i % 4) * 64 + 64, :3] = enc(lin)
+            img = bpy.data.images.new('glowatlas', 256, 256, alpha=True); img.colorspace_settings.name = 'sRGB'; img.pixels.foreach_set(np.ascontiguousarray(a[::-1]).ravel()); img.pack()
+            m = bpy.data.materials.new('M_glow'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+            out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); tx = nt.nodes.new('ShaderNodeTexImage')
+            tx.image = img; tx.interpolation = 'Closest'; em.inputs['Strength'].default_value = smax
+            nt.links.new(tx.outputs['Color'], em.inputs['Color']); nt.links.new(em.outputs[0], out.inputs[0]); pool_lib.MATS[key] = m; return m
+        return my_get_mat(key)
+    pool_lib.resolve = my_resolve2; pool_lib.get_mat = my_get_mat2
 
 # ------------------------------------------------------------------ economies (volumes simples, plafonds de segments) : actives avec eco=1
 def building_lite(A, cx, cy, w, d, h, ang, rng, kind, lit=0.4, front_door=False):
@@ -227,6 +250,57 @@ def apply_eco_after(ns):
     c = bpy.data.objects.get('static_coping')
     if c: c.modifiers.clear()
 
+def mesh_sig(o):
+    import hashlib
+    me = o.data; n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co)
+    uv = me.uv_layers.active; u = np.empty(len(me.loops) * 2, np.float32)
+    if uv: uv.data.foreach_get('uv', u)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+    h = hashlib.md5(np.round(co * 1000).astype(np.int32).tobytes() + mi.tobytes()).hexdigest()      # forme et materiaux ; les decalages d'UV aleatoires par face ne comptent pas
+    return (n, len(me.polygons), h, tuple(m.name if m else '' for m in me.materials), tuple((m.type, round(getattr(m, 'thickness', 0), 3)) for m in o.modifiers))
+
+def reduce_calls():
+    """Budget d'appels de dessin : (1) les props physiques de meme forme partagent un maillage (instances : 1 appel au lieu de N) ;
+    (2) un contour d'encre (coque inversee = 2e appel) ne reste que sur les props qui sont DANS le sol de combat (|x| <= 12,5 m, |y| <= 7,5 m) ; ailleurs (couronne, fond), le contour est retire."""
+    dyn = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('_')[0] in ('phys', 'break', 'move') and not o.hide_render]
+    protos = {}; shared = 0
+    for o in sorted(dyn, key=lambda o: o.name):
+        sig = mesh_sig(o)
+        if sig in protos and protos[sig] is not o.data: o.data = protos[sig]; shared += 1
+        else: protos.setdefault(sig, o.data)
+    users = {}
+    for o in dyn: users.setdefault(o.data, []).append(o)
+    kept = 0; dropped = 0
+    for me, objs in users.items():
+        inside = any(abs(o.location.x) <= 12.5 and abs(o.location.y) <= 7.5 for o in objs); has = any(m.type == 'SOLIDIFY' for o in objs for m in o.modifiers)
+        if not has: continue
+        if inside: kept += 1; continue
+        dropped += 1
+        for o in objs:
+            for m in list(o.modifiers):
+                if m.type == 'SOLIDIFY': o.modifiers.remove(m)
+        if me.materials and me.materials[-1] and me.materials[-1].name == 'M_ink': me.materials.pop(index=len(me.materials) - 1)
+    # (3) un prop dynamique a un seul materiau : les faces emissives (yeux du robot) et celles du terrain (planche de plongeoir) passent a la case unie 'teal' / 'galv' de la feuille props
+    folded = 0
+    for me in list(users):
+        names = [m.name if m else '' for m in me.materials]
+        if 'M_props' not in names: continue
+        pi = names.index('M_props'); lay = pool_lib_layout()
+        for tag, cell in (('M_glow', 'teal'), ('M_terrain', 'galv')):
+            if tag not in names: continue
+            ti = names.index(tag); x, y, w, h = lay['props'][cell]; uv = me.uv_layers.active
+            for poly in me.polygons:
+                if poly.material_index == ti:
+                    poly.material_index = pi
+                    for li in poly.loop_indices: uv.data[li].uv = ((x + w / 2) / 1024, 1 - (y + h / 2) / 1024)
+            me.materials.pop(index=ti); names = [m.name if m else '' for m in me.materials]; pi = names.index('M_props'); folded += 1
+    for me in [m for m in bpy.data.meshes if m.users == 0]: bpy.data.meshes.remove(me)
+    return dict(shared_meshes=shared, ink_kept=kept, ink_dropped=dropped, folded_materials=folded)
+
+def pool_lib_layout():
+    import pool_lib
+    return pool_lib.LAY
+
 def strip_thin_outlines():
     """Economie : un contour d'encre de 3 cm ou moins (a l'echelle de l'objet) fait moins de 1,3 px a 12 m sur un ecran de 832 x 384 : on supprime la coque (elle double les triangles).
     Les contours epais (>= 3,5 cm : accessoires de combat, couvertures, geants) restent."""
@@ -246,6 +320,10 @@ def prepare(ns, eco):
     pool_lib.ALIAS.pop('plaster_b', None); pool_lib.ALIAS.pop('gravel', None); pool_lib.ALIAS.pop('navy', None); pool_lib.ALIAS['plaster_b'] = 'plaster_a'
     if not hasattr(pool_lib, '_orig_tq_call'): pool_lib._orig_tq_call = pool_lib.Acc.tilequad
     def tq(self, pts, surf, u_len=1.0, v_len=1.0, rot90=0, flip=False, lat=None):
+        pool_lib.IN_TQ = True
+        try: return tq0(self, pts, surf, u_len, v_len, rot90, flip, lat)
+        finally: pool_lib.IN_TQ = False
+    def tq0(self, pts, surf, u_len=1.0, v_len=1.0, rot90=0, flip=False, lat=None):
         if surf == 'navy' and u_len < v_len * 0.5: surf = 'navy_t'
         if surf.startswith('tile_') and len(pts) == 4:
             nz = abs((pts[1] - pts[0]).cross(pts[3] - pts[0]).normalized().z)
@@ -482,6 +560,12 @@ def level_stats(ns, level):
             for p in o.data.polygons: smats.add(o.data.materials[p.material_index].name if p.material_index < len(o.data.materials) else '?')
             if any(m.type == 'SOLIDIFY' for m in o.modifiers): smats.add('M_ink')
     calls_merged = len(smats) + sum(dyn.values())
+    dyn_detail = sorted(dyn.items(), key=lambda kv: -kv[1])
+    dyn_info = {}
+    for o in objs:
+        if o.name.split('_')[0] in ('phys', 'break', 'move'):
+            d = dyn_info.setdefault(o.data.name, dict(obj=o.name, users=0, mats=sorted({o.data.materials[p.material_index].name for p in o.data.polygons if p.material_index < len(o.data.materials)}), ink=any(m.type == 'SOLIDIFY' for m in o.modifiers), tris=per.get(o.name, 0), zone=o.get('zone', '?')))
+            d['users'] += 1
     new_props = [o for o in new if not o.name.split('_', 1)[-1].startswith(('garland', 'towel_line'))]
     shared = {}
     for o in objs: shared[o.data.name] = shared.get(o.data.name, 0) + 1
@@ -494,7 +578,7 @@ def level_stats(ns, level):
             nodes = m.node_tree.nodes if m.node_tree else []
             kinds[m.name] = 'texture' if any(n.type == 'TEX_IMAGE' for n in nodes) else ('emissif' if any(n.type == 'EMISSION' for n in nodes) else 'aplat')
     return dict(z0=z0_occupancy(), new_materials=kinds, visible_tris=vis, tag=level, eco=ECO, triangles=tris, new_objects=len(new), new_props=len(new_props), new_instances=inst, new_unique_meshes=len(uniq), new_tris_total=sum(zt.values()), new_tris_unique=uniq_tris,
-                tris_by_zone=zt, scene_instances=scene_inst, draw_calls_now=calls_now, draw_calls_merged=calls_merged, fits_80k=bool(tris <= 80000),
+                tris_by_zone=zt, scene_instances=scene_inst, draw_calls_now=calls_now, draw_calls_merged=calls_merged, static_materials=sorted(smats), dyn_detail=dyn_detail, reduce=dict(REDUCE), dyn_info=list(dyn_info.values()), fits_80k=bool(tris <= 80000),
                 biggest=sorted(per.items(), key=lambda kv: -kv[1])[:45], new_list=sorted([(o.name, o['level'], per.get(o.name, 0)) for o in new], key=lambda r: -r[2])[:60])
 
 def z0_occupancy():
@@ -549,25 +633,57 @@ def posterize_palette(a):
             out[y0:y0 + 86, x0:x0 + 128, :3] = s0; out[y0 + 86:y0 + 171, x0:x0 + 128, :3] = s1; out[y0 + 171:y0 + 256, x0:x0 + 128, :3] = s2
     return out
 
-def char_mat_v3(ns, objs, tint):
-    m = T['char_mat_v2'](ns, objs, tint)
-    for n in m.node_tree.nodes:
-        if n.type == 'TEX_IMAGE' and n.image and 'post' not in n.image.keys():
-            im = n.image; w, h = im.size; a = np.array(im.pixels[:], np.float32).reshape(h, w, 4)[::-1]; a = posterize_palette(a)[::-1]
-            im.pixels.foreach_set(np.ascontiguousarray(a).ravel()); im['post'] = 1
-    return m
+CHARS_B2 = dict(hero='#A8400A', charger='#3FA34D', shooter='#EDE3C4', heavy='#4D4742')     # B2 : heros vermillon, bots PAS bleus (provisoire, a valider par Adem)
+
+def recolor_palette(a, tint, tint_metal=False):
+    """a : (1024, 1024, 4) de haut en bas = palette KayKit d'origine (8 x 4 cases de 128 x 256). Chaque case devient 3 bandes plates (eclat, base, ombre) :
+    peau, cuir et cheveux, or, metal, blanc et sombre GARDENT leur identite (visage et mains lisibles) ; seuls les tissus saturés (tunique, cape) prennent la couleur du perso."""
+    out = a.copy(); tc = hexc(tint); lw = np.array([0.2126, 0.7152, 0.0722], np.float32)
+    def hsv(c):
+        mx, mn = float(c.max()), float(c.min()); d = mx - mn; s = d / mx if mx > 0 else 0.0
+        if d == 0: return 0.0, s, mx
+        r, g, b = c; h = (((g - b) / d) % 6 if mx == r else ((b - r) / d + 2 if mx == g else (r - g) / d + 4)) * 60; return h, s, mx
+    for r in range(4):
+        for c in range(8):
+            x0, y0 = c * 128, r * 256; blk = a[y0:y0 + 256, x0:x0 + 128, :3]; base = blk[128, 40].copy(); h, s, v = hsv(base)
+            skin = 8 <= h <= 42 and 0.12 <= s <= 0.55 and v >= 0.70; brown = 5 <= h <= 45 and s >= 0.25 and v < 0.70; gold = 38 <= h <= 62 and s >= 0.55 and v >= 0.6
+            if (s >= 0.30 and not (skin or brown or gold)) or (tint_metal and s < 0.30 and 0.28 <= v < 0.95): base = tc.copy()      # tissu (et armure du heros) : couleur du perso
+            elif v < 0.28: base = np.clip(base + (0.30 - v) * 0.8, 0, 1)                         # tres sombre : monte a un ton d'encre clair (sinon aucun ton lisible)
+            hi = np.clip(base + np.maximum((1 - base) * 0.34, 0.11), 0, 1); sh = np.clip(base * 0.64, 0, 1)
+            out[y0:y0 + 86, x0:x0 + 128, :3] = hi; out[y0 + 86:y0 + 171, x0:x0 + 128, :3] = base; out[y0 + 171:y0 + 256, x0:x0 + 128, :3] = sh
+    return out
+
+def char_mat_v4(ns, objs, tint):
+    MATS = ns['MATS']; src = None
+    for o in objs:
+        if o.type == 'MESH' and 'Head' in o.name and o.data.materials and o.data.materials[0] and o.data.materials[0].node_tree:
+            for n in o.data.materials[0].node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image: src = n.image
+    key = 'charv4_' + tint.lstrip('#') + '_' + (src.name if src else 'x')
+    if key in MATS: return MATS[key]
+    w, h = src.size; px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1]; out = recolor_palette(px, tint, tint_metal=(tint == CHARS_B2['hero']))[::-1]
+    img = bpy.data.images.new(key, w, h, alpha=True); img.colorspace_settings.name = 'sRGB'
+    img.pixels.foreach_set(np.ascontiguousarray(np.dstack([out[..., :3], np.ones((h, w), np.float32)])).ravel()); img.pack()
+    m = bpy.data.materials.new('M_' + key); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    o_ = nt.nodes.new('ShaderNodeOutputMaterial'); bs = nt.nodes.new('ShaderNodeBsdfPrincipled'); tx = nt.nodes.new('ShaderNodeTexImage')
+    tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.8
+    for n_ in ('Specular IOR Level', 'Specular'):
+        if n_ in bs.inputs: bs.inputs[n_].default_value = 0.0
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
+
+def char_mat_v3(ns, objs, tint): return char_mat_v4(ns, objs, tint)
 
 def save_char_textures():
     d = os.path.join(V2.XDIR, 'chars_apres' if NEW else 'chars_avant'); os.makedirs(d, exist_ok=True)
     for im in bpy.data.images:
-        if im.name.startswith('charv2_') and im.size[0] == 1024:
+        if im.name.startswith('charv4_') and im.size[0] == 1024:
             a = np.array(im.pixels[:], np.float32).reshape(1024, 1024, 4)[::-1]; T['save_png'](os.path.join(d, im.name.split('_')[1] + '.png'), a)
 
 # ------------------------------------------------------------------ rendus
 def run_render(ns, level):
     from pool_lib import G
     fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']
-    C = T['CHARS_NEW']
+    C = CHARS_B2 if NEW else T['CHARS_NEW']
     ns['tinted_char_mat'] = (lambda objs, tint: (char_mat_v3 if NEW else T['char_mat_v2'])(ns, objs, tint))
     hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
     shooter = character('mage', C['shooter'], 1.6, 'cast', 4); heavy = character('barbarian', C['heavy'], 2.25, 'idle')
@@ -594,6 +710,9 @@ def run_render(ns, level):
     place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (-2.0, fy(-2.0), -2.6), (-9, 0)); place_char(shooter, (3.5, fy(3.5), 4.0), (-9, 0)); place_char(heavy, (4.5, fy(4.5), -4.2), (-9, 0))
     for (W, H_, suf) in (((1600, 900, '_1600'), (832, 384, '_832x384')) if not FAST else ((832, 384, '_832x384'),)):
         wide = ns['make_cam']('cam_affiche' + suf, G(-44, 19, 12), G(10, 0.0, -1), W, H_, 40); render(wide, os.path.join(out, 'affiche' + suf + '.png'), W, H_)
+    show(hero, charger, shooter, heavy)
+    for ch_, zz in ((hero, -3.3), (charger, -1.1), (shooter, 1.1), (heavy, 3.3)): place_char(ch_, (5.5, fy(5.5), zz), (-3.0, zz))
+    render(ns['make_cam']('cam_persos', G(-3.0, 1.3, 0.0), G(5.5, 1.0, 0.0), 1600, 900, 30), os.path.join(out, 'persos_1600.png'), 1600, 900)
     show(); hero.location.z -= 100
     for nm, loc, look, fov in (('gp_arbres', G(1.0, 2.0, -19.0), G(1.0, 3.2, -12.5), 62), ('gp_maisons', G(0.5, 9.0, -14.5), G(0.5, 6.0, -31.0), 58)):
         render(ns['make_cam']('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(out, nm + '_1600.png'), 1600, 900)
@@ -602,11 +721,42 @@ def run_render(ns, level):
     report['affiche'] = blockers(wl, [G(-9, fy(-9) + 1.4, 0), G(4.5, fy(4.5) + 1.4, -4.2), G(3.5, fy(3.5) + 1.4, 4.0)], level)
     return report
 
+def run_piscine(ns, level):
+    """Memes angles que reports/arenes-v1/piscine/ (pool.py main) : combat1 a 4 en 1600x900 et 832x384 (+ version grise), affiche, vue stands/snack, dessus, 4 gros plans. Ecrit dans ce dossier."""
+    from pool_lib import G
+    fy = ns['fy'] if 'fy' in ns else ns['floor_y']; character = ns['character']; place_char = ns['place_char']; render = ns['render']; C = CHARS_B2
+    ns['tinted_char_mat'] = (lambda objs, tint: char_mat_v4(ns, objs, tint))
+    PO = os.path.join(REPO, 'reports', 'arenes-v1', 'piscine'); os.makedirs(PO, exist_ok=True)
+    hero = character('knight', C['hero'], 1.8, 'idle'); charger = character('rogue_hooded', C['charger'], 1.65, 'run', 6)
+    heavy = character('barbarian', C['heavy'], 2.25, 'idle'); shooter = character('mage', C['shooter'], 1.6, 'cast', 4)
+    def vis(*rs):
+        for r in (hero, charger, heavy, shooter): [setattr(c, 'hide_render', r not in rs) for c in r.children]
+    shots = [('combat1_longueur', (-8.5, fy(-8.5), -2.6), (8.0, fy(8.0), 2.0)), ('combat2_mouette', (0.5, fy(0.5), -4.5), (5.5, fy(5.5), -1.5)),
+             ('combat3_gradins', (-3, fy(-3), 4.5), (3.5, fy(3.5), 6.0)), ('combat4_coin_est', (10.4, fy(10.4), 1.2), (1.2, fy(1.2), -2.8))]
+    rim = bpy.data.objects['rim_E']
+    for nm, P, O in shots:
+        vis(hero, charger); place_char(hero, P, (O[0], O[2])); place_char(charger, O, (P[0], P[2]))
+        rim.location = G(P[0] + 7.5, 3.6, P[2]); rim.rotation_euler = (Vector(G(P[0] - 1, 1.2, P[2])) - rim.location).to_track_quat('-Z', 'Y').to_euler()
+        for (W, H_, suf) in ((1600, 900, ''), (832, 384, '_832x384')):
+            c = ns['game_cam']('cam_' + nm + suf, P, O, W, H_); render(c, os.path.join(PO, nm + suf + '.png'), W, H_)
+    vis(hero, charger, heavy, shooter)
+    place_char(hero, (-9, fy(-9), 0), (9, 0)); place_char(charger, (9, -1.2, -5), (-9, 0)); place_char(heavy, (11, -1.2, 3), (-9, 0)); place_char(shooter, (15, 0, 5), (-9, 0))
+    render(ns['make_cam']('cam_wide', G(-33, 7.5, 6), G(6, 1.0, -1), 1600, 900, 42), os.path.join(PO, 'affiche.png'), 1600, 900)
+    render(ns['make_cam']('cam_wide2', G(31, 15.5, -19), G(-3.5, -1.2, 3.0), 1600, 900, 40), os.path.join(PO, 'vue_stands_snack.png'), 1600, 900)
+    top = ns['make_cam']('cam_top', G(0, 60, 0), G(0, 0, 0), 1600, 900, 40, ortho=44); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 30
+    render(top, os.path.join(PO, 'dessus.png'), 1600, 900)
+    vis()
+    for nm, loc, look, fov in (('gros_plan_mouette', G(-1.3, 1.2, 3.6), G(5.0, 1.0, 0.0), 40), ('gros_plan_chariot', G(-3.6, 0.9, 6.2), G(-6, 0.1, 3.5), 40),
+                               ('gros_plan_panneau_nigel', G(5.4, 1.45, 7.2), G(3.2, 1.2, 10.92), 36), ('gros_plan_plongeoir', G(-4.0, 1.6, -3.0), G(15.2, 4.2, -5.6), 30)):
+        render(ns['make_cam']('cam_' + nm, loc, look, 1600, 900, fov), os.path.join(PO, nm + '.png'), 1600, 900)
+
 def run_top(ns, level):
     from pool_lib import G
     scratch = os.environ.get('DENS_SCRATCH', os.path.join(os.environ.get('TEMP', '/tmp'), 'dens_top')); os.makedirs(scratch, exist_ok=True)
     top = ns['make_cam']('cam_top', G(10, 80, 0), G(10, 0, 0), 1280, 720, 40, ortho=64); top.rotation_euler = (0, 0, math.pi); top.data.clip_start = 20
     ns['render'](top, os.path.join(scratch, 'top_%s.png' % level), 1280, 720)
+
+REDUCE = {}
 
 def main():
     global NS
@@ -618,11 +768,13 @@ def main():
     if lv != 'AVANT':
         layers(TAG); extra_lights(TAG)
     if ECO: strip_thin_outlines()
+    if NEW and ECO: REDUCE.update(reduce_calls())
     st = level_stats(ns, TAG)
     out = os.path.join(OUT, OUTTAG); os.makedirs(out, exist_ok=True)
     if MODE == 'stats':
         json.dump(st, open(os.path.join(out, 'stats_eco%d.json' % ECO), 'w'), indent=1); print(json.dumps(st)); return
     if MODE == 'top': run_top(ns, TAG); return
+    if MODE == 'piscine': run_piscine(ns, TAG); return
     t0 = time.time(); rep = run_render(ns, TAG); st['sightline_blockers'] = rep; st['render_seconds'] = round(time.time() - t0)
     json.dump(st, open(os.path.join(out, 'stats_eco%d.json' % ECO), 'w'), indent=1); print(json.dumps(st))
 

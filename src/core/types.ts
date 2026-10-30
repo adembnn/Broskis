@@ -14,7 +14,7 @@ export const CATEGORIES: readonly Category[] = ['blaster', 'grenade', 'throwable
 export type Trait = 'bouncy' | 'sticky' | 'explosive' | 'heavy' | 'healing' | 'split' | 'slippery' | 'loud';
 export const TRAITS: readonly Trait[] = ['bouncy', 'sticky', 'explosive', 'heavy', 'healing', 'split', 'slippery', 'loud'];
 
-export type MapId = 'archipel' | 'galion' | 'cuisine' | 'gym' | 'underground';
+export type MapId = 'archipel' | 'galion' | 'cuisine' | 'gym' | 'underground' | 'pool';
 export const MAPS: readonly MapId[] = ['archipel', 'galion', 'cuisine', 'gym', 'underground'];
 
 /** Temps réel (plan/PIVOT-TEMPS-REEL.md) : un match = `countdown` (READY? 3-2-1 GO!) → `fight` → `ko` → `end`.
@@ -73,6 +73,8 @@ export interface Weapon {
   palette: [string, string];
   /** PNG détouré (data URL ou chemin public) une fois le sticker prêt. */
   stickerUrl?: string;
+  /** Modèle 3D optimisé (glb, noeud `grip`) tenu en main ; le sticker reste l'icône du HUD. */
+  model3d?: string;
   lines: WeaponLines;
   source: 'preset';
   /** Tours de recharge restants (0 = prête). */

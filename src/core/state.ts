@@ -27,13 +27,19 @@ export function createPlayer(id: PlayerId): PlayerState {
   };
 }
 
+/** `?map=pool` choisit l'arène de départ (outils, captures, mesures) ; la piscine n'est pas dans le sélecteur de MAPS tant que le parcours du chapitre 2 n'existe pas. */
+function mapFromUrl(): MapId {
+  const m = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('map') : null;
+  return m === 'pool' || (MAPS as readonly string[]).includes(m ?? '') ? (m as MapId) : 'archipel';
+}
+
 export function createState(seed: number, demo: boolean): GameState {
   return {
     phase: 'title',
     turn: 0,
     active: 0,
     players: [createPlayer(0), createPlayer(1)],
-    mapId: (() => { const m = new URLSearchParams(location.search).get('map'); return (MAPS as readonly string[]).includes(m ?? '') ? (m as MapId) : 'archipel'; })(),
+    mapId: mapFromUrl(),
     seed,
     suddenDeath: false,
     timerLeft: 180,

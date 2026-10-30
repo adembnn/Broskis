@@ -399,6 +399,8 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
       _v.copy(f.vel).setY(0);
       if (_v.lengthSq() < 1e-4) _v.copy(f.axis);
       f.vel.copy(_v.normalize()).multiplyScalar(-(1.2 + 4 * bounce)).addScaledVector(UP, 2 + 6 * bounce);
+      f.model?.spring.kick(WEAPON_FX.spring.impact * (0.6 + 0.4 * bounce));
+      f.model?.playClip('impact');
       f.squash = 0.6 + 0.4 * bounce;
       return;
     }
@@ -553,6 +555,8 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
           if (f.look.weight > 0.45) blast.dust(_w.set(f.pos.x, f.ground, f.pos.z), 0.6 + f.look.weight, 6); // lourd : retombe dans la poussière
           f.vel.x *= 0.6; f.vel.z *= 0.6;
           f.squash = 1;
+      f.model?.spring.kick(WEAPON_FX.spring.impact);
+      f.model?.playClip('impact');
         }
         const life = f.state === 'deflect' ? 0.55 : 1.1;
         if (f.t >= life) {
@@ -568,6 +572,7 @@ export function installFlights(ctx: Ctx, deps: FlightDeps) {
 
   function render(f: Flight, dt: number, now: number): void {
     f.squash = Math.max(0, f.squash - dt * 6);
+    if (f.model) { f.squash = Math.max(f.squash, f.model.spring.step(dt, WEAPON_FX.spring.raideur, WEAPON_FX.spring.amorti)); f.model.updateMixer(dt); }
     if (f.ring) {
       f.ringAge += dt;
       const u = Math.min(1, f.ringAge / f.ringDur);

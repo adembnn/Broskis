@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fiche #15 · planche 2 · catégories et traits</title>
+<link rel="stylesheet" href="commun.css"><script src="data.js"></script>
+<style>
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 18px; }
+.cat { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 16px 16px; box-shadow: 0 5px 0 var(--encre); position: relative; overflow: hidden; }
+.cat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--k); }
+.cat h3 { font: 400 32px var(--titre); margin-top: 8px; }
+.cat .imgs { display: flex; gap: 6px; } .cat .imgs img { width: 50%; aspect-ratio: 1; object-fit: contain; }
+.cat svg.pic { width: 100%; height: auto; background: #E9D5AA; border: 2px solid var(--encre); border-radius: 10px; margin: 6px 0; }
+.cat p { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.cat .tient { margin-top: 8px; font: 400 17px var(--titre); }
+.tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.chip { background: var(--vinyle); border: 3px solid var(--encre); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; }
+.chip .ico { width: 54px; height: 54px; border-radius: 50%; background: var(--encre); color: var(--alerte); display: grid; place-items: center; font-size: 30px; }
+.chip.nouv .ico { background: var(--rouge); color: var(--vinyle); }
+.chip .nom { font: 400 22px var(--titre); } .chip .fx { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.chip .qui { display: flex; gap: 2px; } .chip .qui img { width: 38px; height: 38px; object-fit: contain; }
+.chip.vide .qui::after { content: "aucune arme"; font-size: 13px; opacity: .6; }
+.opts { display: grid; gap: 20px; margin-top: 18px; }
+.opt { background: var(--papier); border: 4px solid var(--encre); border-radius: 16px; padding: 14px 18px; box-shadow: 0 5px 0 var(--encre); }
+.opt.r { outline: 6px solid var(--rouge); outline-offset: 4px; }
+.opt h3 { font: 400 28px var(--titre); } .opt p { font-size: 16px; font-weight: 600; line-height: 1.32; margin-top: 6px; }
+.opt svg.pic { width: 100%; background: #E9D5AA; border: 2px solid var(--encre); border-radius: 10px; margin-top: 8px; }
+h2.s { margin-top: 38px; }
+</style></head>
+<body>
+<h1 class="titre">2 · Catégories et traits</h1>
+<p class="sous">Le moteur a 4 catégories (tir, grenade, lancer, bouclier) et 8 traits ; chaque arme porte une catégorie et un seul trait. Les 8 armes modélisées se répartissent 2 par catégorie. Deux faits tirés du code et de la fiche #14 : <b>la grenade n'était tenue par aucun type de bot</b> (Charger = lancer, Shooter = tir, Heavy = bouclier) : Adem a répondu qu'on ajoute un <b>4<sup>e</sup> type de bot qui la lance</b> (nom de travail : Lobber, à définir dans la fiche #14) ; et <b>le trait « healing » n'est porté par aucune arme</b> d'aujourd'hui.</p>
+<span class="mention">Maquette de principe : rien de visuel n'est retenu</span>
+
+<h2 class="titre s">Les 4 catégories actuelles, et ce qu'elles font en combat</h2>
+<div class="quatre" id="quatre"></div>
+
+<h2 class="titre s">Faut-il une 5<sup>e</sup> catégorie ? <span style="font-size:22px;font-weight:600;font-family:var(--texte)">Vue du dessus : le joueur est le point rouge, l'ennemi le point bleu.</span></h2>
+<div class="opts" style="grid-template-columns:repeat(3,1fr)" id="cats"></div>
+
+<h2 class="titre s">Les traits : 8 existants, 1 manquant pour les armes de boss</h2>
+<div class="tr" id="traits"></div>
+<div class="opts" style="grid-template-columns:repeat(2,1fr);margin-top:22px" id="optr"></div>
+<p class="pied">Les effets chiffrés des 8 traits sont ceux de <code>TRAIT_TUNING</code> dans <code>src/gameplay/tuning.ts</code>. Le Boomerang est nécessaire dès le chapitre 1 : le lore donne à Big Bill Tornado un « Hubcap Halo, un enjoliveur lancé qui revient ». Une 5<sup>e</sup> catégorie ou un trait de plus se code dans le moteur de combat, qui change déjà pour passer à N combattants : à ne décider qu'avec cette contrainte en tête.</p>
+
+<script>
+const R = '<circle cx="20" cy="60" r="8" fill="#E0452B" stroke="#2B1D14" stroke-width="3"/>';
+const B = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#2F7DE1" stroke="#2B1D14" stroke-width="3"/>`;
+const PIC = {
+  blaster: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M32 60H196" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="6 6"/>${[70, 110, 150].map((x) => `<ellipse cx="${x}" cy="60" rx="9" ry="5" fill="#D98A3D" stroke="#2B1D14" stroke-width="2.5"/>`).join('')}${B(210, 60)}</svg>`,
+  grenade: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M30 52 Q110 -10 196 56" fill="none" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="200" cy="62" r="30" fill="#7A8F4A" fill-opacity=".35" stroke="#7A8F4A" stroke-width="3" stroke-dasharray="5 4"/>${B(200, 62)}</svg>`,
+  throwable: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M32 60H190" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="92" y="50" width="22" height="20" rx="6" fill="#B0506E" stroke="#2B1D14" stroke-width="3"/><path d="M60 52h-18M60 68h-18" stroke="#2B1D14" stroke-width="3" stroke-linecap="round"/>${B(210, 60)}</svg>`,
+  shield: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M60 22Q72 60 60 98" fill="none" stroke="#3E6E77" stroke-width="12" stroke-linecap="round"/><path d="M200 60H78" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="6 6"/>${B(210, 60)}<path d="M50 60h-12" stroke="#2B1D14" stroke-width="3"/></svg>`,
+  trap: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M30 60 Q70 70 96 86" fill="none" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="6 6"/><ellipse cx="130" cy="86" rx="34" ry="16" fill="#7A8F4A" fill-opacity=".4" stroke="#7A8F4A" stroke-width="3" stroke-dasharray="5 4"/><path d="M114 86h32M130 76v20" stroke="#2B1D14" stroke-width="3"/><path d="M215 24 L150 80" stroke="#2F7DE1" stroke-width="3" stroke-dasharray="6 6"/>${B(215, 24)}</svg>`,
+  swing: `<svg class="pic" viewBox="0 0 240 120">${R}<path d="M28 60 L96 20 A78 78 0 0 1 96 100 Z" fill="#B0506E" fill-opacity=".4" stroke="#B0506E" stroke-width="3"/>${B(112, 60)}</svg>`,
+};
+PIC.four = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${['blaster','grenade','throwable','shield'].map((k)=>PIC[k].replace('class="pic"','class="pic" style="margin:0"')).join('')}</div>`;
+const CATS = [
+  ['blaster', 'Tir', 'Rafale de 3 tirs rapides ; la charge allonge la vitesse.', 'Shooter'],
+  ['grenade', 'Grenade', 'Lancer en cloche calculé jusqu’à l’ennemi, éclaboussure à l’arrivée.', 'Lobber (4e type de bot, à définir)'],
+  ['throwable', 'Lancer', 'Tir tendu d’un objet entier : il rebondit sur le décor.', 'Charger'],
+  ['shield', 'Bouclier', 'Pose un mur devant soi pendant 5 s ; la parade renvoie le tir.', 'Heavy'],
+];
+$('#quatre').innerHTML = CATS.map(([c, n, d, q]) => `<div class="cat cat-${c}"><h3>${n}</h3>
+  <div class="imgs">${W.filter((w) => w.have && w.cat === c).map((w) => `<img src="img/${w.id}.png" alt="">`).join('')}</div>${PIC[c]}<p>${d}</p><div class="tient">Tenue par : ${q}</div></div>`).join('');
+$('#cats').innerHTML = [
+  ['A', 'Garder les 4', 'Les 20 armes se différencient par leur trait et leur forme, pas par une nouvelle façon de tirer. Le moteur ne change pas. Le combat reste celui qu’Adem trouve déjà fun.', 'four', true],
+  ['B', 'Ajouter le Piège (zone)', 'On pose l’objet par terre ; il se déclenche quand quelqu’un marche dessus (carton de bingo ouvert, punaises, glu de ruban). Un Charger ne peut pas tourner : un piège sur sa ligne le punit. Coût : une catégorie complète dans le moteur (pose, déclenchement, lecture à l’écran, réponse des bots).', 'trap', false],
+  ['C', 'Ajouter le Balayage (mêlée)', 'Un coup en arc devant soi (balai de gymnase, nouille de piscine, doigt en mousse). Utile au corps à corps, mais la bousculade couvre déjà le contact (fiche #3) et le glossaire évite le mot « mêlée » pour elle. Coût : animation de frappe par arme, et portée courte face à 3 bots.', 'swing', false],
+].map(([l, t, d, p, r]) => `<div class="opt ${r ? 'r' : ''}"><h3><span style="color:var(--rouge)">${l}</span> · ${t} ${r ? '<span class="reco">ma reco</span>' : ''}</h3><p>${d}</p>${p ? PIC[p] : ''}</div>`).join('');
+const NOUV = [['boomerang', 'Boomerang', TRAIT_TXT.boomerang]];
+const nomsT = ['bouncy', 'sticky', 'explosive', 'heavy', 'healing', 'split', 'slippery', 'loud', 'boomerang'];
+$('#traits').innerHTML = nomsT.map((t) => {
+  const ws = W.filter((w) => w.tr === t), vus = ws.filter((w) => w.have);
+  return `<div class="chip ${t === 'boomerang' ? 'nouv' : ''} ${ws.length === 0 ? 'vide' : ''}"><div class="ico">${gl(t)}</div>
+  <div><div class="nom">${t}${t === 'boomerang' ? ' · nouveau' : ''}</div><div class="fx">${TRAIT_TXT[t]}</div><div class="fx" style="opacity:.65">${ws.length} arme${ws.length > 1 ? 's' : ''} sur 20</div></div>
+  <div class="qui">${vus.map((w) => `<img src="img/${w.id}.png" alt="">`).join('')}</div></div>`;
+}).join('');
+$('#optr').innerHTML = [
+  ['A', '8 traits + Boomerang', 'Un seul trait neuf, celui dont les armes de boss ont besoin. Le trait « healing » est enfin porté (Participation Trophy). 9 traits pour 20 armes : environ 2 armes par trait.', ['boomerang'], true],
+  ['B', '+ 3 traits pensés pour la bande', 'Appât (la cible fait viser les bots vers l’objet), Billard (un bot éjecté blesse ceux qu’il croise), Public (remplit l’anneau BRO). Ils jouent la carte « 3 bots à la fois » que les 8 traits d’origine, conçus pour un duel, n’ont pas. Coût : 3 effets de plus dans un moteur qui passe à N combattants, avec leurs tests.', ['bait', 'pinball', 'crowd'], false],
+].map(([l, t, d, gs, r]) => `<div class="opt ${r ? 'r' : ''}"><h3><span style="color:var(--rouge)">${l}</span> · ${t} ${r ? '<span class="reco">ma reco</span>' : ''}</h3><p>${d}</p>
+  <div style="display:flex;gap:10px;margin-top:10px">${gs.map((g) => `<div class="chip nouv" style="grid-template-columns:54px auto;padding:6px 12px"><div class="ico">${gl(g)}</div><div class="nom">${g}</div></div>`).join('')}</div></div>`).join('');
+</script></body></html>
