@@ -263,6 +263,27 @@ def tinted_char_mat(objs, tint):
     tx.image = img; tx.interpolation = 'Closest'; bs.inputs['Roughness'].default_value = 0.6
     nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); nt.links.new(bs.outputs[0], o_.inputs[0]); MATS[key] = m; return m
 
+
+def ink_shell(me, t, ink):
+    """Contour d'encre PROPRE d'un personnage : coque inversee construite sur une copie SOUDEE du maillage (les sommets des glb sont dedoubles a chaque arete dure, donc un Solidify
+    ecartait chaque face le long de SA normale : coque dechiree, pointes, franges). Ici : sommets soudes, normale moyenne par sommet soudé, decalage constant t compense
+    aux angles (decalage egal, plafonne a 1,6 t), faces retournees (le materiau d'encre est cull-back : seul le liseré exterieur se voit)."""
+    bm = bmesh.new(); bm.from_mesh(me)
+    for l in bm.loops.layers.uv.values(): bm.loops.layers.uv.remove(l)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4); bm.normal_update()
+    for v in bm.verts: v.select = False
+    new_co = {}
+    for v in bm.verts:
+        n = v.normal.copy()
+        if n.length < 1e-6: new_co[v.index] = v.co.copy(); continue
+        n.normalize(); fs = [f.normal.normalized() for f in v.link_faces if f.normal.length > 1e-9]
+        k = sum(max(0.0, n.dot(fn)) for fn in fs) / max(1, len(fs)); new_co[v.index] = v.co + n * (t / max(0.62, k))
+    for v in bm.verts: v.co = new_co[v.index]
+    for f in bm.faces: f.material_index = 0; f.smooth = True
+    bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    out = bpy.data.meshes.new(me.name + '_ink'); bm.to_mesh(out); bm.free(); out.materials.append(ink)
+    return out
+
 def character(name, tint, height, action='idle', frame=0):
     """Importe le personnage, ne garde que le corps (sans armes ni boucliers), le fige dans la pose, le teinte en couleur unie
     (la tete garde sa texture : visage) et le met a la taille voulue. Retourne la racine (un Empty) a placer."""
@@ -287,13 +308,13 @@ def character(name, tint, height, action='idle', frame=0):
         me.transform(o.matrix_world)
         o.modifiers.clear(); o.parent = None; o.data = me; o.matrix_world = Matrix.Identity(4); o.vertex_groups.clear()
         if 'Head' not in o.name: me.materials.clear(); me.materials.append(mat)
-        me.materials.append(ink)
-        s = o.modifiers.new('Outline', 'SOLIDIFY'); s.thickness = 0.06; s.offset = 1; s.use_flip_normals = True; s.use_rim = False; s.material_offset = len(me.materials) - 1
         for c in list(o.users_collection): c.objects.unlink(o)
         collection('Fighters').objects.link(o); parts.append(o)
+        io = bpy.data.objects.new(o.name + '_ink', ink_shell(me, 0.06, ink)); collection('Fighters').objects.link(io); parts.append(io)
     bpy.data.objects.remove(rig, do_unlink=True)
     lo, hi = 1e9, -1e9
     for o in parts:
+        if o.name.endswith('_ink'): continue
         for v in o.data.vertices: lo = min(lo, v.co.z); hi = max(hi, v.co.z)
     k = height / max(hi - lo, 1e-3)
     for o in parts: o.parent = root; o.location.z -= lo
