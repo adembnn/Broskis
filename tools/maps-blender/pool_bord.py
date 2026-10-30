@@ -1,7 +1,7 @@
 """Piscine #13, lot 2 « margelle, plage, flaque » (audit audit/piscine-assets, lignes B1, B2, L1).
 Tout le code du lot est ici ; pool_density_v2.py n'a que deux lignes d'accroche :
   install()            -> pool_bord.install(pool_lib)       : remplace, a la construction, la margelle, les dalles de plage et retire la flaque
-  paint_pool_terrain() -> pool_bord.paint(ter, lay, T)      : repeint les cases coping_a / coping_b / concrete_a-b-c de la feuille `terrain`
+  paint_pool_terrain() -> pool_bord.paint(ter, lay, T)      : repeint les cases coping_a / coping_b / concrete_a-b-c / concrete_dark de la feuille `terrain`
 Aucun hasard : les UV sont calculees ici (pas de _uv_box, pas de RNG), la meme scene sort octet pour octet.
 
 (1) MARGELLE (static_coping) : un anneau de dalles de 0,34 m de large (largeur fixe), de 0,997 m de long, qui alternent moutarde / orange ;
@@ -32,6 +32,7 @@ MUSTARD, ORANGE = '#F2B01E', '#E2561E'
 SAND = dict(base='#F4E2B2', shade='#E6CB8C', joint='#C29A58')      # dalle creme : calme, pour que la margelle sature seule
 SAND2 = dict(base='#EBCB8A', shade='#DDB56E', joint='#C29A58')     # dalle sable : meme famille de teinte, un cran plus chaud
 SAND3 = dict(base='#E6C07C', shade='#D5A85E', joint='#C29A58')
+STONE = dict(base='#C9BFA8', shade='#B3A88F', joint='#8E857A')      # trottoir exterieur (rect concrete_dark de pool_props) : gris chaud en 2 tons, plus de case unie
 
 # ------------------------------------------------------------------ plan de la case (256 px) : sous-rectangles des dalles de margelle
 CELL = 256
@@ -47,7 +48,7 @@ def _mix(a, b, t):
 
 
 def paint(ter, lay, T):
-    """Appelee par paint_pool_terrain apres ses propres put() : ecrase coping_a/b et concrete_a/b/c."""
+    """Appelee par paint_pool_terrain apres ses propres put() : ecrase coping_a/b, concrete_a/b/c et concrete_dark (case unie qui echouait a l'audit C5 ; elle ne sert plus aux joints de dilatation, supprimes)."""
     Cv, hexc, cov, sd_rbox, INK = (T[k] for k in ('Cv', 'hexc', 'cov', 'sd_rbox', 'INK'))
 
     def put(key, im):
@@ -94,6 +95,7 @@ def paint(ter, lay, T):
     put('concrete_a', plate_cell(SAND, (90, 104)))
     put('concrete_b', plate_cell(SAND2, (150, 116)))
     put('concrete_c', plate_cell(SAND3, (110, 96)))
+    put('concrete_dark', plate_cell(STONE, (130, 120)))
     return ter
 
 

@@ -1,5 +1,5 @@
 // [lot 2] vues supplementaires (angles de margelle, plage, emplacement de la flaque) : meme moteur et memes reglages que audit-piscine-moteur.mjs.
-// Usage : node tools/arenes/audit-piscine-lot2.mjs [--out dossier] [--port 5231] [--sizes 832x384,1600x900]
+// Usage : node tools/arenes/audit-piscine-lot2.mjs [--out dossier] [--port 5231] [--sizes 832x384,1600x900] [--only vue1,vue2]
 // (en-tete d origine) Audit piscine (assets 3D) : une capture du VRAI moteur (?map=pool, Chromium/Playwright) par maillage unique du .glb, caméra libre posée devant l'objet,
 // à 832x384 (téléphone en paysage) et 1600x900. Les combattants et les effets sont masqués, l'interface aussi : seul le décor tel que le moteur le montre.
 // Usage : node tools/arenes/audit-piscine-moteur.mjs [--only nom1,nom2] [--out dossier] [--port 5199] [--sizes 832x384,1600x900] [--q high]
@@ -89,7 +89,7 @@ for (const [w, h] of SIZES) {
     plage_rasant: [[-16, 1.8, 9.4], [-4, 0, 9.2]],
     flaque_zone: [[3.0, 1.0, 1.4], [7.16, -1.19, 4.81]],
   };
-  for (const [nm, [pos, tgt]] of Object.entries(SHOTS)) await shoot(nm, pos, tgt);
+  for (const [nm, [pos, tgt]] of Object.entries(SHOTS)) if (!ONLY.size || ONLY.has(nm)) await shoot(nm, pos, tgt);
   await context.close();
 }
 writeFileSync(join(OUT, 'console.json'), JSON.stringify(log.slice(0, 30), null, 1));
