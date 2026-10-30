@@ -356,6 +356,7 @@ def paint_pool_terrain(src_dir):
     H = T['H']; put('asphalt', asphalt_cell()); put('grass', grass_cell(H.get('green', '#52B848'), '#7ACB5A', H.get('greenD', '#2C8C3E'), 4))
     for k in ('a', 'b', 'c'): put('concrete_' + k, concrete_cell({'a': H.get('conc', '#DCC58E'), 'b': '#E48556', 'c': '#E6925F'}[k], H.get('concD', '#8E857A'), k))
     x, y, w, h = lay['terrain']['navy_t']; ter[y:y + h, x:x + w, :3] = lane_strip(FLOOR_A).transpose(1, 0, 2)[..., :3]
+    import pool_bord; pool_bord.paint(ter, lay, T)        # lot 2 : margelle, dalles de plage (pool_bord.py)
     return ter
 
 def build_override_dir(pal):
@@ -376,6 +377,7 @@ def load_layouts():
 
 # ---------------------------------------------------------------- materiaux et surfaces des nouvelles feuilles
 def install():
+    import pool_bord; pool_bord.install(pool_lib)        # lot 2 : margelle, dalles de plage, flaque retiree (pool_bord.py)
     load_layouts(); pool_lib.IMGSIZE['dd'] = 1024; pool_lib.IMGSIZE['hs'] = 1024
     prev_res, prev_get = pool_lib.resolve, pool_lib.get_mat
     def res(surf):
