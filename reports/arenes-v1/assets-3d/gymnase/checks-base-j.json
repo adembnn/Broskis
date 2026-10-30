@@ -1,0 +1,3605 @@
+{
+ "meta": {
+  "script": "tools/maps-blender/gym3_checks.py",
+  "blender": "5.0.1",
+  "secondes": 55.6,
+  "seuils": {
+   "z_fighting_ecart_max_m": 0.0119,
+   "z_fighting_aire_min_m2": 1e-05,
+   "contact_flottant_m": 0.001,
+   "pointe_x_epaisseur": 2.0,
+   "pli_x_epaisseur": 0.5,
+   "facette_degres": 60.0
+  },
+  "persos_inclus": false
+ },
+ "totaux": {
+  "objets": 64,
+  "groupes": 62,
+  "triangles_scene_hors_persos": 80764,
+  "coplanaires_12mm": 2670,
+  "paires_inter_objets": 30,
+  "pieces_flottantes": 56,
+  "coque_pointes": 0,
+  "coque_plis": 5055,
+  "facettes_60": 16180
+ },
+ "comparaison_objets_json": null,
+ "groupes": [
+  {
+   "groupe": "break_chairrow0",
+   "tris_total": 1064
+  },
+  {
+   "groupe": "break_chairrow1",
+   "tris_total": 1064
+  },
+  {
+   "groupe": "break_chairrow2",
+   "tris_total": 1064
+  },
+  {
+   "groupe": "break_crates",
+   "tris_total": 804
+  },
+  {
+   "groupe": "break_gradins_box",
+   "tris_total": 612
+  },
+  {
+   "groupe": "break_judges_table",
+   "tris_total": 1548
+  },
+  {
+   "groupe": "break_merch",
+   "tris_total": 952
+  },
+  {
+   "groupe": "break_nigel_booth",
+   "tris_total": 2020
+  },
+  {
+   "groupe": "break_soda",
+   "tris_total": 404
+  },
+  {
+   "groupe": "move_bleachers",
+   "tris_total": 10778
+  },
+  {
+   "groupe": "move_hoop_E",
+   "tris_total": 1032
+  },
+  {
+   "groupe": "move_hoop_W",
+   "tris_total": 1032
+  },
+  {
+   "groupe": "move_ladder_gary",
+   "tris_total": 856
+  },
+  {
+   "groupe": "move_polisher",
+   "tris_total": 916
+  },
+  {
+   "groupe": "move_seesaw",
+   "tris_total": 312
+  },
+  {
+   "groupe": "move_springboard",
+   "tris_total": 328
+  },
+  {
+   "groupe": "phys_ballcart",
+   "tris_total": 1568
+  },
+  {
+   "groupe": "phys_chair0",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chair1",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chair2",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chair3",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chair4",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chair5",
+   "tris_total": 248
+  },
+  {
+   "groupe": "phys_chaircart",
+   "tris_total": 968
+  },
+  {
+   "groupe": "phys_pa_nigel",
+   "tris_total": 816
+  },
+  {
+   "groupe": "phys_trophy",
+   "tris_total": 960
+  },
+  {
+   "groupe": "phys_wetfloor",
+   "tris_total": 120
+  },
+  {
+   "groupe": "static_ceiling",
+   "tris_total": 168
+  },
+  {
+   "groupe": "static_floor_decals",
+   "tris_total": 246
+  },
+  {
+   "groupe": "static_nigel",
+   "tris_total": 896
+  },
+  {
+   "groupe": "static_ring_posts",
+   "tris_total": 8224
+  },
+  {
+   "groupe": "static_ring_rig",
+   "tris_total": 3656
+  },
+  {
+   "groupe": "static_ring_ropes",
+   "tris_total": 2112
+  },
+  {
+   "groupe": "static_ring_structure",
+   "tris_total": 5248
+  },
+  {
+   "groupe": "static_roof",
+   "tris_total": 3928
+  },
+  {
+   "groupe": "static_set_dressing",
+   "tris_total": 9760
+  },
+  {
+   "groupe": "static_stage",
+   "tris_total": 3464
+  },
+  {
+   "groupe": "static_stage_fans",
+   "tris_total": 1472
+  },
+  {
+   "groupe": "static_terrain",
+   "tris_total": 1480
+  },
+  {
+   "groupe": "static_wall_dressing",
+   "tris_total": 6720
+  },
+  {
+   "groupe": "static_wallpanel_E0",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_E1",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_E2",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_E3",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_E4",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N0",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N1",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N2",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N3",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N4",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_N5",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S0",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S1",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S2",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S3",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S4",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_S5",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_W0",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_W1",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_W2",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_W3",
+   "tris_total": 122
+  },
+  {
+   "groupe": "static_wallpanel_W4",
+   "tris_total": 122
+  }
+ ],
+ "objets": {
+  "break_chairrow0": {
+   "groupe": "break_chairrow0",
+   "triangles": 1064,
+   "faces": 500,
+   "sommets": 688,
+   "pieces_flottantes": 3,
+   "composantes": 39,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     11.33,
+     1.1,
+     0.39
+    ],
+    [
+     11.33,
+     1.8,
+     0.39
+    ],
+    [
+     11.33,
+     2.5,
+     0.39
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 92,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 344,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 516,
+   "coplanaires_12mm": 16,
+   "coplanaires_inter": 0,
+   "dont_coque": 8,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      10.95,
+      1.02,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "break_chairrow0"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      10.95,
+      1.05,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow0"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      10.95,
+      1.72,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "break_chairrow0"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      10.95,
+      1.75,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow0"
+     ]
+    }
+   ]
+  },
+  "break_chairrow1": {
+   "groupe": "break_chairrow1",
+   "triangles": 1064,
+   "faces": 500,
+   "sommets": 688,
+   "pieces_flottantes": 3,
+   "composantes": 39,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     12.43,
+     1.1,
+     0.39
+    ],
+    [
+     12.43,
+     1.8,
+     0.39
+    ],
+    [
+     12.43,
+     2.5,
+     0.39
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 92,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 344,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 516,
+   "coplanaires_12mm": 16,
+   "coplanaires_inter": 0,
+   "dont_coque": 8,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      12.05,
+      1.02,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "break_chairrow1"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      12.05,
+      1.05,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow1"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      12.05,
+      1.72,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "break_chairrow1"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      12.05,
+      1.75,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow1"
+     ]
+    }
+   ]
+  },
+  "break_chairrow2": {
+   "groupe": "break_chairrow2",
+   "triangles": 1064,
+   "faces": 500,
+   "sommets": 688,
+   "pieces_flottantes": 3,
+   "composantes": 39,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     -11.53,
+     -3.3,
+     0.39
+    ],
+    [
+     -11.53,
+     -2.6,
+     0.39
+    ],
+    [
+     -11.53,
+     -1.9,
+     0.39
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 92,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 344,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 516,
+   "coplanaires_12mm": 16,
+   "coplanaires_inter": 0,
+   "dont_coque": 8,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -11.68,
+      -3.96,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow2"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -11.68,
+      -3.25,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow2"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -11.68,
+      -2.55,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow2"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -11.68,
+      -1.85,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "break_chairrow2"
+     ]
+    }
+   ]
+  },
+  "break_crates": {
+   "groupe": "break_crates",
+   "triangles": 804,
+   "faces": 474,
+   "sommets": 456,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 3,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 90,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 228,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "break_gradins_box": {
+   "groupe": "break_gradins_box",
+   "triangles": 604,
+   "faces": 282,
+   "sommets": 404,
+   "pieces_flottantes": 0,
+   "composantes": 18,
+   "decalques": 1,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 32,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 202,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 176,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "break_judges_table": {
+   "groupe": "break_judges_table",
+   "triangles": 1548,
+   "faces": 738,
+   "sommets": 976,
+   "pieces_flottantes": 0,
+   "composantes": 46,
+   "decalques": 3,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 168,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 488,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 591,
+   "coplanaires_12mm": 17,
+   "coplanaires_inter": 6,
+   "dont_coque": 12,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 10.47,
+     "aire_cm2": 45.9,
+     "centre_monde": [
+      -0.65,
+      -10.48,
+      0.74
+     ],
+     "coque": false,
+     "objets": [
+      "break_judges_table"
+     ]
+    },
+    {
+     "ecart_mm": 0.47,
+     "aire_cm2": 2.6,
+     "centre_monde": [
+      -0.64,
+      -10.46,
+      0.47
+     ],
+     "coque": false,
+     "objets": [
+      "break_judges_table"
+     ]
+    },
+    {
+     "ecart_mm": 0.47,
+     "aire_cm2": 3.0,
+     "centre_monde": [
+      -0.64,
+      -10.06,
+      0.46
+     ],
+     "coque": false,
+     "objets": [
+      "break_judges_table"
+     ]
+    },
+    {
+     "ecart_mm": 3.0,
+     "aire_cm2": 32.0,
+     "centre_monde": [
+      -0.62,
+      -10.46,
+      0.47
+     ],
+     "coque": true,
+     "objets": [
+      "break_judges_table"
+     ]
+    }
+   ]
+  },
+  "break_merch": {
+   "groupe": "break_merch",
+   "triangles": 952,
+   "faces": 384,
+   "sommets": 572,
+   "pieces_flottantes": 0,
+   "composantes": 18,
+   "decalques": 4,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 60,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 286,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 322,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.39,
+     "aire_cm2": 83.2,
+     "centre_monde": [
+      -15.02,
+      -10.78,
+      0.75
+     ],
+     "coque": true,
+     "objets": [
+      "break_merch"
+     ]
+    },
+    {
+     "ecart_mm": 6.39,
+     "aire_cm2": 83.2,
+     "centre_monde": [
+      -15.02,
+      -8.82,
+      0.75
+     ],
+     "coque": true,
+     "objets": [
+      "break_merch"
+     ]
+    },
+    {
+     "ecart_mm": 10.2,
+     "aire_cm2": 29.2,
+     "centre_monde": [
+      -15.0,
+      -10.78,
+      0.75
+     ],
+     "coque": false,
+     "objets": [
+      "break_merch"
+     ]
+    },
+    {
+     "ecart_mm": 10.2,
+     "aire_cm2": 29.2,
+     "centre_monde": [
+      -15.0,
+      -8.82,
+      0.75
+     ],
+     "coque": false,
+     "objets": [
+      "break_merch"
+     ]
+    }
+   ]
+  },
+  "break_nigel_booth": {
+   "groupe": "break_nigel_booth",
+   "triangles": 2020,
+   "faces": 994,
+   "sommets": 1288,
+   "pieces_flottantes": 0,
+   "composantes": 61,
+   "decalques": 1,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 224,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 644,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 690,
+   "coplanaires_12mm": 52,
+   "coplanaires_inter": 0,
+   "dont_coque": 52,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.21,
+     "aire_cm2": 65.5,
+     "centre_monde": [
+      11.87,
+      9.25,
+      0.87
+     ],
+     "coque": true,
+     "objets": [
+      "break_nigel_booth"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 28.5,
+     "centre_monde": [
+      11.91,
+      9.19,
+      2.36
+     ],
+     "coque": true,
+     "objets": [
+      "break_nigel_booth"
+     ]
+    },
+    {
+     "ecart_mm": 6.74,
+     "aire_cm2": 702.6,
+     "centre_monde": [
+      11.98,
+      9.23,
+      0.44
+     ],
+     "coque": true,
+     "objets": [
+      "break_nigel_booth"
+     ]
+    },
+    {
+     "ecart_mm": 6.34,
+     "aire_cm2": 703.3,
+     "centre_monde": [
+      11.99,
+      9.25,
+      0.41
+     ],
+     "coque": true,
+     "objets": [
+      "break_nigel_booth"
+     ]
+    }
+   ]
+  },
+  "break_soda": {
+   "groupe": "break_soda",
+   "triangles": 404,
+   "faces": 166,
+   "sommets": 272,
+   "pieces_flottantes": 0,
+   "composantes": 10,
+   "decalques": 5,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 47,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 136,
+   "coque_epaisseur_monde_m": 0.0392,
+   "facettes_60": 140,
+   "coplanaires_12mm": 2,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.97,
+     "aire_cm2": 51.6,
+     "centre_monde": [
+      -17.39,
+      -3.36,
+      0.06
+     ],
+     "coque": true,
+     "objets": [
+      "break_soda"
+     ]
+    },
+    {
+     "ecart_mm": 3.3,
+     "aire_cm2": 19.4,
+     "centre_monde": [
+      -17.36,
+      -3.36,
+      0.06
+     ],
+     "coque": true,
+     "objets": [
+      "break_soda"
+     ]
+    }
+   ]
+  },
+  "gradins_box_halo": {
+   "groupe": "break_gradins_box",
+   "triangles": 8,
+   "faces": 4,
+   "sommets": 16,
+   "pieces_flottantes": 0,
+   "composantes": 0,
+   "decalques": 4,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "move_bleachers": {
+   "groupe": "move_bleachers",
+   "triangles": 2208,
+   "faces": 1104,
+   "sommets": 1472,
+   "pieces_flottantes": 0,
+   "composantes": 92,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 280,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 736,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 1104,
+   "coplanaires_12mm": 409,
+   "coplanaires_inter": 10,
+   "dont_coque": 354,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 32.5,
+     "centre_monde": [
+      -16.05,
+      10.59,
+      0.31
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 32.5,
+     "centre_monde": [
+      -16.05,
+      11.49,
+      0.76
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 32.5,
+     "centre_monde": [
+      -16.05,
+      12.39,
+      1.21
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 32.5,
+     "centre_monde": [
+      -16.05,
+      13.29,
+      1.66
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers"
+     ]
+    }
+   ]
+  },
+  "move_hoop_E": {
+   "groupe": "move_hoop_E",
+   "triangles": 1032,
+   "faces": 540,
+   "sommets": 600,
+   "pieces_flottantes": 0,
+   "composantes": 25,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 71,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 300,
+   "coque_epaisseur_monde_m": 0.02,
+   "facettes_60": 388,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 2,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.55,
+     "aire_cm2": 1014.5,
+     "centre_monde": [
+      18.69,
+      -0.37,
+      6.86
+     ],
+     "coque": true,
+     "objets": [
+      "move_hoop_E",
+      "static_wall_dressing"
+     ]
+    },
+    {
+     "ecart_mm": 6.55,
+     "aire_cm2": 1014.5,
+     "centre_monde": [
+      18.69,
+      0.37,
+      6.86
+     ],
+     "coque": true,
+     "objets": [
+      "move_hoop_E",
+      "static_wall_dressing"
+     ]
+    }
+   ]
+  },
+  "move_hoop_W": {
+   "groupe": "move_hoop_W",
+   "triangles": 1032,
+   "faces": 540,
+   "sommets": 600,
+   "pieces_flottantes": 0,
+   "composantes": 25,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 71,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 300,
+   "coque_epaisseur_monde_m": 0.02,
+   "facettes_60": 388,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 1,
+   "dont_coque": 1,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.55,
+     "aire_cm2": 2587.4,
+     "centre_monde": [
+      -18.69,
+      0.0,
+      6.86
+     ],
+     "coque": true,
+     "objets": [
+      "move_hoop_W",
+      "static_wall_dressing"
+     ]
+    }
+   ]
+  },
+  "move_ladder_gary": {
+   "groupe": "move_ladder_gary",
+   "triangles": 856,
+   "faces": 400,
+   "sommets": 544,
+   "pieces_flottantes": 0,
+   "composantes": 29,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 85,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 272,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 372,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "move_polisher": {
+   "groupe": "move_polisher",
+   "triangles": 916,
+   "faces": 396,
+   "sommets": 506,
+   "pieces_flottantes": 0,
+   "composantes": 12,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 40,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 253,
+   "coque_epaisseur_monde_m": 0.0392,
+   "facettes_60": 286,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "move_seesaw": {
+   "groupe": "move_seesaw",
+   "triangles": 312,
+   "faces": 132,
+   "sommets": 192,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 27,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 96,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 128,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "move_springboard": {
+   "groupe": "move_springboard",
+   "triangles": 328,
+   "faces": 148,
+   "sommets": 208,
+   "pieces_flottantes": 0,
+   "composantes": 11,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 40,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 104,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 146,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "phys_ballcart": {
+   "groupe": "phys_ballcart",
+   "triangles": 1568,
+   "faces": 880,
+   "sommets": 928,
+   "pieces_flottantes": 0,
+   "composantes": 36,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 98,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 464,
+   "coque_epaisseur_monde_m": 0.0224,
+   "facettes_60": 352,
+   "coplanaires_12mm": 24,
+   "coplanaires_inter": 0,
+   "dont_coque": 24,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 4.33,
+     "aire_cm2": 6.6,
+     "centre_monde": [
+      11.72,
+      -8.63,
+      0.28
+     ],
+     "coque": true,
+     "objets": [
+      "phys_ballcart"
+     ]
+    },
+    {
+     "ecart_mm": 4.91,
+     "aire_cm2": 2.2,
+     "centre_monde": [
+      11.72,
+      -8.59,
+      0.27
+     ],
+     "coque": true,
+     "objets": [
+      "phys_ballcart"
+     ]
+    },
+    {
+     "ecart_mm": 4.33,
+     "aire_cm2": 7.6,
+     "centre_monde": [
+      11.74,
+      -8.63,
+      0.26
+     ],
+     "coque": true,
+     "objets": [
+      "phys_ballcart"
+     ]
+    },
+    {
+     "ecart_mm": 4.91,
+     "aire_cm2": 2.2,
+     "centre_monde": [
+      11.92,
+      -8.11,
+      0.27
+     ],
+     "coque": true,
+     "objets": [
+      "phys_ballcart"
+     ]
+    }
+   ]
+  },
+  "phys_chair0": {
+   "groupe": "phys_chair0",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -10.25,
+      6.59,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair0"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      -10.24,
+      6.62,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair0"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      -9.75,
+      6.44,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair0"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      -9.75,
+      6.47,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair0"
+     ]
+    }
+   ]
+  },
+  "phys_chair1": {
+   "groupe": "phys_chair1",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      9.91,
+      6.36,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair1"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      9.92,
+      6.34,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair1"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      10.43,
+      6.41,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair1"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      10.43,
+      6.43,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair1"
+     ]
+    }
+   ]
+  },
+  "phys_chair2": {
+   "groupe": "phys_chair2",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      -10.35,
+      -7.2,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair2"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -10.32,
+      -7.2,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair2"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      -10.31,
+      -6.68,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair2"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      -10.28,
+      -6.68,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair2"
+     ]
+    }
+   ]
+  },
+  "phys_chair3": {
+   "groupe": "phys_chair3",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      10.01,
+      -6.06,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair3"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      10.04,
+      -6.05,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair3"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      10.22,
+      -6.54,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair3"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      10.24,
+      -6.53,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair3"
+     ]
+    }
+   ]
+  },
+  "phys_chair4": {
+   "groupe": "phys_chair4",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      3.23,
+      9.5,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair4"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      3.24,
+      9.48,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair4"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      3.66,
+      9.8,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair4"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      3.67,
+      9.78,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair4"
+     ]
+    }
+   ]
+  },
+  "phys_chair5": {
+   "groupe": "phys_chair5",
+   "triangles": 248,
+   "faces": 116,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 9,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 23,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.0455,
+   "facettes_60": 120,
+   "coplanaires_12mm": 4,
+   "coplanaires_inter": 0,
+   "dont_coque": 2,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 4.4,
+     "centre_monde": [
+      -4.17,
+      -12.21,
+      0.6
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair5"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.1,
+     "centre_monde": [
+      -4.14,
+      -12.22,
+      0.6
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair5"
+     ]
+    },
+    {
+     "ecart_mm": 0.61,
+     "aire_cm2": 5.0,
+     "centre_monde": [
+      -4.09,
+      -11.7,
+      0.59
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chair5"
+     ]
+    },
+    {
+     "ecart_mm": 3.91,
+     "aire_cm2": 54.2,
+     "centre_monde": [
+      -4.07,
+      -11.7,
+      0.59
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chair5"
+     ]
+    }
+   ]
+  },
+  "phys_chaircart": {
+   "groupe": "phys_chaircart",
+   "triangles": 968,
+   "faces": 446,
+   "sommets": 620,
+   "pieces_flottantes": 4,
+   "composantes": 34,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     -13.3,
+     7.35,
+     0.06
+    ],
+    [
+     -13.11,
+     7.0,
+     0.06
+    ],
+    [
+     -12.49,
+     7.8,
+     0.06
+    ],
+    [
+     -12.3,
+     7.45,
+     0.06
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 32,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 310,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 433,
+   "coplanaires_12mm": 238,
+   "coplanaires_inter": 0,
+   "dont_coque": 140,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 27.4,
+     "centre_monde": [
+      -13.43,
+      7.36,
+      0.22
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chaircart"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 1.0,
+     "centre_monde": [
+      -13.41,
+      7.37,
+      0.22
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chaircart"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 27.4,
+     "centre_monde": [
+      -13.17,
+      6.89,
+      0.22
+     ],
+     "coque": true,
+     "objets": [
+      "phys_chaircart"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 1.0,
+     "centre_monde": [
+      -13.16,
+      6.9,
+      0.22
+     ],
+     "coque": false,
+     "objets": [
+      "phys_chaircart"
+     ]
+    }
+   ]
+  },
+  "phys_pa_nigel": {
+   "groupe": "phys_pa_nigel",
+   "triangles": 816,
+   "faces": 316,
+   "sommets": 520,
+   "pieces_flottantes": 0,
+   "composantes": 19,
+   "decalques": 4,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 14,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 260,
+   "coque_epaisseur_monde_m": 0.0392,
+   "facettes_60": 264,
+   "coplanaires_12mm": 8,
+   "coplanaires_inter": 6,
+   "dont_coque": 14,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 2247.0,
+     "centre_monde": [
+      -8.56,
+      -14.13,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    },
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 1139.9,
+     "centre_monde": [
+      -8.52,
+      -13.88,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 240.8,
+     "centre_monde": [
+      -8.24,
+      -14.37,
+      1.75
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel"
+     ]
+    },
+    {
+     "ecart_mm": 0.23,
+     "aire_cm2": 5080.3,
+     "centre_monde": [
+      -8.21,
+      -14.1,
+      1.75
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel"
+     ]
+    }
+   ]
+  },
+  "phys_trophy": {
+   "groupe": "phys_trophy",
+   "triangles": 960,
+   "faces": 436,
+   "sommets": 516,
+   "pieces_flottantes": 0,
+   "composantes": 11,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 47,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 258,
+   "coque_epaisseur_monde_m": 0.04,
+   "facettes_60": 226,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 6,
+   "dont_coque": 4,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.91,
+     "aire_cm2": 43.1,
+     "centre_monde": [
+      0.76,
+      -9.24,
+      0.95
+     ],
+     "coque": true,
+     "objets": [
+      "break_judges_table",
+      "phys_trophy"
+     ]
+    },
+    {
+     "ecart_mm": 2.89,
+     "aire_cm2": 157.3,
+     "centre_monde": [
+      0.78,
+      -9.24,
+      0.76
+     ],
+     "coque": true,
+     "objets": [
+      "break_judges_table",
+      "phys_trophy"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 44.0,
+     "centre_monde": [
+      0.78,
+      -9.24,
+      0.78
+     ],
+     "coque": false,
+     "objets": [
+      "break_judges_table",
+      "phys_trophy"
+     ]
+    },
+    {
+     "ecart_mm": 9.79,
+     "aire_cm2": 105.3,
+     "centre_monde": [
+      0.81,
+      -9.24,
+      0.97
+     ],
+     "coque": true,
+     "objets": [
+      "break_judges_table",
+      "phys_trophy"
+     ]
+    }
+   ]
+  },
+  "phys_wetfloor": {
+   "groupe": "phys_wetfloor",
+   "triangles": 120,
+   "faces": 48,
+   "sommets": 72,
+   "pieces_flottantes": 0,
+   "composantes": 3,
+   "decalques": 2,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 8,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 36,
+   "coque_epaisseur_monde_m": 0.02,
+   "facettes_60": 44,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_ceiling": {
+   "groupe": "static_ceiling",
+   "triangles": 168,
+   "faces": 84,
+   "sommets": 112,
+   "pieces_flottantes": 0,
+   "composantes": 14,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 168,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_fans_cardboard": {
+   "groupe": "move_bleachers",
+   "triangles": 8570,
+   "faces": 6390,
+   "sommets": 4350,
+   "pieces_flottantes": 0,
+   "composantes": 82,
+   "decalques": 1,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 0,
+   "coplanaires_12mm": 3,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 2.97,
+     "aire_cm2": 6.5,
+     "centre_monde": [
+      -3.2,
+      12.93,
+      2.36
+     ],
+     "coque": false,
+     "objets": [
+      "static_fans_cardboard"
+     ]
+    },
+    {
+     "ecart_mm": 9.03,
+     "aire_cm2": 17.8,
+     "centre_monde": [
+      -3.2,
+      12.93,
+      3.59
+     ],
+     "coque": false,
+     "objets": [
+      "static_fans_cardboard"
+     ]
+    },
+    {
+     "ecart_mm": 2.97,
+     "aire_cm2": 26.8,
+     "centre_monde": [
+      -3.2,
+      12.94,
+      3.57
+     ],
+     "coque": false,
+     "objets": [
+      "static_fans_cardboard"
+     ]
+    }
+   ]
+  },
+  "static_floor_decals": {
+   "groupe": "static_floor_decals",
+   "triangles": 246,
+   "faces": 123,
+   "sommets": 492,
+   "pieces_flottantes": 2,
+   "composantes": 92,
+   "decalques": 31,
+   "flottantes_positions_monde": [
+    [
+     -12.1,
+     0.0,
+     0.01
+    ],
+    [
+     12.1,
+     0.0,
+     0.01
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 0,
+   "coplanaires_12mm": 149,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 69.9,
+     "centre_monde": [
+      -12.95,
+      -6.6,
+      0.02
+     ],
+     "coque": false,
+     "objets": [
+      "static_floor_decals"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 69.9,
+     "centre_monde": [
+      -12.95,
+      6.6,
+      0.02
+     ],
+     "coque": false,
+     "objets": [
+      "static_floor_decals"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 0.6,
+     "centre_monde": [
+      -12.89,
+      -6.55,
+      0.02
+     ],
+     "coque": false,
+     "objets": [
+      "static_floor_decals"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 0.6,
+     "centre_monde": [
+      -12.89,
+      6.55,
+      0.02
+     ],
+     "coque": false,
+     "objets": [
+      "static_floor_decals"
+     ]
+    }
+   ]
+  },
+  "static_nigel": {
+   "groupe": "static_nigel",
+   "triangles": 896,
+   "faces": 512,
+   "sommets": 520,
+   "pieces_flottantes": 0,
+   "composantes": 18,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 45,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 260,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 168,
+   "coplanaires_12mm": 12,
+   "coplanaires_inter": 0,
+   "dont_coque": 8,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 10.26,
+     "aire_cm2": 3.0,
+     "centre_monde": [
+      13.66,
+      9.91,
+      1.76
+     ],
+     "coque": true,
+     "objets": [
+      "static_nigel"
+     ]
+    },
+    {
+     "ecart_mm": 10.26,
+     "aire_cm2": 3.0,
+     "centre_monde": [
+      13.7,
+      9.82,
+      1.76
+     ],
+     "coque": true,
+     "objets": [
+      "static_nigel"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 74.2,
+     "centre_monde": [
+      13.73,
+      9.94,
+      1.74
+     ],
+     "coque": true,
+     "objets": [
+      "static_nigel"
+     ]
+    },
+    {
+     "ecart_mm": 10.26,
+     "aire_cm2": 3.0,
+     "centre_monde": [
+      13.74,
+      9.73,
+      1.76
+     ],
+     "coque": true,
+     "objets": [
+      "static_nigel"
+     ]
+    }
+   ]
+  },
+  "static_ring_posts": {
+   "groupe": "static_ring_posts",
+   "triangles": 8224,
+   "faces": 4274,
+   "sommets": 4404,
+   "pieces_flottantes": 5,
+   "composantes": 73,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     -5.6,
+     -5.95,
+     1.33
+    ],
+    [
+     -5.5,
+     -5.7,
+     1.33
+    ],
+    [
+     -5.4,
+     -5.45,
+     1.33
+    ],
+    [
+     6.5,
+     6.4,
+     1.41
+    ],
+    [
+     7.7,
+     4.4,
+     1.98
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 99,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 2202,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 882,
+   "coplanaires_12mm": 232,
+   "coplanaires_inter": 0,
+   "dont_coque": 180,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 61.3,
+     "centre_monde": [
+      -8.02,
+      -7.54,
+      1.73
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_posts"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 121.4,
+     "centre_monde": [
+      -8.02,
+      -7.54,
+      2.08
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_posts"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 61.3,
+     "centre_monde": [
+      -8.02,
+      7.54,
+      1.73
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_posts"
+     ]
+    },
+    {
+     "ecart_mm": 0.0,
+     "aire_cm2": 121.4,
+     "centre_monde": [
+      -8.02,
+      7.54,
+      2.08
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_posts"
+     ]
+    }
+   ]
+  },
+  "static_ring_rig": {
+   "groupe": "static_ring_rig",
+   "triangles": 3656,
+   "faces": 1584,
+   "sommets": 2348,
+   "pieces_flottantes": 0,
+   "composantes": 98,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 589,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 1174,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 1304,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_ring_ropes": {
+   "groupe": "static_ring_ropes",
+   "triangles": 2112,
+   "faces": 984,
+   "sommets": 1680,
+   "pieces_flottantes": 36,
+   "composantes": 84,
+   "decalques": 0,
+   "flottantes_positions_monde": [
+    [
+     -7.7,
+     -3.85,
+     1.51
+    ],
+    [
+     -7.7,
+     -3.85,
+     1.87
+    ],
+    [
+     -7.7,
+     -3.85,
+     2.21
+    ],
+    [
+     -7.7,
+     0.0,
+     1.5
+    ],
+    [
+     -7.7,
+     0.0,
+     1.86
+    ],
+    [
+     -7.7,
+     0.0,
+     2.2
+    ],
+    [
+     -7.7,
+     3.85,
+     1.51
+    ],
+    [
+     -7.7,
+     3.85,
+     1.87
+    ],
+    [
+     -7.7,
+     3.85,
+     2.21
+    ],
+    [
+     -3.85,
+     -7.7,
+     1.51
+    ],
+    [
+     -3.85,
+     -7.7,
+     1.87
+    ],
+    [
+     -3.85,
+     -7.7,
+     2.21
+    ]
+   ],
+   "coque_pointes": 0,
+   "coque_plis": 3,
+   "coque_epaisseur_locale_m": 0.02,
+   "coque_sommets": 840,
+   "coque_epaisseur_monde_m": 0.02,
+   "facettes_60": 780,
+   "coplanaires_12mm": 918,
+   "coplanaires_inter": 0,
+   "dont_coque": 459,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.94,
+     "aire_cm2": 224.8,
+     "centre_monde": [
+      -7.79,
+      -3.94,
+      1.54
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_ropes"
+     ]
+    },
+    {
+     "ecart_mm": 6.94,
+     "aire_cm2": 224.8,
+     "centre_monde": [
+      -7.79,
+      -3.94,
+      1.9
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_ropes"
+     ]
+    },
+    {
+     "ecart_mm": 6.94,
+     "aire_cm2": 224.8,
+     "centre_monde": [
+      -7.79,
+      -3.94,
+      2.24
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_ropes"
+     ]
+    },
+    {
+     "ecart_mm": 6.42,
+     "aire_cm2": 224.3,
+     "centre_monde": [
+      -7.79,
+      -3.76,
+      1.54
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_ropes"
+     ]
+    }
+   ]
+  },
+  "static_ring_structure": {
+   "groupe": "static_ring_structure",
+   "triangles": 5248,
+   "faces": 2956,
+   "sommets": 4392,
+   "pieces_flottantes": 0,
+   "composantes": 299,
+   "decalques": 12,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 212,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 2196,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 530,
+   "coplanaires_inter": 5,
+   "dont_coque": 298,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 692.4,
+     "centre_monde": [
+      -9.93,
+      -7.5,
+      0.0
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 8852.0,
+     "centre_monde": [
+      -9.49,
+      -7.36,
+      -0.01
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 8457.5,
+     "centre_monde": [
+      -9.42,
+      -7.31,
+      0.24
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 8470.1,
+     "centre_monde": [
+      -9.41,
+      -7.32,
+      0.21
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure"
+     ]
+    }
+   ]
+  },
+  "static_roof": {
+   "groupe": "static_roof",
+   "triangles": 3928,
+   "faces": 1756,
+   "sommets": 2480,
+   "pieces_flottantes": 0,
+   "composantes": 129,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 245,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 1240,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 1654,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_set_dressing": {
+   "groupe": "static_set_dressing",
+   "triangles": 9760,
+   "faces": 4666,
+   "sommets": 5962,
+   "pieces_flottantes": 0,
+   "composantes": 202,
+   "decalques": 33,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 573,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 2981,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 2786,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_stage": {
+   "groupe": "static_stage",
+   "triangles": 3464,
+   "faces": 1818,
+   "sommets": 2602,
+   "pieces_flottantes": 0,
+   "composantes": 114,
+   "decalques": 1,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 373,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 1301,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 6,
+   "dont_coque": 6,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 2247.0,
+     "centre_monde": [
+      -8.56,
+      -14.13,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    },
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 1139.9,
+     "centre_monde": [
+      -8.52,
+      -13.88,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    },
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 797.8,
+     "centre_monde": [
+      -8.1,
+      -14.17,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    },
+    {
+     "ecart_mm": 9.8,
+     "aire_cm2": 165.2,
+     "centre_monde": [
+      -8.08,
+      -13.92,
+      1.24
+     ],
+     "coque": true,
+     "objets": [
+      "phys_pa_nigel",
+      "static_stage"
+     ]
+    }
+   ]
+  },
+  "static_stage_fans": {
+   "groupe": "static_stage_fans",
+   "triangles": 1472,
+   "faces": 1101,
+   "sommets": 742,
+   "pieces_flottantes": 0,
+   "composantes": 12,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_terrain": {
+   "groupe": "static_terrain",
+   "triangles": 1480,
+   "faces": 740,
+   "sommets": 2960,
+   "pieces_flottantes": 0,
+   "composantes": 740,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.0,
+   "coque_sommets": 0,
+   "coque_epaisseur_monde_m": 0.0,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 5,
+   "dont_coque": 5,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 692.4,
+     "centre_monde": [
+      -9.93,
+      -7.5,
+      0.0
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 8852.0,
+     "centre_monde": [
+      -9.49,
+      -7.36,
+      -0.01
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 643.8,
+     "centre_monde": [
+      -9.21,
+      -6.95,
+      -0.01
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    },
+    {
+     "ecart_mm": 10.65,
+     "aire_cm2": 333.2,
+     "centre_monde": [
+      -8.8,
+      -6.92,
+      -0.01
+     ],
+     "coque": true,
+     "objets": [
+      "static_ring_structure",
+      "static_terrain"
+     ]
+    }
+   ]
+  },
+  "static_wall_dressing": {
+   "groupe": "static_wall_dressing",
+   "triangles": 6720,
+   "faces": 3246,
+   "sommets": 6808,
+   "pieces_flottantes": 0,
+   "composantes": 291,
+   "decalques": 2,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 1068,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 3404,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 120,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 13,
+   "dont_coque": 13,
+   "coplanaires_exemples": [
+    {
+     "ecart_mm": 6.55,
+     "aire_cm2": 2587.4,
+     "centre_monde": [
+      -18.69,
+      0.0,
+      6.86
+     ],
+     "coque": true,
+     "objets": [
+      "move_hoop_W",
+      "static_wall_dressing"
+     ]
+    },
+    {
+     "ecart_mm": 10.21,
+     "aire_cm2": 575.7,
+     "centre_monde": [
+      -12.53,
+      15.1,
+      2.21
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers",
+      "static_wall_dressing"
+     ]
+    },
+    {
+     "ecart_mm": 10.21,
+     "aire_cm2": 13650.0,
+     "centre_monde": [
+      -12.53,
+      15.12,
+      1.17
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers",
+      "static_wall_dressing"
+     ]
+    },
+    {
+     "ecart_mm": 10.21,
+     "aire_cm2": 575.7,
+     "centre_monde": [
+      -6.27,
+      15.1,
+      2.21
+     ],
+     "coque": true,
+     "objets": [
+      "move_bleachers",
+      "static_wall_dressing"
+     ]
+    }
+   ]
+  },
+  "static_wallpanel_E0": {
+   "groupe": "static_wallpanel_E0",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_E1": {
+   "groupe": "static_wallpanel_E1",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_E2": {
+   "groupe": "static_wallpanel_E2",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_E3": {
+   "groupe": "static_wallpanel_E3",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_E4": {
+   "groupe": "static_wallpanel_E4",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N0": {
+   "groupe": "static_wallpanel_N0",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N1": {
+   "groupe": "static_wallpanel_N1",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N2": {
+   "groupe": "static_wallpanel_N2",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N3": {
+   "groupe": "static_wallpanel_N3",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N4": {
+   "groupe": "static_wallpanel_N4",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_N5": {
+   "groupe": "static_wallpanel_N5",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S0": {
+   "groupe": "static_wallpanel_S0",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S1": {
+   "groupe": "static_wallpanel_S1",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S2": {
+   "groupe": "static_wallpanel_S2",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S3": {
+   "groupe": "static_wallpanel_S3",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S4": {
+   "groupe": "static_wallpanel_S4",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_S5": {
+   "groupe": "static_wallpanel_S5",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_W0": {
+   "groupe": "static_wallpanel_W0",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_W1": {
+   "groupe": "static_wallpanel_W1",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_W2": {
+   "groupe": "static_wallpanel_W2",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_W3": {
+   "groupe": "static_wallpanel_W3",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  },
+  "static_wallpanel_W4": {
+   "groupe": "static_wallpanel_W4",
+   "triangles": 122,
+   "faces": 60,
+   "sommets": 160,
+   "pieces_flottantes": 0,
+   "composantes": 1,
+   "decalques": 0,
+   "flottantes_positions_monde": [],
+   "coque_pointes": 0,
+   "coque_plis": 0,
+   "coque_epaisseur_locale_m": 0.035,
+   "coque_sommets": 80,
+   "coque_epaisseur_monde_m": 0.035,
+   "facettes_60": 0,
+   "coplanaires_12mm": 0,
+   "coplanaires_inter": 0,
+   "dont_coque": 0,
+   "coplanaires_exemples": []
+  }
+ },
+ "paires_inter_objets": [
+  {
+   "ecart_mm": 6.55,
+   "aire_cm2": 2587.4,
+   "centre_monde": [
+    -18.69,
+    0.0,
+    6.86
+   ],
+   "coque": true,
+   "objets": [
+    "move_hoop_W",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 575.7,
+   "centre_monde": [
+    -12.53,
+    15.1,
+    2.21
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 13650.0,
+   "centre_monde": [
+    -12.53,
+    15.12,
+    1.17
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.65,
+   "aire_cm2": 692.4,
+   "centre_monde": [
+    -9.93,
+    -7.5,
+    0.0
+   ],
+   "coque": true,
+   "objets": [
+    "static_ring_structure",
+    "static_terrain"
+   ]
+  },
+  {
+   "ecart_mm": 10.65,
+   "aire_cm2": 8852.0,
+   "centre_monde": [
+    -9.49,
+    -7.36,
+    -0.01
+   ],
+   "coque": true,
+   "objets": [
+    "static_ring_structure",
+    "static_terrain"
+   ]
+  },
+  {
+   "ecart_mm": 10.65,
+   "aire_cm2": 643.8,
+   "centre_monde": [
+    -9.21,
+    -6.95,
+    -0.01
+   ],
+   "coque": true,
+   "objets": [
+    "static_ring_structure",
+    "static_terrain"
+   ]
+  },
+  {
+   "ecart_mm": 10.65,
+   "aire_cm2": 333.2,
+   "centre_monde": [
+    -8.8,
+    -6.92,
+    -0.01
+   ],
+   "coque": true,
+   "objets": [
+    "static_ring_structure",
+    "static_terrain"
+   ]
+  },
+  {
+   "ecart_mm": 10.65,
+   "aire_cm2": 2278.6,
+   "centre_monde": [
+    -8.76,
+    -7.4,
+    -0.01
+   ],
+   "coque": true,
+   "objets": [
+    "static_ring_structure",
+    "static_terrain"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 2247.0,
+   "centre_monde": [
+    -8.56,
+    -14.13,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 1139.9,
+   "centre_monde": [
+    -8.52,
+    -13.88,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 797.8,
+   "centre_monde": [
+    -8.1,
+    -14.17,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 165.2,
+   "centre_monde": [
+    -8.08,
+    -13.92,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 2154.5,
+   "centre_monde": [
+    -7.76,
+    -14.19,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 9.8,
+   "aire_cm2": 269.4,
+   "centre_monde": [
+    -7.74,
+    -13.94,
+    1.24
+   ],
+   "coque": true,
+   "objets": [
+    "phys_pa_nigel",
+    "static_stage"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 575.7,
+   "centre_monde": [
+    -6.27,
+    15.1,
+    2.21
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 13650.0,
+   "centre_monde": [
+    -6.27,
+    15.12,
+    1.17
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 575.7,
+   "centre_monde": [
+    0.0,
+    15.1,
+    2.21
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 13650.0,
+   "centre_monde": [
+    0.0,
+    15.12,
+    1.17
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 6.91,
+   "aire_cm2": 43.1,
+   "centre_monde": [
+    0.76,
+    -9.24,
+    0.95
+   ],
+   "coque": true,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 2.89,
+   "aire_cm2": 157.3,
+   "centre_monde": [
+    0.78,
+    -9.24,
+    0.76
+   ],
+   "coque": true,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 0.0,
+   "aire_cm2": 44.0,
+   "centre_monde": [
+    0.78,
+    -9.24,
+    0.78
+   ],
+   "coque": false,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 9.79,
+   "aire_cm2": 105.3,
+   "centre_monde": [
+    0.81,
+    -9.24,
+    0.97
+   ],
+   "coque": true,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 1.89,
+   "aire_cm2": 551.2,
+   "centre_monde": [
+    1.07,
+    -9.4,
+    0.76
+   ],
+   "coque": true,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 1.0,
+   "aire_cm2": 371.0,
+   "centre_monde": [
+    1.07,
+    -9.4,
+    0.78
+   ],
+   "coque": false,
+   "objets": [
+    "break_judges_table",
+    "phys_trophy"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 575.7,
+   "centre_monde": [
+    6.27,
+    15.1,
+    2.21
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 13650.0,
+   "centre_monde": [
+    6.27,
+    15.12,
+    1.17
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 575.7,
+   "centre_monde": [
+    12.53,
+    15.1,
+    2.21
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 10.21,
+   "aire_cm2": 13650.0,
+   "centre_monde": [
+    12.53,
+    15.12,
+    1.17
+   ],
+   "coque": true,
+   "objets": [
+    "move_bleachers",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 6.55,
+   "aire_cm2": 1014.5,
+   "centre_monde": [
+    18.69,
+    -0.37,
+    6.86
+   ],
+   "coque": true,
+   "objets": [
+    "move_hoop_E",
+    "static_wall_dressing"
+   ]
+  },
+  {
+   "ecart_mm": 6.55,
+   "aire_cm2": 1014.5,
+   "centre_monde": [
+    18.69,
+    0.37,
+    6.86
+   ],
+   "coque": true,
+   "objets": [
+    "move_hoop_E",
+    "static_wall_dressing"
+   ]
+  }
+ ]
+}
