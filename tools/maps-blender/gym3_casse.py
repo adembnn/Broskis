@@ -3,13 +3,13 @@
 Ce que fait `apply()` :
   1. chaque `break_<nom>` (un maillage) devient un EMPTY racine `break_<nom>` (meme transformation, `mass` total, `collider` = box) dont les enfants sont les morceaux `break_<nom>_p1...` (maillages, `mass` et `collider` = box chacun,
      origine au centre de la boite du morceau). Les morceaux sont des grappes de composantes de l'ancien maillage : AUCUNE coupe de geometrie, donc aucune face ajoutee ; chaque morceau garde la coque d'encre cuite de ses faces
-     (la coque est la 2e moitie des sommets, une composante par composante source : elle suit son morceau). Les coques des decalques (invisibles : plan unique a normale retournee) sont retirees.
+     (la coque est la 2e moitie des sommets, une composante par composante source : elle suit son morceau).
   2. etat casse : chaque morceau porte `casse_loc` (x, y, z, repere de la racine) et `casse_rot` (euler XYZ, radians) = sa pose de repos une fois brise : pose sur une face stable, ras du sol (z mini = 0), au moins 12 mm de jeu avec tout autre morceau
-     (coques comprises), jamais flottant. Les morceaux plats (< 7 cm : tapis) restent a leur place. Le moteur peut s'en servir comme pose finale ou laisser la physique faire.
+     (coques comprises), jamais flottant. Le tapis (`tapis` = 1, cle `rug` : tapis des juges) reste a sa place et ne compte pas dans les jeux entre morceaux. Le moteur peut s'en servir comme pose finale ou laisser la physique faire.
   3. `gradins_box_halo` (enfant du boitier) : la racine porte `cache_si_casse = "gradins_box_halo"` et le halo `visible_si_casse = 0`.
   4. colliders : `move_bleachers` -> `collider = "boxes"` (un parallelepipede par rang, enfants `colbox_bleachers_N`, JSON dans `collider_boxes`) ; `static_stage` -> idem (estrade, marches, colonnes).
      Un `colbox_*` est un EMPTY cube : sa position est le centre, son echelle la demi-taille (repere de l'objet parent, Blender).
-  Les triangles de coque des decalques sont retires aussi de `static_stage` (solde negatif).
+  Aucune face n'est ajoutee ni retiree (solde de triangles : 0) ; l'ordre des sommets (sources puis coque, meme rang) est conserve pour que gym3_checks reconnaisse la coque de chaque morceau.
 Modes (ligne de commande) :  blender -b --factory-startup --python gym3_casse.py -- verifier|rendre [--out=dossier]
 """
 import bpy, bmesh, math, os, sys, json, random
@@ -17,7 +17,6 @@ from mathutils import Vector, Matrix, Euler
 from mathutils.bvhtree import BVHTree
 
 CLR = 0.013          # jeu minimal entre morceaux casses (m, repere racine ; echelle >= 1, donc >= 13 mm dans le monde)
-FLAT = 0.07          # hauteur sous laquelle un morceau est un tapis (reste en place, ignore pour le jeu)
 MIN_PIECES = 3
 
 # ------------------------------------------------------------------ decoupe : un predicat par morceau, premier qui correspond ; predicat None = reste (repli)
@@ -28,7 +27,7 @@ def _chair_row(c, d):
     return _band(c[1], (-0.6, 0.02, 0.58))
 
 def _judges(c, d):
-    if d[2] < FLAT and d[1] > 2.0: return 'rug'
+    if d[2] < 0.07 and d[1] > 2.0 and c[2] < 0.1: return 'rug'
     if c[0] < -0.55: return 'chair%d' % _band(c[1], (-0.4, 0.4))
     return 'top' if (c[2] >= 0.72 and c[0] > -0.5) else 'body'
 
@@ -108,19 +107,6 @@ def sub_mesh(me, polys, name):
     for m in me.materials: out.materials.append(m)
     return out
 
-def strip_decal_hulls(ob):
-    me = ob.data
-    if len(me.vertices) % 2: return 0
-    comp, src, hull_of, decals = classify(me)
-    drop = {hull_of[r] for r in decals}
-    keep = [i for r, l in comp.items() if r not in drop for i in l]
-    nd = sum(len(l) for r, l in comp.items() if r in drop)
-    if not nd: return 0
-    t0 = sum(len(p.vertices) - 2 for p in me.polygons)
-    new = sub_mesh(me, keep, me.name); old = me; ob.data = new
-    bpy.data.meshes.remove(old); new.name = ob.name
-    return t0 - sum(len(p.vertices) - 2 for p in new.polygons)
-
 # ------------------------------------------------------------------ etat casse
 ORIENT = [Matrix.Rotation(a, 3, 'X') for a in (0, math.pi / 2, math.pi, -math.pi / 2)] + [Matrix.Rotation(a, 3, 'Y') for a in (math.pi / 2, -math.pi / 2)]
 
@@ -153,8 +139,8 @@ def compute_poses(root, pieces):
         for R in ORIENT:
             zs = [(R @ v).z for v in verts]; hs.append(max(zs) - min(zs))
         mh = min(hs); cand = [i for i, x in enumerate(hs) if x <= mh * 1.35 + 0.02]
-        flat = h < FLAT
-        R0 = ORIENT[0] if flat else ORIENT[rng.choice(cand)]
+        flat = bool(pc.get('tapis'))
+        R0 = ORIENT[0] if (flat or (0 in cand and h < 0.5)) else ORIENT[rng.choice(cand)]      # un morceau bas reste a l'endroit (ses accessoires dessus), un morceau haut se couche
         yaw = 0.0 if flat else rng.uniform(-0.9, 0.9) if len(pieces) < 5 else rng.uniform(-math.pi, math.pi)
         R = Matrix.Rotation(yaw, 3, 'Z') @ R0
         rv = [R @ v for v in verts]; dz = -min(v.z for v in rv)
@@ -176,17 +162,69 @@ def compute_poses(root, pieces):
         if not flat: placed.append((vw, polys, _bvh(vw, polys)))
     return poses
 
+
+def touch_graph(me, src, decals):
+    """Graphe de contact des composantes source (hors decalques) : arete si les surfaces se coupent ou se touchent a moins de 1 mm (meme critere que gym3_checks)."""
+    co = [v.co for v in me.vertices]; roots = [r for r in src if r not in decals]
+    trees = {r: BVHTree.FromPolygons(co, [list(me.polygons[i].vertices) for i in src[r]], epsilon=0.0) for r in roots}
+    vsets = {r: sorted({v for i in src[r] for v in me.polygons[i].vertices}) for r in roots}
+    edges = {r: set() for r in roots}
+    for i, a in enumerate(roots):
+        for b in roots[i + 1:]:
+            hit = trees[a].overlap(trees[b]) != []
+            if not hit: hit = any(trees[b].find_nearest(co[v], 0.001)[0] is not None for v in vsets[a]) or any(trees[a].find_nearest(co[v], 0.001)[0] is not None for v in vsets[b])
+            if hit: edges[a].add(b); edges[b].add(a)
+    return edges
+
+def rebalance(groups, edges, vol):
+    """Un morceau ne doit pas contenir de composante qui ne touche aucune autre du meme morceau : chaque amas isole (hors le plus gros) passe au morceau voisin avec lequel il a le plus de contacts.
+    Un amas sans voisin reste en place (piece deja flottante dans la scene d'origine)."""
+    owner = {r: k for k, rs in groups.items() for r in rs}
+    for _ in range(6):
+        moved = False
+        for k in list(groups):
+            rs = set(groups[k]); seen = set(); clusters = []
+            for r in rs:
+                if r in seen: continue
+                stack = [r]; cl = set()
+                while stack:
+                    x = stack.pop()
+                    if x in cl: continue
+                    cl.add(x); stack += [y for y in edges[x] if y in rs and y not in cl]
+                seen |= cl; clusters.append(cl)
+            if len(clusters) < 2: continue
+            clusters.sort(key=lambda c: -sum(vol[r] for r in c))
+            for cl in clusters[1:]:
+                votes = {}
+                for r in cl:
+                    for y in edges[r]:
+                        if owner[y] != k: votes[owner[y]] = votes.get(owner[y], 0) + 1
+                if not votes: continue
+                dest = max(votes, key=votes.get)
+                for r in cl: groups[k].remove(r); groups[dest].append(r); owner[r] = dest
+                moved = True
+        if not moved: break
+    for k in [k for k, v in groups.items() if not v]: del groups[k]
+
 # ------------------------------------------------------------------ transformation d'un objet break_ en racine + morceaux
 def split_break(ob):
     spec = SPECS.get(ob.name)
     if spec is None: return None
     classify_fn, order = spec
     me = ob.data; comp, src, hull_of, decals = classify(me)
-    groups = {}
+    groups = {}; dec_list = []
     for r, ps in src.items():
         lo, hi = bbox_of(me, ps); c = (lo + hi) / 2; d = hi - lo
+        if r in decals: dec_list.append((r, c)); continue
         key = classify_fn(c, d); groups.setdefault(key, []).append(r)
     assert set(groups) <= set(order), (ob.name, sorted(map(str, groups)))
+    cv = {r: max(1e-4, math.prod(bbox_of(me, src[r])[1] - bbox_of(me, src[r])[0])) for r in src}
+    rebalance(groups, touch_graph(me, src, decals), cv)
+    boxes = {r: bbox_of(me, src[r]) for k, rs in groups.items() for r in rs}
+    for r, c in dec_list:          # un decalque suit le morceau dont la boite est la plus proche de son centre
+        def dist(b): lo, hi = b; return Vector([max(lo[i] - c[i], 0, c[i] - hi[i]) for i in range(3)]).length
+        host = min(boxes, key=lambda x: dist(boxes[x]))
+        groups[next(k for k, rs in groups.items() if host in rs)].append(r)
     order = [k for k in order if k in groups]
     assert len(order) >= MIN_PIECES, (ob.name, order)
     name = ob.name; mass = float(ob.get('mass', 10.0)); children = list(ob.children); coll = ob.users_collection[0]
@@ -200,14 +238,14 @@ def split_break(ob):
         rs = groups[key]; polys = []
         for r in rs:
             polys += src[r]
-            if r not in decals: polys += comp[hull_of[r]]
+            polys += comp[hull_of[r]]
         pm = sub_mesh(me, polys, f'{name}_p{i}')
         co = [v.co for v in pm.vertices]
         lo = Vector((min(c.x for c in co), min(c.y for c in co), min(c.z for c in co))); hi = Vector((max(c.x for c in co), max(c.y for c in co), max(c.z for c in co)))
         ctr = (lo + hi) / 2
         for v in pm.vertices: v.co -= ctr
         po = bpy.data.objects.new(f'{name}_p{i}', pm); po.location = ctr; po.parent = root
-        coll.objects.link(po); pieces.append(po); po['piece'] = key
+        coll.objects.link(po); pieces.append(po); po['piece'] = key; po['tapis'] = 1 if key == 'rug' else 0
         vols.append(sum(cvol(r) for r in rs if r not in decals) or 1e-4)
     tot = sum(vols)
     for po, v in zip(pieces, vols):
@@ -254,7 +292,7 @@ def stage_collider(ob):
     multibox(ob, 'stage', boxes)
 
 def apply():
-    saved = 0; roots = []
+    roots = []
     for ob in [o for o in bpy.data.objects if o.type == 'MESH' and o.name in SPECS]:
         r = split_break(ob)
         if r: roots.append(r)
@@ -262,14 +300,11 @@ def apply():
     root = bpy.data.objects.get('break_gradins_box')
     if halo and root:
         root['cache_si_casse'] = 'gradins_box_halo'; halo['visible_si_casse'] = 0
-    for nm in ('static_stage', 'move_bleachers'):
-        o = bpy.data.objects.get(nm)
-        if o: saved += strip_decal_hulls(o)
     b = bpy.data.objects.get('move_bleachers')
     if b: bleachers_collider(b)
     s = bpy.data.objects.get('static_stage')
     if s: stage_collider(s); s['mass'] = 0.0
-    return roots, saved
+    return roots
 
 def install():
     """Branche apply() derriere build_scene (gym3_scene, gym3_rendu et gym3). Appelee en derniere ligne de gym3.py."""
@@ -314,13 +349,13 @@ def world_geom(po):
     return [M @ v.co for v in po.data.vertices], [list(p.vertices) for p in po.data.polygons]
 
 def hull_counts(me):
-    """(faces de coque, faces source hors decalques) d'un morceau : la coque est reconnue a son UV sur la bande d'encre de la case rubber."""
+    """(faces de coque, autres faces : source + decalques) d'un morceau : la coque est reconnue a son UV sur la bande d'encre de la case rubber."""
     import pool_lib
     x, y, w, h = pool_lib.LAY['props']['rubber']; W = pool_lib.IMGSIZE.get('props', 1024); u = (x + 0.5 * w) / W; v = 1 - (y + 0.9 * h) / W
     uvl = me.uv_layers.active; nh = ns = 0
     for p in me.polygons:
         if all(abs(uvl.data[li].uv[0] - u) < 1e-4 and abs(uvl.data[li].uv[1] - v) < 1e-4 for li in p.loop_indices): nh += 1
-        elif not is_decal(me, p): ns += 1
+        else: ns += 1
     return nh, ns
 
 def verify():
@@ -335,14 +370,14 @@ def verify():
         chk('mass' in r and r.get('collider') == 'box' and all('mass' in p and 'collider' in p for p in ps), f'{r.name} : mass et collider sur la racine et sur chaque morceau (masse totale {r["mass"]:.0f} kg, somme {sum(p["mass"] for p in ps):.1f})')
         for p in ps:
             nh, ns = hull_counts(p.data)
-            chk(nh >= 1 and nh == ns, f"{p.name} : coque d'encre soudee a son morceau ({nh} faces de coque pour {ns} faces source hors decalques)")
+            chk(nh >= 1 and nh == ns, f"{p.name} : coque d'encre soudee a son morceau ({nh} faces de coque pour {ns} faces source)")
         placed = []
         set_state(r, True)
         for p in ps:
             vw, pw = world_geom(p); z0 = min(v.z for v in vw)
             disp = (Vector(p['casse_loc']) - Vector(p['loc0'])).length
             chk(abs(z0) <= 0.001, f'{p.name} casse : z mini {z0 * 1000:+.2f} mm (au repos sur le sol, jamais flottant) ; deplacement {disp * 1000:.0f} mm')
-            if max(v.z for v in vw) - z0 >= FLAT: placed.append((p.name, vw, pw, _bvh(vw, pw)))
+            if not p.get('tapis'): placed.append((p.name, vw, pw, _bvh(vw, pw)))
         for i in range(len(placed)):
             for j in range(i + 1, len(placed)):
                 a, b = placed[i], placed[j]
