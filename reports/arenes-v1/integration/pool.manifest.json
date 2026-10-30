@@ -34,12 +34,12 @@
    "mass": null,
    "collider": null,
    "min": [
-    4.35,
+    4.34,
     -0.31,
     -0.41
    ],
    "max": [
-    4.35,
+    4.34,
     0.31,
     -0.19
    ],
@@ -57,12 +57,12 @@
    "collider": null,
    "min": [
     -0.23,
-    9.84,
+    9.85,
     2.15
    ],
    "max": [
     0.23,
-    9.84,
+    9.85,
     2.49
    ],
    "mods": [],
@@ -277,7 +277,7 @@
   },
   {
    "name": "phys_board_rack",
-   "tris": 152,
+   "tris": 144,
    "mats": [
     "M_acc"
    ],
@@ -299,7 +299,7 @@
   },
   {
    "name": "phys_board_rack2",
-   "tris": 152,
+   "tris": 144,
    "mats": [
     "M_acc"
    ],
@@ -925,7 +925,7 @@
   },
   {
    "name": "phys_pa_nigel",
-   "tris": 308,
+   "tris": 306,
    "mats": [
     "M_acc"
    ],
@@ -1277,7 +1277,7 @@
   },
   {
    "name": "static_banner",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1299,7 +1299,7 @@
   },
   {
    "name": "static_banner.001",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1321,7 +1321,7 @@
   },
   {
    "name": "static_banner.002",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1343,7 +1343,7 @@
   },
   {
    "name": "static_banner.003",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1365,7 +1365,7 @@
   },
   {
    "name": "static_banner.004",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1986,12 +1986,12 @@
    "collider": null,
    "min": [
     -9.0,
-    11.83,
+    11.82,
     0.63
    ],
    "max": [
     8.9,
-    14.68,
+    14.67,
     3.9
    ],
    "mods": [],
@@ -2045,7 +2045,7 @@
   },
   {
    "name": "static_fence_posts",
-   "tris": 820,
+   "tris": 748,
    "mats": [
     "M_props",
     "M_ink"
@@ -2076,12 +2076,12 @@
    "collider": null,
    "min": [
     -9.38,
-    -10.93,
+    -10.92,
     0.43
    ],
    "max": [
-    17.43,
-    10.93,
+    17.42,
+    10.92,
     1.91
    ],
    "mods": [],
@@ -3279,7 +3279,7 @@
   },
   {
    "name": "static_parasol",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -3288,13 +3288,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -13.07,
-    -10.67,
+    -13.05,
+    -10.65,
     -0.03
    ],
    "max": [
-    -10.53,
-    -8.13,
+    -10.55,
+    -8.15,
     2.91
    ],
    "mods": [
@@ -3305,7 +3305,7 @@
   },
   {
    "name": "static_parasol.001",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -3314,13 +3314,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -7.25,
-    7.95,
+    -7.23,
+    7.97,
     -0.03
    ],
    "max": [
-    -3.75,
-    11.45,
+    -3.77,
+    11.43,
     2.91
    ],
    "mods": [
@@ -3331,7 +3331,7 @@
   },
   {
    "name": "static_parasol.002",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -3340,13 +3340,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -10.66,
-    -11.56,
+    -10.64,
+    -11.54,
     -0.03
    ],
    "max": [
-    -7.34,
-    -8.24,
+    -7.36,
+    -8.26,
     2.91
    ],
    "mods": [
@@ -3357,7 +3357,7 @@
   },
   {
    "name": "static_parasol.003",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -3366,13 +3366,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    1.73,
-    8.63,
+    1.75,
+    8.65,
     -0.03
    ],
    "max": [
-    4.27,
-    11.17,
+    4.25,
+    11.15,
     2.91
    ],
    "mods": [
@@ -3383,7 +3383,7 @@
   },
   {
    "name": "static_parasol.004",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -3392,13 +3392,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    11.71,
-    -11.59,
+    11.73,
+    -11.57,
     -0.03
    ],
    "max": [
-    15.29,
-    -8.01,
+    15.27,
+    -8.03,
     2.91
    ],
    "mods": [
@@ -3777,12 +3777,12 @@
    "mass": null,
    "collider": null,
    "min": [
-    -17.93,
+    -17.92,
     -1.0,
     1.51
    ],
    "max": [
-    -17.88,
+    -17.87,
     2.88,
     2.85
    ],
@@ -4548,14 +4548,14 @@
    "mass": null,
    "collider": null,
    "min": [
-    -3.54,
-    -8.57,
+    -3.53,
+    -8.56,
     0.07
    ],
    "max": [
     -3.08,
-    -8.21,
-    0.77
+    -8.2,
+    0.78
    ],
    "mods": [],
    "data": "wetfloor_decal",
