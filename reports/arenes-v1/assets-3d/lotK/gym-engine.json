@@ -1,5 +1,47 @@
 {
   "res": {
+    "proof": {
+      "phase": "fight",
+      "mapId": "gym",
+      "mapInfo": {
+        "id": "gym",
+        "loaded": true,
+        "glb": {
+          "statics": 74,
+          "merged": 10,
+          "pieces": 26,
+          "decorPieces": 1,
+          "batched": 4
+        },
+        "props": 26
+      },
+      "url": "?map=gym&demo=1&q=high",
+      "arenaDraws": 14,
+      "arenaMeshes": [
+        "gym-M_terrain-proche-sans-ombre",
+        "gym-M_decals-proche-sans-ombre",
+        "gym-M_props-proche-sans-ombre",
+        "gym-M_murs-proche-sans-ombre",
+        "gym-M_fans-proche-sans-ombre",
+        "gym-M_glow-proche-sans-ombre",
+        "gym-M_terrain-proche",
+        "gym-M_props-proche",
+        "gym-M_decals-proche",
+        "gym-M_glow-proche",
+        "gym-pieces-M_props",
+        "gym-pieces-M_decals",
+        "gym-pieces-M_glow",
+        "gym-pieces-M_terrain"
+      ],
+      "calls": 1,
+      "triangles": 1,
+      "programs": 90,
+      "apres": {
+        "phase": "fight",
+        "calls": 1,
+        "triangles": 1
+      }
+    },
     "casse": {
       "avant": {
         "props": 26,
@@ -86,10 +128,10 @@
           },
           "morceaux": 4,
           "y_apres_3_8s": [
-            0.61,
+            0.6,
             0.51,
-            0.57,
-            0.53
+            0.61,
+            0.56
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -107,10 +149,10 @@
           },
           "morceaux": 4,
           "y_apres_3_8s": [
-            0.59,
-            0.89,
-            0.6,
-            0.55
+            0.58,
+            0.85,
+            0.81,
+            0.62
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -128,9 +170,9 @@
           },
           "morceaux": 3,
           "y_apres_3_8s": [
-            0.27,
-            0.43,
-            1.03
+            0.29,
+            0.23,
+            0.56
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -159,8 +201,8 @@
           "morceaux": 4,
           "y_apres_3_8s": [
             0.08,
-            0.18,
-            0.12,
+            0.29,
+            0.21,
             0.34
           ],
           "sous_le_sol": 0,
@@ -179,11 +221,11 @@
           },
           "morceaux": 5,
           "y_apres_3_8s": [
-            0.38,
-            0.91,
+            0.34,
+            0.64,
             0.4,
             0.4,
-            0.4
+            0.42
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -201,10 +243,10 @@
           },
           "morceaux": 4,
           "y_apres_3_8s": [
-            0.52,
-            1.04,
-            0.83,
-            0.12
+            0.48,
+            0.25,
+            0.77,
+            0.08
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -223,9 +265,9 @@
           "morceaux": 5,
           "y_apres_3_8s": [
             1.06,
-            2.17,
-            0.03,
-            0.09,
+            2.23,
+            2.27,
+            1.09,
             0.26
           ],
           "sous_le_sol": 0,
@@ -244,10 +286,10 @@
           },
           "morceaux": 4,
           "y_apres_3_8s": [
-            1.01,
-            1.03,
-            2.06,
-            0.1
+            0.95,
+            1.16,
+            2.22,
+            0.22
           ],
           "sous_le_sol": 0,
           "racineSupprimee": true
@@ -260,6 +302,8 @@
     }
   },
   "console": [
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 ",
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 ",
     "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
   ]
 }

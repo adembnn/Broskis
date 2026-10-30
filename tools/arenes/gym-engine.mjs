@@ -53,7 +53,10 @@ if (MODE === 'proof' || MODE === 'tout') {
   await demarrer(page, { split: true });
   res.proof = await page.evaluate(() => {
     const r = window.ctx.three.renderer;
-    return { phase: window.ctx.state.phase, mapId: window.ctx.state.mapId, mapInfo: window.__mapInfo?.(), url: location.search, calls: r.info.render.calls, triangles: r.info.render.triangles, programs: r.info.programs?.length };
+    // appels de dessin de l'ARENE seule (passe principale) : un par maillage ou BatchedMesh visible sous map-gym ; triangles = ce que contient chaque objet
+    const g = window.ctx.three.scene.getObjectByName('map-gym'); let arena = 0, tri = 0; const noms = [];
+    g.traverse((o) => { if ((o.isMesh || o.isBatchedMesh) && o.visible) { arena++; noms.push(o.name); if (!o.isBatchedMesh) tri += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; } });
+    return { phase: window.ctx.state.phase, mapId: window.ctx.state.mapId, mapInfo: window.__mapInfo?.(), url: location.search, arenaDraws: arena, arenaMeshes: noms, calls: r.info.render.calls, triangles: r.info.render.triangles, programs: r.info.programs?.length };
   });
   await sleep(1500);
   res.proof.apres = await page.evaluate(() => { const r = window.ctx.three.renderer; return { phase: window.ctx.state.phase, calls: r.info.render.calls, triangles: r.info.render.triangles }; });
