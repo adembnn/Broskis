@@ -828,6 +828,8 @@ async function buildGlbArenaVisuals(ctx: Ctx, map: LoadedMap) {
 /** Casse d'une racine `break_` : ses morceaux deviennent des corps dynamiques ; ils restent là où ils tombent jusqu'à la fin du combat (la map est neuve au combat suivant). */
 function breakGlbPiece(ctx: Ctx, map: LoadedMap, root: PropRuntime, pc: GlbPiece, dir: THREE.Vector3) {
   const parts = pc.breakApart?.(dir) ?? [];
+  map.props.delete(root.id);                           // le corps de la racine n'existe plus (retiré de Rapier) : plus de suivi, plus de retrait au changement de map
+  map.triggerByCollider.delete(pc.collider.handle);
   for (const part of parts) {
     const spec: PropSpec = { id: part.id, kind: 'knockable', pos: part.pos, build: { kind: 'procedural', shape: 'giantFallback' }, collider: { type: 'box', hx: 0.1, hy: 0.1, hz: 0.1 } };
     map.props.set(part.id, {
@@ -850,7 +852,6 @@ function breakGlbPiece(ctx: Ctx, map: LoadedMap, root: PropRuntime, pc: GlbPiece
       });
     }
   }
-  void root;
 }
 
 async function buildVisuals(ctx: Ctx, map: LoadedMap) {

@@ -61,6 +61,40 @@ if (MODE === 'proof' || MODE === 'tout') {
   await context.close();
 }
 
+if (MODE === 'casse' || MODE === 'tout') {
+  // Casse testee par script : on tape chaque break_* (meme chemin qu'un coup : triggerProp), on compte les morceaux, la disparition du halo, les corps qui tombent et se posent.
+  const { context, page } = await ouvrir(1600, 900);
+  await demarrer(page, { split: true });
+  const noms = ['chairrow0', 'chairrow1', 'chairrow2', 'crates', 'gradins_box', 'judges_table', 'merch', 'nigel_booth', 'soda'];
+  const avant = await page.evaluate(() => ({ props: window.__mapProps().length, batches: window.__mapBatches() }));
+  const rapport = {};
+  for (const n of noms) {
+    const id = `gym:break_${n}`;
+    const pre = await page.evaluate((i) => window.__mapPiece(i), id);
+    const nAvant = await page.evaluate(() => window.__mapProps().length);
+    await page.evaluate((i) => window.__gymHit(i), id);
+    await sleep(300);
+    const post = await page.evaluate((i) => window.__mapPiece(i), id);
+    const morceaux = await page.evaluate((i) => window.__mapProps().filter((p) => p.id.startsWith(i + '_p')), id);
+    await sleep(3500);
+    const repos = await page.evaluate((i) => window.__mapProps().filter((p) => p.id.startsWith(i + '_p')), id);
+    const racine = await page.evaluate((i) => window.__mapProps().find((p) => p.id === i), id);
+    rapport[n] = { pieceAvant: pre, pieceApres: post, morceaux: morceaux.length, y_apres_3_8s: repos.map((p) => +p.y.toFixed(2)), sous_le_sol: repos.filter((p) => p.y < -0.1).length, racineSupprimee: racine === undefined };
+  }
+  const apres = await page.evaluate(() => ({ props: window.__mapProps().length, batches: window.__mapBatches() }));
+  // un 2e coup sur un objet deja casse ne doit rien changer
+  const avant2 = await page.evaluate(() => window.__mapProps().length);
+  await page.evaluate(() => window.__gymHit('gym:break_crates'));
+  await sleep(300);
+  const apres2 = await page.evaluate(() => window.__mapProps().length);
+  res.casse = { avant, apres, rapport, deuxiemeCoup: { avant: avant2, apres: apres2 } };
+  await page.evaluate(() => { window.ctx.three.uiRoot.style.visibility = 'hidden'; });
+  await page.evaluate(() => { const s = window.ctx.state; s.players[0].pos = [8.5, 0, 4.5]; s.players[1].pos = [14, 0, 9]; });
+  await sleep(4200);
+  await page.screenshot({ path: join(OUT, 'moteur-09-casse.png') });
+  await context.close();
+}
+
 if (MODE === 'shots' || MODE === 'tout') {
   const { context, page } = await ouvrir(1600, 900);
   await demarrer(page, { vsAI: true, difficulty: 'easy' });

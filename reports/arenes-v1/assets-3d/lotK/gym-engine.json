@@ -1,27 +1,261 @@
 {
   "res": {
-    "proof": {
-      "phase": "fight",
-      "mapId": "gym",
-      "mapInfo": {
-        "id": "gym",
-        "loaded": true,
-        "glb": {
-          "statics": 73,
-          "merged": 10,
-          "pieces": 26,
-          "decorPieces": 1
-        },
-        "props": 26
+    "casse": {
+      "avant": {
+        "props": 26,
+        "batches": [
+          {
+            "name": "gym-pieces-M_props",
+            "instances": 55,
+            "visible": 55
+          },
+          {
+            "name": "gym-pieces-M_decals",
+            "instances": 12,
+            "visible": 12
+          },
+          {
+            "name": "gym-pieces-M_glow",
+            "instances": 2,
+            "visible": 2
+          },
+          {
+            "name": "gym-pieces-M_terrain",
+            "instances": 1,
+            "visible": 1
+          }
+        ]
       },
-      "url": "?map=gym&demo=1&q=high",
-      "calls": 1,
-      "triangles": 1,
-      "programs": 80,
       "apres": {
-        "phase": "fight",
-        "calls": 1,
-        "triangles": 1
+        "props": 54,
+        "batches": [
+          {
+            "name": "gym-pieces-M_props",
+            "instances": 55,
+            "visible": 55
+          },
+          {
+            "name": "gym-pieces-M_decals",
+            "instances": 12,
+            "visible": 11
+          },
+          {
+            "name": "gym-pieces-M_glow",
+            "instances": 2,
+            "visible": 2
+          },
+          {
+            "name": "gym-pieces-M_terrain",
+            "instances": 1,
+            "visible": 1
+          }
+        ]
+      },
+      "rapport": {
+        "chairrow0": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.51,
+            0.49,
+            0.48,
+            0.62
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "chairrow1": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.61,
+            0.51,
+            0.57,
+            0.53
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "chairrow2": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.59,
+            0.89,
+            0.6,
+            0.55
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "crates": {
+          "pieceAvant": {
+            "parts": 3,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 3,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 3,
+          "y_apres_3_8s": [
+            0.27,
+            0.43,
+            1.03
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "gradins_box": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [
+              {
+                "batch": "gym-pieces-M_decals",
+                "visible": true
+              }
+            ],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [
+              {
+                "batch": "gym-pieces-M_decals",
+                "visible": false
+              }
+            ],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.08,
+            0.18,
+            0.12,
+            0.34
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "judges_table": {
+          "pieceAvant": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 5,
+          "y_apres_3_8s": [
+            0.38,
+            0.91,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "merch": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.52,
+            1.04,
+            0.83,
+            0.12
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "nigel_booth": {
+          "pieceAvant": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 5,
+          "y_apres_3_8s": [
+            1.06,
+            2.17,
+            0.03,
+            0.09,
+            0.26
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "soda": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            1.01,
+            1.03,
+            2.06,
+            0.1
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        }
+      },
+      "deuxiemeCoup": {
+        "avant": 54,
+        "apres": 54
       }
     }
   },
