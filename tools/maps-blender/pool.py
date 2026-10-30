@@ -426,4 +426,5 @@ def write_measures(tris, per):
     open(os.path.join(OUT, 'mesures.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 
+import pool_accessoires; pool_accessoires.install()   # lot 3 : couverts, jouets, accessoires (constructeurs remplaces a la construction)
 main()

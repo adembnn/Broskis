@@ -2,48 +2,28 @@
  "objects": [
   {
    "name": "break_GULLY",
-   "tris": 1050,
+   "tris": 2064,
    "mats": [
-    "M_props",
+    "M_acc",
     "M_ink"
    ],
    "mass": 20.0,
    "collider": "convex",
    "min": [
-    2.75,
-    -1.61,
-    -1.2
+    2.72,
+    -1.65,
+    -1.23
    ],
    "max": [
     7.08,
-    1.61,
-    0.93
+    1.63,
+    0.97
    ],
-   "mods": [],
+   "mods": [
+    "SOLIDIFY"
+   ],
    "data": "GULLY",
    "coll": "Break"
-  },
-  {
-   "name": "easel_board",
-   "tris": 2,
-   "mats": [
-    "M_decals"
-   ],
-   "mass": null,
-   "collider": null,
-   "min": [
-    -10.02,
-    9.92,
-    0.68
-   ],
-   "max": [
-    -8.72,
-    10.05,
-    1.53
-   ],
-   "mods": [],
-   "data": "easel_board",
-   "coll": "Decals"
   },
   {
    "name": "GULLY_tag",
@@ -54,12 +34,12 @@
    "mass": null,
    "collider": null,
    "min": [
-    4.35,
+    4.34,
     -0.31,
     -0.41
    ],
    "max": [
-    4.35,
+    4.34,
     0.31,
     -0.19
    ],
@@ -77,12 +57,12 @@
    "collider": null,
    "min": [
     -0.23,
-    9.84,
+    9.85,
     2.15
    ],
    "max": [
     0.23,
-    9.84,
+    9.85,
     2.49
    ],
    "mods": [],
@@ -145,7 +125,7 @@
    "name": "phys_bench",
    "tris": 48,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 25.0,
    "collider": "box",
@@ -157,7 +137,7 @@
    "max": [
     -9.1,
     -10.09,
-    0.9
+    0.87
    ],
    "mods": [],
    "data": "bench",
@@ -167,7 +147,7 @@
    "name": "phys_bench.001",
    "tris": 48,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 25.0,
    "collider": "box",
@@ -179,7 +159,7 @@
    "max": [
     -0.6,
     -10.09,
-    0.9
+    0.87
    ],
    "mods": [],
    "data": "bench",
@@ -189,7 +169,7 @@
    "name": "phys_bench2",
    "tris": 48,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 25.0,
    "collider": "box",
@@ -201,7 +181,7 @@
    "max": [
     7.65,
     10.75,
-    0.93
+    0.9
    ],
    "mods": [],
    "data": "bench2",
@@ -209,51 +189,45 @@
   },
   {
    "name": "phys_bin1",
-   "tris": 392,
+   "tris": 144,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 9.0,
    "collider": "cylinder",
    "min": [
-    -15.25,
-    -9.25,
+    -15.27,
+    -9.27,
     0.0
    ],
    "max": [
-    -14.35,
-    -8.35,
+    -14.33,
+    -8.33,
     1.22
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "bin1",
    "coll": "Phys"
   },
   {
    "name": "phys_bin2",
-   "tris": 392,
+   "tris": 144,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 9.0,
    "collider": "cylinder",
    "min": [
-    -14.32,
-    -9.71,
+    -14.36,
+    -9.76,
     0.0
    ],
    "max": [
-    -13.48,
-    -8.89,
+    -13.44,
+    -8.84,
     1.22
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "bin1",
    "coll": "Phys"
   },
@@ -261,7 +235,7 @@
    "name": "phys_bin_a",
    "tris": 72,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 8.0,
    "collider": "box",
@@ -283,7 +257,7 @@
    "name": "phys_bin_b",
    "tris": 72,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 8.0,
    "collider": "box",
@@ -303,16 +277,15 @@
   },
   {
    "name": "phys_board_rack",
-   "tris": 112,
+   "tris": 144,
    "mats": [
-    "M_props",
-    "M_dens"
+    "M_acc"
    ],
    "mass": 10.0,
    "collider": "box",
    "min": [
     6.45,
-    -10.03,
+    -10.02,
     -0.01
    ],
    "max": [
@@ -326,10 +299,9 @@
   },
   {
    "name": "phys_board_rack2",
-   "tris": 112,
+   "tris": 144,
    "mats": [
-    "M_props",
-    "M_dens"
+    "M_acc"
    ],
    "mass": 10.0,
    "collider": "box",
@@ -340,7 +312,7 @@
    ],
    "max": [
     -13.15,
-    3.73,
+    3.72,
     1.03
    ],
    "mods": [],
@@ -349,22 +321,21 @@
   },
   {
    "name": "phys_buoy_post",
-   "tris": 224,
+   "tris": 196,
    "mats": [
-    "M_props",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "cylinder",
    "min": [
     13.85,
     9.13,
-    0.75
+    0.76
    ],
    "max": [
     14.55,
     9.47,
-    1.45
+    1.44
    ],
    "mods": [],
    "data": "buoy_post",
@@ -372,60 +343,53 @@
   },
   {
    "name": "phys_cable_ramp",
-   "tris": 132,
+   "tris": 36,
    "mats": [
-    "M_props",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 3.0,
    "collider": "box",
    "min": [
     -15.42,
     2.74,
-    -0.0
+    -0.01
    ],
    "max": [
     -14.98,
     3.66,
-    0.05
+    0.06
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "cable_ramp",
    "coll": "Phys"
   },
   {
    "name": "phys_chair0",
-   "tris": 184,
+   "tris": 120,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 3.0,
    "collider": "box",
    "min": [
-    -7.32,
+    -7.33,
     -9.69,
     0.0
    ],
    "max": [
-    -6.69,
+    -6.68,
     -9.06,
     0.93
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "chair0",
    "coll": "Phys"
   },
   {
    "name": "phys_chair1",
-   "tris": 184,
+   "tris": 120,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 3.0,
    "collider": "box",
@@ -439,94 +403,81 @@
     -9.38,
     0.93
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "chair0",
    "coll": "Phys"
   },
   {
    "name": "phys_chair2",
-   "tris": 184,
+   "tris": 120,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 3.0,
    "collider": "box",
    "min": [
-    -4.9,
+    -4.91,
     -9.77,
     0.0
    ],
    "max": [
-    -4.31,
+    -4.3,
     -9.18,
     0.93
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "chair0",
    "coll": "Phys"
   },
   {
    "name": "phys_chlorine",
-   "tris": 532,
+   "tris": 72,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 30.0,
    "collider": "cylinder",
    "min": [
-    13.48,
-    8.18,
+    13.5,
+    8.2,
     0.0
    ],
    "max": [
-    14.32,
-    9.02,
-    0.96
+    14.3,
+    9.0,
+    0.94
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "chlorine",
    "coll": "Phys"
   },
   {
    "name": "phys_chlorine2",
-   "tris": 532,
+   "tris": 72,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 30.0,
    "collider": "cylinder",
    "min": [
-    14.18,
-    7.78,
+    14.21,
+    7.81,
     0.0
    ],
    "max": [
-    15.02,
-    8.62,
-    0.96
+    14.99,
+    8.59,
+    0.94
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "chlorine",
    "coll": "Phys"
   },
   {
    "name": "phys_cone0",
-   "tris": 168,
+   "tris": 48,
    "mats": [
-    "M_props",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 1.2,
    "collider": "cylinder",
@@ -540,44 +491,37 @@
     10.45,
     0.56
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "cone0",
    "coll": "Phys"
   },
   {
    "name": "phys_cone1",
-   "tris": 168,
+   "tris": 48,
    "mats": [
-    "M_props",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 1.2,
    "collider": "cylinder",
    "min": [
-    9.94,
-    -9.56,
+    9.92,
+    -9.58,
     0.0
    ],
    "max": [
-    10.46,
-    -9.04,
+    10.48,
+    -9.02,
     0.56
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "cone0",
    "coll": "Phys"
   },
   {
    "name": "phys_cooler",
-   "tris": 132,
+   "tris": 36,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 6.0,
    "collider": "box",
@@ -591,10 +535,7 @@
     9.25,
     0.45
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "cooler",
    "coll": "Phys"
   },
@@ -602,7 +543,7 @@
    "name": "phys_cover_barrier",
    "tris": 120,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 80.0,
@@ -627,7 +568,7 @@
    "name": "phys_cover_boards",
    "tris": 192,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 35.0,
@@ -650,24 +591,26 @@
   },
   {
    "name": "phys_cover_crate",
-   "tris": 72,
+   "tris": 264,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    10.65,
-    -6.95,
-    -1.23
+    10.63,
+    -6.97,
+    -1.24
    ],
    "max": [
-    12.15,
-    -5.45,
-    -0.04
+    12.17,
+    -5.43,
+    -0.03
    ],
    "mods": [
+    "BEVEL",
+    "WEIGHTED_NORMAL",
     "SOLIDIFY"
    ],
    "data": "cover_crate",
@@ -677,19 +620,19 @@
    "name": "phys_cover_mats",
    "tris": 96,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 40.0,
    "collider": "box",
    "min": [
-    10.88,
-    1.2,
+    10.9,
+    1.21,
     -1.22
    ],
    "max": [
-    13.11,
-    2.76,
+    13.06,
+    2.78,
     -0.14
    ],
    "mods": [
@@ -700,21 +643,21 @@
   },
   {
    "name": "phys_cover_planter",
-   "tris": 304,
+   "tris": 368,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 25.0,
    "collider": "box",
    "min": [
-    -1.44,
-    -3.53,
+    -1.42,
+    -3.52,
     -0.96
    ],
    "max": [
-    0.24,
-    -2.47,
+    0.22,
+    -2.48,
     0.44
    ],
    "mods": [
@@ -725,9 +668,9 @@
   },
   {
    "name": "phys_cover_rings",
-   "tris": 864,
+   "tris": 1152,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 30.0,
@@ -735,12 +678,12 @@
    "min": [
     -1.33,
     1.66,
-    -0.98
+    -1.01
    ],
    "max": [
     0.95,
     3.93,
-    0.18
+    0.21
    ],
    "mods": [
     "SOLIDIFY"
@@ -750,34 +693,31 @@
   },
   {
    "name": "phys_easel",
-   "tris": 92,
+   "tris": 96,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 8.0,
    "collider": "box",
    "min": [
     -10.11,
-    9.26,
-    -0.0
+    9.25,
+    -0.01
    ],
    "max": [
     -8.7,
-    10.04,
+    10.05,
     1.7
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "easel",
    "coll": "Phys"
   },
   {
    "name": "phys_high_board",
-   "tris": 160,
+   "tris": 176,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 50.0,
@@ -800,9 +740,9 @@
   },
   {
    "name": "phys_high_palm",
-   "tris": 848,
+   "tris": 856,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": 60.0,
@@ -875,20 +815,20 @@
   },
   {
    "name": "phys_lane_reel",
-   "tris": 424,
+   "tris": 264,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 35.0,
    "collider": "box",
    "min": [
-    14.37,
-    4.81,
+    14.36,
+    4.79,
     0.0
    ],
    "max": [
-    16.03,
-    6.39,
+    16.04,
+    6.41,
     1.21
    ],
    "mods": [],
@@ -919,34 +859,31 @@
   },
   {
    "name": "phys_mop_bucket",
-   "tris": 544,
+   "tris": 242,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 6.0,
    "collider": "box",
    "min": [
-    1.18,
-    8.94,
-    0.01
+    1.17,
+    8.93,
+    0.0
    ],
    "max": [
-    2.19,
-    9.95,
-    1.46
+    2.2,
+    9.97,
+    1.54
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "mop_bucket",
    "coll": "Phys"
   },
   {
    "name": "phys_nigel_table",
-   "tris": 280,
+   "tris": 148,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 12.0,
    "collider": "box",
@@ -958,12 +895,9 @@
    "max": [
     -12.25,
     9.91,
-    1.11
+    1.12
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "nigel_table",
    "coll": "Phys"
   },
@@ -971,7 +905,7 @@
    "name": "phys_noodles",
    "tris": 160,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 5.0,
    "collider": "box",
@@ -991,45 +925,42 @@
   },
   {
    "name": "phys_pa_nigel",
-   "tris": 784,
+   "tris": 306,
    "mats": [
-    "M_props"
+    "M_acc"
    ],
    "mass": 22.0,
    "collider": "box",
    "min": [
-    -19.74,
-    -1.26,
+    -19.64,
+    -1.25,
     2.8
    ],
    "max": [
-    -18.26,
-    -0.56,
+    -18.36,
+    -0.58,
     4.09
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "pa_nigel",
    "coll": "Phys"
   },
   {
    "name": "phys_planter_beach",
-   "tris": 152,
+   "tris": 120,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    -8.72,
-    -10.6,
+    -8.74,
+    -10.62,
     0.0
    ],
    "max": [
-    -7.28,
-    -9.8,
+    -7.26,
+    -9.78,
     1.17
    ],
    "mods": [],
@@ -1038,20 +969,20 @@
   },
   {
    "name": "phys_planter_beach.001",
-   "tris": 152,
+   "tris": 120,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    3.48,
-    9.8,
+    3.46,
+    9.78,
     0.0
    ],
    "max": [
-    4.92,
-    10.6,
+    4.94,
+    10.62,
     1.17
    ],
    "mods": [],
@@ -1060,20 +991,20 @@
   },
   {
    "name": "phys_planter_beach.002",
-   "tris": 152,
+   "tris": 120,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    -4.92,
-    -10.7,
+    -4.94,
+    -10.72,
     0.0
    ],
    "max": [
-    -3.48,
-    -9.9,
+    -3.46,
+    -9.88,
     1.17
    ],
    "mods": [],
@@ -1082,20 +1013,20 @@
   },
   {
    "name": "phys_planter_beach.003",
-   "tris": 152,
+   "tris": 120,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    8.08,
-    -10.7,
+    8.06,
+    -10.72,
     0.0
    ],
    "max": [
-    9.52,
-    -9.9,
+    9.54,
+    -9.88,
     1.17
    ],
    "mods": [],
@@ -1104,20 +1035,20 @@
   },
   {
    "name": "phys_planter_beach.004",
-   "tris": 152,
+   "tris": 120,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 20.0,
    "collider": "box",
    "min": [
-    14.28,
-    9.8,
+    14.26,
+    9.78,
     0.0
    ],
    "max": [
-    15.72,
-    10.6,
+    15.74,
+    10.62,
     1.17
    ],
    "mods": [],
@@ -1126,21 +1057,21 @@
   },
   {
    "name": "phys_ring_pile",
-   "tris": 128,
+   "tris": 240,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
    "min": [
-    2.98,
-    -9.78,
-    0.0
+    2.97,
+    -9.8,
+    0.01
    ],
    "max": [
     4.11,
-    -8.69,
-    0.36
+    -8.71,
+    0.33
    ],
    "mods": [],
    "data": "ring_pile",
@@ -1148,21 +1079,21 @@
   },
   {
    "name": "phys_ring_pile.001",
-   "tris": 128,
+   "tris": 240,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
    "min": [
-    14.03,
-    2.55,
-    0.0
+    14.02,
+    2.54,
+    0.01
    ],
    "max": [
-    15.2,
-    3.74,
-    0.36
+    15.19,
+    3.73,
+    0.33
    ],
    "mods": [],
    "data": "ring_pile",
@@ -1170,21 +1101,21 @@
   },
   {
    "name": "phys_ring_pile.002",
-   "tris": 128,
+   "tris": 240,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
    "min": [
-    -13.19,
-    -6.81,
-    0.0
+    -13.2,
+    -6.82,
+    0.01
    ],
    "max": [
-    -12.08,
+    -12.1,
     -5.67,
-    0.36
+    0.33
    ],
    "mods": [],
    "data": "ring_pile",
@@ -1192,20 +1123,20 @@
   },
   {
    "name": "phys_toy_duck",
-   "tris": 356,
+   "tris": 482,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 1.0,
    "collider": "box",
    "min": [
-    -1.15,
-    -10.0,
+    -1.16,
+    -10.01,
     0.08
    ],
    "max": [
-    0.89,
-    -8.28,
+    0.91,
+    -8.27,
     1.28
    ],
    "mods": [],
@@ -1214,20 +1145,20 @@
   },
   {
    "name": "phys_toy_duck.001",
-   "tris": 356,
+   "tris": 482,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 1.0,
    "collider": "box",
    "min": [
-    15.02,
-    6.23,
+    15.01,
+    6.21,
     0.08
    ],
    "max": [
     16.88,
-    8.25,
+    8.26,
     1.28
    ],
    "mods": [],
@@ -1236,19 +1167,19 @@
   },
   {
    "name": "phys_toy_duck.002",
-   "tris": 356,
+   "tris": 482,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 1.0,
    "collider": "box",
    "min": [
-    15.56,
+    15.45,
     -11.56,
     0.42
    ],
    "max": [
-    24.81,
+    24.86,
     -6.4,
     6.66
    ],
@@ -1258,20 +1189,20 @@
   },
   {
    "name": "phys_toy_turtle",
-   "tris": 428,
+   "tris": 408,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 1.0,
    "collider": "box",
    "min": [
-    11.34,
-    -9.52,
+    11.39,
+    -9.5,
     0.05
    ],
    "max": [
-    13.61,
-    -7.24,
+    13.59,
+    -7.29,
     0.65
    ],
    "mods": [],
@@ -1280,21 +1211,21 @@
   },
   {
    "name": "phys_toy_whale",
-   "tris": 344,
+   "tris": 408,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
    "min": [
-    -14.77,
-    -9.24,
+    -14.85,
+    -9.25,
     0.1
    ],
    "max": [
-    -12.36,
-    -7.46,
-    1.31
+    -12.32,
+    -7.43,
+    1.36
    ],
    "mods": [],
    "data": "toy_whale",
@@ -1302,21 +1233,21 @@
   },
   {
    "name": "phys_toy_whale.001",
-   "tris": 344,
+   "tris": 408,
    "mats": [
-    "M_dens"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
    "min": [
     17.48,
-    -5.2,
+    -5.39,
     0.52
    ],
    "max": [
     23.72,
-    5.99,
-    6.81
+    6.4,
+    7.07
    ],
    "mods": [],
    "data": "toy_whale",
@@ -1324,10 +1255,9 @@
   },
   {
    "name": "phys_wetfloor_sign",
-   "tris": 156,
+   "tris": 36,
    "mats": [
-    "M_props",
-    "M_ink"
+    "M_acc"
    ],
    "mass": 2.0,
    "collider": "box",
@@ -1339,18 +1269,15 @@
    "max": [
     -3.06,
     -8.21,
-    0.81
+    0.79
    ],
-   "mods": [
-    "BEVEL",
-    "WEIGHTED_NORMAL"
-   ],
+   "mods": [],
    "data": "wetfloor_sign",
    "coll": "Phys"
   },
   {
    "name": "static_banner",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1372,7 +1299,7 @@
   },
   {
    "name": "static_banner.001",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1394,7 +1321,7 @@
   },
   {
    "name": "static_banner.002",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1416,7 +1343,7 @@
   },
   {
    "name": "static_banner.003",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1438,7 +1365,7 @@
   },
   {
    "name": "static_banner.004",
-   "tris": 42,
+   "tris": 50,
    "mats": [
     "M_dens"
    ],
@@ -1482,21 +1409,21 @@
   },
   {
    "name": "static_beach_ball_giant",
-   "tris": 248,
+   "tris": 336,
    "mats": [
-    "M_dens",
+    "M_acc",
     "M_ink"
    ],
    "mass": null,
    "collider": null,
    "min": [
-    18.45,
-    5.55,
+    18.4,
+    5.6,
     -0.25
    ],
    "max": [
-    22.35,
-    9.65,
+    22.4,
+    9.6,
     4.14
    ],
    "mods": [
@@ -1990,12 +1917,12 @@
    "collider": null,
    "min": [
     -9.0,
-    11.83,
+    11.82,
     0.63
    ],
    "max": [
     8.9,
-    14.68,
+    14.67,
     3.9
    ],
    "mods": [],
@@ -2049,7 +1976,7 @@
   },
   {
    "name": "static_fence_posts",
-   "tris": 820,
+   "tris": 748,
    "mats": [
     "M_props",
     "M_ink"
@@ -2080,12 +2007,12 @@
    "collider": null,
    "min": [
     -9.38,
-    -10.93,
+    -10.92,
     0.43
    ],
    "max": [
-    17.43,
-    10.93,
+    17.42,
+    10.92,
     1.91
    ],
    "mods": [],
@@ -2337,7 +2264,7 @@
   },
   {
    "name": "static_parasol",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -2346,13 +2273,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -13.07,
-    -10.67,
+    -13.05,
+    -10.65,
     -0.03
    ],
    "max": [
-    -10.53,
-    -8.13,
+    -10.55,
+    -8.15,
     2.91
    ],
    "mods": [
@@ -2363,7 +2290,7 @@
   },
   {
    "name": "static_parasol.001",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -2372,13 +2299,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -7.25,
-    7.95,
+    -7.23,
+    7.97,
     -0.03
    ],
    "max": [
-    -3.75,
-    11.45,
+    -3.77,
+    11.43,
     2.91
    ],
    "mods": [
@@ -2389,7 +2316,7 @@
   },
   {
    "name": "static_parasol.002",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -2398,13 +2325,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    -10.66,
-    -11.56,
+    -10.64,
+    -11.54,
     -0.03
    ],
    "max": [
-    -7.34,
-    -8.24,
+    -7.36,
+    -8.26,
     2.91
    ],
    "mods": [
@@ -2415,7 +2342,7 @@
   },
   {
    "name": "static_parasol.003",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -2424,13 +2351,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    1.73,
-    8.63,
+    1.75,
+    8.65,
     -0.03
    ],
    "max": [
-    4.27,
-    11.17,
+    4.25,
+    11.15,
     2.91
    ],
    "mods": [
@@ -2441,7 +2368,7 @@
   },
   {
    "name": "static_parasol.004",
-   "tris": 120,
+   "tris": 104,
    "mats": [
     "M_props",
     "M_dens",
@@ -2450,13 +2377,13 @@
    "mass": null,
    "collider": null,
    "min": [
-    11.71,
-    -11.59,
+    11.73,
+    -11.57,
     -0.03
    ],
    "max": [
-    15.29,
-    -8.01,
+    15.27,
+    -8.03,
     2.91
    ],
    "mods": [
@@ -2719,12 +2646,12 @@
    "mass": null,
    "collider": null,
    "min": [
-    -17.93,
+    -17.92,
     -1.0,
     1.51
    ],
    "max": [
-    -17.88,
+    -17.87,
     2.88,
     2.85
    ],
@@ -3073,14 +3000,14 @@
    "mass": null,
    "collider": null,
    "min": [
-    -3.54,
-    -8.57,
+    -3.53,
+    -8.56,
     0.07
    ],
    "max": [
     -3.08,
-    -8.21,
-    0.77
+    -8.2,
+    0.78
    ],
    "mods": [],
    "data": "wetfloor_decal",
@@ -3088,6 +3015,7 @@
   }
  ],
  "materials": {
+  "M_acc": "principled",
   "M_city": "principled",
   "M_dd": "principled",
   "M_decals": "principled",
