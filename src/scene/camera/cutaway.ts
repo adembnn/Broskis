@@ -68,7 +68,8 @@ export function patchCutaway(mat: THREE.Material): void {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n' + DECL)
-      .replace('#include <project_vertex>', '#include <project_vertex>\n  vCutW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      // BatchedMesh : la matrice de l'instance (batchingMatrix, déclarée par <batching_vertex>) s'applique avant la matrice du modèle.
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vec4 cutP = vec4(transformed, 1.0);\n  #ifdef USE_BATCHING\n  cutP = batchingMatrix * cutP;\n  #endif\n  vCutW = (modelMatrix * cutP).xyz;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + FRAG_DECL)
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + FRAG_TEST);

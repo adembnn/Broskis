@@ -111,6 +111,8 @@ export interface GlbArenaSpec {
   cutaway?: boolean;
   /** Seuls les nœuds du fichier marqués `shadow` (extras) projettent une ombre ; le reste du décor fixe n'en projette pas (perf : la passe d'ombres ne redessine pas toute la salle). */
   shadowOnlyTagged?: boolean;
+  /** Accessoires (`phys_` / `break_` / `move_`) dessinés par des BatchedMesh (un par matériau) au lieu d'un maillage par pièce : budget d'appels de dessin ; les racines `break_` à morceaux (lot J) se brisent en corps dynamiques. */
+  batchPieces?: boolean;
 }
 
 export interface MapDef {

@@ -29,6 +29,7 @@ export function buildGymDef(): MapDef {
       shadowRadius: 24,
       cutaway: true,
       shadowOnlyTagged: true,
+      batchPieces: true,
     },
     crateSpots: [[-12, 0.3, -3], [12, 0.3, 3], [0, GYM_RING_Y + 0.3, 0]],
     tiles: [],

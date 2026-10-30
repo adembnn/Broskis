@@ -20,7 +20,7 @@ import { buildCuisineDef } from './cuisine';
 import { buildGalionDef } from './galion';
 import { buildGymDef } from './gym';
 import { buildUndergroundDef } from './underground';
-import { loadGlbArena } from './glbArena';
+import { loadGlbArena, type GlbPiece } from './glbArena';
 import { buildPoolDef } from './pool';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
@@ -75,6 +75,10 @@ interface PropRuntime {
   dead: boolean;
   cooldownUntil: number;
   launchIdx: number;
+  /** Arène .glb à pièces groupées : recopie la pose du holder dans les instances (appelée après chaque mise à jour du corps). */
+  sync?: () => void;
+  /** Racine cassable : appelée au premier coup à la place du réveil en bloc. */
+  onBreak?: (dir: THREE.Vector3) => void;
 }
 
 interface GymSetPieceRuntime {
@@ -123,7 +127,9 @@ interface LoadedMap {
   /** Socles qui rétrécissent quand un anneau tombe (archipel). */
   shrinkers: { obj: THREE.Object3D; spec: NonNullable<GroundPiece['shrinkWithRing']> }[];
   /** Arène .glb : comptes du chargement (décor fusionné, accessoires physiques). */
-  glbStats?: { statics: number; merged: number; pieces: number; decorPieces: number };
+  glbStats?: { statics: number; merged: number; pieces: number; decorPieces: number; batched?: number };
+  glbPieces?: Map<string, GlbPiece>;
+  glbBatches?: THREE.BatchedMesh[];
 }
 
 let current: LoadedMap | null = null;
@@ -805,14 +811,46 @@ async function buildGlbArenaVisuals(ctx: Ctx, map: LoadedMap) {
       collider: { type: 'box', hx: pc.size / 2, hy: pc.size / 2, hz: pc.size / 2 },
       triggerRadius: Math.max(0.9, pc.size * 0.55), impulse: pc.kind === 'break' ? 3.2 : pc.mass > 30 ? 2.4 : 3.6,
     };
-    map.props.set(pc.id, {
+    const runtime: PropRuntime = {
       id: pc.id, spec: propSpec, kind: 'knockable', holder: pc.holder, body: pc.body, colliderHandle: pc.collider.handle,
-      worldPos: new THREE.Vector3(pc.pos[0], pc.pos[1], pc.pos[2]), dead: false, cooldownUntil: 0, launchIdx: 0,
-    });
+      worldPos: new THREE.Vector3(pc.pos[0], pc.pos[1], pc.pos[2]), dead: false, cooldownUntil: 0, launchIdx: 0, sync: pc.sync,
+    };
+    if (pc.breakApart) runtime.onBreak = (dir) => breakGlbPiece(ctx, map, runtime, pc, dir);
+    map.props.set(pc.id, runtime);
     map.triggerByCollider.set(pc.collider.handle, pc.id);
     map.groundColliders.add(pc.collider.handle);
+    (map.glbPieces ??= new Map()).set(pc.id, pc);
   }
+  map.glbBatches = res.batches;
   map.glbStats = res.stats;
+}
+
+/** Casse d'une racine `break_` : ses morceaux deviennent des corps dynamiques ; ils restent là où ils tombent jusqu'à la fin du combat (la map est neuve au combat suivant). */
+function breakGlbPiece(ctx: Ctx, map: LoadedMap, root: PropRuntime, pc: GlbPiece, dir: THREE.Vector3) {
+  const parts = pc.breakApart?.(dir) ?? [];
+  for (const part of parts) {
+    const spec: PropSpec = { id: part.id, kind: 'knockable', pos: part.pos, build: { kind: 'procedural', shape: 'giantFallback' }, collider: { type: 'box', hx: 0.1, hy: 0.1, hz: 0.1 } };
+    map.props.set(part.id, {
+      id: part.id, spec, kind: 'knockable', holder: part.holder, body: part.body, colliderHandle: part.collider.handle,
+      worldPos: new THREE.Vector3(part.pos[0], part.pos[1], part.pos[2]), dead: true, cooldownUntil: 0, launchIdx: 0, sync: part.sync,
+    });
+    map.groundColliders.add(part.collider.handle);
+    (map.glbPieces ??= new Map()).set(part.id, part);
+    // Un morceau égaré (sous le sol, hors de la salle) retourne à sa pose cassée du fichier.
+    if (part.rest) {
+      const rest = part.rest;
+      ctx.loop.later(4, () => {
+        if (current !== map) return;
+        const t = part.body.translation();
+        if (t.y < -0.5 || Math.hypot(t.x, t.z) > 40) {
+          part.body.setTranslation({ x: rest.pos.x, y: rest.pos.y, z: rest.pos.z }, true);
+          part.body.setRotation({ x: rest.quat.x, y: rest.quat.y, z: rest.quat.z, w: rest.quat.w }, true);
+          part.body.setLinvel({ x: 0, y: 0, z: 0 }, true); part.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+        }
+      });
+    }
+  }
+  void root;
 }
 
 async function buildVisuals(ctx: Ctx, map: LoadedMap) {
@@ -1100,6 +1138,13 @@ function triggerProp(ctx: Ctx, map: LoadedMap, prop: PropRuntime) {
     case 'knockable': {
       prop.dead = true;
       map.groundColliders.delete(prop.colliderHandle);
+      if (prop.onBreak) {                                  // racine cassable : les morceaux partent, rien ne se réveille en bloc
+        const d = new THREE.Vector3(ctx.state.players[0]!.pos[0] - prop.worldPos.x, 0, ctx.state.players[0]!.pos[2] - prop.worldPos.z);
+        d.lengthSq() > 1e-4 ? d.normalize().negate() : d.set(1, 0, 0);
+        prop.onBreak(d);
+        ctx.bus.emit('prop:triggered', { propId: prop.id, kind: 'knockable' });
+        break;
+      }
       prop.body.setBodyType(R.RigidBodyType.Dynamic, true);
       const a = Math.random() * Math.PI * 2;
       const f = prop.spec.impulse ?? 5;
@@ -1475,6 +1520,7 @@ function tick(ctx: Ctx, dt: number) {
       prop.holder.quaternion.set(rot.x, rot.y, rot.z, rot.w);
       prop.worldPos.set(tr.x, tr.y, tr.z);
       if (prop.holder.parent !== map.group) map.group.attach(prop.holder);
+      prop.sync?.();
     }
     if (prop.kind === 'launcher' && ctx.loop.time >= prop.cooldownUntil) {
       for (const p of ctx.state.players) {
@@ -1622,7 +1668,9 @@ export async function install(ctx: Ctx): Promise<void> {
     return true;
   };
   window.__mapProps = () => (current ? [...current.props.values()].map((p) => { const t = p.body.translation(); return { id: p.id, x: +t.x.toFixed(3), y: +t.y.toFixed(3), z: +t.z.toFixed(3), dyn: p.body.isDynamic() }; }) : []);
+  window.__mapPiece = (id) => current?.glbPieces?.get(id)?.debug?.() ?? null;
+  window.__mapBatches = () => (current?.glbBatches ?? []).map((b) => { let v = 0; for (let i = 0; i < b.instanceCount; i++) if (b.getVisibleAt(i)) v++; return { name: b.name, instances: b.instanceCount, visible: v }; });
   window.__mapInfo = () => (current ? { id: current.def.id, loaded: current.def.glbArena ? !!current.glbStats : true, glb: current.glbStats ?? null, props: current.props.size } : null);
 }
 
-declare global { interface Window { __mapKick?: (id: string, vx: number, vy: number, vz: number) => boolean; __mapProps?: () => { id: string; x: number; y: number; z: number; dyn: boolean }[]; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null; __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }
+declare global { interface Window { __mapPiece?: (id: string) => { parts: number; hiddenOnBreak: { batch: string; visible: boolean }[]; broken: boolean } | null; __mapBatches?: () => { name: string; instances: number; visible: number }[]; __mapKick?: (id: string, vx: number, vy: number, vz: number) => boolean; __mapProps?: () => { id: string; x: number; y: number; z: number; dyn: boolean }[]; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null; __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }

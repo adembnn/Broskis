@@ -4,7 +4,7 @@ Quand un lot (C, F, G, I...) change la scene ou les textures, relancer ce script
   blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- export [--tex]     ecrit le glb, gymColliders.ts et le manifeste
   blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- occl               rayons camera -> combattants sur une grille de poses : quels objets du decor masquent (a rendre estompables)
   blender -b --factory-startup --python tools/maps-blender/gym3_export.py -- dump               liste les objets (nom, triangles, materiaux, extras) sans ecrire
-  --tex : rejoue d'abord gym3_tex.py (feuilles terrain / props / decals + layout.json) ; sinon les PNG deja versionnes dans gym3-tex/ servent tels quels.
+  --tex : rejoue d'abord les feuilles (gym3_tex_mobilier.main() : terrain / props / decals + layout.json ; fans.png et murs.png ont leurs propres scripts) ; sinon les PNG deja versionnes dans gym3-tex/ servent tels quels.
 Ce que fait la preparation :
   - lumieres, camera et mannequins ne sortent pas ; hierarchie et noms static_ / phys_ / break_ / move_ gardes, extras mass / collider / friction ecrits ;
   - tous les emissifs (lentilles, neons, halos, fenetres) passent dans UN materiau `M_glow` : l'intensite est cuite dans COLOR_0 (couleur x force / GLOW_NORM), le moteur applique GLOW_NORM ;
@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-MODE = next((a for a in argv if a in ('export', 'dump', 'occl')), 'dump')
+MODE = next((a for a in argv if a in ('export', 'dump', 'occl', 'trim')), 'dump')
 OUT_GLB = os.path.join(REPO, 'public', 'assets', 'arenas', 'gym.glb')
 OUT_TS = os.path.join(REPO, 'src', 'scene', 'maps', 'gymColliders.ts')
 OUT_MANIFEST = os.path.join(REPO, 'reports', 'arenes-v1', 'assets-3d', 'lotK-gym.manifest.json')
@@ -31,8 +31,9 @@ TOL = 0.05                # ecart toleré entre les cotes de gymColliders.ts et 
 os.environ['GYM_NOCLIP'] = '1'                      # l'alpha-clip de Blender (noeud Math) n'existe pas en glTF : le moteur decoupe a 0,5 (alphaTest)
 sys.argv = [sys.argv[0], '--', '1', '--fast']
 if '--tex' in argv:
-    import gym3_tex
-    gym3_tex.main()
+    import gym3_tex                                    # noqa : charge les modules de feuilles
+    import gym3_tex_mobilier                           # entree reelle des feuilles : decalques du mobilier (lot H) + rangement MaxRects ; gym3_tex.main() seul perd les cases jcard_*, wet_face...
+    gym3_tex_mobilier.main()
 import bpy, bmesh
 from mathutils import Vector
 import gym3_common as C
@@ -51,10 +52,20 @@ def bbox_game(o):
     return tuple(min(p[i] for p in pts) for i in range(3)), tuple(max(p[i] for p in pts) for i in range(3))
 
 
+def read_colboxes():
+    """Boites des colliders multi-boites du lot J (empties `colbox_<tag>_<n>`, position = centre, echelle = demi-taille, repere de l'objet parent) -> {tag: [(x0,y0,z0,x1,y1,z1) en repere JEU]}."""
+    out = {}
+    for e in sorted((o for o in bpy.data.objects if o.type == 'EMPTY' and o.name.startswith('colbox_')), key=lambda o: o.name):
+        pts = [game(e.matrix_world @ Vector((sx, sy, sz))) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        out.setdefault(e.name.split('_')[1], []).append(tuple(min(p[i] for p in pts) for i in range(3)) + tuple(max(p[i] for p in pts) for i in range(3)))
+    return out
+
+
 def clean():
-    """Ne garde que les maillages : les lumieres de gym3 et la camera n'ont pas de sens pour le moteur."""
+    """Garde les maillages et les racines `break_*` (empties du lot J, parents des morceaux) ; les lumieres de gym3, la camera et les empties `colbox_*` (deja lus) ne sortent pas."""
     for o in list(bpy.data.objects):
-        if o.type != 'MESH': bpy.data.objects.remove(o, do_unlink=True)
+        if o.type == 'MESH' or (o.type == 'EMPTY' and o.name.startswith('break_')): continue
+        bpy.data.objects.remove(o, do_unlink=True)
 
 
 def strip_orphans():
@@ -137,6 +148,69 @@ def tag_extras():
         if m.name == 'M_props': m['alphaClip'] = 0.5
 
 
+# ------------------------------------------------------------------ triangles invisibles (decor FIXE seulement : les accessoires basculent, leur dessous peut se voir)
+FIXED_LIKE = ('static_', 'move_bleachers')
+NEVER_TRIM = ('static_terrain', 'static_floor_decals')
+
+
+def hidden_polys(o):
+    """Indices de polygones qu'aucune camera du jeu ne voit (camera dans la salle, au-dessus du parquet, sous le plafond) :
+    sous_sol  : face tournee vers le bas dont le sommet le plus haut est a <= 2 cm du parquet (dessous des objets poses), ou coque d'encre entierement sous le parquet ;
+    toit      : face tournee vers le haut dont tous les sommets sont au-dessus du plafond (dessus du toit et du plafond) ;
+    fans_dos  : dos des cartons de fans (tournes vers le nord pour les gradins, vers le sud pour ceux de la scene : la camera ne s'y trouve jamais) et face avant de leur coque d'encre (culling) ;
+    mur_ext   : face d'un panneau de mur tournee vers l'exterieur, sur la moitie exterieure de son epaisseur."""
+    mw = o.matrix_world; r3 = mw.to_3x3(); out = {'sous_sol': [], 'toit': [], 'mur_ext': [], 'fans_dos': []}
+    me = o.data
+    for p in me.polygons:
+        pts = [game(mw @ me.vertices[v].co) for v in p.vertices]
+        n = r3 @ p.normal; ng = (n.x, n.z, -n.y); ymax = max(q[1] for q in pts); ymin = min(q[1] for q in pts)
+        if (ng[1] < -0.5 and ymax <= 0.02) or ymax < -0.001: out['sous_sol'].append(p.index)
+        elif ng[1] > 0.5 and ymin >= 8.7 and o.name in ('static_roof', 'static_ceiling', 'static_set_dressing', 'static_ring_rig'): out['toit'].append(p.index)
+        elif (o.name == 'static_fans_cardboard' and ng[2] < -0.5) or (o.name == 'static_stage_fans' and ng[2] > 0.5): out['fans_dos'].append(p.index)
+        elif o.name.startswith('static_wallpanel'):
+            cx = sum(q[0] for q in pts) / len(pts); cz = sum(q[2] for q in pts) / len(pts)
+            if (abs(ng[0]) > 0.7 and cx * ng[0] > 0 and abs(cx) > HX + 0.25) or (abs(ng[2]) > 0.7 and cz * ng[2] > 0 and abs(cz) > HZ + 0.25): out['mur_ext'].append(p.index)
+    return out
+
+
+def strip_hidden(apply=True):
+    tot = {'sous_sol': 0, 'toit': 0, 'mur_ext': 0, 'fans_dos': 0}; per = {}
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not o.name.startswith(FIXED_LIKE) or o.name in NEVER_TRIM: continue
+        h = hidden_polys(o); idx = set(i for v in h.values() for i in v)
+        if not idx: continue
+        tri = {k: sum(len(o.data.polygons[i].vertices) - 2 for i in v) for k, v in h.items()}
+        per[o.name] = tri
+        for k, v in tri.items(): tot[k] += v
+        if apply:
+            bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in idx], context='FACES')
+            dead = [v for v in bm.verts if not v.link_faces]
+            if dead: bmesh.ops.delete(bm, geom=dead, context='VERTS')
+            bm.to_mesh(o.data); o.data.update(); bm.free()
+    return tot, per
+
+
+def casse_game_extras():
+    """Pose cassee de chaque morceau (lot J : `casse_loc` / `casse_rot`, repere Blender de la racine) convertie dans le repere du glTF (y haut, relatif a la racine) :
+    extras `casse_pos` [x, y, z] et `casse_quat` [x, y, z, w]. Calculee par la matrice locale reelle du morceau (parent-inverse compris), donc identique a ce que l'exporteur ecrit pour la pose intacte."""
+    from mathutils import Matrix, Euler
+    C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+    n = 0
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or 'casse_loc' not in o: continue
+        loc0, rot0 = o.location.copy(), o.rotation_euler.copy()
+        o.location = Vector(o['casse_loc']); o.rotation_euler = Euler(o['casse_rot'], 'XYZ')
+        bpy.context.view_layer.update()
+        m = C @ o.matrix_local @ C.transposed()
+        t, q, _ = m.decompose()
+        o['casse_pos'] = [round(t.x, 4), round(t.y, 4), round(t.z, 4)]; o['casse_quat'] = [round(q.x, 5), round(q.y, 5), round(q.z, 5), round(q.w, 5)]
+        o.location, o.rotation_euler = loc0, rot0
+        n += 1
+    bpy.context.view_layer.update()
+    return n
+
+
 def rows():
     dg = bpy.context.evaluated_depsgraph_get(); out = []
     for o in bpy.data.objects:
@@ -158,7 +232,8 @@ def cyl(id_, x, z, r, y0, y1):
     return dict(id=id_, pos=[round(x, 3), round((y0 + y1) / 2, 3), round(z, 3)], collider=dict(type='cylinder', radius=r, halfHeight=round((y1 - y0) / 2, 3)))
 
 
-def static_colliders():
+def static_colliders(colboxes=None):
+    colboxes = colboxes or {}
     out = []
     W = 0.6                                                    # epaisseur des murs invisibles (m), vers l'exterieur
     out.append(box('sol', -HX - W, HX + W, -HZ - W, HZ + W, 0.0, -0.5))
@@ -173,12 +248,18 @@ def static_colliders():
             out.append(box(f'ring-palier-{sx}{sy}', xa[0], xa[1], zc - 0.7, zc + 0.7, RING_Y, 0.0))
             out.append(box(f'ring-marche-{sx}{sy}', xb[0], xb[1], zc - 0.7, zc + 0.7, 0.56, 0.0))
             out.append(cyl(f'poteau-{sx}{sy}', sx * 7.7, sy * 7.7, 0.2, RING_Y, RING_Y + 1.7))
-    out.append(box('scene', -10.0, 10.0, 13.0, 15.9, STAGE_Y, 0.0))
-    for sx in (-1, 1):                                          # escalier de la scene : 3 marches (0,4 / 0,8 / 1,2 m)
-        for (a, b, top) in ((10.8, 11.2, 0.4), (10.4, 10.8, 0.8), (10.0, 10.4, STAGE_Y)):
-            xs = sorted((sx * a, sx * b)); out.append(box(f'scene-marche-{sx}-{top}', xs[0], xs[1], 13.0, 15.2, top, 0.0))
-    for i in range(5):                                          # gradins : 5 rangs de 0,9 m de profondeur, 0,45 m de haut chacun
-        zf = -10.6 - 0.9 * i; out.append(box(f'gradin-{i}', -16.0, 16.0, zf - 0.9, zf, 0.45 * (i + 1), 0.0))
+    if colboxes.get('stage'):                                   # lot J : 7 boites (estrade, 2 x 2 marches, 2 colonnes), lues dans la scene
+        for k, (x0, y0, z0, x1, y1, z1) in enumerate(colboxes['stage'], 1): out.append(box(f'scene-{k}', x0, x1, z0, z1, y1, y0))
+    else:
+        out.append(box('scene', -10.0, 10.0, 13.0, 15.9, STAGE_Y, 0.0))
+        for sx in (-1, 1):                                      # escalier de la scene : 3 marches (0,4 / 0,8 / 1,2 m)
+            for (a, b, top) in ((10.8, 11.2, 0.4), (10.4, 10.8, 0.8), (10.0, 10.4, STAGE_Y)):
+                xs = sorted((sx * a, sx * b)); out.append(box(f'scene-marche-{sx}-{top}', xs[0], xs[1], 13.0, 15.2, top, 0.0))
+    if colboxes.get('bleachers'):                               # lot J : une boite par rang
+        for k, (x0, y0, z0, x1, y1, z1) in enumerate(colboxes['bleachers']): out.append(box(f'gradin-{k}', x0, x1, z0, z1, y1, y0))
+    else:
+        for i in range(5):                                      # gradins : 5 rangs de 0,9 m de profondeur, 0,45 m de haut chacun
+            zf = -10.6 - 0.9 * i; out.append(box(f'gradin-{i}', -16.0, 16.0, zf - 0.9, zf, 0.45 * (i + 1), 0.0))
     return out
 
 
@@ -273,27 +354,34 @@ def occlusion_scan():
 
 
 def main():
+    colboxes = read_colboxes()
     clean()
+    trimmed = strip_hidden(apply=(MODE != 'trim'))[0] if MODE != 'trim' else {}
     orphans = strip_orphans()
     st = prepare_materials()
     tag_extras()
+    npose = casse_game_extras()
     data = rows()
     total = sum(r['tris'] for r in data)
+    if MODE == 'trim':
+        tot, per = strip_hidden(apply=False)
+        for k, v in per.items(): print('  %-28s %s' % (k, v))
+        print('TRIM total', tot, 'somme', sum(tot.values()), 'sur', total); return
     if MODE == 'dump':
         for r in data:
             print('%-30s %6d tri  mass=%s coll=%s fr=%s  min=%s max=%s  mats=%s parent=%s' % (r['name'], r['tris'], r['mass'], r['collider'], r['friction'], r['min'], r['max'], ','.join(r['mats']), r['parent']))
-        print('TOTAL objets', len(data), 'triangles', total, 'sommets orphelins supprimes', orphans, 'polygones emissifs', st['glow_polys'])
+        print('TOTAL objets', len(data), 'poses cassees', npose, 'triangles', total, 'triangles caches retires', sum(trimmed.values()), trimmed, 'sommets orphelins supprimes', orphans, 'polygones emissifs', st['glow_polys'])
         return
     if MODE == 'occl':
         occlusion_scan(); return
-    cols = static_colliders()
+    cols = static_colliders(colboxes)
     bad = check_against_scene(cols)
     if bad:
         print('ECART cotes / scene :'); [print('  -', b) for b in bad]
         sys.exit(2)
     bpy.ops.object.select_all(action='DESELECT')
     for o in bpy.data.objects:
-        if o.type == 'MESH': o.select_set(True)
+        if o.type in ('MESH', 'EMPTY'): o.select_set(True)      # les racines break_* (empties) portent la hierarchie des morceaux
     os.makedirs(os.path.dirname(OUT_GLB), exist_ok=True)
     kw = dict(filepath=OUT_GLB, export_format='GLB', use_selection=True, export_apply=True, export_extras=True, export_yup=True,
               export_image_format='WEBP', export_texcoords=True, export_normals=True, export_materials='EXPORT', export_cameras=False, export_lights=False,
@@ -307,7 +395,7 @@ def main():
             else: raise
     write_ts(cols)
     os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
-    json.dump(dict(objects=data, orphans_removed=orphans, glow_norm=GLOW_NORM, colliders=len(cols)), open(OUT_MANIFEST, 'w'), indent=1)
+    json.dump(dict(objects=data, hidden_triangles_removed=trimmed, orphans_removed=orphans, glow_norm=GLOW_NORM, colliders=len(cols)), open(OUT_MANIFEST, 'w'), indent=1)
     print('EXPORT OK', OUT_GLB, os.path.getsize(OUT_GLB), 'octets;', len(data), 'objets;', total, 'triangles; collisions statiques', len(cols))
 
 
