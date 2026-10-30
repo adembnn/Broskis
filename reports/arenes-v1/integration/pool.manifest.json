@@ -2,7 +2,7 @@
  "objects": [
   {
    "name": "break_GULLY",
-   "tris": 2576,
+   "tris": 2064,
    "mats": [
     "M_acc",
     "M_ink"

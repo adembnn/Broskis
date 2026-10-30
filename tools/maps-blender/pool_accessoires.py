@@ -323,8 +323,8 @@ def barrier():
     A = AccD()
     A.box((2.0, 0.62, 0.42), (0, 0, 0.21), S('solid', 'concrete'), faces=_faces4(S('solid', 'concrete', tone='top'), S('solid', 'concrete')))
     A.box((2.0, 0.4, 0.4), (0, 0, 0.62), S('stripes', 'yellow', 'navy', 6, 'd'), faces=_faces4(S('solid', 'yellow', tone='top'), S('stripes', 'yellow', 'navy', 6, 'd'), S('solid', 'yellow')))
-    A.box((1.9, 0.2, 0.2), (0, 0, 0.92), S('stripes', 'cream', 'coral', 6, 'v'), faces=_faces4(S('solid', 'cream', tone='top'), S('stripes', 'cream', 'coral', 6, 'v'), S('solid', 'coral')))
-    for sx in (-0.6, 0.6): A.box((0.5, 0.64, 0.16), (sx, 0, 0.3), S('solid', 'blue'), faces={'+z': S('solid', 'blue', tone='top')})
+    A.box((1.9, 0.2, 0.2), (0, 0, 0.92), S('stripes', 'cream', 'mustard', 6, 'v'), faces=_faces4(S('solid', 'cream', tone='top'), S('stripes', 'cream', 'mustard', 6, 'v'), S('solid', 'mustard')))
+    for sx in (-0.6, 0.6): A.box((0.5, 0.64, 0.16), (sx, 0, 0.3), S('solid', 'sky'), faces={'+z': S('solid', 'sky', tone='top')})
     return A
 
 def planter(h_bush=0.55, wide=1.4):
@@ -373,10 +373,10 @@ def toy_duck():
     A.ell((0.62, 0.45, 0.42), (0, 0, 0.5), body, seg=10, rings=6)
     A.ell((0.3, 0.28, 0.3), (0.5, 0, 0.98), y, seg=9, rings=6)
     A.ell((0.2, 0.2, 0.14), (-0.62, 0, 0.7), y, seg=8, rings=4)
-    A.ell((0.17, 0.17, 0.06), (0.82, 0, 0.9), _sl('orange'), seg=8, rings=4)
+    A.ell((0.17, 0.17, 0.06), (0.82, 0, 0.9), _sl('mustard'), seg=8, rings=4)
     for s in (-1, 1):
         A.ell((0.07, 0.07, 0.07), (0.72, s * 0.12, 1.08), _sl('cream'), seg=6, rings=4); A.ell((0.04, 0.04, 0.04), (0.77, s * 0.12, 1.08), _sl('navy'), seg=5, rings=3)
-        A.ell((0.3, 0.07, 0.24), (-0.05, s * 0.43, 0.55), _sl('orange'), seg=7, rings=4)
+        A.ell((0.3, 0.07, 0.24), (-0.05, s * 0.43, 0.55), _sl('yellow'), seg=7, rings=4)
     return A
 
 def toy_turtle():
@@ -424,7 +424,7 @@ def board_rack():
     for sx in (-0.5, 0.5): A.tube((sx, -0.3, 0), (sx, 0.1, 1.0), 0.03, st, seg=5); A.tube((sx, 0.35, 0), (sx, 0.1, 1.0), 0.03, st, seg=5)
     A.tube((-0.5, 0.1, 1.0), (0.5, 0.1, 1.0), 0.03, st, seg=5)
     A.box((1.1, 0.5, 0.04), (0, 0.0, 0.3), S('wood', 'wood', 1), faces={'+z': S('solid', 'wood', tone='top')})
-    sp = (S('stripes', 'yellow', 'cream', 3, 'v'), S('dots', 'sky', 'cream', 2, 3), S('stripes', 'coral', 'cream', 3, 'v'), S('stars', 'cream', 'teal', 1), S('dots', 'mustard', 'cream', 2, 3))
+    sp = (S('stripes', 'yellow', 'cream', 3, 'v'), S('dots', 'sky', 'cream', 2, 3), S('stripes', 'mustard', 'cream', 3, 'v'), S('stars', 'cream', 'teal', 1), S('dots', 'mustard', 'cream', 2, 3))
     for i, c in enumerate(sp):
         A.box((0.2, 0.04, 0.5), (-0.4 + i * 0.2, -0.08, 0.58), c, rot=(-0.15, 0, 0), faces={'+x': _sl('greyD'), '-x': _sl('greyD'), '+z': _sl('greyD', 'top')})
     return A
@@ -444,7 +444,7 @@ def bin2():
 def noodles():
     """128 : pot a rayures entieres et 8 frites unies (plus de motif de feuille sur une frite)."""
     A = AccD(); A.cyl(0.3, 0.26, 0.5, (0, 0, 0.25), S('stripes', 'teal', 'cream', 5, 'v'), cap=_sl('teal', 'top'), seg=9)
-    cols = ('sky', 'yellow', 'green', 'coral', 'mustard', 'sky', 'green', 'yellow')
+    cols = ('sky', 'yellow', 'green', 'teal', 'mustard', 'sky', 'green', 'yellow')
     for i in range(8):
         a = 2 * PI * i / 8; A.tube((0.12 * math.cos(a), 0.12 * math.sin(a), 0.3), (0.23 * math.cos(a), 0.23 * math.sin(a), 1.5), 0.045, _sl(cols[i]), seg=5)
     return A
@@ -456,20 +456,20 @@ def _rng(a, b): return pool_lib.RNG.uniform(a, b)
 def gully(loc, yaw):
     """130 : mouette gonflable GULLY, poussable : corps creme, manteau et ailes gris, bout d'ailes bleu nuit, bec et pattes jaunes (5 teintes) ; elle se tient sur un chariot a 4 roulettes SOUDE a ses pattes."""
     A = AccD(); cr = _sl('cream'); gy = _sl('steel'); yl = _sl('yellow'); nv = _sl('navy')
-    A.ell((1.2, 0.58, 0.5), (0.2, 0, 0.98), cr, rot=(0, -0.22, 0), seg=14, rings=8)
-    A.ell((0.85, 0.5, 0.2), (0.3, 0, 1.3), gy, rot=(0, -0.22, 0), seg=12, rings=6)
+    A.ell((1.2, 0.58, 0.5), (0.2, 0, 0.98), cr, rot=(0, -0.22, 0), seg=12, rings=6)
+    A.ell((0.85, 0.5, 0.2), (0.3, 0, 1.3), gy, rot=(0, -0.22, 0), seg=10, rings=5)
     A.ell((0.6, 0.3, 0.12), (1.5, 0, 1.2), gy, rot=(0, 0.35, 0), seg=9, rings=5)
     for s in (-1, 1):
-        A.ell((0.45, 0.62, 0.07), (0.3, s * 0.88, 1.2), gy, rot=(s * 0.3, 0.0, 0.0), seg=12, rings=6)
+        A.ell((0.45, 0.62, 0.07), (0.3, s * 0.88, 1.2), gy, rot=(s * 0.3, 0.0, 0.0), seg=10, rings=5)
         A.ell((0.3, 0.2, 0.06), (0.38, s * 1.42, 1.04), nv, rot=(s * 0.3, 0.0, 0.0), seg=7, rings=4)
         A.tube((0.1, s * 0.22, 0.62), (-0.02, s * 0.22, 0.04), 0.045, yl, seg=6)
         A.ell((0.17, 0.13, 0.03), (-0.1, s * 0.22, 0.05), yl, seg=7, rings=3)
-    A.tube((-0.75, 0, 1.12), (-1.05, 0, 1.52), 0.2, cr, seg=10, r2=0.17)
-    A.tube((-1.05, 0, 1.52), (-1.22, 0, 1.78), 0.17, cr, seg=10, r2=0.15)
-    A.ell((0.3, 0.27, 0.27), (-1.32, 0, 1.86), cr, seg=12, rings=7)
+    A.tube((-0.75, 0, 1.12), (-1.05, 0, 1.52), 0.2, cr, seg=8, r2=0.17)
+    A.tube((-1.05, 0, 1.52), (-1.22, 0, 1.78), 0.17, cr, seg=8, r2=0.15)
+    A.ell((0.3, 0.27, 0.27), (-1.32, 0, 1.86), cr, seg=10, rings=6)
     A.cyl(0.12, 0.05, 0.74, (-1.88, 0, 1.78), yl, cap=yl, rot=(0, -PI / 2 + 0.12, 0), seg=8)
     for s in (-1, 1): A.ell((0.085, 0.085, 0.085), (-1.52, s * 0.19, 1.92), _sl('cream'), seg=6, rings=4); A.ell((0.045, 0.045, 0.045), (-1.6, s * 0.2, 1.92), nv, seg=5, rings=3)
-    A.box((0.9, 0.72, 0.05), (0.0, 0.0, 0.025), _sl('blue'), faces={'+z': _sl('blue', 'top')})                  # chariot sous les pattes
+    A.box((0.9, 0.72, 0.05), (0.0, 0.0, 0.025), _sl('sky'), faces={'+z': _sl('sky', 'top')})                  # chariot sous les pattes
     for sx in (-0.34, 0.34):
         for sy in (-1, 1): A.cyl(0.07, 0.07, 0.05, (sx, sy * 0.375, 0.07), _sl('navy'), cap=_sl('navy', 'top'), rot=(PI / 2, 0, 0), seg=8)
     o = A.build('GULLY', loc=loc, yaw=yaw, coll='Break', kind='break', mass=20, collider='convex', bevel=0, outline=0.04)
@@ -507,7 +507,7 @@ def easel_board(loc, yaw):
     """099 : chevalet de Nigel : pieds de bois, panneau a texte net a 2x la densite, DOS en planches (plus de gris-bleu vierge). Le decalque 098 disparait."""
     A = AccD(); leg = S('wood', 'wood', 8)
     for s in (-1, 1): A.tube((s * 0.5, 0.0, 0.0), (s * 0.3, -0.2, 1.7), 0.03, leg, seg=6)
-    A.tube((0, 0.35, 0.0), (0, 0.05, 1.5), 0.03, leg, seg=6)
+    A.tube((0, 0.35, 0.0), (0, 0.05, 1.56), 0.03, leg, seg=6)
     A.box((0.7, 0.34, 0.05), (0, -0.08, 1.56), S('wood', 'wood', 1), faces={'+z': S('wood', 'wood', 1, tone='top')})                          # charniere du haut : relie le pied arriere aux deux avant
     A.box((1.2, 0.24, 0.04), (0, -0.16, 0.68), S('wood', 'wood', 1), faces={'+z': S('wood', 'wood', 1, tone='top')})                       # tablette : relie le panneau aux pieds
     A.box((1.36, 0.05, 0.9), (0, -0.25, 1.1), _sl('woodD'), faces={'-y': S('sign', dens=2), '+y': S('wood', 'wood', 4), '+z': _sl('woodD', 'top')})
@@ -517,13 +517,13 @@ def cone(name, loc):
     """092/093 : cone de chantier : socle bleu nuit, cone orange a une bande creme entiere."""
     A = AccD()
     A.box((0.4, 0.4, 0.04), (0, 0, 0.02), _sl('navy'), faces={'+z': _sl('navy', 'top')})
-    A.cyl(0.15, 0.025, 0.52, (0, 0, 0.3), S('stripes', 'orange', 'cream', 1, 'h'), cap=_sl('orange', 'top'), seg=10)
+    A.cyl(0.15, 0.025, 0.52, (0, 0, 0.3), S('stripes', 'mustard', 'cream', 1, 'h'), cap=_sl('mustard', 'top'), seg=10)
     return A.build(name, loc=loc, yaw=_rng(0, 3), coll='Phys', kind='phys', mass=1.2, collider='cylinder', bevel=0, outline=0.033)
 
 def barrel(name, loc, kind='phys'):
     """094/095 : bidon de chlore : bleu a deux cerceaux creme entiers, couvercle creme, bouchon corail."""
-    A = AccD(); A.cyl(0.3, 0.3, 0.88, (0, 0, 0.44), S('stripes', 'blue', 'cream', 2, 'h'), cap=_sl('cream', 'top'), seg=12)
-    A.cyl(0.05, 0.05, 0.06, (0.12, 0.08, 0.91), _sl('coral'), cap=_sl('coral', 'top'), seg=8)
+    A = AccD(); A.cyl(0.3, 0.3, 0.88, (0, 0, 0.44), S('stripes', 'sky', 'cream', 2, 'h'), cap=_sl('cream', 'top'), seg=12)
+    A.cyl(0.05, 0.05, 0.06, (0.12, 0.08, 0.91), _sl('mustard'), cap=_sl('mustard', 'top'), seg=8)
     return A.build(name, loc=loc, yaw=_rng(0, 6), coll='Phys', kind='phys', mass=30, collider='cylinder', bevel=0, outline=OL)
 
 def trash_bin(name, loc, tilt=False):
@@ -535,8 +535,8 @@ def trash_bin(name, loc, tilt=False):
 
 def lawn_chair(name, loc, yaw):
     """101-103 : chaise : assise et dossier a rayures corail et creme, pieds bleu nuit (plus de blanc pur)."""
-    A = AccD(); st = S('stripes', 'coral', 'cream', 4, 'v'); nv = _sl('navy')
-    A.box((0.5, 0.46, 0.05), (0, 0, 0.42), st, faces={'+z': S('stripes', 'coral', 'cream', 4, 'v', tone='top')})
+    A = AccD(); st = S('stripes', 'mustard', 'cream', 4, 'v'); nv = _sl('navy')
+    A.box((0.5, 0.46, 0.05), (0, 0, 0.42), st, faces={'+z': S('stripes', 'mustard', 'cream', 4, 'v', tone='top')})
     A.box((0.5, 0.05, 0.5), (0, 0.22, 0.68), st, rot=(0.16, 0, 0))
     for sx in (-1, 1):
         for sy in (-1, 1): A.tube((sx * 0.22, sy * 0.2, 0.0), (sx * 0.22, sy * 0.2, 0.42), 0.022, nv, seg=5)
@@ -545,7 +545,7 @@ def lawn_chair(name, loc, yaw):
 
 def cooler(loc, yaw):
     """100 : glaciere corail, couvercle creme, poignee bleu nuit."""
-    A = AccD(); A.box((0.62, 0.4, 0.38), (0, 0, 0.19), _sl('coral'), faces={'+z': _sl('coral', 'top')}); A.box((0.64, 0.42, 0.07), (0, 0, 0.42), _sl('cream'), faces={'+z': _sl('cream', 'top')})
+    A = AccD(); A.box((0.62, 0.4, 0.38), (0, 0, 0.19), _sl('sky'), faces={'+z': _sl('sky', 'top')}); A.box((0.64, 0.42, 0.07), (0, 0, 0.42), _sl('cream'), faces={'+z': _sl('cream', 'top')})
     A.box((0.2, 0.05, 0.04), (0, -0.22, 0.4), _sl('navy'))
     return A.build('cooler', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=6, collider='box', bevel=0, outline=OL)
 
@@ -555,7 +555,7 @@ def folding_table(loc, yaw):
     A.box((1.8, 0.75, 0.05), (0, 0, 0.74), _sl('teal'), faces={'+z': S('stripes', 'teal', 'cream', 6, 'v', tone='top')})
     for sx in (-1, 1):
         A.tube((sx * 0.8, -0.3, 0.0), (sx * 0.8, 0.3, 0.72), 0.022, nv, seg=5); A.tube((sx * 0.8, 0.3, 0.0), (sx * 0.8, -0.3, 0.72), 0.022, nv, seg=5)
-    A.box((0.34, 0.24, 0.16), (-0.5, 0, 0.84), _sl('coral'), faces={'+z': _sl('coral', 'top')}); A.cyl(0.07, 0.07, 0.1, (0.1, 0.1, 0.82), _sl('yellow'), cap=_sl('yellow', 'top'), rot=(0, PI / 2, 0), seg=8)
+    A.box((0.34, 0.24, 0.16), (-0.5, 0, 0.84), _sl('sky'), faces={'+z': _sl('sky', 'top')}); A.cyl(0.07, 0.07, 0.1, (0.1, 0.1, 0.82), _sl('yellow'), cap=_sl('yellow', 'top'), rot=(0, PI / 2, 0), seg=8)
     A.tube((0.45, 0.0, 0.76), (0.45, 0.0, 1.05), 0.012, nv, seg=4); A.ell((0.045, 0.045, 0.045), (0.45, 0, 1.08), nv, seg=5, rings=3)
     return A.build('nigel_table', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=12, collider='box', bevel=0, outline=OL)
 
@@ -571,7 +571,7 @@ def lane_reel(loc, yaw):
     for s in (-1, 1): A.box((0.08, 0.05, 1.1), (0, s * 0.62, 0.55), nv); A.cyl(0.07, 0.07, 0.04, (0, s * 0.62, 0.1), nv, cap=nv, rot=(PI / 2, 0, 0), seg=8)
     A.box((0.1, 1.3, 0.06), (0, 0, 0.1), nv)
     for s in (-1, 1): A.cyl(0.55, 0.55, 0.08, (0, s * 0.5, 0.66), _sl('teal'), cap=_sl('teal', 'top'), rot=(PI / 2, 0, 0), seg=16)
-    A.cyl(0.3, 0.3, 0.92, (0, 0, 0.66), S('stripes', 'cream', 'coral', 10, 'v'), cap=_sl('cream', 'top'), rot=(PI / 2, 0, 0), seg=14)
+    A.cyl(0.3, 0.3, 0.92, (0, 0, 0.66), S('stripes', 'cream', 'sky', 10, 'v'), cap=_sl('cream', 'top'), rot=(PI / 2, 0, 0), seg=14)
     return A.build('lane_reel', loc=loc, yaw=yaw, coll='Phys', kind='phys', mass=35, collider='box', bevel=0, outline=OL)
 
 def wetfloor_sign(loc, yaw):
@@ -593,7 +593,7 @@ def bench(loc, yaw):
 
 def lifebuoy(name, loc, rot):
     """110 : bouee de sauvetage : 8 rayures corail et creme entieres."""
-    A = AccD(); A.torus(0.27, 0.075, (0, 0, 0), S('stripes', 'coral', 'cream', 8, 'v', tone='ring'), seg=14, rseg=7)
+    A = AccD(); A.torus(0.27, 0.075, (0, 0, 0), S('stripes', 'mustard', 'cream', 8, 'v', tone='ring'), seg=14, rseg=7)
     return A.build(name, loc=loc, rot=rot, coll='Phys', kind='phys', mass=2, collider='cylinder', outline=0.033)
 
 # ------------------------------------------------------------------ installation (une ligne dans pool.py)
