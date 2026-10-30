@@ -4,7 +4,7 @@
 // Affiche avant/après : Ko, triangles, textures.
 // Usage : node tools/assets/optimise.mjs <entrée .glb|dossier> <dossier de sortie> [--stats sortie.json] [--texture 512]
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { glbStats } from './glb-stats.mjs';
 
@@ -23,12 +23,40 @@ const fichiers = statSync(entree).isDirectory()
 
 const q = (s) => `"${resolve(s)}"`;
 const lignes = [];
+
+// A few GLBs contain gameplay objects whose node names and transforms are read at runtime
+// (e.g. the gym's phys_*, break_* and move_* props). The optimize preset flattens and joins
+// nodes by default, which removes that per-object identity. Keep their scene graph intact;
+// the Blender exporter has already merged the static geometry into one draw call.
+function hasGameplayProps(path) {
+  const data = readFileSync(path);
+  if (data.toString('ascii', 0, 4) !== 'glTF') return false;
+  for (let offset = 12; offset + 8 <= data.length;) {
+    const size = data.readUInt32LE(offset);
+    const type = data.toString('ascii', offset + 4, offset + 8);
+    offset += 8;
+    if (offset + size > data.length) return false;
+    if (type === 'JSON') {
+      try {
+        const json = JSON.parse(data.toString('utf8', offset, offset + size));
+        return (json.nodes ?? []).some((node) => /^(phys|break|move)_/.test(node.name ?? ''));
+      } catch {
+        return false;
+      }
+    }
+    offset += size;
+  }
+  return false;
+}
+
 for (const f of fichiers) {
   const dest = join(sortie, basename(f));
   const avant = glbStats(f);
+  const preserveGameplayNodes = hasGameplayProps(f);
   const cmd = [
     'npx -y @gltf-transform/cli@4 optimize', q(f), q(dest),
     '--compress meshopt --simplify false --palette false --instance false --join-named false',
+    ...(preserveGameplayNodes ? ['--flatten false --join false'] : []),
     `--texture-size ${TEX} --texture-compress auto`,
   ].join(' ');
   const r = spawnSync(cmd, { shell: true, encoding: 'utf8' });

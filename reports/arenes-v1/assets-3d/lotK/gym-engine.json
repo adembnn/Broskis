@@ -1,0 +1,309 @@
+{
+  "res": {
+    "proof": {
+      "phase": "fight",
+      "mapId": "gym",
+      "mapInfo": {
+        "id": "gym",
+        "loaded": true,
+        "glb": {
+          "statics": 74,
+          "merged": 10,
+          "pieces": 26,
+          "decorPieces": 1,
+          "batched": 4
+        },
+        "props": 26
+      },
+      "url": "?map=gym&demo=1&q=high",
+      "arenaDraws": 14,
+      "arenaMeshes": [
+        "gym-M_terrain-proche-sans-ombre",
+        "gym-M_decals-proche-sans-ombre",
+        "gym-M_props-proche-sans-ombre",
+        "gym-M_murs-proche-sans-ombre",
+        "gym-M_fans-proche-sans-ombre",
+        "gym-M_glow-proche-sans-ombre",
+        "gym-M_terrain-proche",
+        "gym-M_props-proche",
+        "gym-M_decals-proche",
+        "gym-M_glow-proche",
+        "gym-pieces-M_props",
+        "gym-pieces-M_decals",
+        "gym-pieces-M_glow",
+        "gym-pieces-M_terrain"
+      ],
+      "calls": 1,
+      "triangles": 1,
+      "programs": 90,
+      "apres": {
+        "phase": "fight",
+        "calls": 1,
+        "triangles": 1
+      }
+    },
+    "casse": {
+      "avant": {
+        "props": 26,
+        "batches": [
+          {
+            "name": "gym-pieces-M_props",
+            "instances": 55,
+            "visible": 55
+          },
+          {
+            "name": "gym-pieces-M_decals",
+            "instances": 12,
+            "visible": 12
+          },
+          {
+            "name": "gym-pieces-M_glow",
+            "instances": 2,
+            "visible": 2
+          },
+          {
+            "name": "gym-pieces-M_terrain",
+            "instances": 1,
+            "visible": 1
+          }
+        ]
+      },
+      "apres": {
+        "props": 54,
+        "batches": [
+          {
+            "name": "gym-pieces-M_props",
+            "instances": 55,
+            "visible": 55
+          },
+          {
+            "name": "gym-pieces-M_decals",
+            "instances": 12,
+            "visible": 11
+          },
+          {
+            "name": "gym-pieces-M_glow",
+            "instances": 2,
+            "visible": 2
+          },
+          {
+            "name": "gym-pieces-M_terrain",
+            "instances": 1,
+            "visible": 1
+          }
+        ]
+      },
+      "rapport": {
+        "chairrow0": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.51,
+            0.49,
+            0.48,
+            0.62
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "chairrow1": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.6,
+            0.51,
+            0.61,
+            0.56
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "chairrow2": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.58,
+            0.85,
+            0.81,
+            0.62
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "crates": {
+          "pieceAvant": {
+            "parts": 3,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 3,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 3,
+          "y_apres_3_8s": [
+            0.29,
+            0.23,
+            0.56
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "gradins_box": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [
+              {
+                "batch": "gym-pieces-M_decals",
+                "visible": true
+              }
+            ],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [
+              {
+                "batch": "gym-pieces-M_decals",
+                "visible": false
+              }
+            ],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.08,
+            0.29,
+            0.21,
+            0.34
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "judges_table": {
+          "pieceAvant": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 5,
+          "y_apres_3_8s": [
+            0.34,
+            0.64,
+            0.4,
+            0.4,
+            0.42
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "merch": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.48,
+            0.25,
+            0.77,
+            0.08
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "nigel_booth": {
+          "pieceAvant": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 5,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 5,
+          "y_apres_3_8s": [
+            1.06,
+            2.23,
+            2.27,
+            1.09,
+            0.26
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        },
+        "soda": {
+          "pieceAvant": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": false
+          },
+          "pieceApres": {
+            "parts": 4,
+            "hiddenOnBreak": [],
+            "broken": true
+          },
+          "morceaux": 4,
+          "y_apres_3_8s": [
+            0.95,
+            1.16,
+            2.22,
+            0.22
+          ],
+          "sous_le_sol": 0,
+          "racineSupprimee": true
+        }
+      },
+      "deuxiemeCoup": {
+        "avant": 54,
+        "apres": 54
+      }
+    }
+  },
+  "console": [
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 ",
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 ",
+    "warning: THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
+  ]
+}

@@ -1,0 +1,62 @@
+MESURES piscine passe 6
+triangles (apres modificateurs, contours inclus, sans les personnages) : 79520  (budget R-C : 80 000)
+objets de scene : 64 ; par type : {'static': 34, 'phys': 23, 'break': 1, 'move': 2}
+materiaux utilises (13) : M_city, M_decals, M_decals_glow, M_glow_cyan, M_glow_red, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_puddlemat, M_sky, M_terrain
+  dont textures (images 1024) : ['M_decals', 'M_props', 'M_terrain']
+textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
+FAMILLES DE SURFACES (liste fermee, plafond 16) : 16 = tile, concrete (+coping), facade (4 facades, rideau, toits), ground (asphalte, gravier, herbe, terre, paves, haie), wood, metal (acier, galva, peintures ecaillees, poteau, citerne), rubber, fabric, vinyl, cardboard, chainlink, skin, decals (panneaux, affiches, lune), sky (dome peint), water (flaque), char (palette KayKit teintee) ; 5 feuilles : terrain, props, decals, city (1024x1024) et sky (1024x512).
+MEMOIRE GPU (estimation) : 5 feuilles, 4.72 Mpx ; compressees KTX2 8 bits par pixel avec mips : 6.3 Mo ; non compressees RGBA : 25.1 Mo (plafond 8 Mo : tenu seulement compressees)
+APPELS DE DESSIN : maintenant 124 (un par objet et par materiau, contour compris) ; apres fusion 55 (plafond 60). Plan : (1) tous les static_ fusionnes par materiau (13 appels : M_city, M_decals, M_decals_glow, M_glow_cyan, M_glow_red, M_glow_warm, M_glow_white, M_glow_win, M_ink, M_props, M_puddlemat, M_sky, M_terrain) ; (2) accessoires physiques, un objet chacun (42 appels pour 20 maillages distincts) ; (3) cones, chaises, poubelles, bidons, bancs en instances d un meme maillage ; (4) decalques attaches aux accessoires cuits dans la feuille props pour ne pas ajouter d appel.
+objets physiques nommes (phys/break/move) : break_GULLY, move_diving_board_S, move_robot_R, phys_K1_cart, phys_K2_cart, phys_bench, phys_bench.001, phys_bin1, phys_bin2, phys_buoy_post, phys_cable_ramp, phys_chair0, phys_chair1, phys_chair2, phys_chlorine, phys_chlorine2, phys_cone0, phys_cone1, phys_cooler, phys_easel, phys_lane_reel, phys_lifeguard_chair_L, phys_mop_bucket, phys_nigel_table, phys_pa_nigel, phys_wetfloor_sign
+plus gros objets (triangles) :
+  static_skyline 14186
+  static_fans_real 4392
+  break_GULLY 3948
+  static_coping 3608
+  static_pool_fittings 3200
+  static_skydome 2976
+  static_bulb_string 2808
+  static_nigel 2344
+  static_terrain 2294
+  static_ground_outer 2258
+  static_fence_posts 2200
+  phys_pa_nigel 2072
+  static_pipes_valve 1928
+  move_robot_R 1752
+
+MESURES SUR LES RENDUS 832x384 (pool_check.py)
+combat1_longueur_832x384.png: heros 2789 px, teinte moyenne 10 deg ; bots jaunes 114 px ; rouge hors combattants 0.53 % ; aqua teinte 168 deg, 8.8 % de l aqua cramé (L>0,93), luminance aqua 0.68 ; lignes d eau luminance 0.31, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.49 contre sol 0.66 (ecart 26 %) ; contour du heros 0.7 px ; bord interieur du heros 0.48 contre fond voisin 0.68 (plus clair : non)
+combat2_mouette_832x384.png: heros 2308 px, teinte moyenne 8 deg ; bots jaunes 2 px ; rouge hors combattants 0.21 % ; aqua teinte 178 deg, 0.3 % de l aqua cramé (L>0,93), luminance aqua 0.60 ; lignes d eau luminance 0.28, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.40 contre sol 0.58 (ecart 31 %) ; contour du heros 0.6 px ; bord interieur du heros 0.38 contre fond voisin 0.56 (plus clair : non)
+combat3_gradins_832x384.png: heros 1931 px, teinte moyenne 8 deg ; bots jaunes 114 px ; rouge hors combattants 2.10 % ; aqua teinte 175 deg, 0.0 % de l aqua cramé (L>0,93), luminance aqua 0.60 ; lignes d eau luminance 0.27, ecart local avec le carrelage voisin 0.34 ; luminance heros 0.35 contre sol 0.52 (ecart 32 %) ; contour du heros 0.6 px ; bord interieur du heros 0.33 contre fond voisin 0.61 (plus clair : non)
+combat4_coin_est_832x384.png: heros 1705 px, teinte moyenne 9 deg ; bots jaunes 181 px ; rouge hors combattants 0.80 % ; aqua teinte 173 deg, 2.2 % de l aqua cramé (L>0,93), luminance aqua 0.59 ; lignes d eau luminance 0.23, ecart local avec le carrelage voisin 0.42 ; luminance heros 0.47 contre sol 0.43 (ecart 9 %) ; contour du heros 0.4 px ; bord interieur du heros 0.47 contre fond voisin 0.65 (plus clair : non)
+TOTAL rouge hors combattants (teinte 0-30 deg, saturation > 0,55) sur les captures 832x384 : 0.91 % (cible < 1,5 %)
+
+SURFACES PLATES (ecart-type de luminance du bloc / luminance moyenne sous 0,035 pour 8 px, 0,03 pour 16 px ; faute si un amas depasse 3 % de l ecran ; le test a 8 px est plus fin que les joints a 50 cm)
+  combat1_longueur_832x384.png: blocs 8 px : plus grand amas 4.9 % (centre x 0.24, y 0.87), amas > 3 % : 4 ; blocs 16 px : plus grand amas 2.0 % (centre x 0.46, y 0.07), amas > 3 % : 0
+  combat2_mouette_832x384.png: blocs 8 px : plus grand amas 8.3 % (centre x 0.78, y 0.77), amas > 3 % : 2 ; blocs 16 px : plus grand amas 1.1 % (centre x 0.55, y 0.87), amas > 3 % : 0
+  combat3_gradins_832x384.png: blocs 8 px : plus grand amas 3.7 % (centre x 0.48, y 0.87), amas > 3 % : 2 ; blocs 16 px : plus grand amas 1.6 % (centre x 0.07, y 0.89), amas > 3 % : 0
+  combat4_coin_est_832x384.png: blocs 8 px : plus grand amas 6.0 % (centre x 0.87, y 0.85), amas > 3 % : 1 ; blocs 16 px : plus grand amas 1.4 % (centre x 0.80, y 0.88), amas > 3 % : 0
+
+AUDIT DES MATERIAUX (pool_check.py sur pool.blend) : 21 materiaux utilises
+  M_char_E0452B_knight_texture: image (char_E0452B_knight_texture), 6 objets
+  M_char_F7B500_barbarian_texture: image (char_F7B500_barbarian_texture), 6 objets
+  M_char_F7B500_mage_texture: image (char_F7B500_mage_texture), 6 objets
+  M_char_F7B500_rogue_texture: image (char_F7B500_rogue_texture), 6 objets
+  M_city: image (city.png), 2 objets
+  M_decals: image (decals.png.001), 10 objets
+  M_decals_glow: image (decals.png), 1 objets
+  M_glow_cyan: emissif, 2 objets
+  M_glow_red: emissif, 1 objets
+  M_glow_warm: emissif, 4 objets
+  M_glow_white: emissif, 1 objets
+  M_glow_win: emissif, 1 objets
+  M_ink: emissif, 70 objets
+  M_props: image (props.png), 48 objets
+  M_puddlemat: image (city.png.001), 2 objets
+  M_sky: image (sky.png), 1 objets
+  M_terrain: image (terrain.png), 9 objets
+  barbarian_texture: image (barbarian_texture), 1 objets
+  knight_texture: image (knight_texture), 1 objets
+  mage_texture: image (mage_texture), 1 objets
+  rogue_texture: image (rogue_texture), 1 objets
+RESULTAT : 0 materiau non emissif sans image (cible 0) OK

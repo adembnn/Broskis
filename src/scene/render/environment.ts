@@ -33,7 +33,7 @@ interface MapEnv {
   palette: { fond: string; sol: string; matiere: string; accent: string; lumiere: string };
   brouillard: { couleur: string; debut: number; fin: number };
   hemi: { ciel: string; sol: string; intensite: number };
-  principale: MapPrincipale;
+  principale: MapPrincipale & { ombreRayon?: number };
   pratique: { couleur: string; intensite: number; portee: number; decroissance: number; vacillement: number };
 }
 
@@ -175,7 +175,8 @@ export function installEnvironment(ctx: Ctx): EnvironmentHandles {
       key.color.set(m.principale.couleur);
       key.intensity = m.principale.intensite;
       key.position.set(...m.principale.position);
-      Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: r * 4 });
+      const rs = m.principale.ombreRayon ?? r; // cadre d'ombre propre à la map (piscine : tout le sol jouable)
+      Object.assign(key.shadow.camera, { left: -rs, right: rs, top: rs, bottom: -rs, near: 1, far: rs * 4 });
       key.shadow.camera.updateProjectionMatrix();
       flickerKey = m.principale.intensite;
     }

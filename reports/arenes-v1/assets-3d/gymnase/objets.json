@@ -1,0 +1,4163 @@
+[
+ {
+  "groupe": "break_chairrow0",
+  "tris_total": 1064,
+  "parts": [
+   {
+    "name": "break_chairrow0",
+    "collection": "Break",
+    "tris": 1064,
+    "verts": 688,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 16.0,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     2.731,
+     1.204
+    ],
+    "loc": [
+     11.2,
+     1.8,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_chairrow1",
+  "tris_total": 1064,
+  "parts": [
+   {
+    "name": "break_chairrow1",
+    "collection": "Break",
+    "tris": 1064,
+    "verts": 688,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 16.0,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     2.731,
+     1.204
+    ],
+    "loc": [
+     12.3,
+     1.8,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_chairrow2",
+  "tris_total": 1064,
+  "parts": [
+   {
+    "name": "break_chairrow2",
+    "collection": "Break",
+    "tris": 1064,
+    "verts": 688,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 16.0,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     2.731,
+     1.204
+    ],
+    "loc": [
+     -11.4,
+     -2.6,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_crates",
+  "tris_total": 1064,
+  "parts": [
+   {
+    "name": "break_crates",
+    "collection": "Break",
+    "tris": 1064,
+    "verts": 592,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 60.0,
+    "collider": "box",
+    "dims_m": [
+     1.603,
+     0.923,
+     1.004
+    ],
+    "loc": [
+     14.4,
+     -11.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_gradins_box",
+  "tris_total": 488,
+  "parts": [
+   {
+    "name": "break_gradins_box",
+    "collection": "Break",
+    "tris": 488,
+    "verts": 304,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_warm",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 30.0,
+    "collider": "box",
+    "dims_m": [
+     1.081,
+     0.626,
+     2.262
+    ],
+    "loc": [
+     -17.0,
+     11.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_judges_table",
+  "tris_total": 1428,
+  "parts": [
+   {
+    "name": "break_judges_table",
+    "collection": "Break",
+    "tris": 1428,
+    "verts": 904,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 90.0,
+    "collider": "box",
+    "dims_m": [
+     1.6,
+     2.85,
+     1.118
+    ],
+    "loc": [
+     0.0,
+     -9.4,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_merch",
+  "tris_total": 1452,
+  "parts": [
+   {
+    "name": "break_merch",
+    "collection": "Break",
+    "tris": 1452,
+    "verts": 924,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 70.0,
+    "collider": "box",
+    "dims_m": [
+     0.864,
+     2.114,
+     1.881
+    ],
+    "loc": [
+     -14.6,
+     -9.8,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_nigel_booth",
+  "tris_total": 1708,
+  "parts": [
+   {
+    "name": "break_nigel_booth",
+    "collection": "Break",
+    "tris": 1708,
+    "verts": 1072,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_warm",
+      "images": [],
+      "emissif": true
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 120.0,
+    "collider": "box",
+    "dims_m": [
+     1.046,
+     2.34,
+     2.404
+    ],
+    "loc": [
+     12.6,
+     9.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "break_soda",
+  "tris_total": 1000,
+  "parts": [
+   {
+    "name": "break_soda",
+    "collection": "Break",
+    "tris": 1000,
+    "verts": 544,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 130.0,
+    "collider": "box",
+    "dims_m": [
+     1.42,
+     1.21,
+     2.174
+    ],
+    "loc": [
+     -17.9,
+     -3.6,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_bleachers",
+  "tris_total": 4556,
+  "parts": [
+   {
+    "name": "move_bleachers",
+    "collection": "Move",
+    "tris": 3288,
+    "verts": 2992,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 9000.0,
+    "collider": "box",
+    "dims_m": [
+     32.148,
+     4.69,
+     3.292
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   },
+   {
+    "name": "static_fans_cardboard",
+    "collection": "Static",
+    "tris": 1268,
+    "verts": 1084,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     24.626,
+     3.756,
+     3.543
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": "move_bleachers"
+   }
+  ]
+ },
+ {
+  "groupe": "move_hoop_E",
+  "tris_total": 664,
+  "parts": [
+   {
+    "name": "move_hoop_E",
+    "collection": "Move",
+    "tris": 664,
+    "verts": 416,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 180.0,
+    "collider": "box",
+    "dims_m": [
+     2.024,
+     1.873,
+     1.275
+    ],
+    "loc": [
+     16.3,
+     0.0,
+     6.6
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_hoop_W",
+  "tris_total": 664,
+  "parts": [
+   {
+    "name": "move_hoop_W",
+    "collection": "Move",
+    "tris": 664,
+    "verts": 416,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 180.0,
+    "collider": "box",
+    "dims_m": [
+     2.024,
+     1.873,
+     1.275
+    ],
+    "loc": [
+     -16.3,
+     0.0,
+     6.6
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_ladder_gary",
+  "tris_total": 800,
+  "parts": [
+   {
+    "name": "move_ladder_gary",
+    "collection": "Move",
+    "tris": 800,
+    "verts": 512,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 9.0,
+    "collider": "box",
+    "dims_m": [
+     1.254,
+     0.752,
+     2.485
+    ],
+    "loc": [
+     -17.0,
+     2.4,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_polisher",
+  "tris_total": 656,
+  "parts": [
+   {
+    "name": "move_polisher",
+    "collection": "Move",
+    "tris": 656,
+    "verts": 440,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 45.0,
+    "collider": "cylinder",
+    "dims_m": [
+     1.701,
+     1.553,
+     1.431
+    ],
+    "loc": [
+     -15.2,
+     5.2,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_seesaw",
+  "tris_total": 1000,
+  "parts": [
+   {
+    "name": "move_seesaw",
+    "collection": "Move",
+    "tris": 1000,
+    "verts": 528,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 35.0,
+    "collider": "box",
+    "dims_m": [
+     0.463,
+     2.721,
+     0.619
+    ],
+    "loc": [
+     -14.0,
+     -1.2,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "move_springboard",
+  "tris_total": 1144,
+  "parts": [
+   {
+    "name": "move_springboard",
+    "collection": "Move",
+    "tris": 1144,
+    "verts": 624,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 60.0,
+    "collider": "box",
+    "dims_m": [
+     2.011,
+     1.061,
+     0.661
+    ],
+    "loc": [
+     14.2,
+     -3.8,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_ballcart",
+  "tris_total": 1864,
+  "parts": [
+   {
+    "name": "phys_ballcart",
+    "collection": "Phys",
+    "tris": 1864,
+    "verts": 1084,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 40.0,
+    "collider": "box",
+    "dims_m": [
+     1.764,
+     0.794,
+     1.55
+    ],
+    "loc": [
+     12.4,
+     -8.6,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair0",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair0",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     -9.9,
+     6.8,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair1",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair1",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     10.2,
+     6.1,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair2",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair2",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     -10.6,
+     -6.9,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair3",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair3",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     10.4,
+     -6.2,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair4",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair4",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     3.6,
+     9.4,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chair5",
+  "tris_total": 248,
+  "parts": [
+   {
+    "name": "phys_chair5",
+    "collection": "Phys",
+    "tris": 248,
+    "verts": 160,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 3.5,
+    "collider": "box",
+    "dims_m": [
+     0.692,
+     0.625,
+     1.204
+    ],
+    "loc": [
+     -4.4,
+     -11.9,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_chaircart",
+  "tris_total": 968,
+  "parts": [
+   {
+    "name": "phys_chaircart",
+    "collection": "Phys",
+    "tris": 968,
+    "verts": 620,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 55.0,
+    "collider": "box",
+    "dims_m": [
+     1.183,
+     0.657,
+     1.63
+    ],
+    "loc": [
+     -12.8,
+     7.4,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_pa_nigel",
+  "tris_total": 728,
+  "parts": [
+   {
+    "name": "phys_pa_nigel",
+    "collection": "Phys",
+    "tris": 728,
+    "verts": 416,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 26.0,
+    "collider": "box",
+    "dims_m": [
+     0.614,
+     1.636,
+     1.541
+    ],
+    "loc": [
+     -8.2,
+     -14.1,
+     1.2
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_trophy",
+  "tris_total": 600,
+  "parts": [
+   {
+    "name": "phys_trophy",
+    "collection": "Phys",
+    "tris": 600,
+    "verts": 324,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 1.2,
+    "collider": "cylinder",
+    "dims_m": [
+     0.948,
+     0.596,
+     1.31
+    ],
+    "loc": [
+     0.9,
+     -9.35,
+     0.78
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "phys_wetfloor",
+  "tris_total": 104,
+  "parts": [
+   {
+    "name": "phys_wetfloor",
+    "collection": "Phys",
+    "tris": 104,
+    "verts": 68,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 1.5,
+    "collider": "box",
+    "dims_m": [
+     0.447,
+     0.344,
+     0.677
+    ],
+    "loc": [
+     -12.5,
+     -6.6,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_ceiling",
+  "tris_total": 12,
+  "parts": [
+   {
+    "name": "static_ceiling",
+    "collection": "Roof",
+    "tris": 12,
+    "verts": 8,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "none",
+    "dims_m": [
+     37.6,
+     32.0,
+     0.1
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_floor_decals",
+  "tris_total": 246,
+  "parts": [
+   {
+    "name": "static_floor_decals",
+    "collection": "Decals",
+    "tris": 246,
+    "verts": 492,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "none",
+    "dims_m": [
+     35.157,
+     24.85,
+     1.208
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_ring_posts",
+  "tris_total": 8224,
+  "parts": [
+   {
+    "name": "static_ring_posts",
+    "collection": "Ring",
+    "tris": 8224,
+    "verts": 4404,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_white",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "cylinder",
+    "dims_m": [
+     16.743,
+     16.66,
+     2.958
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_ring_rig",
+  "tris_total": 5128,
+  "parts": [
+   {
+    "name": "static_ring_rig",
+    "collection": "Rig",
+    "tris": 5128,
+    "verts": 3480,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_lens",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "none",
+    "dims_m": [
+     19.774,
+     19.762,
+     3.814
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_ring_ropes",
+  "tris_total": 2112,
+  "parts": [
+   {
+    "name": "static_ring_ropes",
+    "collection": "Ring",
+    "tris": 2112,
+    "verts": 1680,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "elastic",
+    "dims_m": [
+     15.626,
+     15.615,
+     0.988
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_ring_structure",
+  "tris_total": 5248,
+  "parts": [
+   {
+    "name": "static_ring_structure",
+    "collection": "Ring",
+    "tris": 5248,
+    "verts": 4392,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     19.772,
+     16.621,
+     1.908
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_roof",
+  "tris_total": 5744,
+  "parts": [
+   {
+    "name": "static_roof",
+    "collection": "Roof",
+    "tris": 5744,
+    "verts": 3520,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_white",
+      "images": [],
+      "emissif": true
+     },
+     {
+      "mat": "M_glow_flick",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "none",
+    "dims_m": [
+     37.043,
+     31.435,
+     2.926
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_set_dressing",
+  "tris_total": 10360,
+  "parts": [
+   {
+    "name": "static_set_dressing",
+    "collection": "Static",
+    "tris": 10360,
+    "verts": 7348,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_lens",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "none",
+    "dims_m": [
+     38.22,
+     31.888,
+     8.884
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_stage",
+  "tris_total": 3044,
+  "parts": [
+   {
+    "name": "static_stage",
+    "collection": "Stage",
+    "tris": 3044,
+    "verts": 2300,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_glow_warm",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     22.461,
+     2.916,
+     6.661
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_terrain",
+  "tris_total": 1600,
+  "parts": [
+   {
+    "name": "static_terrain",
+    "collection": "Terrain",
+    "tris": 1600,
+    "verts": 3200,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     37.6,
+     32.0,
+     1.2
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wall_dressing",
+  "tris_total": 3640,
+  "parts": [
+   {
+    "name": "static_wall_dressing",
+    "collection": "Static",
+    "tris": 3640,
+    "verts": 2544,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_props",
+      "images": [
+       "props.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     },
+     {
+      "mat": "M_decals",
+      "images": [
+       "decals.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     38.74,
+     33.14,
+     9.04
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E0",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_E0",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E1",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_E1",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E2",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_E2",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E3",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_E3",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_E4",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_E4",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N0",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N0",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N1",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N1",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N2",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N2",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N3",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N3",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N4",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N4",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_N5",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_N5",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S0",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S0",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S1",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S1",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S2",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S2",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S3",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S3",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S4",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S4",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_S5",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_S5",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     6.267,
+     0.0,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W0",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_W0",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W1",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_W1",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W2",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_W2",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W3",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_W3",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "static_wallpanel_W4",
+  "tris_total": 112,
+  "parts": [
+   {
+    "name": "static_wallpanel_W4",
+    "collection": "Walls",
+    "tris": 112,
+    "verts": 224,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_terrain",
+      "images": [
+       "terrain.png"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": 0.0,
+    "collider": "box",
+    "dims_m": [
+     0.0,
+     6.4,
+     7.8
+    ],
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parent": null
+   }
+  ]
+ },
+ {
+  "groupe": "perso_hero_knight",
+  "tris_total": 8464,
+  "parts": [
+   {
+    "name": "Knight_ArmLeft",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 486,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.472,
+     0.313,
+     0.553
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_ArmLeft_hull",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 299,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.565,
+     0.403,
+     0.646
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_ArmRight",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 486,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.464,
+     0.317,
+     0.548
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_ArmRight_hull",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 299,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.557,
+     0.409,
+     0.641
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Body",
+    "collection": "Fighters",
+    "tris": 1052,
+    "verts": 1141,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.634,
+     0.582,
+     0.721
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Body_hull",
+    "collection": "Fighters",
+    "tris": 1052,
+    "verts": 540,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.727,
+     0.664,
+     0.803
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Cape",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.758,
+     0.293,
+     0.892
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Cape_hull",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.762,
+     0.321,
+     0.929
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Head",
+    "collection": "Fighters",
+    "tris": 956,
+    "verts": 727,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "knight_texture",
+      "images": [
+       "knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.85,
+     0.794,
+     0.859
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_Head_hull",
+    "collection": "Fighters",
+    "tris": 956,
+    "verts": 527,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.94,
+     0.888,
+     0.95
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_LegLeft",
+    "collection": "Fighters",
+    "tris": 476,
+    "verts": 438,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.258,
+     0.331,
+     0.41
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_LegLeft_hull",
+    "collection": "Fighters",
+    "tris": 476,
+    "verts": 240,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.35,
+     0.421,
+     0.494
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_LegRight",
+    "collection": "Fighters",
+    "tris": 476,
+    "verts": 438,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_AF430B_knight_texture",
+      "images": [
+       "char_AF430B_knight_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.223,
+     0.34,
+     0.409
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   },
+   {
+    "name": "Knight_LegRight_hull",
+    "collection": "Fighters",
+    "tris": 476,
+    "verts": 240,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.312,
+     0.432,
+     0.492
+    ],
+    "loc": [
+     -6.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_knight"
+   }
+  ]
+ },
+ {
+  "groupe": "perso_bot_rogue",
+  "tris_total": 8010,
+  "parts": [
+   {
+    "name": "Rogue_ArmLeft",
+    "collection": "Fighters",
+    "tris": 580,
+    "verts": 440,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.494,
+     0.295,
+     0.465
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_ArmLeft_hull",
+    "collection": "Fighters",
+    "tris": 580,
+    "verts": 292,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.583,
+     0.384,
+     0.555
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_ArmRight",
+    "collection": "Fighters",
+    "tris": 580,
+    "verts": 440,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.475,
+     0.317,
+     0.482
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_ArmRight_hull",
+    "collection": "Fighters",
+    "tris": 580,
+    "verts": 292,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.564,
+     0.406,
+     0.572
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Body",
+    "collection": "Fighters",
+    "tris": 1172,
+    "verts": 1124,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.675,
+     0.624,
+     0.701
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Body_hull",
+    "collection": "Fighters",
+    "tris": 1172,
+    "verts": 600,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.763,
+     0.715,
+     0.785
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Cape",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.738,
+     0.663,
+     0.681
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Cape_hull",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.742,
+     0.706,
+     0.704
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Head_Hooded",
+    "collection": "Fighters",
+    "tris": 773,
+    "verts": 592,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "rogue_texture",
+      "images": [
+       "rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.84,
+     0.827,
+     0.895
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_Head_Hooded_hull",
+    "collection": "Fighters",
+    "tris": 773,
+    "verts": 427,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.93,
+     0.918,
+     0.972
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_LegLeft",
+    "collection": "Fighters",
+    "tris": 408,
+    "verts": 300,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.183,
+     0.313,
+     0.381
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_LegLeft_hull",
+    "collection": "Fighters",
+    "tris": 408,
+    "verts": 206,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.273,
+     0.397,
+     0.468
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_LegRight",
+    "collection": "Fighters",
+    "tris": 408,
+    "verts": 300,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_1F78C8_rogue_texture",
+      "images": [
+       "char_1F78C8_rogue_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.183,
+     0.363,
+     0.359
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   },
+   {
+    "name": "Rogue_LegRight_hull",
+    "collection": "Fighters",
+    "tris": 408,
+    "verts": 206,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.273,
+     0.451,
+     0.44
+    ],
+    "loc": [
+     -3.0,
+     -17.0,
+     -0.04
+    ],
+    "parent": "char_rogue_hooded"
+   }
+  ]
+ },
+ {
+  "groupe": "perso_bot_barbarian",
+  "tris_total": 8246,
+  "parts": [
+   {
+    "name": "Barbarian_ArmLeft",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 445,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.599,
+     0.417,
+     0.807
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_ArmLeft_hull",
+    "collection": "Fighters",
+    "tris": 594,
+    "verts": 299,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.722,
+     0.542,
+     0.93
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_ArmRight",
+    "collection": "Fighters",
+    "tris": 534,
+    "verts": 393,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.642,
+     0.458,
+     0.665
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_ArmRight_hull",
+    "collection": "Fighters",
+    "tris": 534,
+    "verts": 269,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.766,
+     0.583,
+     0.79
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Body",
+    "collection": "Fighters",
+    "tris": 1004,
+    "verts": 1012,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.857,
+     0.815,
+     1.035
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Body_hull",
+    "collection": "Fighters",
+    "tris": 1004,
+    "verts": 516,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.976,
+     0.932,
+     1.16
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Cape",
+    "collection": "Fighters",
+    "tris": 78,
+    "verts": 53,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.976,
+     0.795,
+     1.127
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Cape_hull",
+    "collection": "Fighters",
+    "tris": 78,
+    "verts": 53,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.981,
+     0.85,
+     1.173
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Head",
+    "collection": "Fighters",
+    "tris": 1033,
+    "verts": 746,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "barbarian_texture",
+      "images": [
+       "barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     1.084,
+     1.028,
+     1.214
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_Head_hull",
+    "collection": "Fighters",
+    "tris": 1033,
+    "verts": 567,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     1.209,
+     1.153,
+     1.337
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_LegLeft",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 335,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.346,
+     0.424,
+     0.55
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_LegLeft_hull",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 211,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.469,
+     0.549,
+     0.66
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_LegRight",
+    "collection": "Fighters",
+    "tris": 462,
+    "verts": 411,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_2B3A9E_barbarian_texture",
+      "images": [
+       "char_2B3A9E_barbarian_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.299,
+     0.429,
+     0.547
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   },
+   {
+    "name": "Barbarian_LegRight_hull",
+    "collection": "Fighters",
+    "tris": 462,
+    "verts": 233,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.415,
+     0.553,
+     0.657
+    ],
+    "loc": [
+     0.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_barbarian"
+   }
+  ]
+ },
+ {
+  "groupe": "perso_bot_mage",
+  "tris_total": 8226,
+  "parts": [
+   {
+    "name": "Mage_ArmLeft",
+    "collection": "Fighters",
+    "tris": 468,
+    "verts": 330,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.454,
+     0.271,
+     0.496
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_ArmLeft_hull",
+    "collection": "Fighters",
+    "tris": 468,
+    "verts": 236,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.542,
+     0.359,
+     0.583
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_ArmRight",
+    "collection": "Fighters",
+    "tris": 468,
+    "verts": 330,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.355,
+     0.522,
+     0.318
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_ArmRight_hull",
+    "collection": "Fighters",
+    "tris": 468,
+    "verts": 236,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.44,
+     0.608,
+     0.405
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Body",
+    "collection": "Fighters",
+    "tris": 1230,
+    "verts": 1275,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.628,
+     0.597,
+     0.699
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Body_hull",
+    "collection": "Fighters",
+    "tris": 1230,
+    "verts": 629,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.701,
+     0.678,
+     0.783
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Cape",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.707,
+     0.277,
+     0.864
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Cape_hull",
+    "collection": "Fighters",
+    "tris": 84,
+    "verts": 56,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.711,
+     0.303,
+     0.897
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Head",
+    "collection": "Fighters",
+    "tris": 1027,
+    "verts": 761,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "mage_texture",
+      "images": [
+       "mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.793,
+     0.907,
+     0.863
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_Head_hull",
+    "collection": "Fighters",
+    "tris": 1027,
+    "verts": 563,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.876,
+     0.993,
+     0.95
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_LegLeft",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 326,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.269,
+     0.278,
+     0.387
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_LegLeft_hull",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 211,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.355,
+     0.364,
+     0.464
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_LegRight",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 326,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_char_0A5C99_mage_texture",
+      "images": [
+       "char_0A5C99_mage_texture"
+      ],
+      "emissif": false
+     }
+    ],
+    "uv": [
+     "UVMap"
+    ],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.209,
+     0.296,
+     0.389
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   },
+   {
+    "name": "Mage_LegRight_hull",
+    "collection": "Fighters",
+    "tris": 418,
+    "verts": 211,
+    "mods": [],
+    "materials": [
+     {
+      "mat": "M_ink",
+      "images": [],
+      "emissif": true
+     }
+    ],
+    "uv": [],
+    "mass": null,
+    "collider": null,
+    "dims_m": [
+     0.293,
+     0.383,
+     0.466
+    ],
+    "loc": [
+     3.0,
+     -17.0,
+     0.0
+    ],
+    "parent": "char_mage"
+   }
+  ]
+ }
+]

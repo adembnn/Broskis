@@ -1,4 +1,4 @@
-// Vignettes des 3 arènes (lot LUX) : petites affiches en SVG peintes avec la palette de CHAQUE map (tokens.js →
+// Vignettes des arènes (lot LUX) : petites affiches en SVG peintes avec la palette de CHAQUE map (tokens.js →
 // maps.*), donc toujours cohérentes avec le rendu 3D, sans capture ni rendu hors écran. Deux pions P1/P2 donnent
 // l'échelle et rappellent qu'on s'y bat à deux.
 import { joueurs, maps, ui } from '../art/tokens.js';
@@ -85,8 +85,45 @@ function cuisine(): string {
     pawns(146, 110, 196, 106);
 }
 
-const DRAW: Record<MapId, () => string> = { archipel, galion, cuisine };
+function gym(): string {
+  const m = maps.gym;
+  const { sol, matiere, accent, fond } = m.palette;
+  return sky('sky-gym', m.ciel) +
+    // gradins au fond
+    `<g><rect x="0" y="18" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    `<rect x="0" y="34" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    `<rect x="0" y="50" width="320" height="14" fill="${accent}" stroke="${INK}" stroke-width="1.4"/>` +
+    // fans en carton éparse
+    `<g fill="${fond}" opacity=".8"><rect x="30" y="20" width="10" height="12"/><rect x="90" y="36" width="10" height="12"/><rect x="180" y="20" width="10" height="12"/><rect x="250" y="36" width="10" height="12"/><rect x="230" y="50" width="10" height="14"/><rect x="60" y="50" width="10" height="14"/></g></g>` +
+    // parquet
+    `<path d="M0 96h320v84H0z" fill="${sol}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<path d="M20 96v84M300 96v84" stroke="${VINYL}" stroke-width="3" opacity=".7"/>` +
+    // vide sanitaire (hachures) + ring carré sur palettes
+    `<rect x="96" y="100" width="128" height="64" fill="${fond}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<rect x="110" y="106" width="100" height="52" fill="${matiere}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M100 104l8 6M216 104l-8 6M100 158l8-6M216 158l-8-6" stroke="${VINYL}" stroke-width="2"/>` +
+    `<g fill="${INK}"><rect x="108" y="103" width="5" height="12"/><rect x="207" y="103" width="5" height="12"/><rect x="108" y="149" width="5" height="12"/><rect x="207" y="149" width="5" height="12"/></g>` +
+    pawns(146, 140, 182, 132);
+}
+
+function underground(): string {
+  const m = maps.underground;
+  const { fond, sol, matiere, accent, lumiere } = m.palette;
+  return sky('sky-underground', m.ciel) +
+    // sous-sol serré, maçonnerie apparente et lampes improvisées
+    `<path d="M0 38h320v80H0z" fill="${matiere}" stroke="${INK}" stroke-width="2"/>` +
+    `<path d="M0 55h320M0 76h320M0 97h320M44 38v17m44 0v21m48-38v17m44 4v17m48-38v17m44 4v17m44 0v21" stroke="${fond}" stroke-width="2" opacity=".8"/>` +
+    `<path d="M151 0v23m-12 0h24l-4 9h-16z" fill="${lumiere}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<path d="M0 116h320v64H0z" fill="${sol}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M0 129h320M18 150h54m176-14h54" stroke="${VINYL}" stroke-width="2" opacity=".45"/>` +
+    `<path d="M38 105h32v20H38zm212-10h34v21h-34z" fill="${accent}" stroke="${INK}" stroke-width="1.8"/>` +
+    `<path d="M99 112v-15m0 7 9-5m-9 5-8-5m-4 14h24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` +
+    `<path d="M18 180V64h14v116m256 0V64h14v116" fill="none" stroke="${fond}" stroke-width="5"/>` +
+    pawns(135, 136, 185, 136);
+}
+
+const DRAW: Partial<Record<MapId, () => string>> = { archipel, galion, cuisine, gym, underground }; // la piscine (hors sélecteur) n'a pas encore de vignette
 
 export function mapThumbSvg(id: MapId): string {
-  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]()}</svg>`;
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[id]?.() ?? ''}</svg>`;
 }

@@ -1,0 +1,42 @@
+MESURES gymnase v3 passe 9
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 73390  (budget : 80 000)
+objets de scene : 61 (budget 62) ; par type : {'static': 34, 'phys': 11, 'break': 9, 'move': 7}
+materiaux utilises (7) : M_decals, M_glow_flick, M_glow_lens, M_glow_warm, M_glow_white, M_props, M_terrain
+familles de surfaces utilisees (14, budget 16) : block, brick, brick_green, canvas, cardboard, cream, green, navy, parquet_a, rubber, skin, steel, wood, yellow
+decalques utilises (38) : banner_b, banner_c, banner_champs, banner_d, banner_e, board_soldout, cards, crate_sign, curtain, curtain_back, cut_a, cut_b, cut_c, cut_d, cut_e, cut_f, exit, fansign_brosky, flag_a, flag_b, hazard, line_cream, line_gold, muskrat, paint_key, poster_nigel, scoreboard, scuff_a, scuff_b, scuff_c, scuff_d, sign_skirt, soda_front, soda_note, tape_a, tape_b, valance, window_night
+supports de texte lisibles (8, budget 8) : skirt, scoreboard, poster_nigel, soldout, banner_champs, fansign_brosky, valance, soda_note
+textures PNG : decals.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
+appels de dessin, modele jeu : statiques fusionnes par materiau (7) + familles mobiles (19 familles, instances identiques regroupees, 26 appels) + panneaux de mur fusionnes en un maillage (le fondu se pilote par un attribut de sommet) = 33  (budget 60) ; si les 22 panneaux restent des maillages separes : 55
+AUDIT materiaux sans image (hors emissifs et contour) : vide ; emissifs (lampes seulement) : M_glow_flick, M_glow_lens, M_glow_warm, M_glow_white
+memoire GPU des textures (3 feuilles 1024, KTX2 8 bits par pixel avec mips, estimation) : 4.0 Mo (budget 8 Mo) ; non compressees RGBA : 16.0 Mo
+plus large panneau de mur : 6.40 m (limite 7)
+objets mobiles hors |x|<18, |z|<15 ou de demi-taille > 1,5 m (hors gradins, exempts) : aucun
+camera combat1_ring : (-1.1, 4.7, -10.7) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat2_est : (17.7, 3.6, 3.0) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat3_couloir : (-17.0, 3.6, -6.8) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat4_scene : (13.0, 3.6, 7.8) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+sol de combat : parquet jouable 759 m2 (hors ring, gradins, scene) ; emprise des 22 objets mobiles au sol 42 m2 (boites englobantes, sans rotation) = 94.5 % libre (cible >= 85 %) ; le ring (16 x 16 m) ne porte que ses poteaux et 2 accessoires de coin hors du disque de 8 m
+apparitions du plan : joueur (0, 1,13, -4) ; Charger a 15.3 m du joueur ; Heavy a 15.3 m du joueur ; Shooter a 17.5 m du joueur (minimum demande : 12 m)
+objets physiques nommes : break_chairrow0, break_chairrow1, break_chairrow2, break_crates, break_gradins_box, break_judges_table, break_merch, break_nigel_booth, break_soda, move_bleachers, move_hoop_E, move_hoop_W, move_ladder_gary, move_polisher, move_seesaw, move_springboard, phys_ballcart, phys_chair0, phys_chair1, phys_chair2, phys_chair3, phys_chair4, phys_chair5, phys_chaircart, phys_pa_nigel, phys_trophy, phys_wetfloor
+plus gros objets (triangles) :
+  static_set_dressing 10360
+  static_ring_posts 8224
+  static_roof 5744
+  static_ring_structure 5248
+  static_ring_rig 5128
+  static_wall_dressing 3640
+  move_bleachers 3288
+  static_stage 3044
+  static_ring_ropes 2112
+  phys_ballcart 1864
+  break_nigel_booth 1708
+  static_terrain 1600
+  break_merch 1452
+  break_judges_table 1428
+
+MESURES des rendus 1600x900 (gym3_mesures.py : memes definitions que la piscine B2 / D3)
+cibles : saturation moyenne 40-55 %, S > 60 % : 15-30 %, >= 4 familles de teinte, contraste heros / sol >= 3:1 dans les 4 vues (normal, protan, deutan, tritan), pixels tres detailles autour du heros <= 6 %
+combat1_ring : sat moy 48 % | S>60 % : 26 % | V moy 78 % | familles 30-60:49%, 180-210:25%, 210-240:17% | heros 6928 px, pull [164, 64, 13], sol [255, 241, 142] | contraste normal 5.47:1 protan 6.81:1 deutan 4.96:1 tritan 5.25:1 gris 5.47:1 | pixels tres detailles autour du heros 1.5 %
+combat2_est : sat moy 34 % | S>60 % : 14 % | V moy 73 % | familles 30-60:21%, 180-210:46%, 210-240:21% | heros 12931 px, pull [177, 68, 11], sol [197, 255, 255] | contraste normal 5.04:1 protan 6.90:1 deutan 4.34:1 tritan 4.92:1 gris 5.04:1 | pixels tres detailles autour du heros 3.2 %
+combat3_couloir : sat moy 39 % | S>60 % : 18 % | V moy 68 % | familles 30-60:41%, 120-150:11%, 180-210:19%, 210-240:17% | heros 13204 px, pull [179, 69, 11], sol [255, 253, 221] | contraste normal 5.39:1 protan 6.94:1 deutan 4.81:1 tritan 5.32:1 gris 5.39:1 | pixels tres detailles autour du heros 2.8 %
+combat4_scene : sat moy 44 % | S>60 % : 34 % | V moy 69 % | familles 30-60:26%, 120-150:16%, 180-210:32%, 210-240:19% | heros 14063 px, pull [181, 69, 11], sol [255, 247, 217] | contraste normal 5.12:1 protan 6.57:1 deutan 4.57:1 tritan 5.07:1 gris 5.12:1 | pixels tres detailles autour du heros 1.2 %

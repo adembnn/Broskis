@@ -1,0 +1,35 @@
+MESURES gymnase v3 passe 1
+triangles (apres modificateurs, contours inclus, sans les mannequins) : 80764  (budget : 80 000)
+objets de scene : 93 (budget 62) ; par type : {'static': 36, 'phys': 11, 'break': 38, 'move': 7}
+materiaux utilises (11) : M_decals, M_fans, M_glow_flick, M_glow_halo, M_glow_lens, M_glow_warm, M_glow_white, M_glow_win, M_murs, M_props, M_terrain
+familles de surfaces utilisees (11, budget 16) : canvas, cardboard, cream, green, navy, parquet_a, rubber, skin, steel, wood, yellow
+decalques utilises (41) : banner_b, banner_c, banner_champs, banner_d, banner_e, board_soldout, cards, crate_sign, ctrl_plate, curtain, curtain_back, exit, fansign_brosky, flag_a, flag_b, halo, hazard, jcard_flat, jcard_smile, line_cream, line_gold, muskrat, pa_back, pa_side, paint_key, poster_nigel, scoreboard, scuff_a, scuff_b, scuff_c, scuff_d, sign_skirt, soda_back, soda_front, soda_note, soda_side, tape_a, tape_b, valance, wet_face, window_night
+supports de texte lisibles (8, budget 8) : skirt, scoreboard, poster_nigel, soldout, banner_champs, fansign_brosky, valance, soda_note
+textures PNG : decals.png 1024x1024, fans.png 1024x1024, murs.png 1024x1024, props.png 1024x1024, terrain.png 1024x1024
+appels de dessin, modele jeu : statiques fusionnes par materiau (9) + familles mobiles (21 familles, instances identiques regroupees, 32 appels) + panneaux de mur fusionnes en un maillage (le fondu se pilote par un attribut de sommet) = 41  (budget 60) ; si les 22 panneaux restent des maillages separes : 63
+AUDIT materiaux sans image (hors emissifs et contour) : vide ; emissifs (lampes seulement) : M_glow_flick, M_glow_halo, M_glow_lens, M_glow_warm, M_glow_white, M_glow_win
+memoire GPU des textures (3 feuilles 1024, KTX2 8 bits par pixel avec mips, estimation) : 4.0 Mo (budget 8 Mo) ; non compressees RGBA : 16.0 Mo
+plus large panneau de mur : 6.40 m (limite 7)
+objets mobiles hors |x|<18, |z|<15 ou de demi-taille > 1,5 m (hors gradins, exempts) : break_judges_table_p6 (0.0, 9.8, demi-taille 1.57), move_hoop_E (16.3, -0.0, demi-taille 2.20), move_hoop_W (-16.3, -0.0, demi-taille 2.20)
+camera combat1_ring : (-1.1, 4.7, -10.7) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat2_est : (17.7, 3.6, 3.0) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat3_couloir : (-17.0, 3.6, -6.8) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+camera combat4_scene : (13.0, 3.6, 7.8) dans la salle ; heros/torse : degage ; heros/tete : degage ; adversaire/torse : degage ; adversaire/tete : degage
+sol de combat : parquet jouable 759 m2 (hors ring, gradins, scene) ; emprise des 51 objets mobiles au sol 68 m2 (boites englobantes, sans rotation) = 91.1 % libre (cible >= 85 %) ; le ring (16 x 16 m) ne porte que ses poteaux et 2 accessoires de coin hors du disque de 8 m
+apparitions du plan : joueur (0, 1,13, -4) ; Charger a 15.3 m du joueur ; Heavy a 15.3 m du joueur ; Shooter a 17.5 m du joueur (minimum demande : 12 m)
+objets physiques nommes : break_chairrow0_p1, break_chairrow0_p2, break_chairrow0_p3, break_chairrow0_p4, break_chairrow1_p1, break_chairrow1_p2, break_chairrow1_p3, break_chairrow1_p4, break_chairrow2_p1, break_chairrow2_p2, break_chairrow2_p3, break_chairrow2_p4, break_crates_p1, break_crates_p2, break_crates_p3, break_gradins_box_p1, break_gradins_box_p2, break_gradins_box_p3, break_gradins_box_p4, break_judges_table_p1, break_judges_table_p2, break_judges_table_p3, break_judges_table_p4, break_judges_table_p5, break_judges_table_p6, break_merch_p1, break_merch_p2, break_merch_p3, break_merch_p4, break_nigel_booth_p1, break_nigel_booth_p2, break_nigel_booth_p3, break_nigel_booth_p4, break_nigel_booth_p5, break_soda_p1, break_soda_p2, break_soda_p3, break_soda_p4, move_bleachers, move_hoop_E, move_hoop_W, move_ladder_gary, move_polisher, move_seesaw, move_springboard, phys_ballcart, phys_chair0, phys_chair1, phys_chair2, phys_chair3, phys_chair4, phys_chair5, phys_chaircart, phys_pa_nigel, phys_trophy, phys_wetfloor
+plus gros objets (triangles) :
+  static_set_dressing 9760
+  static_fans_cardboard 8570
+  static_ring_posts 8224
+  static_wall_dressing 6720
+  static_ring_structure 5248
+  static_roof 3928
+  static_ring_rig 3656
+  static_stage 3464
+  move_bleachers 2208
+  static_ring_ropes 2112
+  phys_ballcart 1568
+  static_terrain 1480
+  static_stage_fans 1472
+  move_hoop_E 1032

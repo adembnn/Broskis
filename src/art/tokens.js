@@ -176,4 +176,58 @@ export const maps = {
     decor: { saturation: 0.55, teinte: '#F2ECE4' },
     cafe: { couleur: ENCRE, opacite: 0.35, rayon: 5.5, epaisseur: 0.6 }, // auréole de tasse = cercle central du ring
   },
+  gym: { // gymnase loué demi-tarif : néons blafards, parquet verni, gradins kraft (#13, planche O1)
+    palette: {
+      fond: '#3B3430',      // murs de brique sombre et vide sanitaire
+      sol: '#C99A62',       // parquet verni
+      matiere: '#8A918F',   // poteaux, tables pliantes, structure des gradins
+      accent: '#C49A6C',    // gradins en bois et fans en carton de Nigel (kraft)
+      lumiere: '#F7C325',   // gyrophare orange des éléments vivants (alerte)
+      joueur: '#E0452B',    // poteaux rouges (coin joueur)
+      adversaire: '#2F7DE1',// poteaux bleus
+      vinyle: '#F0E9DC',    // lignes du terrain, panneau, marges des décalcomanies
+    },
+    ciel: { haut: '#2A2522', horizon: '#3B3430', bas: '#1E1A17' }, // plafond de verrières éteintes
+    brouillard: { couleur: '#4A4038', debut: 40, fin: 150 },
+    hemi: { ciel: '#C8CDD2', sol: '#6B5640', intensite: 0.75 },
+    // tube néon au-dessus du ring : le ring est l'endroit le plus éclairé de la salle
+    principale: { type: 'spot', couleur: '#FFF4DE', intensite: 1.25, position: [0, 16, 4], angle: 0.55, penombre: 0.3, decroissance: 0 },
+    pratique: { couleur: '#F7C325', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.3 }, // gyrophare, à 0 tant que rien ne bouge
+    decor: { saturation: 0.5, teinte: '#EFE7DA' },
+  },
+  underground: { // salle clandestine du chapitre 2 : sous-sol resserré, éclairage de fortune, matières sobres
+    palette: {
+      fond: '#242322',      // béton sombre et murs de sous-sol
+      sol: '#716252',       // dalle usée, assez claire pour garder les combattants lisibles
+      matiere: '#49413B',   // maçonnerie, métal peint et mobilier improvisé
+      accent: '#A17A52',    // kraft des caisses de récupération
+      lumiere: '#DDBB72',   // ampoule chaude de fortune
+      joueur: '#E0452B',
+      adversaire: '#2F7DE1',
+      vinyle: '#D8CDBB',
+    },
+    ciel: { haut: '#181716', horizon: '#242322', bas: '#121110' },
+    brouillard: { couleur: '#242322', debut: 24, fin: 90 },
+    hemi: { ciel: '#81796F', sol: '#37312C', intensite: 0.55 },
+    principale: { type: 'spot', couleur: '#FFE2AC', intensite: 1.45, position: [0, 5.2, -1], angle: 0.82, penombre: 0.4, decroissance: 0 },
+    pratique: { couleur: '#DDBB72', intensite: 1.1, portee: 7, decroissance: 1.8, vacillement: 0.18 },
+    decor: { saturation: 0.4, teinte: '#D6CFC2' },
+  },
+  // Chapitre 2 : la piscine municipale vidée, louée à Nigel le mardi (fiche #13, R-H). Plein air, nuit, projecteurs de chantier chauds ;
+  // le décor et son ciel sont dans le .glb (textures cartoon B2) : ni panorama LSKY, ni désaturation (decor.saturation 1), brume lointaine seulement.
+  pool: {
+    palette: {
+      fond: '#23346B',    // nuit bleue du dôme peint : fond et brouillard
+      sol: '#BFE6E4',     // carrelage aqua du bassin (héros vermillon dessus)
+      matiere: '#2B2F7F', // bleu marine : lignes de nage, panneaux
+      accent: '#FFC93C',  // jaune de chantier : étoiles, grillage, projecteurs
+      lumiere: '#FFC46B', // ampoules et projecteurs : sources chaudes, a droit au bloom
+    },
+    brouillard: { couleur: '#2C4686', debut: 90, fin: 330 }, // seulement le décor lointain (maisons, tours), pas la plage
+    hemi: { ciel: '#CFE0FF', sol: '#B89A78', intensite: 0.5 },
+    // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
+    principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },
+    pratique: { couleur: '#3FD8E0', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.05 }, // reflet cyan du bassin : à 0 pour l'instant
+    decor: { saturation: 1.45, teinte: '#FFFFFF', vignette: 0.7 }, // > 1 : le ton ACES délave l'aqua (mesuré 0,34 contre 0,99 de saturation dans Blender)
+  },
 };

@@ -18,11 +18,15 @@ import { excludeFromOcclusion } from '../registry';
 import { buildArchipelDef } from './archipel';
 import { buildCuisineDef } from './cuisine';
 import { buildGalionDef } from './galion';
+import { buildGymDef } from './gym';
+import { buildUndergroundDef } from './underground';
+import { loadGlbArena, type GlbPiece } from './glbArena';
+import { buildPoolDef } from './pool';
 import { HEX_R } from './hex';
 import { shipOutline } from './outline';
 import { instantiate } from './loader';
 import { flatMat, hazardMaterial, hazardRect, worldStripeUVs, type Grade } from './materials';
-import { archipelTokens, cuisineTokens, galionTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
+import { archipelTokens, cuisineTokens, galionTokens, gymTokens, poolTokens, undergroundTokens, LOCAL_TOKENS, PLATEAU, rendu, type MapPalette } from './tokens';
 import { applySurface } from './surfaces';
 import type {
   BackdropSpec, ColliderSpec, GroundPiece, MapDef, OneWaySpec, PropBuild, PropKind, PropSpec, VisualPart,
@@ -71,6 +75,20 @@ interface PropRuntime {
   dead: boolean;
   cooldownUntil: number;
   launchIdx: number;
+  /** Arène .glb à pièces groupées : recopie la pose du holder dans les instances (appelée après chaque mise à jour du corps). */
+  sync?: () => void;
+  /** Racine cassable : appelée au premier coup à la place du réveil en bloc. */
+  onBreak?: (dir: THREE.Vector3) => void;
+}
+
+interface GymSetPieceRuntime {
+  id: string;
+  kind: 'phys' | 'break' | 'move';
+  holder: THREE.Group;
+  body: RAPIER.RigidBody;
+  collider: RAPIER.Collider;
+  mass: number;
+  activated: boolean;
 }
 
 interface OneWayRuntime { spec: OneWaySpec; collider: RAPIER.Collider; above: [boolean, boolean] }
@@ -88,6 +106,7 @@ interface LoadedMap {
   tileMesh: THREE.InstancedMesh | null;
   tiles: TileRuntime[];
   props: Map<string, PropRuntime>;
+  gymSetPieces: Map<string, GymSetPieceRuntime>;
   triggerByCollider: Map<number, string>;
   groundColliders: Set<number>;
   platforms: OneWayRuntime[];
@@ -103,8 +122,14 @@ interface LoadedMap {
   spongeBand: { z: number; dir: 1 | -1 } | null;
   sea: THREE.Mesh[];
   pendingDropXZ: [number, number] | null;
+  /** Gymnase : gradin-pont cinématique (danger 'bridge'), son corps, son visuel et sa lampe d'alerte. */
+  bridge: { body: RAPIER.RigidBody; root: THREE.Group; lamp: THREE.Object3D; state: 'idle' | 'warn' | 'extend' | 'hold' | 'retract'; t0: number } | null;
   /** Socles qui rétrécissent quand un anneau tombe (archipel). */
   shrinkers: { obj: THREE.Object3D; spec: NonNullable<GroundPiece['shrinkWithRing']> }[];
+  /** Arène .glb : comptes du chargement (décor fusionné, accessoires physiques). */
+  glbStats?: { statics: number; merged: number; pieces: number; decorPieces: number; batched?: number };
+  glbPieces?: Map<string, GlbPiece>;
+  glbBatches?: THREE.BatchedMesh[];
 }
 
 let current: LoadedMap | null = null;
@@ -113,12 +138,18 @@ let ctxRef: Ctx | null = null;
 function tokensFor(mapId: MapId) {
   if (mapId === 'galion') return galionTokens();
   if (mapId === 'cuisine') return cuisineTokens();
+  if (mapId === 'gym') return gymTokens();
+  if (mapId === 'underground') return undergroundTokens();
+  if (mapId === 'pool') return poolTokens();
   return archipelTokens();
 }
 
 function pickBuilder(mapId: MapId): () => MapDef {
   if (mapId === 'galion') return buildGalionDef;
   if (mapId === 'cuisine') return buildCuisineDef;
+  if (mapId === 'gym') return buildGymDef;
+  if (mapId === 'underground') return buildUndergroundDef;
+  if (mapId === 'pool') return buildPoolDef;
   return buildArchipelDef;
 }
 
@@ -220,6 +251,77 @@ function outlineSlab(outline: [number, number][], thickness: number, color: stri
   mat.map = plankTexture(color);
   mat.flatShading = false;
   return new THREE.Mesh(geo, mat);
+}
+
+/** Palettes étendues des maps (gym ajoute vinyle/adversaire) sans casser le type MapPalette commun. */
+function mpMatiereFallback(mp: MapPalette, key: string): string {
+  return (mp as unknown as Record<string, string>)[key] ?? mp.matiere;
+}
+
+// ---------------------------------------------------------------------------
+// Textures peintes du gymnase (CanvasTexture dessinées une fois — esprit imprimerie de Nigel).
+// ---------------------------------------------------------------------------
+let fanTex: [THREE.CanvasTexture, THREE.CanvasTexture] | null = null;
+function fanTexture(armUp: boolean): THREE.CanvasTexture {
+  if (!fanTex) {
+    const make = (up: boolean) => {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 192;
+      const x = c.getContext('2d')!;
+      x.clearRect(0, 0, 128, 192);
+      x.fillStyle = '#F3E3C3'; x.fillRect(0, 0, 128, 192); // marge vinyle
+      x.fillStyle = '#2B1D14'; x.fillRect(8, 8, 112, 176);  // contour encre
+      x.fillStyle = '#C49A6C'; x.fillRect(12, 12, 104, 168); // corps kraft
+      x.fillStyle = '#E8C489'; x.beginPath(); x.arc(64, 62, 34, 0, 7); x.fill(); // visage
+      x.fillStyle = '#2B1D14';
+      for (let dy = 0; dy < 8; dy++) for (let dx = 0; dx < 8; dx++) // demi-teinte
+        if ((dx + dy) % 2 === 0) { x.beginPath(); x.arc(34 + dx * 9, 32 + dy * 8, 2.2, 0, 7); x.fill(); }
+      x.fillRect(52, 58, 8, 5); x.fillRect(70, 58, 8, 5);   // yeux
+      x.fillRect(50, 74, 28, 4);                              // sourire
+      x.fillStyle = '#2B1D14';
+      if (up) { x.fillRect(14, 30, 14, 8); x.fillRect(100, 30, 14, 8); } // bras levés
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    fanTex = [make(false), make(true)];
+  }
+  return fanTex[armUp ? 1 : 0];
+}
+
+let brickTex: THREE.CanvasTexture | null = null;
+function brickTexture(): THREE.CanvasTexture {
+  if (!brickTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#7A4A34'; x.fillRect(0, 0, 128, 128);   // joint chaud
+    x.fillStyle = '#9C6248';
+    for (let r = 0; r < 4; r++) for (let i = -1; i < 3; i++) {
+      const off = (r % 2) * 21;
+      x.fillRect(i * 42 + off + 2, r * 32 + 2, 38, 28);     // brique rouge-brun
+    }
+    brickTex = new THREE.CanvasTexture(c);
+    brickTex.colorSpace = THREE.SRGBColorSpace;
+    brickTex.wrapS = brickTex.wrapT = THREE.RepeatWrapping;
+    brickTex.repeat.set(6, 2);
+  }
+  return brickTex;
+}
+
+let scoreTex: THREE.CanvasTexture | null = null;
+function scoreTexture(): THREE.CanvasTexture {
+  if (!scoreTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 48;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#1E1A17'; x.fillRect(0, 0, 128, 48);
+    x.fillStyle = '#F7C325'; x.font = 'bold 30px monospace'; x.textAlign = 'center';
+    x.fillText('0  0', 64, 36); // chiffres seuls, pas de marque
+    scoreTex = new THREE.CanvasTexture(c);
+    scoreTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return scoreTex;
 }
 
 function buildProcedural(build: Extract<PropBuild, { kind: 'procedural' }>, mp: MapPalette, grade: Grade): THREE.Object3D {
@@ -339,6 +441,77 @@ function buildProcedural(build: Extract<PropBuild, { kind: 'procedural' }>, mp: 
       g.add(m);
       break;
     }
+    case 'rope': { // gymnase : corde ronde horizontale le long de X (size = [longueur, 0, diamètre])
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(size[2] / 2, size[2] / 2, size[0], 8).rotateZ(Math.PI / 2),
+        flatMat(build.color ?? mpMatiereFallback(mp, "vinyle"), grade, 0.55).clone());
+      g.add(m);
+      break;
+    }
+    case 'post': { // gymnase : poteau acier + coussin de coin (color = couleur du coussin)
+      const steel = flatMat(mp.matiere, grade, 0.4).clone();
+      const pad = flatMat(build.color ?? mp.matiere, grade, 0.8).clone();
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.7, 10), steel);
+      pole.position.y = 1.35;
+      const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.55, 0.24), pad);
+      cushion.position.y = 1.1;
+      g.add(pole, cushion);
+      break;
+    }
+    case 'fan': case 'fanUp': { // gymnase : fan en carton de Nigel (plan vertical, CanvasTexture imprimée)
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.0), new THREE.MeshBasicMaterial({ map: fanTexture(build.shape === 'fanUp'), transparent: true, side: THREE.DoubleSide }));
+      m.position.y = 0.5;
+      g.add(m);
+      break;
+    }
+    case 'hoop': { // gymnase : panier complet (panneau blanc + carré rouge + cercle orange + filet + bras)
+      const bb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.05, 0.05), flatMat(mpMatiereFallback(mp, "vinyle"), grade, 0.6).clone());
+      const sq = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, 0.02), flatMat(mp.accent, grade, 0.6).clone());
+      sq.position.set(0, -0.18, 0.04);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 14).rotateX(Math.PI / 2), flatMat('#E0452B', grade, 0.5).clone());
+      rim.position.set(0, -0.3, 0.35);
+      const net = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.4, 7, 1, true), flatMat(mpMatiereFallback(mp, "vinyle"), grade, 0.9).clone());
+      net.position.set(0, -0.52, 0.35);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.9), flatMat(mp.matiere, grade, 0.5).clone());
+      arm.position.set(0, 0.3, -0.4);
+      g.add(bb, sq, rim, net, arm);
+      break;
+    }
+    case 'chair': { // gymnase : chaise pliante (pieds acier fins + assise/dossier colorés)
+      const steel = flatMat(mp.matiere, grade, 0.35).clone();
+      const seat = flatMat(build.color ?? mp.accent, grade, 0.75).clone();
+      for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]] as const) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.45, 6), steel);
+        leg.position.set(dx, 0.22, dz);
+        g.add(leg);
+      }
+      const s = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.05, 0.42), seat);
+      s.position.y = 0.46;
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.5, 0.05), seat);
+      back.position.set(0, 0.75, -0.2);
+      g.add(s, back);
+      break;
+    }
+    case 'brick': { // gymnase : mur de briques chaudes (CanvasTexture répétée)
+      const m = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]),
+        new THREE.MeshStandardMaterial({ map: brickTexture(), roughness: 0.95 }));
+      m.position.y = -size[1] / 2;
+      g.add(m);
+      break;
+    }
+    case 'lamp': { // gymnase : suspension + disque émissif
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 6), flatMat(mp.matiere, grade, 0.5).clone());
+      stem.position.y = 0.7;
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 0.16, 12), new THREE.MeshBasicMaterial({ color: mp.lumiere }));
+      g.add(stem, disc);
+      break;
+    }
+    case 'scoreboard': { // gymnase : marqueur suspendu, chiffres seuls
+      const box = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.5, 0.3), flatMat(mp.fond, grade, 0.8).clone());
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.15), new THREE.MeshBasicMaterial({ map: scoreTexture() }));
+      face.position.z = 0.16;
+      g.add(box, face);
+      break;
+    }
     case 'giantFallback': {
       g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(size[0], 0), flatMat(build.color ?? mp.matiere, grade).clone()));
       break;
@@ -387,6 +560,13 @@ function colliderDesc(R: typeof RAPIER, spec: ColliderSpec, scale: number): RAPI
     const pts: number[] = [];
     for (const [x, z] of spec.outline) pts.push(x * scale, 0, z * scale, x * scale, -spec.depth * scale, z * scale);
     const d = R.ColliderDesc.convexHull(new Float32Array(pts)) ?? R.ColliderDesc.cuboid(1, spec.depth / 2, 1);
+    if (off) d.setTranslation(off[0] * scale, off[1] * scale, off[2] * scale);
+    return d;
+  }
+  if (spec.type === 'hull') {
+    const pts = new Float32Array(spec.points.length * 3);
+    spec.points.forEach((p, i) => { pts[i * 3] = p[0] * scale; pts[i * 3 + 1] = p[1] * scale; pts[i * 3 + 2] = p[2] * scale; });
+    const d = R.ColliderDesc.convexHull(pts) ?? R.ColliderDesc.cuboid(1, 0.1, 1);
     if (off) d.setTranslation(off[0] * scale, off[1] * scale, off[2] * scale);
     return d;
   }
@@ -493,6 +673,15 @@ function buildPhysics(ctx: Ctx, map: LoadedMap) {
     map.triggerByCollider.set(collider.handle, spec.id);
     if (spec.kind !== 'launcher') map.groundColliders.add(collider.handle);
   }
+
+  // Gymnase : corps cinématique du gradin-pont (rangé sous les gradins, sort sur 'bridge').
+  const br = def.gymBridge;
+  if (br) {
+    const body = makeBody(ctx, [0, br.y - 0.15, br.fromZ], 0, true);
+    const collider = world.createCollider(R.ColliderDesc.cuboid(br.width / 2, 0.15, br.depth / 2).setFriction(0.9), body);
+    map.groundColliders.add(collider.handle);
+    map.bridge = { body, root: null as unknown as THREE.Group, lamp: null as unknown as THREE.Object3D, state: 'idle', t0: 0 };
+  }
 }
 
 /** Le sol de secours du gameplay (fallback-ground.ts) n'a plus lieu d'être dès qu'une vraie map existe. */
@@ -566,6 +755,7 @@ async function buildPlatformVisuals(map: LoadedMap) {
 
 async function buildPropVisuals(map: LoadedMap) {
   for (const prop of map.props.values()) {
+    if (map.def.glbArena) continue; // arène .glb : le visuel des accessoires vient déjà du fichier
     const obj = await buildVisual(prop.spec.build, map, {}, true);
     if (prop.spec.lieOnSide) obj.rotation.z = Math.PI / 2;
     if (prop.spec.scale) obj.scale.setScalar(prop.spec.scale);
@@ -610,7 +800,62 @@ async function buildBackdrop(map: LoadedMap, spec: BackdropSpec) {
   }
 }
 
+/** Arène décrite par un .glb (piscine) : décor fusionné + accessoires physiques, branchés sur le mécanisme des accessoires (tir/coup → réveil). */
+async function buildGlbArenaVisuals(ctx: Ctx, map: LoadedMap) {
+  const spec = map.def.glbArena;
+  if (!spec) return;
+  const res = await loadGlbArena(ctx, spec, map.group, () => current === map);
+  for (const pc of res.pieces) {
+    const propSpec: PropSpec = {
+      id: pc.id, kind: 'knockable', pos: pc.pos, build: { kind: 'procedural', shape: 'giantFallback' },
+      collider: { type: 'box', hx: pc.size / 2, hy: pc.size / 2, hz: pc.size / 2 },
+      triggerRadius: Math.max(0.9, pc.size * 0.55), impulse: pc.kind === 'break' ? 3.2 : pc.mass > 30 ? 2.4 : 3.6,
+    };
+    const runtime: PropRuntime = {
+      id: pc.id, spec: propSpec, kind: 'knockable', holder: pc.holder, body: pc.body, colliderHandle: pc.collider.handle,
+      worldPos: new THREE.Vector3(pc.pos[0], pc.pos[1], pc.pos[2]), dead: false, cooldownUntil: 0, launchIdx: 0, sync: pc.sync,
+    };
+    if (pc.breakApart) runtime.onBreak = (dir) => breakGlbPiece(ctx, map, runtime, pc, dir);
+    map.props.set(pc.id, runtime);
+    map.triggerByCollider.set(pc.collider.handle, pc.id);
+    map.groundColliders.add(pc.collider.handle);
+    (map.glbPieces ??= new Map()).set(pc.id, pc);
+  }
+  map.glbBatches = res.batches;
+  map.glbStats = res.stats;
+}
+
+/** Casse d'une racine `break_` : ses morceaux deviennent des corps dynamiques ; ils restent là où ils tombent jusqu'à la fin du combat (la map est neuve au combat suivant). */
+function breakGlbPiece(ctx: Ctx, map: LoadedMap, root: PropRuntime, pc: GlbPiece, dir: THREE.Vector3) {
+  const parts = pc.breakApart?.(dir) ?? [];
+  map.props.delete(root.id);                           // le corps de la racine n'existe plus (retiré de Rapier) : plus de suivi, plus de retrait au changement de map
+  map.triggerByCollider.delete(pc.collider.handle);
+  for (const part of parts) {
+    const spec: PropSpec = { id: part.id, kind: 'knockable', pos: part.pos, build: { kind: 'procedural', shape: 'giantFallback' }, collider: { type: 'box', hx: 0.1, hy: 0.1, hz: 0.1 } };
+    map.props.set(part.id, {
+      id: part.id, spec, kind: 'knockable', holder: part.holder, body: part.body, colliderHandle: part.collider.handle,
+      worldPos: new THREE.Vector3(part.pos[0], part.pos[1], part.pos[2]), dead: true, cooldownUntil: 0, launchIdx: 0, sync: part.sync,
+    });
+    map.groundColliders.add(part.collider.handle);
+    (map.glbPieces ??= new Map()).set(part.id, part);
+    // Un morceau égaré (sous le sol, hors de la salle) retourne à sa pose cassée du fichier.
+    if (part.rest) {
+      const rest = part.rest;
+      ctx.loop.later(4, () => {
+        if (current !== map) return;
+        const t = part.body.translation();
+        if (t.y < -0.5 || Math.hypot(t.x, t.z) > 40) {
+          part.body.setTranslation({ x: rest.pos.x, y: rest.pos.y, z: rest.pos.z }, true);
+          part.body.setRotation({ x: rest.quat.x, y: rest.quat.y, z: rest.quat.z, w: rest.quat.w }, true);
+          part.body.setLinvel({ x: 0, y: 0, z: 0 }, true); part.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+        }
+      });
+    }
+  }
+}
+
 async function buildVisuals(ctx: Ctx, map: LoadedMap) {
+  await buildGlbArenaVisuals(ctx, map);
   await buildTileVisuals(map);
   await buildGroundVisuals(map);
   await buildPlatformVisuals(map);
@@ -619,7 +864,85 @@ async function buildVisuals(ctx: Ctx, map: LoadedMap) {
   if (map.def.id === 'archipel') await buildCatapult(map);
   else if (map.def.id === 'galion') buildSea(map);
   else if (map.def.id === 'cuisine') buildSponge(map);
+  else if (map.def.id === 'underground') addTaggedPropColliders(ctx, map);
   void ctx;
+}
+
+// Les accessoires marqués dans les GLB des arènes ont un collider fixe au départ.
+// Au premier tir, le corps physique et son visuel bougent ensemble jusqu'à la fin de la manche.
+function addTaggedPropColliders(ctx: Ctx, map: LoadedMap) {
+  const arena = map.group.getObjectByName('arena');
+  if (!arena) return;
+  const R = ctx.physics.RAPIER;
+  const box = new THREE.Box3(); const c = new THREE.Vector3(); const s = new THREE.Vector3();
+  const taggedName = /^(phys|break|move)_/;
+  arena.updateMatrixWorld(true);
+  const candidates: { object: THREE.Object3D; kind: GymSetPieceRuntime['kind'] }[] = [];
+  arena.traverse((o) => {
+    const match = taggedName.exec(o.name);
+    if (!match) return;
+    // Certains exports répètent le tag sur les meshes enfants d'un EMPTY déjà tagué : un seul
+    // corps doit couvrir tout le groupe, sinon les colliders se superposent et les pièces se séparent.
+    let parent = o.parent;
+    while (parent && parent !== arena) {
+      if (taggedName.test(parent.name)) return;
+      parent = parent.parent;
+    }
+    candidates.push({ object: o, kind: match[1] as GymSetPieceRuntime['kind'] });
+  });
+  for (const { object: o, kind } of candidates) {
+    box.setFromObject(o, true);
+    if (box.isEmpty()) continue;
+    box.getCenter(c); box.getSize(s);
+    const mass = Math.max(0.1, Number(o.userData.mass) || 10);
+    const shape = String(o.userData.collider || 'box').toLowerCase();
+    let hull: RAPIER.ColliderDesc | null = null;
+    if (shape === 'convex') {
+      const points: number[] = [];
+      const vertex = new THREE.Vector3();
+      o.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const position = mesh.geometry.getAttribute('position');
+        if (!position) return;
+        const stride = Math.max(1, Math.ceil(position.count / 256));
+        for (let i = 0; i < position.count; i += stride) {
+          vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).sub(c);
+          points.push(vertex.x, vertex.y, vertex.z);
+        }
+      });
+      if (points.length >= 12) hull = R.ColliderDesc.convexHull(new Float32Array(points));
+    }
+    const desc = hull ?? (shape === 'sphere'
+      ? R.ColliderDesc.ball(Math.max(0.05, Math.max(s.x, s.y, s.z) / 2))
+      : shape === 'cylinder'
+        ? R.ColliderDesc.cylinder(Math.max(0.05, s.y / 2), Math.max(0.05, Math.max(s.x, s.z) / 2))
+        : R.ColliderDesc.cuboid(Math.max(0.05, s.x / 2), Math.max(0.05, s.y / 2), Math.max(0.05, s.z / 2)));
+    const body = makeBody(ctx, [c.x, c.y, c.z]);
+    const col = ctx.physics.world.createCollider(desc.setFriction(0.8), body);
+    map.groundColliders.add(col.handle);
+    const holder = new THREE.Group();
+    holder.position.copy(c);
+    map.group.attach(holder);
+    holder.attach(o);
+    const id = `${map.def.id}:${o.name}`;
+    map.gymSetPieces.set(id, { id, kind, holder, body, collider: col, mass, activated: false });
+    map.triggerByCollider.set(col.handle, id);
+  }
+}
+
+function activateGymSetPiece(ctx: Ctx, map: LoadedMap, piece: GymSetPieceRuntime, direction: Vector3Like) {
+  if (piece.activated) return;
+  piece.activated = true;
+  map.triggerByCollider.delete(piece.collider.handle);
+  piece.body.setBodyType(ctx.physics.RAPIER.RigidBodyType.Dynamic, true);
+  piece.body.setLinearDamping(0.35);
+  piece.body.setAngularDamping(1.1);
+  piece.collider.setMass(piece.mass);
+  const kick = piece.kind === 'break' ? 3.2 : 2.4;
+  piece.body.setLinvel({ x: direction.x * kick, y: piece.kind === 'break' ? 2.6 : 1.2, z: direction.z * kick }, true);
+  piece.body.setAngvel({ x: direction.z * 2, y: direction.x * 1.2, z: -direction.x * 2 }, true);
+  ctx.bus.emit('prop:triggered', { propId: piece.id, kind: piece.kind });
 }
 
 // ---------------------------------------------------------------------------
@@ -758,9 +1081,6 @@ function buildSponge(map: LoadedMap) {
 }
 
 
-// ---------------------------------------------------------------------------
-// Zones d'alerte (préavis d'un tour complet) : fusionnées en une géométrie, elles clignotent.
-// ---------------------------------------------------------------------------
 function setHazard(map: LoadedMap, mesh: THREE.Mesh | null) {
   if (map.hazard) { map.hazard.removeFromParent(); map.hazard.geometry.dispose(); }
   map.hazard = mesh;
@@ -819,6 +1139,13 @@ function triggerProp(ctx: Ctx, map: LoadedMap, prop: PropRuntime) {
     case 'knockable': {
       prop.dead = true;
       map.groundColliders.delete(prop.colliderHandle);
+      if (prop.onBreak) {                                  // racine cassable : les morceaux partent, rien ne se réveille en bloc
+        const d = new THREE.Vector3(ctx.state.players[0]!.pos[0] - prop.worldPos.x, 0, ctx.state.players[0]!.pos[2] - prop.worldPos.z);
+        d.lengthSq() > 1e-4 ? d.normalize().negate() : d.set(1, 0, 0);
+        prop.onBreak(d);
+        ctx.bus.emit('prop:triggered', { propId: prop.id, kind: 'knockable' });
+        break;
+      }
       prop.body.setBodyType(R.RigidBodyType.Dynamic, true);
       const a = Math.random() * Math.PI * 2;
       const f = prop.spec.impulse ?? 5;
@@ -878,7 +1205,13 @@ function simulateProjectile(ctx: Ctx, map: LoadedMap, from: Vec3, vel: Vec3) {
       if (hit) {
         const id = map.triggerByCollider.get(hit.collider.handle);
         const prop = id ? map.props.get(id) : undefined;
-        if (id && prop && !already.has(id)) { already.add(id); triggerProp(ctx, map, prop); triggered++; }
+        const gymPiece = id ? map.gymSetPieces.get(id) : undefined;
+        if (id && !already.has(id)) {
+          already.add(id);
+          if (prop) triggerProp(ctx, map, prop);
+          else if (gymPiece) activateGymSetPiece(ctx, map, gymPiece, { x: dx / dist, y: dy / dist, z: dz / dist });
+          triggered++;
+        }
       }
     }
     pos.x = next.x; pos.y = next.y; pos.z = next.z;
@@ -927,6 +1260,14 @@ function handleWarn(ctx: Ctx, map: LoadedMap, kind: string) {
     const idx = map.spongeBand ? (map.spongeBand.z === b.zs[0] ? 1 : 0) : 0;
     map.spongeBand = { z: b.zs[idx] ?? 0, dir: idx === 0 ? 1 : -1 };
     setHazard(map, hazardRect(b.centerX, map.spongeBand.z, b.length, b.width));
+  } else if (kind === 'bridge') {
+    const br = map.def.gymBridge;
+    if (!br || !map.bridge) return;
+    map.bridge.state = 'warn';
+    map.bridge.t0 = ctx.loop.realTime;
+    (map.bridge.lamp as THREE.PointLight).intensity = 4;
+    // Seule la bande du vide sanitaire clignote, à l'intérieur du trou (sous le niveau du parquet).
+    setHazard(map, hazardRect(0, -4.55, br.width, 1.9, -0.35));
   } else if (kind === 'suddendeath-drop') {
     spawnDropShadow(ctx, map);
   }
@@ -936,6 +1277,11 @@ function handleEvent(ctx: Ctx, map: LoadedMap, kind: string) {
   if (kind === 'ring') void ringFall(ctx, map);
   else if (kind === 'wave') void waveTilt(ctx, map);
   else if (kind === 'sponge') void spongeSweep(ctx, map);
+  else if (kind === 'bridge' && map.bridge && map.bridge.state === 'warn') {
+    map.bridge.state = 'extend';
+    map.bridge.t0 = ctx.loop.realTime;
+    setHazard(map, null);
+  }
   else if (kind === 'suddendeath-drop' && map.pendingDropXZ) void dropAt(ctx, map, map.pendingDropXZ[0], map.pendingDropXZ[1]);
 }
 
@@ -1079,6 +1425,7 @@ function unloadMap(ctx: Ctx) {
   world.forEachCollider((c) => { if (current!.groundColliders.has(c.handle)) { const b = c.parent(); if (b) bodies.add(b); } });
   if (current.deckBody) bodies.add(current.deckBody);
   for (const b of bodies) world.removeRigidBody(b);
+  if (current.def.glbArena) current.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose?.(); });
   ctx.three.scene.remove(current.group);
   current = null;
 }
@@ -1109,9 +1456,9 @@ function loadMap(ctx: Ctx, mapId: MapId) {
   const map: LoadedMap = {
     def, group, deckGroup, deckBody: null, mapPalette: tk.palette,
     backGrade: { saturation: tk.decor.saturation, tint: tk.decor.teinte },
-    tileMesh: null, tiles: [], props: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
+    tileMesh: null, tiles: [], props: new Map(), gymSetPieces: new Map(), triggerByCollider: new Map(), groundColliders: new Set(),
     platforms: [], transient: [], ringLevel: Math.max(0, ...def.tiles.map((t) => t.ring)), hazard: null, tilt: 0,
-    catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [],
+    catapult: null, catapultAmmoObj: null, sponge: null, spongeBand: null, sea: [], pendingDropXZ: null, shrinkers: [], bridge: null,
   };
   current = map;
   buildPhysics(ctx, map);        // 1. synchrone : le vide est ouvert dès le premier tour
@@ -1174,6 +1521,7 @@ function tick(ctx: Ctx, dt: number) {
       prop.holder.quaternion.set(rot.x, rot.y, rot.z, rot.w);
       prop.worldPos.set(tr.x, tr.y, tr.z);
       if (prop.holder.parent !== map.group) map.group.attach(prop.holder);
+      prop.sync?.();
     }
     if (prop.kind === 'launcher' && ctx.loop.time >= prop.cooldownUntil) {
       for (const p of ctx.state.players) {
@@ -1190,6 +1538,14 @@ function tick(ctx: Ctx, dt: number) {
     }
   }
 
+  for (const piece of map.gymSetPieces.values()) {
+    if (!piece.activated) continue;
+    const tr = piece.body.translation();
+    const rot = piece.body.rotation();
+    piece.holder.position.set(tr.x, tr.y, tr.z);
+    piece.holder.quaternion.set(rot.x, rot.y, rot.z, rot.w);
+  }
+
   for (let i = map.transient.length - 1; i >= 0; i--) {
     const tr = map.transient[i]!;
     const t = tr.body.translation();
@@ -1203,6 +1559,38 @@ function tick(ctx: Ctx, dt: number) {
 
   updateOneWay(ctx, map);
   updateHazardBlink(ctx, map);
+
+  if (map.def.id === 'gym' && map.bridge) {
+    // Gradin-pont : coulisse cinématique vers le ring, s'y verrouille, puis rentre. Poussée douce sur
+    // quiconque se trouve dans sa trajectoire (jamais de coincement : la poussée est latérale).
+    const br = map.def.gymBridge!;
+    const b = map.bridge;
+    const t = ctx.loop.realTime; // le pont suit l'horloge réelle (comme le clignotant), pas le temps de jeu
+    const zOf = (s: 'extend' | 'retract', k: number) => s === 'extend' ? br.fromZ + (br.toZ - br.fromZ) * k : br.toZ + (br.fromZ - br.toZ) * k;
+    if (b.state === 'extend' || b.state === 'retract') {
+      const dur = b.state === 'extend' ? br.extendS : br.retractS;
+      const k = Math.min(1, (t - b.t0) / dur);
+      const z = zOf(b.state, k);
+      b.body.setNextKinematicTranslation({ x: 0, y: br.y - 0.15, z });
+      b.root.position.z = z;
+      // Poussée : qui est dans la trajectoire de la lame est hissé DESSUS (véloce vers le haut +
+      // déplacement avant) — jamais écrasé, jamais poussé vers le vide.
+      if (b.state === 'extend') {
+        const lead = z + br.depth / 2;
+        for (const p of ctx.state.players) {
+          if (Math.abs(p.pos[0]) > br.width / 2 || p.pos[1] > br.y + 1.4) continue;
+          if (p.pos[2] > z - br.depth / 2 && p.pos[2] < lead + 0.6) effect({ kind: 'push', player: p.id, vel: [0, 3.4, (br.toZ - br.fromZ) / br.extendS] });
+        }
+      }
+      if (k >= 1) { b.state = b.state === 'extend' ? 'hold' : 'idle'; b.t0 = t; }
+    } else if (b.state === 'hold' && t - b.t0 >= br.holdS) {
+      b.state = 'retract';
+      b.t0 = t;
+    }
+    // Gyrophare : allumé pendant l'alerte et la manœuvre, éteint au repos (null tant que les visuels
+    // ne sont pas encore construits, ex. juste après un nouveau match).
+    if (b.lamp) (b.lamp as THREE.PointLight).intensity = b.state !== 'idle' ? 2.5 + 1.5 * Math.sin(t * 9) : 0;
+  }
 
   if (map.def.id === 'galion') {
     // Gîte : roulis autour de l'axe long (X), le pont descend côté caméra (+Z).
@@ -1266,7 +1654,24 @@ export async function install(ctx: Ctx): Promise<void> {
   ctx.bus.on('map:event', ({ kind, mapId }) => { if (current && current.def.id === mapId) handleEvent(ctx, current, kind); });
   ctx.loop.addSystem('maps', (dt) => tick(ctx, dt), 200);
   window.__mapTest = (mapId: MapId) => { void loadMap(ctx, mapId); };
+  window.__gymBridge = () => current?.bridge ? { state: current.bridge.state, z: current.bridge.root?.position.z } : null;
+  window.__gymProp = (id: string) => current?.props.get(id) ? { x: current.props.get(id)!.worldPos.x, y: current.props.get(id)!.worldPos.y, z: current.props.get(id)!.worldPos.z, dead: current.props.get(id)!.dead } : null;
+  window.__gymHit = (id: string) => { const pr = current?.props.get(id); if (pr && ctxRef) triggerProp(ctxRef, current!, pr); };
+  window.__gymWarn = () => { if (ctxRef && current) handleWarn(ctxRef, current, 'bridge'); };
+  window.__gymGo = () => { if (ctxRef && current) handleEvent(ctxRef, current, 'bridge'); };
   window.__mapFx = (e: PlayerEffect) => effect(e); // tests : poussée / chute scriptées
+  // tests : réveille un accessoire du décor (comme un coup) et lui donne une vitesse (m/s)
+  window.__mapKick = (id, vx, vy, vz) => {
+    const p = current?.props.get(id);
+    if (!p || !ctxRef || !current) return false;
+    triggerProp(ctxRef, current, p);
+    p.body.setLinvel({ x: vx, y: vy, z: vz }, true);
+    return true;
+  };
+  window.__mapProps = () => (current ? [...current.props.values()].map((p) => { const t = p.body.translation(); return { id: p.id, x: +t.x.toFixed(3), y: +t.y.toFixed(3), z: +t.z.toFixed(3), dyn: p.body.isDynamic() }; }) : []);
+  window.__mapPiece = (id) => current?.glbPieces?.get(id)?.debug?.() ?? null;
+  window.__mapBatches = () => (current?.glbBatches ?? []).map((b) => { let v = 0; for (let i = 0; i < b.instanceCount; i++) if (b.getVisibleAt(i)) v++; return { name: b.name, instances: b.instanceCount, visible: v }; });
+  window.__mapInfo = () => (current ? { id: current.def.id, loaded: current.def.glbArena ? !!current.glbStats : true, glb: current.glbStats ?? null, props: current.props.size } : null);
 }
 
-declare global { interface Window { __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void } }
+declare global { interface Window { __mapPiece?: (id: string) => { parts: number; hiddenOnBreak: { batch: string; visible: boolean }[]; broken: boolean } | null; __mapBatches?: () => { name: string; instances: number; visible: number }[]; __mapKick?: (id: string, vx: number, vy: number, vz: number) => boolean; __mapProps?: () => { id: string; x: number; y: number; z: number; dyn: boolean }[]; __mapInfo?: () => { id: MapId; loaded: boolean; glb: { statics: number; merged: number; pieces: number; decorPieces: number } | null; props: number } | null; __mapTest?: (mapId: MapId) => void; __mapFx?: (e: PlayerEffect) => void; __gymBridge?: () => { state: string; z?: number } | null; __gymProp?: (id: string) => { x: number; y: number; z: number; dead: boolean } | null; __gymHit?: (id: string) => void; __gymWarn?: () => void; __gymGo?: () => void } }

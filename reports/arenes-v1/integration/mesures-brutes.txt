@@ -1,0 +1,36 @@
+PISCINE (#13) INTEGRATION MOTEUR - SORTIES BRUTES (2026-10-28, branche proto/ar-integration-piscine)
+PC : i7-13650HX ; telephone.mjs : profil Galaxy A55 (832x384 CSS x 2,8125, tactile), fenetre reelle ; calibration CPU du fichier du PC : score 98.8 vs cible 103.6 -> AUCUN frein CPU (le PC n'est pas plus lent que l'A55) ; le GPU n'est PAS simule (compteurs de charge seulement).
+
+== node tools/perf/telephone.mjs --map pool --secs 60            (palier graphique choisi par le jeu : pas de post-traitement, ratio 1, decor lointain cache)
+i/s moyen 132.5 (>=30 OK) | 1 % bas 36.6 (>=20 OK) | pire image 76.2 ms (<=250 OK) | taches>50ms 1 (<=5 OK) | 1er combat 6201 ms (<=8000 OK)
+appels dessin p95 128 (<=300 OK) | triangles p95 77278 (<=450000 OK) | pixels p95 0.32 Mpx | shaders lies apres 2 s 0 | erreurs console 0
+GPU : buffer 832x384 (ratio 1), textures 40, geometries 133, max : 149 appels / 81284 tris / 0.32 Mpx -> VERDICT : PASSE
+
+== node tools/perf/telephone.mjs --map archipel --secs 60        (meme palier ; reference)
+i/s moyen 132.8 | 1 % bas 36.3 | pire image 90.2 ms | taches>50ms 2 | 1er combat 6993 ms | appels p95 91 | triangles p95 33294 | pixels 0.32 Mpx | liens 0 | erreurs 0
+GPU : textures 42, geometries 82, max : 105 appels / 34778 tris -> VERDICT : PASSE
+
+== node tools/perf/telephone.mjs --map pool --secs 60 --url "http://localhost:4182/?q=high"      (palier haut : post-traitement, ombres, ratio 2, decor lointain)
+i/s moyen 19.2 (>=30 ECHEC) | 1 % bas 5.8 (>=20 ECHEC) | pire image 277.7 ms (<=250 ECHEC) | taches>50ms 8 (<=5 ECHEC) | 1er combat 6941 ms OK
+appels p95 224 OK | triangles p95 140082 OK | pixels p95 6.60 Mpx OK | liens apres 2 s 0 | erreurs 0
+GPU : buffer 1664x768 (ratio 2), textures 54, geometries 134, max : 253 appels / 143086 tris / 6.60 Mpx -> VERDICT : ECHEC (4 criteres)
+
+== node tools/perf/telephone.mjs --map archipel --secs 60 --url "http://localhost:4182/?q=high"  (meme palier haut ; reference)
+i/s moyen 21.3 | 1 % bas 7.4 | pire image 187.4 ms | taches>50ms 6 | 1er combat 8940 ms (ECHEC) | appels p95 137 | triangles p95 59520 | pixels 6.60 Mpx | liens 0 | erreurs 0
+GPU : textures 62, geometries 89, max : 154 appels / 63054 tris -> VERDICT : ECHEC (4 criteres : l'archipel echoue aussi, c'est le GPU de ce PC a ratio 2 + MSAA + bloom, pas la piscine)
+
+== Arene seule (node tools/arenes/pool-engine.mjs shots, palier haut)
+glb : 272 maillages fixes fusionnes en 18 maillages ; 51 accessoires physiques (corps Rapier) ; 3 accessoires hors du rectangle jouable restes en decor
+scene : 86 maillages (= appels de dessin avant culling), 70 562 triangles, 12 maillages d'encre (coque inversee) dont 11 accessoires avec contour cuit
+glb sur disque : public/assets/arenas/pool.glb 4,54 Mo (WebP, sans compression de maillage) ; textures : 10 feuilles 1024x1024 + 1 ciel 1024x512
+
+== Collisions (node tools/arenes/pool-engine.mjs collisions ; vraies touches du joueur 1, controleur de personnage Rapier)
+sol sous un point (rayon vers le bas) : plage 0 ; marche 1 -0.2 ; marche 2 -0.4 ; petit bain -0.6 ; pente x=-4.9 -0.607, x=-1 -0.9, x=2.9 -1.193 ; grand bain -1.2
+decor lointain (maison, tour, gradins, skyline) : aucun collider (rayon -> null)
+petit_bain_saut_simple  : depart (-9;-0.6;5.5) -> fin (-10.73; 0; 10.56)  : SORT sur la plage, arrete par le grillage (z 10.6)
+grand_bain_saut_simple  : depart (9;-1.2;5.5)  -> fin (9.01; 0; 10.57)    : SORT AUSSI (non voulu par R-H : saut 1,09 m + marche automatique du controleur 0,35 m = 1,44 m > mur de 1,2 m)
+grand_bain_double_saut  : depart (9;-1.2;5.5)  -> fin (9; 0; 10.56)       : SORT
+marches_a_pied          : depart (-9.5;-0.6;0.5) -> fin (-17.06; 0; 0.5)   : sort a pied par les 2 marches, arrete par le grillage ouest
+grillage_est_double_saut: fin x = 17.06 (limite 17.5 - rayon 0.4), hauteur max 2.42 : ne passe pas
+grillage_nord_double_saut: fin z = 10.56 (limite 11 - rayon 0.4), hauteur max 2.53 : ne passe pas
+chariot K1 (coup + 1,2 m/s vers l'est) : x -6 -> -5.36 -> -5.10 -> -4.86 -> -4.76 -> -4.61 -> -4.33 -> -3.95 -> -3.62 (chaque seconde), y -0.60 -> -0.71 : roule et accelere sur la pente

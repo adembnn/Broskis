@@ -1,0 +1,380 @@
+[
+ {
+  "id": "D01",
+  "objets": "tout le gymnase",
+  "defaut": "Le gymnase v3 n'est pas dans le moteur. `?map=gym` charge `public/assets/arenas/gym.glb` (dernier commit 62ea442 / 5835468, 27 oct.), c'est l'ancien gymnase (ring rouge et blanc, murs bruns, fans blancs en bloc) : aucune capture moteur de la v3 n'existe, donc mipmaps, MSAA, collisions, appels de dessin et z-fighting restent non mesurés.",
+  "cause": "`export_gym.py` lit `gym.blend` / `gym-mcp-copy-2026-10-27.blend`, jamais la scène bâtie par `gym3.py` (matériaux image, atlas gym3-tex).",
+  "gravite": "bloquant",
+  "fichier": "tools/maps-blender/export_gym.py, public/assets/arenas/gym.glb",
+  "preuve": "moteur/moteur-gym-ancien-glb.jpg"
+ },
+ {
+  "id": "D02",
+  "objets": "perso_hero_knight",
+  "defaut": "Le héros n'est pas The Local Kid : c'est le chevalier KayKit repeint (blouson orange, cheveux crème), sans masque de catch ni sweat rouge. Rendu côté lumière (251,97,18) = orange vif, loin du vermillon #AF430B (côté ombre 179,70,14).",
+  "cause": "Personnage générique du pack, teinté ; lumière du héros (`hero_key`) trop forte sur un albédo AF430B.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/char_lib.py, tools/maps-blender/gym3.py (main)",
+  "preuve": "gros-plans/c01, c02 ; jeu/g1"
+ },
+ {
+  "id": "D03",
+  "objets": "perso_bot_rogue, _barbarian, _mage",
+  "defaut": "Les 3 bots sont 3 bleus voisins (#1F78C8, #2B3A9E, #0A5C99) sur une étoile de ring bleue : ils se fondent dans le décor et ne se distinguent pas entre eux. Aucun signe de type : pas d'arme tenue en grand, le Heavy n'a pas de bouclier donc pas de liseré clair, pas de Lobber.",
+  "cause": "Teintes choisies pour le contraste avec le parquet, pas avec l'étoile ; décisions #14 / #15 (type = arme + proportions) non appliquées ; option B des bots (gris par type) ne vaut que pour le chapitre 2 : couleurs du gymnase non décidées.",
+  "gravite": "bloquant",
+  "fichier": "tools/maps-blender/char_lib.py, tools/maps-blender/gym3.py",
+  "preuve": "gros-plans/c03 ; jeu/g1"
+ },
+ {
+  "id": "D04",
+  "objets": "4 persos",
+  "defaut": "Contour d'encre hérissé : éclats et pointes aux manches, mains, genoux, ceinture ; la coque se brise dans chaque pli. Le contour manque sur la cape.",
+  "cause": "`weld_hull` soude par position puis repousse le long de normales lissées : les plis étroits du KayKit croisent la coque ; la cape est un plan unique (pas de volume à gonfler).",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_hull.py, tools/maps-blender/char_lib.py",
+  "preuve": "inventaire/60-63 ; gros-plans/c01-c03"
+ },
+ {
+  "id": "D05",
+  "objets": "4 persos",
+  "defaut": "Bas de cape en dents de scie (géométrie d'origine), éclats de cape détachés visibles de profil.",
+  "cause": "Plan déchiqueté du pack, non retouché (déclaré non retouché au lot précédent).",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/char_lib.py",
+  "preuve": "inventaire/60-63 ; gros-plans/c01"
+ },
+ {
+  "id": "D06",
+  "objets": "perso_hero_knight, perso_bot_barbarian",
+  "defaut": "Torse et jambes froissés : facettes et plis bruités, lumière qui accroche des arêtes sans logique.",
+  "cause": "Maillage 8 000 tris à normales lissées sur plis bas poly, texture teinte KayKit d'origine.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/char_lib.py",
+  "preuve": "gros-plans/c02, c03"
+ },
+ {
+  "id": "D07",
+  "objets": "move_bleachers (fans_cardboard)",
+  "defaut": "Bords des cartons crénelés d'un pixel à 100 %, drapeau et pancartes pixelisés en gros plan ; vus de côté, les cartons disparaissent (épaisseur nulle) ; 44 cartons sur 6 poses seulement, répétition visible.",
+  "cause": "Décalques alpha-clip sans anticrénelage sur plan sans épaisseur ; 6 cases `cut_a..f`.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (build_fans, l.292) ; tools/maps-blender/gym3_tex.py",
+  "preuve": "gros-plans/c04 ; jeu/g7"
+ },
+ {
+  "id": "D08",
+  "objets": "move_bleachers (fans)",
+  "defaut": "Cône ou triangle beige collé sur le visage de plusieurs fans (se lit comme un bec) ; en vue de dos, panneau marine plein derrière les cartons (origine non établie).",
+  "cause": "Accessoire (cornet / drapeau) dessiné par-dessus le visage dans la case de découpe ; à vérifier.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_tex.py (cases cut_*)",
+  "preuve": "gros-plans/c04 ; inventaire/09_move_bleachers_B"
+ },
+ {
+  "id": "D09",
+  "objets": "move_bleachers, static_stage",
+  "defaut": "Pied des cartons coupé par la planche de gradin ou de la scène : corps enterrés.",
+  "cause": "Hauteur de siège calculée (`seat()`) sans marge pour la planche ; scène plus haute que le point d'ancrage.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_props.py",
+  "preuve": "gros-plans/c09"
+ },
+ {
+  "id": "D10",
+  "objets": "static_ring_posts",
+  "defaut": "Ballons : 3 bandes de ton dures par ballon (haut, côté, bas), silhouette à pans à 14 x 9 segments ; une tige blanche perce le ballon blanc par dessous ; ils occupent la moitié de l'écran quand la caméra passe près d'un coin.",
+  "cause": "`_uv_flat` : un ton par orientation de face, sans dégradé ; sphères trop peu segmentées ; tige plus longue que la distance au centre.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (_uv_flat l.17), tools/maps-blender/gym3.py (build_ring l.200)",
+  "preuve": "inventaire/29 ; jeu/g6, g7, g8"
+ },
+ {
+  "id": "D11",
+  "objets": "static_ring_posts",
+  "defaut": "Coussins de poteau : 3 blocs séparés par des jours, arêtes en marches ; croix de lignes noires coplanaires au pied du poteau.",
+  "cause": "Boîtes empilées au lieu d'un volume ; coque d'encre de deux objets qui se recouvrent à 0 mm.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_ring)",
+  "preuve": "gros-plans/c05"
+ },
+ {
+  "id": "D12",
+  "objets": "static_ring_structure",
+  "defaut": "Tablier : arêtes à encoches (marches de biseau), fines lignes noires coplanaires le long du bord et près des marches, jupe marine sans détail, bannière « CRANKSHAFT WRESTLING » coupée par le coin et par la marche, lettres crénelées.",
+  "cause": "Biseau à 1 segment sur objet fusionné, décalques à moins de 12 mm des faces, texte rastérisé sans suréchantillonnage suffisant.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_ring), tools/maps-blender/gym3_tex.py",
+  "preuve": "gros-plans/c05, c06"
+ },
+ {
+  "id": "D13",
+  "objets": "static_ring_ropes",
+  "defaut": "Cordes à facettes, joints en chevrons à chaque segment, aucun contour sauf un liseré sombre dessous, aucune attache sur les poteaux, boucle grise plate en bloc ; la corde du premier plan coupe le bas de l'écran (g1).",
+  "cause": "Tubes à 6 pans sans lissage ni encre ; segments non joints ; contour à 0,02 sur un objet de 15 m.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (l.274)",
+  "preuve": "inventaire/31 ; gros-plans/c06, c07 ; jeu/g1"
+ },
+ {
+  "id": "D14",
+  "objets": "static_stage",
+  "defaut": "Rideau d'un seul plan avec joints sombres et rayures cisaillées (pas de plis malgré le rapport) ; planches de scène avec plusieurs lignes noires parasites ; façade verte sans contour ni détail.",
+  "cause": "Plan texturé ; décalques de planche superposés à moins de 20 mm ; façade en aplat de case.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_stage l.278)",
+  "preuve": "inventaire/35 ; gros-plans/c09 ; jeu/g4"
+ },
+ {
+  "id": "D15",
+  "objets": "static_ceiling",
+  "defaut": "Un seul aplat marine (12 tris), aucun motif : contredit la règle « tout a une texture ».",
+  "cause": "Choix du lot précédent (« un seul aplat marine, sans tuilage ») pour supprimer le patchwork.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_roof l.318)",
+  "preuve": "inventaire/27 ; gros-plans/c13"
+ },
+ {
+  "id": "D16",
+  "objets": "static_ring_rig, static_roof",
+  "defaut": "Éclats parasites sur la ferme (fragments verts, orange, gris, une tige qui dépasse) ; lentilles et néons en blanc saturé plat sans halo ; poutres sans contour.",
+  "cause": "Pièces de projecteur (accessoires de la structure) mal rattachées ; émissifs à 2,2-2,6.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_rig l.343, build_roof)",
+  "preuve": "inventaire/30, 33 ; gros-plans/c13"
+ },
+ {
+  "id": "D17",
+  "objets": "static_wallpanel_* (22)",
+  "defaut": "Chaque panneau est un plan unique sans épaisseur ni arête ni contour ; briques à petits modules et joints gris fins, motif proche du seuil cartoon (non mesuré à l'échelle du moteur) ; aucune variation entre les 22.",
+  "cause": "`build_wall_panels` (plan, 112 tris) ; texture terrain `brick`.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3.py (l.150), tools/maps-blender/gym3_tex.py",
+  "preuve": "inventaire/38-59 ; gros-plans/c15"
+ },
+ {
+  "id": "D18",
+  "objets": "static_wall_dressing",
+  "defaut": "Plinthes vertes isolées et espacées, flottantes ; dos des portes et du panneau de sortie en cube uni ; piliers sans détail.",
+  "cause": "Coffrets posés par `Acc` à intervalle sans jonction ; pas de face arrière.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3.py (build_wall_dressing l.167)",
+  "preuve": "inventaire/37 ; gros-plans/c15"
+ },
+ {
+  "id": "D19",
+  "objets": "static_set_dressing",
+  "defaut": "Fresque de l'ours pixelisée (bords en escalier à 100 %), fond gris plat, croisillon de fenêtre superposé à l'ours ; écrans bleus avec rectangles gris flous ; cordon = fil brun à coudes sur poteaux minuscules, illisible à 832x384 ; guirlande de fanions sans épaisseur.",
+  "cause": "Décalques de grande taille en basse résolution (feuille 1024) ; fil en `tube` à 3 segments.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py (build_set_dressing l.370), tools/maps-blender/gym3_tex.py",
+  "preuve": "inventaire/34 ; gros-plans/c10 ; jeu/g7"
+ },
+ {
+  "id": "D20",
+  "objets": "static_floor_decals",
+  "defaut": "Cercles et étoiles au sol à bord poilu et crénelé, fantômes translucides superposés dans un disque, cercle de raquette en polygone à coudes, lignes blanches doublées ou brisées, bandes noir et jaune qui moirent en perspective.",
+  "cause": "Décalques dessinés à 4x puis réduits dans une case trop petite ; décalques à 16-28 mm empilés ; pas d'anisotropie.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_tex.py (decals), tools/maps-blender/gym3.py (build_terrain l.97)",
+  "preuve": "gros-plans/c14 ; jeu/g3, g7"
+ },
+ {
+  "id": "D21",
+  "objets": "static_terrain",
+  "defaut": "Parquet : planches régulières mais aplat sans variation ni vernis lisible ; l'étoile et les motifs flottent sans lien aux planches.",
+  "cause": "Une seule variante de texture, par choix.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_tex.py",
+  "preuve": "inventaire/36"
+ },
+ {
+  "id": "D22",
+  "objets": "phys_chair0..5, break_chairrow0..2",
+  "defaut": "Dossier à facette diagonale sombre (quad non plan), coutures sur l'assise, croisillons en noeud papillon, encoches de coque au bas des pieds, pièce jaune qui dépasse sous l'assise ; 6 chaises identiques et 3 rangées identiques.",
+  "cause": "`chair_geom` : dossier incliné de `back_lean` sans triangulation plane ; croisillons coupés à l'arête des pieds ; aucune variation de seed.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (chair_geom l.79)",
+  "preuve": "inventaire/17-22, 00-02 ; gros-plans/c19"
+ },
+ {
+  "id": "D23",
+  "objets": "phys_chaircart",
+  "defaut": "La pile de chaises se lit comme une pile de plateaux sans pieds, dossier plat cyan.",
+  "cause": "Plaques empilées au lieu de chaises pliées.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (chair_cart l.157)",
+  "preuve": "inventaire/23 ; jeu/g3"
+ },
+ {
+  "id": "D24",
+  "objets": "phys_ballcart",
+  "defaut": "Balles en polyèdres à 8 pans non lissés (contredit les sphères 14 x 9 du lot précédent) ; un objet à bande bleue « lunettes » sur la balle du haut ; barres en coque épaisse.",
+  "cause": "Les balles du chariot n'utilisent pas la sphère lissée des ballons.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (ball_cart l.137)",
+  "preuve": "inventaire/16 ; gros-plans/c16"
+ },
+ {
+  "id": "D25",
+  "objets": "break_judges_table",
+  "defaut": "Papiers en zigzag, cloche minuscule, liseré jaune de la jupe décalé, coins verts qui dépassent.",
+  "cause": "Décalques et petites boîtes < 3 cm sous le seuil de lisibilité.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (judges_table l.103)",
+  "preuve": "inventaire/05"
+ },
+ {
+  "id": "D26",
+  "objets": "phys_trophy",
+  "defaut": "Poignées doublées dont la coque d'encre bave sur la coupe, bord de coupe dentelé.",
+  "cause": "Tores à 14 segments + coque à 2x l'épaisseur (`k=2.0`).",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (trophy l.124), tools/maps-blender/gym3.py (l.492)",
+  "preuve": "inventaire/25"
+ },
+ {
+  "id": "D27",
+  "objets": "phys_wetfloor",
+  "defaut": "Panneau « wet floor » : deux lattes jaunes sans face, sans texte, charnière cyan : illisible, invisible à 832x384, 104 tris.",
+  "cause": "Pas de plaque ni de décalque d'avertissement.",
+  "gravite": "bloquant",
+  "fichier": "tools/maps-blender/gym3_props.py (wetfloor l.218)",
+  "preuve": "inventaire/26 ; gros-plans/c14 ; jeu/g5"
+ },
+ {
+  "id": "D28",
+  "objets": "break_nigel_booth",
+  "defaut": "Parties flottantes : perche à ampoules détachée du stand, ampoules blanches sans fil, canopée en zigzag sans montant ; affiche « SOLD OUT 14/14 » coupée par le plateau (le mot « TONIGHT » est rogné) ; traits noirs verticaux sur les caisses ; octogone turquoise (cloche) grossier.",
+  "cause": "Pièces posées sans support ; affiche plus haute que l'espace sous le plateau ; coque d'encre de caisses jointives.",
+  "gravite": "bloquant",
+  "fichier": "tools/maps-blender/gym3_props.py (nigel_booth l.368)",
+  "preuve": "inventaire/07 ; gros-plans/c12"
+ },
+ {
+  "id": "D29",
+  "objets": "break_merch",
+  "defaut": "T-shirts en éclats facettés illisibles ; pointes noires sur le plateau (coque d'encre qui traverse) ; jupe verte en plan.",
+  "cause": "Vêtements modélisés en 4 sommets froissés ; coque sur plateau fin.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (merch_stall l.345)",
+  "preuve": "inventaire/06 ; gros-plans/c11"
+ },
+ {
+  "id": "D30",
+  "objets": "break_soda",
+  "defaut": "Trois faces grises sans détail ; filet noir en haut ; canettes minuscules.",
+  "cause": "Seule la face avant porte un décalque.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_props.py (soda_machine l.173)",
+  "preuve": "inventaire/08 ; gros-plans/c18"
+ },
+ {
+  "id": "D31",
+  "objets": "break_crates",
+  "defaut": "Filet noir sur les arêtes, deux caisses qui se pénètrent, décalque minuscule.",
+  "cause": "Empilement par angle aléatoire.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_props.py (crates l.187)",
+  "preuve": "inventaire/03"
+ },
+ {
+  "id": "D32",
+  "objets": "break_gradins_box",
+  "defaut": "Câble bleu qui traverse le mât et finit dans le vide ; ampoule en blanc saturé.",
+  "cause": "Tube posé sans extrémité.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (control_post l.322)",
+  "preuve": "inventaire/04 ; gros-plans/c20"
+ },
+ {
+  "id": "D33",
+  "objets": "phys_pa_nigel",
+  "defaut": "Enceintes aux flancs et au dos unis ; deux boutons seulement.",
+  "cause": "Peu de détail.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_props.py (pa_stack l.334)",
+  "preuve": "inventaire/24"
+ },
+ {
+  "id": "D34",
+  "objets": "move_hoop_E, move_hoop_W",
+  "defaut": "Paniers suspendus à l'envers : panneau à plat, filet dessous, bras en l'air, fil fin vers le mur : on lit une table et une chaise.",
+  "cause": "`tilt=1.15` rad (66 degrés) : « relevé », panneau face au sol.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (hoop l.242)",
+  "preuve": "inventaire/10, 11 ; gros-plans/c10"
+ },
+ {
+  "id": "D35",
+  "objets": "move_ladder_gary",
+  "defaut": "Barreaux réduits à des cales triangulaires d'un seul côté ; dalle jaune du seau qui coule le long du montant ; chiffon et pinceau détachés.",
+  "cause": "Pièces du plateau décalées de la jambe.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (janitor_ladder l.201)",
+  "preuve": "inventaire/12"
+ },
+ {
+  "id": "D36",
+  "objets": "move_polisher",
+  "defaut": "Câble en boîtes segmentées avec éclats blancs aux coudes, qui traverse la poignée.",
+  "cause": "Tube à 4 segments avec coque soudée aux coudes.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_props.py (polisher l.228)",
+  "preuve": "inventaire/13"
+ },
+ {
+  "id": "D37",
+  "objets": "move_seesaw, move_springboard",
+  "defaut": "Liseré cyan et trait noir parasites sur la planche, filets noirs sur les tranches des tapis.",
+  "cause": "Faces coplanaires.",
+  "gravite": "mineur",
+  "fichier": "tools/maps-blender/gym3_props.py (seesaw l.387, springboard l.395)",
+  "preuve": "inventaire/14, 15"
+ },
+ {
+  "id": "D38",
+  "objets": "break_* (9), phys_chair0..5, move_bleachers",
+  "defaut": "Aucun objet `break_` n'a de morceaux ni d'état cassé (un maillage chacun) : la règle « ce qui casse reste cassé » n'a pas d'assets. `move_bleachers` : 32 m en un seul collider boîte, masse 9 000.",
+  "cause": "Aucun lot de fragments ; collider unique.",
+  "gravite": "bloquant",
+  "fichier": "tools/maps-blender/gym3.py (build_props l.465), gym3_props.py",
+  "preuve": "objets.json"
+ },
+ {
+  "id": "D39",
+  "objets": "combat 2 et 5",
+  "defaut": "Saturation moyenne 33,6 % (jeu/g2_est, même vue que combat2_est du lot précédent, cible 40 %) et 35,7 % (g5_ouest) ; g3 39,1 %. Parquet crème et piste aqua pâles.",
+  "cause": "Piste claire pour le contraste ; parquet à faible chroma.",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3_tex.py, tools/maps-blender/gym3.py (lumières l.450)",
+  "preuve": "jeu/g2, g5"
+ },
+ {
+  "id": "D40",
+  "objets": "décor opaque",
+  "defaut": "Des objets masquent le héros ou le bot : rangée de chaises devant le héros (g5), marches du ring devant le bot, ballons géants au premier plan (g6, g8), corde en bas d'écran (g1). Aucun fondu entre la caméra et les combattants.",
+  "cause": "Pas d'estompe des objets proches de la caméra ; ballons et chaises à hauteur de tête.",
+  "gravite": "laid",
+  "fichier": "src/scene/ (caméra, moteur) ; tools/maps-blender/gym3.py",
+  "preuve": "jeu/g1, g5, g6, g8"
+ },
+ {
+  "id": "D41",
+  "objets": "ensemble",
+  "defaut": "Épaisseur d'encre incohérente : épaisse sur les chaises et les persos, fine sur les cordes et le tablier, absente sur les murs, la scène et le plafond.",
+  "cause": "Paramètre `outline` choisi objet par objet (0 à 0,02).",
+  "gravite": "laid",
+  "fichier": "tools/maps-blender/gym3.py, tools/maps-blender/gym3_props.py",
+  "preuve": "jeu/g1-g8"
+ },
+ {
+  "id": "D42",
+  "objets": "objets minces",
+  "defaut": "À 832x384 le cordon, la boucle des cordes, le wet floor et les petits décalques disparaissent ; les bots mesurent environ 70 px de haut.",
+  "cause": "Épaisseurs < 3 px à cette taille.",
+  "gravite": "laid",
+  "fichier": "voir lignes Mobilier et Salle",
+  "preuve": "jeu/g3_couloir_832x384"
+ }
+]

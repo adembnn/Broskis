@@ -1,0 +1,22 @@
+CONTRASTE heros / bots / etoile du ring (gym3_persos_mesures.py) ; seuil du lot A : >= 3:1 en normal et en deuteranopie
+
+hero     corps [238, 114, 40] (47267 px, anneau d'etoile 24039 px) | corps/etoile : normal 1.06 protan 1.27 deutan 1.22 tritan 1.14 gray 1.06 | contour/etoile : normal 5.69 protan 5.91 deutan 5.58 tritan 5.97 gray 5.69
+charger  corps [161, 133, 117] (33172 px, anneau d'etoile 23527 px) | corps/etoile : normal 1.19 protan 1.32 deutan 1.13 tritan 1.24 gray 1.19 | contour/etoile : normal 6.11 protan 6.34 deutan 5.98 tritan 6.31 gray 6.11
+heavy    corps [167, 180, 155] (131478 px, anneau d'etoile 36763 px) | corps/etoile : normal 2.15 protan 1.99 deutan 2.24 tritan 1.96 gray 2.15 | contour/etoile : normal 3.96 protan 4.10 deutan 3.86 tritan 4.26 gray 3.96
+shooter  corps [127, 109, 99] (49824 px, anneau d'etoile 24457 px) | corps/etoile : normal 1.52 protan 1.64 deutan 1.45 tritan 1.61 gray 1.52 | contour/etoile : normal 5.44 protan 5.65 deutan 5.33 tritan 5.74 gray 5.44
+lobber   corps [209, 180, 158] (54065 px, anneau d'etoile 26862 px) | corps/etoile : normal 1.64 protan 1.51 deutan 1.72 tritan 1.54 gray 1.64 | contour/etoile : normal 5.37 protan 5.56 deutan 5.26 tritan 5.70 gray 5.37
+
+PAIRES corps / corps (contraste de luminance ; entre parentheses : ecart de couleur en deuteranopie, distance RVB x 100)
+hero    / charger  normal 1.18 protan 1.03 deutan 1.29 tritan 1.03 gray 1.18 (32)
+hero    / heavy    normal 1.41 protan 1.76 deutan 1.27 tritan 1.59 gray 1.41 (46)
+hero    / shooter  normal 1.68 protan 1.35 deutan 1.85 tritan 1.47 gray 1.68 (36)
+hero    / lobber   normal 1.46 protan 1.81 deutan 1.33 tritan 1.67 gray 1.46 (47)
+charger / heavy    normal 1.66 protan 1.70 deutan 1.64 tritan 1.64 gray 1.66 (28)
+charger / shooter  normal 1.43 protan 1.39 deutan 1.44 tritan 1.43 gray 1.43 (17)
+charger / lobber   normal 1.72 protan 1.75 deutan 1.71 tritan 1.72 gray 1.72 (30)
+heavy   / shooter  normal 2.37 protan 2.37 deutan 2.36 tritan 2.34 gray 2.37 (45)
+heavy   / lobber   normal 1.04 protan 1.03 deutan 1.04 tritan 1.05 gray 1.04 (2)
+shooter / lobber   normal 2.46 protan 2.44 deutan 2.46 tritan 2.45 gray 2.46 (47)
+
+contour / etoile >= 3:1 en normal et deuteranopie : ['hero', 'charger', 'heavy', 'shooter', 'lobber'] sur ['hero', 'charger', 'heavy', 'shooter', 'lobber']
+corps / etoile >= 3:1 en normal et deuteranopie : [] sur ['hero', 'charger', 'heavy', 'shooter', 'lobber']

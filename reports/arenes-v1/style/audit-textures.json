@@ -1,0 +1,6061 @@
+{
+ "avant": {
+  "terrain/tile_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 5.6 % > 4 %",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 4,
+   "grain": 5.55,
+   "motif": 40,
+   "ink_share": 3.26,
+   "ink_w": 5.6,
+   "tones": 5,
+   "families": 2
+  },
+  "terrain/tile_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 4,
+   "grain": 2.93,
+   "motif": 44,
+   "ink_share": 3.59,
+   "ink_w": 5.7,
+   "tones": 4,
+   "families": 1
+  },
+  "terrain/tile_c": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 3.51,
+   "motif": 30,
+   "ink_share": 6.04,
+   "ink_w": 5.6,
+   "tones": 4,
+   "families": 2
+  },
+  "terrain/tile_d": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 5.6 % > 4 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 5.64,
+   "motif": 52,
+   "ink_share": 4.77,
+   "ink_w": 5.7,
+   "tones": 4,
+   "families": 2
+  },
+  "terrain/gravel": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.37,
+   "motif": 30,
+   "ink_share": 3.16,
+   "ink_w": 5.5,
+   "tones": 4,
+   "families": 1
+  },
+  "terrain/navy": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 7 px < 24",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.07,
+   "motif": 7,
+   "ink_share": 5.98,
+   "ink_w": 7.3,
+   "tones": 4,
+   "families": 1
+  },
+  "terrain/asphalt": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 traits fins 9 % > 8 %",
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 2,
+   "grain": 0.01,
+   "motif": 66,
+   "ink_share": 94.19,
+   "ink_w": 186.3,
+   "tones": 1,
+   "families": 0
+  },
+  "terrain/concrete_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.08,
+   "motif": 26,
+   "ink_share": 3.12,
+   "ink_w": 5.5,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/concrete_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.08,
+   "motif": 52,
+   "ink_share": 3.34,
+   "ink_w": 5.5,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/concrete_c": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.64,
+   "motif": 30,
+   "ink_share": 4.99,
+   "ink_w": 4.9,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/grass": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 32,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/concrete_dark": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 0
+  },
+  "terrain/coping_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 9 px < 24"
+   ],
+   "colors95": 5,
+   "grain": 2.47,
+   "motif": 9,
+   "ink_share": 9.38,
+   "ink_w": 8.0,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/coping_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 9 px < 24",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 6,
+   "grain": 2.47,
+   "motif": 9,
+   "ink_share": 9.38,
+   "ink_w": 8.0,
+   "tones": 4,
+   "families": 1
+  },
+  "terrain/plaster_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.06,
+   "motif": 30,
+   "ink_share": 3.42,
+   "ink_w": 5.7,
+   "tones": 3,
+   "families": 2
+  },
+  "terrain/plaster_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 7 px < 24",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.07,
+   "motif": 7,
+   "ink_share": 5.98,
+   "ink_w": 7.3,
+   "tones": 4,
+   "families": 1
+  },
+  "props/wood": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/steel": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/yellow": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/white": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.4,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/blue": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/teal": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/orange": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/rubber": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 80,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "props/fabric": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 16 px < 24"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 16,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "props/fabric_teal": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 16 px < 24"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 16,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "props/vinyl": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/vinyl_grey": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/cardboard": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "props/chainlink": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 35.3 % > 4 %",
+    "C3 traits fins 100 % > 8 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 4,
+   "grain": 35.34,
+   "motif": null,
+   "ink_share": 18.58,
+   "ink_w": 8.0,
+   "tones": 4,
+   "families": 1
+  },
+  "props/skin": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 7.0 % > 4 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 7.03,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "props/galv": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "city/fac_brick": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 16 px < 24",
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.3,
+   "motif": 16,
+   "ink_share": 39.82,
+   "ink_w": 11.7,
+   "tones": 6,
+   "families": 1
+  },
+  "city/fac_plaster": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.06,
+   "motif": 24,
+   "ink_share": 18.77,
+   "ink_w": 10.3,
+   "tones": 6,
+   "families": 1
+  },
+  "city/fac_block": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 6.2 % > 4 %",
+    "C3 motif 12 px < 24",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 4,
+   "grain": 6.15,
+   "motif": 12,
+   "ink_share": 29.39,
+   "ink_w": 11.1,
+   "tones": 5,
+   "families": 1
+  },
+  "city/fac_stucco": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.21,
+   "motif": 24,
+   "ink_share": 18.56,
+   "ink_w": 10.2,
+   "tones": 6,
+   "families": 1
+  },
+  "city/roof_tiles": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 10.3 % > 4 %",
+    "C3 motif 6 px < 24"
+   ],
+   "colors95": 3,
+   "grain": 10.27,
+   "motif": 6,
+   "ink_share": 13.67,
+   "ink_w": 9.1,
+   "tones": 3,
+   "families": 1
+  },
+  "city/roof_tar": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.02,
+   "motif": 30,
+   "ink_share": 90.49,
+   "ink_w": 122.1,
+   "tones": 2,
+   "families": 1
+  },
+  "city/shutter": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 16 px < 24"
+   ],
+   "colors95": 6,
+   "grain": 0.1,
+   "motif": 16,
+   "ink_share": 32.18,
+   "ink_w": 12.6,
+   "tones": 1,
+   "families": 2
+  },
+  "city/grass_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 2,
+   "grain": 0.34,
+   "motif": 42,
+   "ink_share": 2.59,
+   "ink_w": 4.7,
+   "tones": 1,
+   "families": 2
+  },
+  "city/dirt": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.0,
+   "motif": 44,
+   "ink_share": 2.84,
+   "ink_w": 4.8,
+   "tones": 4,
+   "families": 1
+  },
+  "city/asphalt_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.02,
+   "motif": 66,
+   "ink_share": 2.8,
+   "ink_w": 4.8,
+   "tones": 1,
+   "families": 1
+  },
+  "city/gravel_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.01,
+   "motif": 28,
+   "ink_share": 91.22,
+   "ink_w": 157.5,
+   "tones": 2,
+   "families": 0
+  },
+  "city/puddle": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "city/pole": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 4.7 % > 4 %"
+   ],
+   "colors95": 1,
+   "grain": 4.69,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "city/hedge": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 4,
+   "grain": 1.3,
+   "motif": 28,
+   "ink_share": 5.43,
+   "ink_w": 4.7,
+   "tones": 5,
+   "families": 1
+  },
+  "city/tank": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 4.7 % > 4 %"
+   ],
+   "colors95": 1,
+   "grain": 4.69,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "city/cobble": {
+   "verdict": "FAIL",
+   "fails": [
+    "C1 couleurs 7 > 6",
+    "C3 motif 16 px < 24",
+    "C3 traits fins 8 % > 8 %",
+    "C5 tons 11 > 3"
+   ],
+   "colors95": 7,
+   "grain": 2.98,
+   "motif": 16,
+   "ink_share": 11.47,
+   "ink_w": 5.1,
+   "tones": 11,
+   "families": 1
+  },
+  "decals/poster_nigel": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 11 px < 24",
+    "C3 traits fins 13 % > 8 %"
+   ],
+   "colors95": 5,
+   "grain": 1.71,
+   "motif": 11,
+   "ink_share": 9.01,
+   "ink_w": 7.3,
+   "tones": 2,
+   "families": 3
+  },
+  "decals/sign_closed": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 8 px < 24",
+    "C3 traits fins 17 % > 8 %"
+   ],
+   "colors95": 4,
+   "grain": 0.17,
+   "motif": 8,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/banner_nigel": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 16 px < 24"
+   ],
+   "colors95": 3,
+   "grain": 0.68,
+   "motif": 16,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/sign_norunning": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 8 px < 24",
+    "C3 traits fins 12 % > 8 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.88,
+   "motif": 8,
+   "ink_share": 3.43,
+   "ink_w": 7.2,
+   "tones": 4,
+   "families": 2
+  },
+  "decals/sign_deepend": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 10 px < 24"
+   ],
+   "colors95": 4,
+   "grain": 0.16,
+   "motif": 10,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/board_soldout": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 17 px < 24",
+    "C3 traits fins 11 % > 8 %",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.97,
+   "motif": 17,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "decals/sign_snack": {
+   "verdict": "FAIL",
+   "fails": [
+    "C4 encre 0.0 % / 0.0 px"
+   ],
+   "colors95": 6,
+   "grain": 1.27,
+   "motif": 26,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 3
+  },
+  "decals/sticker_tuesday": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 51,
+   "ink_share": 9.48,
+   "ink_w": 7.8,
+   "tones": 1,
+   "families": 1
+  },
+  "decals/moon": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 6.4 % > 4 %",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 6.39,
+   "motif": 249,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "decals/poster_kid": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 15 px < 24",
+    "C3 traits fins 13 % > 8 %"
+   ],
+   "colors95": 5,
+   "grain": 2.72,
+   "motif": 15,
+   "ink_share": 6.89,
+   "ink_w": 5.8,
+   "tones": 3,
+   "families": 2
+  },
+  "decals/sign_wetfloor": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 4.5 % > 4 %",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 3,
+   "grain": 4.47,
+   "motif": 108,
+   "ink_share": 1.8,
+   "ink_w": 8.0,
+   "tones": 5,
+   "families": 2
+  },
+  "decals/fan_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 traits fins 18 % > 8 %"
+   ],
+   "colors95": 5,
+   "grain": 2.63,
+   "motif": 134,
+   "ink_share": 13.98,
+   "ink_w": 29.8,
+   "tones": 1,
+   "families": 2
+  },
+  "decals/fan_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 traits fins 16 % > 8 %",
+    "C4 encre 0.0 % / 0.0 px"
+   ],
+   "colors95": 4,
+   "grain": 1.94,
+   "motif": 41,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 2
+  },
+  "decals/fan_c": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 traits fins 15 % > 8 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 3.95,
+   "motif": 27,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "decals/fansign_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 11 px < 24"
+   ],
+   "colors95": 3,
+   "grain": 0.77,
+   "motif": 11,
+   "ink_share": 7.98,
+   "ink_w": 5.2,
+   "tones": 3,
+   "families": 2
+  },
+  "decals/fansign_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 13 px < 24",
+    "C3 traits fins 9 % > 8 %",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 3,
+   "grain": 1.01,
+   "motif": 13,
+   "ink_share": 8.18,
+   "ink_w": 5.3,
+   "tones": 4,
+   "families": 1
+  },
+  "decals/sign_back5": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 11 px < 24"
+   ],
+   "colors95": 4,
+   "grain": 1.74,
+   "motif": 11,
+   "ink_share": 6.87,
+   "ink_w": 4.5,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/gull_tag": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 18 px < 24",
+    "C3 traits fins 15 % > 8 %"
+   ],
+   "colors95": 2,
+   "grain": 0.17,
+   "motif": 18,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/crack_a": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/crack_b": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/stain_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 178,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 0
+  },
+  "decals/stain_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 103,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 0
+  },
+  "decals/waterline": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/leaf_a": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 8.5 % > 4 %",
+    "C3 traits fins 21 % > 8 %",
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 8.53,
+   "motif": 36,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "decals/leaf_b": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 10.7 % > 4 %",
+    "C3 traits fins 18 % > 8 %",
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 10.68,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "decals/leaf_c": {
+   "verdict": "FAIL",
+   "fails": [
+    "C2 grain 22.5 % > 4 %",
+    "C3 traits fins 17 % > 8 %",
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 22.5,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "sky/ciel_complet": {
+   "verdict": "FAIL",
+   "fails": [
+    "C4 encre 0.0 % / 0.0 px",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.17,
+   "motif": 60,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 2
+  },
+  "density/d_teal_stripe": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 13 px < 24"
+   ],
+   "colors95": 5,
+   "grain": 0.0,
+   "motif": 13,
+   "ink_share": 9.38,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "density/d_yellow_stripe": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 13 px < 24",
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 5,
+   "grain": 0.0,
+   "motif": 13,
+   "ink_share": 9.38,
+   "ink_w": 5.3,
+   "tones": 4,
+   "families": 1
+  },
+  "density/d_blue_stripe": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 13 px < 24"
+   ],
+   "colors95": 5,
+   "grain": 0.0,
+   "motif": 13,
+   "ink_share": 9.38,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "density/d_sand_stripe": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 3.29,
+   "motif": 58,
+   "ink_share": 9.52,
+   "ink_w": 4.8,
+   "tones": 1,
+   "families": 2
+  },
+  "density/d_sky_dots": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.07,
+   "motif": 30,
+   "ink_share": 4.44,
+   "ink_w": 5.1,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_yellow_dots": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.04,
+   "motif": 38,
+   "ink_share": 3.32,
+   "ink_w": 5.2,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_cream_stars": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.59,
+   "motif": 29,
+   "ink_share": 5.0,
+   "ink_w": 5.4,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_navy_stars": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.53,
+   "motif": 32,
+   "ink_share": 5.02,
+   "ink_w": 5.4,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_leaf": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.14,
+   "motif": 24,
+   "ink_share": 6.15,
+   "ink_w": 4.9,
+   "tones": 3,
+   "families": 2
+  },
+  "density/d_wood": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 12 px < 24"
+   ],
+   "colors95": 4,
+   "grain": 0.01,
+   "motif": 12,
+   "ink_share": 9.03,
+   "ink_w": 6.9,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_vend": {
+   "verdict": "FAIL",
+   "fails": [
+    "C1 couleurs 7 > 6",
+    "C3 motif 18 px < 24"
+   ],
+   "colors95": 7,
+   "grain": 0.38,
+   "motif": 18,
+   "ink_share": 27.21,
+   "ink_w": 14.5,
+   "tones": 3,
+   "families": 3
+  },
+  "density/d_sign_swim": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.17,
+   "motif": 28,
+   "ink_share": 29.2,
+   "ink_w": 27.6,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_sign_star": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.56,
+   "motif": 64,
+   "ink_share": 31.11,
+   "ink_w": 26.2,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_house_sand": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 20 px < 24"
+   ],
+   "colors95": 5,
+   "grain": 0.03,
+   "motif": 20,
+   "ink_share": 22.21,
+   "ink_w": 26.0,
+   "tones": 1,
+   "families": 2
+  },
+  "density/d_house_mint": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 20 px < 24"
+   ],
+   "colors95": 6,
+   "grain": 0.03,
+   "motif": 20,
+   "ink_share": 22.21,
+   "ink_w": 26.0,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_house_sky": {
+   "verdict": "FAIL",
+   "fails": [
+    "C3 motif 20 px < 24"
+   ],
+   "colors95": 6,
+   "grain": 0.16,
+   "motif": 20,
+   "ink_share": 22.2,
+   "ink_w": 26.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_depth_12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.09,
+   "motif": 34,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 0
+  },
+  "dd/dd_depth_06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.07,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "dd/dd_arrow": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.02,
+   "motif": 109,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "dd/dd_crack_a": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_crack_b": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_wline": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 42,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_shadow": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_leaf_g": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.05,
+   "motif": 100,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_leaf_l": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.04,
+   "motif": 93,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_leaf_d": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.08,
+   "motif": 89,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_leaf_f": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.06,
+   "motif": 96,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_bark": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_palm": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsA/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.68,
+   "motif": 36,
+   "ink_share": 31.88,
+   "ink_w": 42.9,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.29,
+   "motif": 24,
+   "ink_share": 41.8,
+   "ink_w": 20.5,
+   "tones": 2,
+   "families": 3
+  },
+  "hsA/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.2,
+   "motif": 30,
+   "ink_share": 28.2,
+   "ink_w": 34.0,
+   "tones": 1,
+   "families": 3
+  },
+  "hsA/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.29,
+   "motif": 55,
+   "ink_share": 38.02,
+   "ink_w": 42.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 2.27,
+   "motif": 30,
+   "ink_share": 8.01,
+   "ink_w": 6.2,
+   "tones": 3,
+   "families": 1
+  },
+  "hsA/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 49,
+   "ink_share": 13.17,
+   "ink_w": 17.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsA/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.86,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsA/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsA/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 30,
+   "ink_share": 46.44,
+   "ink_w": 81.7,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.05,
+   "motif": 49,
+   "ink_share": 3.75,
+   "ink_w": 6.8,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.09,
+   "motif": 29,
+   "ink_share": 28.81,
+   "ink_w": 39.5,
+   "tones": 3,
+   "families": 2
+  },
+  "hsB/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.11,
+   "motif": 37,
+   "ink_share": 27.2,
+   "ink_w": 49.5,
+   "tones": 3,
+   "families": 2
+  },
+  "hsB/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 1.12,
+   "motif": 30,
+   "ink_share": 37.83,
+   "ink_w": 79.6,
+   "tones": 1,
+   "families": 2
+  },
+  "hsB/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.16,
+   "motif": 24,
+   "ink_share": 55.23,
+   "ink_w": 29.0,
+   "tones": 1,
+   "families": 2
+  },
+  "hsB/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 2.16,
+   "motif": 30,
+   "ink_share": 8.23,
+   "ink_w": 6.3,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.29,
+   "motif": 62,
+   "ink_share": 14.51,
+   "ink_w": 17.7,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.43,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsB/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 30,
+   "ink_share": 46.39,
+   "ink_w": 81.8,
+   "tones": 2,
+   "families": 2
+  },
+  "hsB/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.06,
+   "motif": 49,
+   "ink_share": 4.55,
+   "ink_w": 6.6,
+   "tones": 2,
+   "families": 1
+  },
+  "hsC/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.75,
+   "motif": 37,
+   "ink_share": 32.32,
+   "ink_w": 45.8,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.66,
+   "motif": 27,
+   "ink_share": 32.36,
+   "ink_w": 46.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.5,
+   "motif": 74,
+   "ink_share": 18.44,
+   "ink_w": 42.9,
+   "tones": 1,
+   "families": 2
+  },
+  "hsC/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.26,
+   "motif": 40,
+   "ink_share": 37.5,
+   "ink_w": 42.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 3.03,
+   "motif": 30,
+   "ink_share": 8.11,
+   "ink_w": 6.2,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 49,
+   "ink_share": 13.13,
+   "ink_w": 17.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsC/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsC/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.13,
+   "motif": 33,
+   "ink_share": 29.71,
+   "ink_w": 77.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.04,
+   "motif": 49,
+   "ink_share": 3.74,
+   "ink_w": 6.8,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.61,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case01": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.13,
+   "motif": null,
+   "ink_share": 100.0,
+   "ink_w": 608.1,
+   "tones": 2,
+   "families": 0
+  },
+  "perso_0A5C99/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": null,
+   "ink_share": 100.0,
+   "ink_w": 608.1,
+   "tones": 2,
+   "families": 0
+  },
+  "perso_0A5C99/case03": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.96,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_0A5C99/case04": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.96,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_0A5C99/case05": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.04,
+   "motif": 134,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "perso_0A5C99/case06": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.11,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case07": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.95,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case08": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 42.97,
+   "ink_w": 222.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case09": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 42.97,
+   "ink_w": 222.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case10": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "perso_0A5C99/case11": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.96,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_0A5C99/case12": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.1,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_0A5C99/case13": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.11,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case14": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.95,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "perso_0A5C99/case16": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case17": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "perso_0A5C99/case18": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.67,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case19": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.11,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case20": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.56,
+   "motif": 180,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case21": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.56,
+   "motif": 180,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case22": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 194,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_0A5C99/case23": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.61,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case24": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.0,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case25": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 134,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "perso_0A5C99/case26": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 184,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_0A5C99/case27": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.07,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case28": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 218,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_0A5C99/case29": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.92,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_0A5C99/case30": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.38,
+   "motif": 180,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_0A5C99/case31": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.49,
+   "motif": 158,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case00": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.82,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_1F78C8/case01": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case02": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.4,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_1F78C8/case03": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.12,
+   "motif": 194,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_1F78C8/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.52,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case05": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.35,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case06": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case07": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.38,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case08": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.69,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_1F78C8/case09": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.07,
+   "motif": 110,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case10": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.12,
+   "motif": 194,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_1F78C8/case11": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.12,
+   "motif": 194,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_1F78C8/case12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.52,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case13": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.35,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case14": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case15": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case16": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.33,
+   "motif": 132,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "perso_1F78C8/case17": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 1.07,
+   "motif": 110,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case18": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 154,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_1F78C8/case19": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.35,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case20": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case21": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.55,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case22": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.38,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case23": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 17 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 64,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 17,
+   "families": 1
+  },
+  "perso_1F78C8/case24": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 154,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_1F78C8/case25": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 120,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_1F78C8/case26": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 11 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 138,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 11,
+   "families": 1
+  },
+  "perso_1F78C8/case27": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 122,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_1F78C8/case28": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 9 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 186,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 9,
+   "families": 1
+  },
+  "perso_1F78C8/case29": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.34,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_1F78C8/case30": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.59,
+   "motif": 160,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_1F78C8/case31": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.57,
+   "motif": 166,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.2,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case01": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case02": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 aplat (1 ton)"
+   ],
+   "colors95": 1,
+   "grain": 0.52,
+   "motif": null,
+   "ink_share": 100.0,
+   "ink_w": 608.1,
+   "tones": 0,
+   "families": 0
+  },
+  "perso_2B3A9E/case03": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.61,
+   "motif": 198,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.91,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "perso_2B3A9E/case05": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.45,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case06": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.72,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case07": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.7,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case08": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.73,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case09": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.73,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case10": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 228,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case11": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.61,
+   "motif": 198,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case12": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case13": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.72,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case14": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.7,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case15": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case16": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 228,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case17": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 7 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 244,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 7,
+   "families": 1
+  },
+  "perso_2B3A9E/case18": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.73,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case19": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 0.7,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_2B3A9E/case20": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case21": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case22": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case23": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.04,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_2B3A9E/case24": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case25": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.4,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_2B3A9E/case26": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case27": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case28": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case29": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case30": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_2B3A9E/case31": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 12 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 74,
+   "ink_share": 26.17,
+   "ink_w": 136.0,
+   "tones": 12,
+   "families": 1
+  },
+  "perso_CF4A0A/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 0.8,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "perso_CF4A0A/case01": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.43,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.39,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case03": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.57,
+   "motif": 146,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_CF4A0A/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 1.64,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case05": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.67,
+   "motif": 174,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_CF4A0A/case06": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.58,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case07": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.57,
+   "motif": 146,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_CF4A0A/case08": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 9 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 192,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 9,
+   "families": 1
+  },
+  "perso_CF4A0A/case09": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 164,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case10": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.57,
+   "motif": 146,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_CF4A0A/case11": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 8 > 3"
+   ],
+   "colors95": 3,
+   "grain": 0.57,
+   "motif": 146,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 8,
+   "families": 1
+  },
+  "perso_CF4A0A/case12": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.39,
+   "motif": 190,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case13": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.58,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case14": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 4 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.45,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 4,
+   "families": 1
+  },
+  "perso_CF4A0A/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 1,
+   "grain": 2.08,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case16": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 164,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case17": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.84,
+   "motif": 162,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_CF4A0A/case18": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 9 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 192,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 9,
+   "families": 1
+  },
+  "perso_CF4A0A/case19": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 5 > 3"
+   ],
+   "colors95": 1,
+   "grain": 1.58,
+   "motif": 256,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 5,
+   "families": 1
+  },
+  "perso_CF4A0A/case20": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.84,
+   "motif": 162,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_CF4A0A/case21": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 6 > 3"
+   ],
+   "colors95": 2,
+   "grain": 0.84,
+   "motif": 162,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 6,
+   "families": 1
+  },
+  "perso_CF4A0A/case22": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case23": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case24": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case25": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case26": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case27": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case28": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case29": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case30": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  },
+  "perso_CF4A0A/case31": {
+   "verdict": "FAIL",
+   "fails": [
+    "C5 tons 13 > 3"
+   ],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 54,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 13,
+   "families": 1
+  }
+ },
+ "apres": {
+  "terrain/tile_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.01,
+   "motif": 118,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/tile_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.01,
+   "motif": 118,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/tile_c": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.02,
+   "motif": 45,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/tile_d": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.01,
+   "motif": 118,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/gravel": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.01,
+   "motif": 118,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/navy": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 27,
+   "ink_share": 4.63,
+   "ink_w": 7.1,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/asphalt": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.03,
+   "motif": 26,
+   "ink_share": 19.73,
+   "ink_w": 15.3,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/concrete_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 41,
+   "ink_share": 8.07,
+   "ink_w": 7.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/concrete_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 41,
+   "ink_share": 8.07,
+   "ink_w": 7.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/concrete_c": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 41,
+   "ink_share": 8.07,
+   "ink_w": 7.0,
+   "tones": 2,
+   "families": 1
+  },
+  "terrain/grass": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.14,
+   "motif": 54,
+   "ink_share": 3.45,
+   "ink_w": 4.6,
+   "tones": 3,
+   "families": 1
+  },
+  "terrain/concrete_dark": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "terrain/coping_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.43,
+   "motif": 55,
+   "ink_share": 6.84,
+   "ink_w": 7.2,
+   "tones": 1,
+   "families": 1
+  },
+  "terrain/coping_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.43,
+   "motif": 55,
+   "ink_share": 6.84,
+   "ink_w": 7.2,
+   "tones": 1,
+   "families": 1
+  },
+  "terrain/plaster_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.06,
+   "motif": 30,
+   "ink_share": 3.42,
+   "ink_w": 5.7,
+   "tones": 3,
+   "families": 2
+  },
+  "terrain/plaster_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 27,
+   "ink_share": 4.66,
+   "ink_w": 7.1,
+   "tones": 3,
+   "families": 1
+  },
+  "props/wood": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/steel": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/yellow": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/white": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.4,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/blue": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/teal": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/orange": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/rubber": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 80,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "props/fabric": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.55,
+   "motif": 27,
+   "ink_share": 12.83,
+   "ink_w": 7.2,
+   "tones": 3,
+   "families": 1
+  },
+  "props/fabric_teal": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.55,
+   "motif": 27,
+   "ink_share": 12.83,
+   "ink_w": 7.2,
+   "tones": 3,
+   "families": 1
+  },
+  "props/vinyl": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "props/vinyl_grey": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "props/cardboard": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "props/chainlink": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.02,
+   "motif": 128,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "props/skin": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "props/galv": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 66,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 0
+  },
+  "city/fac_brick": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.68,
+   "motif": 36,
+   "ink_share": 31.88,
+   "ink_w": 42.9,
+   "tones": 2,
+   "families": 2
+  },
+  "city/fac_plaster": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.11,
+   "motif": 37,
+   "ink_share": 27.2,
+   "ink_w": 49.5,
+   "tones": 3,
+   "families": 2
+  },
+  "city/fac_block": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.75,
+   "motif": 37,
+   "ink_share": 32.32,
+   "ink_w": 45.8,
+   "tones": 2,
+   "families": 2
+  },
+  "city/fac_stucco": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.29,
+   "motif": 24,
+   "ink_share": 41.8,
+   "ink_w": 20.5,
+   "tones": 2,
+   "families": 3
+  },
+  "city/roof_tiles": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 2.27,
+   "motif": 30,
+   "ink_share": 8.01,
+   "ink_w": 6.2,
+   "tones": 3,
+   "families": 1
+  },
+  "city/roof_tar": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.02,
+   "motif": 30,
+   "ink_share": 90.49,
+   "ink_w": 122.1,
+   "tones": 2,
+   "families": 1
+  },
+  "city/shutter": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.2,
+   "motif": 30,
+   "ink_share": 28.2,
+   "ink_w": 34.0,
+   "tones": 1,
+   "families": 3
+  },
+  "city/grass_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.03,
+   "motif": 54,
+   "ink_share": 3.52,
+   "ink_w": 4.5,
+   "tones": 3,
+   "families": 1
+  },
+  "city/dirt": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "city/asphalt_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 32,
+   "ink_share": 18.63,
+   "ink_w": 15.8,
+   "tones": 2,
+   "families": 1
+  },
+  "city/gravel_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.01,
+   "motif": 28,
+   "ink_share": 91.22,
+   "ink_w": 157.5,
+   "tones": 2,
+   "families": 0
+  },
+  "city/puddle": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "city/pole": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "city/hedge": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.03,
+   "motif": 27,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "city/tank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "city/cobble": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.21,
+   "motif": 55,
+   "ink_share": 16.34,
+   "ink_w": 19.3,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/poster_nigel": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.67,
+   "motif": 77,
+   "ink_share": 4.77,
+   "ink_w": 15.0,
+   "tones": 2,
+   "families": 2
+  },
+  "decals/sign_closed": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.02,
+   "motif": 29,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/banner_nigel": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.03,
+   "motif": 25,
+   "ink_share": 6.28,
+   "ink_w": 7.1,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/sign_norunning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.09,
+   "motif": 38,
+   "ink_share": 4.13,
+   "ink_w": 6.6,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/sign_deepend": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.09,
+   "motif": 34,
+   "ink_share": 20.56,
+   "ink_w": 7.1,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/board_soldout": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.02,
+   "motif": 228,
+   "ink_share": 8.73,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 0
+  },
+  "decals/sign_snack": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.04,
+   "motif": 40,
+   "ink_share": 3.56,
+   "ink_w": 6.7,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/sticker_tuesday": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 51,
+   "ink_share": 9.48,
+   "ink_w": 7.8,
+   "tones": 1,
+   "families": 1
+  },
+  "decals/moon": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.08,
+   "motif": 60,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/poster_kid": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.09,
+   "motif": 42,
+   "ink_share": 5.24,
+   "ink_w": 6.5,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/sign_wetfloor": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.08,
+   "motif": 49,
+   "ink_share": 3.39,
+   "ink_w": 6.8,
+   "tones": 2,
+   "families": 2
+  },
+  "decals/fan_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 1.15,
+   "motif": 32,
+   "ink_share": 19.83,
+   "ink_w": 10.8,
+   "tones": 1,
+   "families": 2
+  },
+  "decals/fan_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.13,
+   "motif": 155,
+   "ink_share": 3.72,
+   "ink_w": 6.4,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/fan_c": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.25,
+   "motif": 32,
+   "ink_share": 19.87,
+   "ink_w": 10.8,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/fansign_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.16,
+   "motif": 62,
+   "ink_share": 10.05,
+   "ink_w": 6.9,
+   "tones": 2,
+   "families": 2
+  },
+  "decals/fansign_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 4.55,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/sign_back5": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.02,
+   "motif": 62,
+   "ink_share": 7.38,
+   "ink_w": 6.9,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/gull_tag": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.2,
+   "motif": 43,
+   "ink_share": 12.49,
+   "ink_w": 6.9,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/crack_a": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/crack_b": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/stain_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.22,
+   "motif": 40,
+   "ink_share": 3.52,
+   "ink_w": 7.1,
+   "tones": 2,
+   "families": 1
+  },
+  "decals/stain_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.24,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/waterline": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "decals/leaf_a": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.29,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/leaf_b": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.47,
+   "motif": 36,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "decals/leaf_c": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.29,
+   "motif": 36,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "sky/ciel_complet": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.05,
+   "motif": 58,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "density/d_teal_stripe": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.62,
+   "motif": 27,
+   "ink_share": 10.44,
+   "ink_w": 7.1,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_yellow_stripe": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 26,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "density/d_blue_stripe": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.62,
+   "motif": 27,
+   "ink_share": 10.44,
+   "ink_w": 7.1,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_sand_stripe": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 3.29,
+   "motif": 58,
+   "ink_share": 9.52,
+   "ink_w": 4.8,
+   "tones": 1,
+   "families": 2
+  },
+  "density/d_sky_dots": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.07,
+   "motif": 30,
+   "ink_share": 4.44,
+   "ink_w": 5.1,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_yellow_dots": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.04,
+   "motif": 38,
+   "ink_share": 3.32,
+   "ink_w": 5.2,
+   "tones": 3,
+   "families": 1
+  },
+  "density/d_cream_stars": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.59,
+   "motif": 29,
+   "ink_share": 5.0,
+   "ink_w": 5.4,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_navy_stars": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.53,
+   "motif": 32,
+   "ink_share": 5.02,
+   "ink_w": 5.4,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_leaf": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.14,
+   "motif": 24,
+   "ink_share": 6.15,
+   "ink_w": 4.9,
+   "tones": 3,
+   "families": 2
+  },
+  "density/d_wood": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 27,
+   "ink_share": 7.81,
+   "ink_w": 12.0,
+   "tones": 2,
+   "families": 1
+  },
+  "density/d_vend": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 2.97,
+   "motif": 27,
+   "ink_share": 31.76,
+   "ink_w": 29.1,
+   "tones": 2,
+   "families": 1
+  },
+  "density/d_sign_swim": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.17,
+   "motif": 28,
+   "ink_share": 29.2,
+   "ink_w": 27.6,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_sign_star": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.56,
+   "motif": 64,
+   "ink_share": 31.11,
+   "ink_w": 26.2,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_house_sand": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 2.22,
+   "motif": 67,
+   "ink_share": 25.13,
+   "ink_w": 84.2,
+   "tones": 2,
+   "families": 1
+  },
+  "density/d_house_mint": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.03,
+   "motif": 39,
+   "ink_share": 20.0,
+   "ink_w": 12.2,
+   "tones": 2,
+   "families": 2
+  },
+  "density/d_house_sky": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.75,
+   "motif": 67,
+   "ink_share": 24.99,
+   "ink_w": 84.0,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_depth_12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.09,
+   "motif": 34,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 0
+  },
+  "dd/dd_depth_06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.07,
+   "motif": 40,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "dd/dd_arrow": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.02,
+   "motif": 109,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "dd/dd_crack_a": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_crack_b": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_wline": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 42,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_shadow": {
+   "verdict": "VIDE",
+   "fails": []
+  },
+  "dd/dd_leaf_g": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.05,
+   "motif": 100,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_leaf_l": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.04,
+   "motif": 93,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_leaf_d": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.08,
+   "motif": 89,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "dd/dd_leaf_f": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.06,
+   "motif": 96,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_bark": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "dd/dd_palm": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 62,
+   "ink_share": 1.95,
+   "ink_w": 7.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsA/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 1.68,
+   "motif": 36,
+   "ink_share": 31.88,
+   "ink_w": 42.9,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.29,
+   "motif": 24,
+   "ink_share": 41.8,
+   "ink_w": 20.5,
+   "tones": 2,
+   "families": 3
+  },
+  "hsA/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.2,
+   "motif": 30,
+   "ink_share": 28.2,
+   "ink_w": 34.0,
+   "tones": 1,
+   "families": 3
+  },
+  "hsA/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.29,
+   "motif": 55,
+   "ink_share": 38.02,
+   "ink_w": 42.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 2.27,
+   "motif": 30,
+   "ink_share": 8.01,
+   "ink_w": 6.2,
+   "tones": 3,
+   "families": 1
+  },
+  "hsA/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 49,
+   "ink_share": 13.17,
+   "ink_w": 17.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsA/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.86,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsA/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsA/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 30,
+   "ink_share": 46.44,
+   "ink_w": 81.7,
+   "tones": 2,
+   "families": 2
+  },
+  "hsA/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.05,
+   "motif": 49,
+   "ink_share": 3.75,
+   "ink_w": 6.8,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.09,
+   "motif": 29,
+   "ink_share": 28.81,
+   "ink_w": 39.5,
+   "tones": 3,
+   "families": 2
+  },
+  "hsB/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 6,
+   "grain": 0.11,
+   "motif": 37,
+   "ink_share": 27.2,
+   "ink_w": 49.5,
+   "tones": 3,
+   "families": 2
+  },
+  "hsB/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 1.12,
+   "motif": 30,
+   "ink_share": 37.83,
+   "ink_w": 79.6,
+   "tones": 1,
+   "families": 2
+  },
+  "hsB/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.16,
+   "motif": 24,
+   "ink_share": 55.23,
+   "ink_w": 29.0,
+   "tones": 1,
+   "families": 2
+  },
+  "hsB/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 2.16,
+   "motif": 30,
+   "ink_share": 8.23,
+   "ink_w": 6.3,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.29,
+   "motif": 62,
+   "ink_share": 14.51,
+   "ink_w": 17.7,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.43,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsB/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsB/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.04,
+   "motif": 30,
+   "ink_share": 46.39,
+   "ink_w": 81.8,
+   "tones": 2,
+   "families": 2
+  },
+  "hsB/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.06,
+   "motif": 49,
+   "ink_share": 4.55,
+   "ink_w": 6.6,
+   "tones": 2,
+   "families": 1
+  },
+  "hsC/h_up": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.75,
+   "motif": 37,
+   "ink_share": 32.32,
+   "ink_w": 45.8,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_up2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.66,
+   "motif": 27,
+   "ink_share": 32.36,
+   "ink_w": 46.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_ground": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.5,
+   "motif": 74,
+   "ink_share": 18.44,
+   "ink_w": 42.9,
+   "tones": 1,
+   "families": 2
+  },
+  "hsC/h_ground2": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.26,
+   "motif": 40,
+   "ink_share": 37.5,
+   "ink_w": 42.3,
+   "tones": 2,
+   "families": 2
+  },
+  "hsC/h_roof": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 3.03,
+   "motif": 30,
+   "ink_share": 8.11,
+   "ink_w": 6.2,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_blank": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.22,
+   "motif": 49,
+   "ink_share": 13.13,
+   "ink_w": 17.2,
+   "tones": 2,
+   "families": 1
+  },
+  "hsC/h_rail": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 0.0,
+   "motif": 46,
+   "ink_share": 3.96,
+   "ink_w": 7.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_awning": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 61,
+   "ink_share": 3.52,
+   "ink_w": 5.3,
+   "tones": 1,
+   "families": 1
+  },
+  "hsC/h_sign": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 4,
+   "grain": 1.13,
+   "motif": 33,
+   "ink_share": 29.71,
+   "ink_w": 77.0,
+   "tones": 3,
+   "families": 1
+  },
+  "hsC/h_clock": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 5,
+   "grain": 0.04,
+   "motif": 49,
+   "ink_share": 3.74,
+   "ink_w": 6.8,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case01": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case03": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case05": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case07": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case08": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case09": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case10": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case11": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case13": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case14": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case16": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case17": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case18": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case19": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case20": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case21": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case22": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case23": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case24": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case25": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case26": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case27": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case28": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case29": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case30": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_0A5C99/case31": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case01": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case03": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case05": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case07": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case08": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case09": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case10": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case11": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case13": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case14": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case16": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case17": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case18": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case19": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case20": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case21": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case22": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case23": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case24": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case25": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case26": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case27": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case28": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case29": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case30": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_1F78C8/case31": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case01": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 1,
+   "families": 1
+  },
+  "perso_2B3A9E/case03": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case05": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case07": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case08": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case09": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case10": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case11": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case13": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case14": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case16": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case17": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case18": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case19": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case20": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case21": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case22": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case23": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case24": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case25": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.2,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case26": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case27": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case28": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case29": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case30": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_2B3A9E/case31": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case00": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case01": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case02": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case03": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case04": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case05": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case06": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case07": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case08": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case09": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case10": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case11": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case12": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 0.0,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case13": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case14": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case15": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case16": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case17": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case18": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case19": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 2,
+   "grain": 1.61,
+   "motif": 172,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case20": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case21": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case22": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case23": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case24": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case25": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case26": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case27": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case28": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case29": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case30": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  },
+  "perso_CF4A0A/case31": {
+   "verdict": "PASS",
+   "fails": [],
+   "colors95": 3,
+   "grain": 0.0,
+   "motif": 170,
+   "ink_share": 0.0,
+   "ink_w": 0.0,
+   "tones": 3,
+   "families": 1
+  }
+ }
+}

@@ -40,13 +40,22 @@ export function pbrify(src: THREE.Material, grade: Grade = {}): THREE.MeshStanda
     map: base.map ?? null,
     color: base.color ? base.color.clone() : new THREE.Color(0xffffff),
     vertexColors: base.vertexColors === true,
-    roughness: ROUGHNESS,
+    roughness: base.roughnessMap ? 1 : ROUGHNESS, // avec une carte de rugosité, le facteur 1 laisse la carte décider
     metalness: 0,
     transparent: base.transparent,
     opacity: base.opacity ?? 1,
     side: base.side ?? THREE.FrontSide,
     alphaTest: base.alphaTest ?? 0,
   });
+  // Lot style #13 : ne plus jeter émissif et cartes du glTF (les ampoules ne brillaient pas, les creux d'AO disparaissaient).
+  if (base.emissive) {
+    mat.emissive.copy(base.emissive);
+    mat.emissiveIntensity = base.emissiveIntensity ?? 1;
+    if (base.emissiveMap) mat.emissiveMap = base.emissiveMap;
+  }
+  if (base.aoMap) { mat.aoMap = base.aoMap; mat.aoMapIntensity = base.aoMapIntensity ?? 1; }
+  if (base.normalMap) { mat.normalMap = base.normalMap; if (base.normalScale) mat.normalScale.copy(base.normalScale); }
+  if (base.roughnessMap) mat.roughnessMap = base.roughnessMap;
   applyGrade(mat, grade.saturation ?? 1, grade.tint ?? '#ffffff');
   mat.name = `map(${src.name || src.uuid.slice(0, 6)})`;
   pbrCache.set(key, mat);

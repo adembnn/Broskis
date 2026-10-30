@@ -1,0 +1,57 @@
+MESURES du lot densite du decor (python pool_density_mesures.py) · piscine, style B · rien de visuel n'est retenu
+
+Definitions : « avant economies » = scene sans les economies de triangles (eco=0) ; « apres » = avec (immeubles du fond en volumes simples sans faces dos au bassin, ciel 24x14, margelle sans biseau,
+segments des cylindres, spheres et tubes plafonnes, contours d'encre <= 3 cm supprimes). Triangles : comptage de pool.py (apres modificateurs, contours inclus, sans les personnages ; plafond R-C : 80 000).
+« instances » = objets qui partagent le maillage d'un autre (le jeu les dessine en InstancedMesh : moins d'appels de dessin et de memoire, MAIS autant de triangles a l'ecran).
+Les couches D1 < D2 < D3 sont cumulatives (D2 = D1 + couche 2). AVANT = la piscine seule. Les 3 niveaux sont rendus APRES economies ; AVANT est rendu SANS (le rendu actuel).
+
+[AVANT (rendu actuel, style B)]
+  triangles : AVANT economies 79418 -> APRES economies 46646  (plafond 80 000 : tenu apres, tenu avant)
+  couche ajoutee seule : 0 -> 0 triangles ; par zone apres : {}
+  props ajoutes : 0 (dont 0 instances d'un maillage deja la ; 0 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 31850
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 70 -> 64 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 112
+  sol de combat : 4 objets au sol (carts et mouette compris), 23.6 m2 de boites englobantes = 93.7 % libre (cible >= 70 %) ; passages les plus etroits [[2.13, 'break_GULLY', 'move_robot_R'], [5.58, 'phys_K1_cart', 'phys_K2_cart'], [7.71, 'break_GULLY', 'phys_K2_cart']] (cible >= 1,6 m)
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 4.01:1 | protan 5.48:1 | deutan 3.44:1 | tritan 4.06:1 | gray 4.01:1
+  contraste contour d'encre du heros / sol : normal 7.6:1 | protan 8.3:1 | deutan 7.3:1 | tritan 7.7:1 | gray 7.6:1
+  pixels tres detailles : 7.2 % de l'anneau 18-130 px autour du heros (1600 px) ; 10.5 % a 832 px ; 6.5 % de l'image entiere
+  couleur : saturation moy 45 % | V moy 79 % | familles de teinte 3
+
+[D1 respire]
+  triangles : AVANT economies 89898 -> APRES economies 55550  (plafond 80 000 : tenu apres, non tenu avant)
+  couche ajoutee seule : 10480 -> 8904 triangles ; par zone apres : {'Z1': 3488, 'Z0': 2832, 'Z2': 2584}
+  props ajoutes : 43 (dont 18 instances d'un maillage deja la ; 26 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 36394
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 96 -> 90 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 186
+  sol de combat : 12 objets au sol (carts et mouette compris), 49.1 m2 de boites englobantes = 86.9 % libre (cible >= 70 %) ; passages les plus etroits [[1.8, 'break_GULLY', 'phys_cover_rings'], [2.01, 'phys_cover_planter', 'phys_high_board'], [2.03, 'phys_cover_mats', 'phys_high_palm']] (cible >= 1,6 m)
+  objets opaques > 1,2 m entre camera et combattants (hors guirlandes, fils et fanions fins) : combat1 [] · combat3 [] · affiche []
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 3.99:1 | protan 5.43:1 | deutan 3.41:1 | tritan 4.03:1 | gray 3.99:1
+  contraste contour d'encre du heros / sol : normal 7.7:1 | protan 8.3:1 | deutan 7.3:1 | tritan 7.7:1 | gray 7.7:1
+  pixels tres detailles : 7.4 % de l'anneau 18-130 px autour du heros (1600 px) ; 11.7 % a 832 px ; 6.7 % de l'image entiere
+  couleur : saturation moy 44 % | V moy 75 % | familles de teinte 3
+  materiaux des objets ajoutes : M_props (texture), M_dens (texture), M_ink (emissif), M_glow_warm (emissif), M_city (texture), M_glow_win (emissif)  (aucun aplat : seuls les emissifs et le contour d'encre n'ont pas d'image)
+
+[D2 fourni]
+  triangles : AVANT economies 103126 -> APRES economies 66762  (plafond 80 000 : tenu apres, non tenu avant)
+  couche ajoutee seule : 23708 -> 20116 triangles ; par zone apres : {'Z1': 10508, 'Z0': 2832, 'Z2': 6776}
+  props ajoutes : 85 (dont 30 instances d'un maillage deja la ; 58 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 41750
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 113 -> 107 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 280
+  sol de combat : 12 objets au sol (carts et mouette compris), 49.1 m2 de boites englobantes = 86.9 % libre (cible >= 70 %) ; passages les plus etroits [[1.8, 'break_GULLY', 'phys_cover_rings'], [2.01, 'phys_cover_planter', 'phys_high_board'], [2.03, 'phys_cover_mats', 'phys_high_palm']] (cible >= 1,6 m)
+  objets opaques > 1,2 m entre camera et combattants (hors guirlandes, fils et fanions fins) : combat1 [] · combat3 [] · affiche []
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 3.98:1 | protan 5.42:1 | deutan 3.41:1 | tritan 4.03:1 | gray 3.98:1
+  contraste contour d'encre du heros / sol : normal 7.6:1 | protan 8.2:1 | deutan 7.3:1 | tritan 7.6:1 | gray 7.6:1
+  pixels tres detailles : 7.5 % de l'anneau 18-130 px autour du heros (1600 px) ; 11.8 % a 832 px ; 7.1 % de l'image entiere
+  couleur : saturation moy 43 % | V moy 75 % | familles de teinte 3
+  materiaux des objets ajoutes : M_dens (texture), M_ink (emissif), M_props (texture), M_glow_sun (emissif), M_glow_teal (emissif), M_glow_warm (emissif), M_city (texture), M_glow_win (emissif)  (aucun aplat : seuls les emissifs et le contour d'encre n'ont pas d'image)
+
+[D3 plein de vie]
+  triangles : AVANT economies 116272 -> APRES economies 75352  (plafond 80 000 : tenu apres, non tenu avant)
+  couche ajoutee seule : 36854 -> 28706 triangles ; par zone apres : {'Z1': 11830, 'Z0': 2832, 'Z2': 14044}
+  props ajoutes : 103 (dont 38 instances d'un maillage deja la ; 70 maillages uniques) ; triangles dans le champ de la camera combat1 (objets entiers) : 44110
+  appels de dessin (statiques fusionnes par materiau + 1 par maillage dynamique) : 113 -> 107 (plafond R-C 60 : NON tenu) ; sans aucune fusion : 333
+  sol de combat : 12 objets au sol (carts et mouette compris), 49.1 m2 de boites englobantes = 86.9 % libre (cible >= 70 %) ; passages les plus etroits [[1.8, 'break_GULLY', 'phys_cover_rings'], [2.01, 'phys_cover_planter', 'phys_high_board'], [2.03, 'phys_cover_mats', 'phys_high_palm']] (cible >= 1,6 m)
+  objets opaques > 1,2 m entre camera et combattants (hors guirlandes, fils et fanions fins) : combat1 [] · combat3 [] · affiche []
+  contraste pull du heros / sol (WCAG, cible >= 3:1) : normal 4.82:1 | protan 6.53:1 | deutan 4.15:1 | tritan 4.86:1 | gray 4.82:1
+  contraste contour d'encre du heros / sol : normal 8.2:1 | protan 9.6:1 | deutan 7.9:1 | tritan 8.3:1 | gray 8.2:1
+  pixels tres detailles : 7.7 % de l'anneau 18-130 px autour du heros (1600 px) ; 12.6 % a 832 px ; 8.8 % de l'image entiere
+  couleur : saturation moy 42 % | V moy 80 % | familles de teinte 4
+  materiaux des objets ajoutes : M_dens (texture), M_ink (emissif), M_props (texture), M_glow_sun (emissif), M_glow_teal (emissif), M_glow_warm (emissif), M_city (texture), M_glow_win (emissif)  (aucun aplat : seuls les emissifs et le contour d'encre n'ont pas d'image)
+
