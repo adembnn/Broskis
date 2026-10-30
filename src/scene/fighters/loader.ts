@@ -5,6 +5,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import type { FighterDef, ModelId, PlayerId } from '../../core/types';
 import { addVinylShells, type VinylShells } from '../render/toon';
 import { teamColor } from '../team';
+import { rendu } from '../../art/tokens.js';
 import { loadGltf } from '../gltf-cache';
 
 /** modèle 'custom' + glbUrl (vedettes LP2) → ce GLB ; 'custom' sans glbUrl (photo en direct, LP) → corps par défaut. */
@@ -68,12 +69,10 @@ function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
     const isTorso = /_Body$/.test(mesh.name);
     
     // Rendu stylisé premium façon Smash
-    const baseColor = new THREE.Color(isTorso ? team : (src.color ?? '#ffffff'));
-    const hsl = { h: 0, s: 0, l: 0 };
-    baseColor.getHSL(hsl);
-    // Plus saturés et plus lumineux que le décor (luminance >= 1.5)
-    baseColor.setHSL(hsl.h, Math.min(1.0, hsl.s * 1.5 + 0.15), Math.min(1.0, hsl.l * 1.5 + 0.25));
-    
+    // Couleur d'origine du modele ; le buste ne prend qu'une part de la couleur d'equipe (tokens rendu.combattant).
+    const baseColor = new THREE.Color(src.color ?? '#ffffff');
+    if (isTorso) baseColor.lerp(new THREE.Color(team), rendu.combattant.teinteCorps);
+
     const mat = new THREE.MeshStandardMaterial({
       color: baseColor,
       map: src.map ?? null,
@@ -94,7 +93,7 @@ function toonify(root: THREE.Object3D, player: PlayerId): VinylMeshEntry[] {
          float rimLight = smoothstep(0.6, 1.0, 1.0 - dotNV);
          
          // Émissif discret de l'équipe + rim light
-         totalEmissiveRadiance += uTeamColor * 0.15;
+         totalEmissiveRadiance += uTeamColor * ${rendu.combattant.lueurEquipe.toFixed(3)};
          totalEmissiveRadiance += vec3(1.0) * rimLight * 0.4;
         `
       );

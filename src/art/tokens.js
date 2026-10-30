@@ -39,6 +39,10 @@ export const rendu = {
   traces: { max: 16, taille: 2.0, alea: 20 }, // onomatopées collées au décor (m, rotation aléatoire en deg)
   rayures: { largeur: 0.3, angle: 45 },       // zones d'alerte : bandes ALERTE / ENCRE (m, deg)
   ombres: { taille: 2048, biais: -0.0005, biaisNormal: 0.01, tache: 0.35 }, // ombre plus nette
+  // Combattants KayKit (fighters/loader.ts) : l'armure du Knight est grise et noire, elle ne doit pas virer au rose.
+  // lueurEquipe = part de la couleur d'equipe ajoutee en emissif (0,15 teintait tout le corps : rose-mauve mesure sur le Knight
+  // du lot 5) ; teinteCorps = part de la couleur d'equipe melee au buste (le reste de l'equipe passe par la cape et l'anneau).
+  combattant: { lueurEquipe: 0.04, teinteCorps: 0.2 },
 };
 
 export const polices = {
@@ -191,6 +195,8 @@ export const maps = {
     // clé : projecteur de chantier haut et chaud, côté plage nord-ouest ; ombreRayon = demi-largeur du cadre d'ombre (m)
     principale: { type: 'directionnelle', couleur: '#FFE9C8', intensite: 1.3, position: [-9, 15, 8], ombreRayon: 24 },
     pratique: { couleur: '#3FD8E0', intensite: 0, portee: 8, decroissance: 1.6, vacillement: 0.05 }, // reflet cyan du bassin : à 0 pour l'instant
-    decor: { saturation: 1.45, teinte: '#FFFFFF', vignette: 0.7 }, // > 1 : le ton ACES délave l'aqua (mesuré 0,34 contre 0,99 de saturation dans Blender)
+    // saturation = etalonnage lineaire (avant ACES), saturationSortie = etalonnage final en sRGB (postfx.ts) : ACES delave l'aqua
+    // (carrelage mesure S 0,49 contre 0,99 dans Blender) et le lineaire seul pousse les jaunes et les rouges hors gamut.
+    decor: { saturation: 1.45, saturationSortie: 1.6, teinte: '#FFFFFF', vignette: 0.7 },
   },
 };

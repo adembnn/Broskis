@@ -76,6 +76,32 @@ const ColorGradeShader = {
   `
 };
 
+// Etalonnage de SORTIE (apres tone mapping ACES, en sRGB) : ne tourne que pour les maps qui declarent
+// `decor.saturationSortie` (piscine). L'etalonnage lineaire ci-dessus ne peut pas rendre sa saturation a l'aqua que
+// ACES delave sans pousser en meme temps les jaunes et les rouges hors gamut (maisons roses, mesure du lot 5).
+// Ici la saturation s'applique a la couleur finale, teinte conservee, et le canal le plus bas est borne a 0.
+const OutputGradeShader = {
+  uniforms: { tDiffuse: { value: null }, saturation: { value: 1.0 } },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float saturation;
+    varying vec2 vUv;
+    void main() {
+      vec4 texel = texture2D(tDiffuse, vUv);
+      float luma = dot(texel.rgb, vec3(0.299, 0.587, 0.114));
+      vec3 c = mix(vec3(luma), texel.rgb, saturation);
+      gl_FragColor = vec4(clamp(c, 0.0, 1.0), texel.a);
+    }
+  `
+};
+
 function mapEnv(mapId: MapId) {
   const table = maps as unknown as Record<string, any>;
   return table[mapId] ?? table.archipel;
@@ -104,6 +130,10 @@ export function installPostFx(ctx: Ctx): PostFx {
 
   composer.addPass(new OutputPass());
 
+  const outputGradePass = new ShaderPass(OutputGradeShader);
+  outputGradePass.enabled = false; // un plein ecran de plus : seulement pour les maps qui le demandent
+  composer.addPass(outputGradePass);
+
   const resizeCbs: (() => void)[] = [];
   function resize(): void {
     composer.setPixelRatio(ratioComposer()); // le système de qualité a pu baisser le ratio
@@ -118,6 +148,9 @@ export function installPostFx(ctx: Ctx): PostFx {
       colorGradePass.uniforms.tintColor.value.set(m.decor.teinte || '#ffffff');
       colorGradePass.uniforms.saturation.value = m.decor.saturation ?? 1.0;
       colorGradePass.uniforms.vignetteDarkness.value = m.decor.vignette ?? 1.2;
+      const sortie = m.decor.saturationSortie ?? 1.0;
+      outputGradePass.uniforms.saturation.value = sortie;
+      outputGradePass.enabled = sortie !== 1.0;
     }
   }
 

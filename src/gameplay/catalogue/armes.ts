@@ -178,3 +178,14 @@ export const ARMES: readonly Weapon[] = [
 export const VOIX_PRESENTATION: Readonly<Record<string, string>> = Object.fromEntries(
   ARMES.map((w) => [w.id, w.stickerUrl!.replace(/\.jpg$/, '.wav')]),
 );
+
+/**
+ * Armes de repli de `defaultArsenal()` (tuning.ts) : elles n'avaient ni modèle 3D ni image, donc le moteur dessinait la
+ * silhouette de secours, une dalle plate colorée plantée dans le dos du combattant (fiche #13, lot 5). Chaque repli
+ * garde ses stats et prend le modèle 3D de l'arme du catalogue de même catégorie. Clé = id de l'arme de repli.
+ */
+export const MODELES_REPLI: Readonly<Record<string, Pick<Weapon, 'model3d' | 'stickerUrl'>>> = {
+  'preset-blaster': { model3d: '/assets/armes3d/stapler-anim-512.glb', stickerUrl: '/assets/armes/stapler.png' },
+  'preset-grenade': { model3d: '/assets/armes3d/duck-anim-512.glb', stickerUrl: '/assets/armes/rubber-duck.png' },
+  'preset-shield': { model3d: '/assets/armes3d/frying-pan-v2-512.glb', stickerUrl: '/assets/armes/frying-pan.png' },
+};

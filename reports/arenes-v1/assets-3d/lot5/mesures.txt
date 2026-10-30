@@ -1,0 +1,26 @@
+== reports/arenes-v1/assets-3d/lot5/avant
+1600x900 sol aqua : RGB moyen (108, 203, 211)  S(HSV) moyenne 0.49  mediane 0.49  luminance 0.51  (1208036 px)
+832x384 sol aqua : RGB moyen (106, 200, 209)  S(HSV) moyenne 0.50  mediane 0.49  luminance 0.49  (266417 px)
+casque Knight (dos) : RGB moyen (158, 112, 108)  teinte 2 deg  S 0.35
+cape rouge : RGB (218, 12, 7) (35238 px) ; sol de la scene : RGB (102, 198, 208) (154821 px)
+  contraste cape/sol normal        2.62:1
+  contraste cape/sol protanopie    4.31:1
+  contraste cape/sol deuteranopie  2.02:1
+  contraste cape/sol tritanopie    2.23:1
+  contraste vermillon #AF430B / sol normal        2.93:1
+  contraste vermillon #AF430B / sol protanopie    4.03:1
+  contraste vermillon #AF430B / sol deuteranopie  2.43:1
+  contraste vermillon #AF430B / sol tritanopie    2.96:1
+== reports/arenes-v1/assets-3d/lot5/apres
+1600x900 sol aqua : RGB moyen (68, 219, 232)  S(HSV) moyenne 0.70  mediane 0.71  luminance 0.58  (1218321 px)
+832x384 sol aqua : RGB moyen (69, 216, 230)  S(HSV) moyenne 0.70  mediane 0.70  luminance 0.57  (271746 px)
+casque Knight (dos) : RGB moyen (130, 113, 113)  teinte 343 deg  S 0.19
+cape rouge : RGB (245, 4, 1) (33180 px) ; sol de la scene : RGB (62, 215, 230) (156717 px)
+  contraste cape/sol normal        2.45:1
+  contraste cape/sol protanopie    4.29:1
+  contraste cape/sol deuteranopie  1.83:1
+  contraste cape/sol tritanopie    2.42:1
+  contraste vermillon #AF430B / sol normal        3.33:1
+  contraste vermillon #AF430B / sol protanopie    4.68:1
+  contraste vermillon #AF430B / sol deuteranopie  2.72:1
+  contraste vermillon #AF430B / sol tritanopie    3.53:1
